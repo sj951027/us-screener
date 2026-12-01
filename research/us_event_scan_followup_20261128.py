@@ -8,7 +8,7 @@ us_event_scan_20261128.py 에서 8-K 항목 그룹이 전부 유니버스 평균
   frame U  : 가드 유니버스 전체 평균 대비(원 스캔과 같음 — 재현 확인용)
   frame F  : '공시하는 회사' 평균 대비 — 직전 1년에 8-K(실적 포함)를 1건 이상 낸 종목만(ETF·해외기업 6-K 제외 효과)
   frame FS : frame F 안에서 거래대금 5분위가 같은 종목 평균 대비(크기 통제)
-  frame FSL: frame FS 를 거래대금 상위 절반(큰 종목)에서만
+  frame FSL: frame FS 를 거래대금 상위 40%(5분위 중 위 2개)에서만 — 처음엔 '큰 절반'이라 적었으나 코드는 q ≥ 2.5 = 위 2개 분위다(외부 검토 지적, 표기만 정정)
   placebo  : 항목과 무관하게 '직전 주에 비실적 8-K 를 낸 종목' 전체
   강건성  : frame U 를 앵커별 1%·99% 윈저화 평균 / 중앙값으로 다시 계산, 그룹 종목 중 유니버스 중앙값 아래인 비율
             (시세 DB 에 재조정이 덜 된 절벽·극단값이 있어 평균만으로는 못 믿는다 — fwd 최대 +6,800% 실측)
@@ -134,7 +134,7 @@ def main():
         f_fwd = fwd[fwd.index.isin(filers)]
         q = pd.qcut(amt20.reindex(f_fwd.index).rank(method="first"), N_Q, labels=False)
         dm = f_fwd - f_fwd.groupby(q).transform("mean")            # 같은 거래대금 분위 평균 대비
-        big = q[q >= N_Q / 2].index                                   # 거래대금 상위 절반(5분위 중 위 3개 → 중앙값 이상)
+        big = q[q >= N_Q / 2].index                                   # 거래대금 상위 40%(q 는 0~4 → 3·4 두 분위). 표기 정정: '큰 절반'이 아니다
         comp.append({"t": t, "n_univ": len(fwd), "n_filer": len(f_fwd), "n_etf": int(fwd.index.isin(etf).sum()),
                      "r_univ": fwd.mean(), "r_filer": f_fwd.mean(), "r_etf": fwd[fwd.index.isin(etf)].mean(),
                      "r_other": fwd[~fwd.index.isin(filers) & ~fwd.index.isin(etf)].mean()})
@@ -197,7 +197,7 @@ def main():
     rng = np.random.default_rng(SEED)
     alphas = (0.05, 0.05 / len(ITEMS))
     print(f"\n8-K 항목 그룹의 h20 초과수익(%p) — 비교 대상별. 앵커 {len(anchors)}개 · Bonferroni α=0.05/{len(ITEMS)} (** 표시)")
-    print(f"{'항목':<30}" + "".join(f"{f:>26}" for f in ("U 전체 유니버스", "F 공시회사", "FS 공시회사·크기통제", "FSL 큰 절반만")))
+    print(f"{'항목':<30}" + "".join(f"{f:>26}" for f in ("U 전체 유니버스", "F 공시회사", "FS 공시회사·크기통제", "FSL 거래대금 상위 40%")))
     rows = []
     for n in names:
         line = f"{n:<30}"

@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,13,0.0604,1.0,1.5,-44.2,140.54,20261113,50,20261127
-2,ASX,ASE Technology Holding Co.  Ltd. America,Technology,15,0.06,1.0,2.8,-28.6,31.34,20261113,50,20261127
-3,MTSI,MACOM Technology Solutions Holdings  Inc,Technology,42,0.063,1.19,-4.1,-19.7,209.55,20261113,50,20261127
-4,AMD,Advanced Micro Devices  Inc. - Common St,Technology,7,0.0559,1.03,-13.2,-26.6,424.54,20261113,50,20261127
-5,VIAV,Viavi Solutions Inc. - Common Stock,Technology,50,0.0584,1.41,-4.2,-18.3,28.15,20261113,50,20261127
-6,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0459,1.02,0.3,-6.8,207.46,20261113,50,20261127
-7,STM,STMicroelectronics N.V. Common Stock,Technology,4,0.042,1.06,-6.3,-15.5,41.01,20261113,50,20261127
-8,ENTG,Entegris  Inc. - Common Stock,Technology,11,0.0514,2.06,-1.6,-14.6,135.99,20261113,50,20261127
-9,GMAB,Genmab A/S - American Depositary Shares,Healthcare,19,0.0446,2.03,12.5,0.8,57.75,20261113,50,20261127
-10,ECO,Okeanis Eco Tankers Corp. Common Stock,Industrials,45,0.0382,1.39,6.7,-10.6,81.12,20261113,50,20261127
+1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,10,0.0605,1.0,18.5,-33.6,144.93,20261113,50,20261130
+2,ASX,ASE Technology Holding Co.  Ltd. America,Technology,12,0.0605,1.0,26.6,-25.3,33.27,20261113,50,20261130
+3,DELL,Dell Technologies Inc. Class C Common St,Technology,27,0.0643,1.19,18.1,-30.9,328.4,20261113,50,20261130
+4,MTSI,MACOM Technology Solutions Holdings  Inc,Technology,46,0.0636,1.19,14.8,-11.3,223.85,20261113,50,20261130
+5,AMD,Advanced Micro Devices  Inc. - Common St,Technology,8,0.0558,1.03,0.8,-24.5,427.78,20261113,50,20261130
+6,VIAV,Viavi Solutions Inc. - Common Stock,Technology,42,0.0594,1.41,14.0,-8.6,30.44,20261113,50,20261130
+7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0459,1.02,12.9,-2.6,216.2,20261113,50,20261130
+8,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.042,1.06,6.5,-16.6,41.67,20261113,50,20261130
+9,ENTG,Entegris  Inc. - Common Stock,Technology,13,0.0523,2.06,17.5,-8.5,146.33,20261113,50,20261130
+10,GMAB,Genmab A/S - American Depositary Shares,Healthcare,21,0.0445,2.03,14.4,2.5,57.89,20261113,50,20261130

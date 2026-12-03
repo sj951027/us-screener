@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,10,0.0605,1.0,18.5,-33.6,144.93,20261113,50,20261130
-2,ASX,ASE Technology Holding Co.  Ltd. America,Technology,12,0.0605,1.0,26.6,-25.3,33.27,20261113,50,20261130
-3,DELL,Dell Technologies Inc. Class C Common St,Technology,27,0.0643,1.19,18.1,-30.9,328.4,20261113,50,20261130
-4,MTSI,MACOM Technology Solutions Holdings  Inc,Technology,46,0.0636,1.19,14.8,-11.3,223.85,20261113,50,20261130
-5,AMD,Advanced Micro Devices  Inc. - Common St,Technology,8,0.0558,1.03,0.8,-24.5,427.78,20261113,50,20261130
-6,VIAV,Viavi Solutions Inc. - Common Stock,Technology,42,0.0594,1.41,14.0,-8.6,30.44,20261113,50,20261130
-7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0459,1.02,12.9,-2.6,216.2,20261113,50,20261130
-8,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.042,1.06,6.5,-16.6,41.67,20261113,50,20261130
-9,ENTG,Entegris  Inc. - Common Stock,Technology,13,0.0523,2.06,17.5,-8.5,146.33,20261113,50,20261130
-10,GMAB,Genmab A/S - American Depositary Shares,Healthcare,21,0.0445,2.03,14.4,2.5,57.89,20261113,50,20261130
+1,ASX,ASE Technology Holding Co.  Ltd. America,Technology,12,0.0612,1.0,15.8,-13.3,33.96,20261113,50,20261202
+2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,2,0.061,1.0,17.0,-10.2,153.92,20261113,50,20261202
+3,DELL,Dell Technologies Inc. Class C Common St,Technology,18,0.0612,1.19,21.0,-9.1,357.15,20261113,50,20261202
+4,AMD,Advanced Micro Devices  Inc. - Common St,Technology,4,0.0568,1.03,10.8,-1.9,457.75,20261113,50,20261202
+5,STX,Seagate Technology Holdings PLC - Ordina,Technology,46,0.0568,1.44,19.7,-2.8,577.38,20261113,50,20261202
+6,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0459,1.02,6.2,13.8,210.34,20261113,50,20261202
+7,STM,STMicroelectronics N.V. Common Stock,Technology,6,0.0423,1.06,6.7,-10.2,42.37,20261113,50,20261202
+8,ENTG,Entegris  Inc. - Common Stock,Technology,15,0.0525,2.06,20.2,1.4,153.67,20261113,50,20261202
+9,GMAB,Genmab A/S - American Depositary Shares,Healthcare,22,0.0446,2.03,4.1,7.2,58.9,20261113,50,20261202
+10,ADI,Analog Devices  Inc. - Common Stock,Technology,5,0.0406,1.76,12.4,-14.8,351.77,20261113,50,20261202

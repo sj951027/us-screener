@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,ASX,ASE Technology Holding Co.  Ltd. America,Technology,46,0.0617,1.0,-3.3,8.2,32.16,20261113,50,20261207
-2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,44,0.0611,1.0,1.2,9.9,146.71,20261113,50,20261207
-3,AMD,Advanced Micro Devices  Inc. - Common St,Technology,7,0.058,1.03,0.2,6.0,428.69,20261113,50,20261207
-4,OKTA,Okta  Inc. - Class A Common Stock,Technology,2,0.0487,1.02,-3.5,22.0,208.74,20261113,50,20261207
-5,STM,STMicroelectronics N.V. Common Stock,Technology,9,0.0435,1.06,-2.0,2.2,40.83,20261113,50,20261207
-6,GMAB,Genmab A/S - American Depositary Shares,Healthcare,13,0.0452,2.03,-2.8,6.7,56.25,20261113,50,20261207
-7,ADI,Analog Devices  Inc. - Common Stock,Technology,17,0.0414,1.76,-3.0,-5.7,339.26,20261113,50,20261207
-8,FTNT,Fortinet  Inc. - Common Stock,Technology,41,0.0433,2.15,16.6,37.5,168.39,20261113,50,20261207
-9,TWLO,Twilio Inc. Class A Common Stock,Technology,21,0.0427,2.38,-2.9,-9.4,182.08,20261113,50,20261207
-10,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,50,0.0352,2.14,9.5,7.8,164.6,20261113,50,20261207
+1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,32,0.0608,1.0,-4.5,4.0,146.79,20261113,50,20261208
+2,AMD,Advanced Micro Devices  Inc. - Common St,Technology,14,0.0579,1.03,-9.6,-6.7,418.96,20261113,50,20261208
+3,OKTA,Okta  Inc. - Class A Common Stock,Technology,2,0.0493,1.02,8.3,32.5,223.47,20261113,50,20261208
+4,STM,STMicroelectronics N.V. Common Stock,Technology,7,0.0435,1.06,-6.5,-2.5,40.66,20261113,50,20261208
+5,GMAB,Genmab A/S - American Depositary Shares,Healthcare,9,0.0451,2.03,-0.9,5.7,56.67,20261113,50,20261208
+6,ADI,Analog Devices  Inc. - Common Stock,Technology,18,0.0414,1.76,-8.1,-6.7,338.2,20261113,50,20261208
+7,FTNT,Fortinet  Inc. - Common Stock,Technology,43,0.0449,2.15,26.8,55.3,184.56,20261113,50,20261208
+8,BB,BlackBerry Limited Common Stock,Technology,35,0.0461,2.37,10.8,27.2,11.12,20261113,50,20261208
+9,P,Everpure  Inc. Class A common stock,Technology,25,0.0549,2.58,0.8,16.2,112.43,20261113,50,20261208
+10,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,36,0.0354,2.14,9.8,6.9,169.21,20261113,50,20261208

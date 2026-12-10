@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,32,0.0608,1.0,-4.5,4.0,146.79,20261113,50,20261208
-2,AMD,Advanced Micro Devices  Inc. - Common St,Technology,14,0.0579,1.03,-9.6,-6.7,418.96,20261113,50,20261208
-3,OKTA,Okta  Inc. - Class A Common Stock,Technology,2,0.0493,1.02,8.3,32.5,223.47,20261113,50,20261208
-4,STM,STMicroelectronics N.V. Common Stock,Technology,7,0.0435,1.06,-6.5,-2.5,40.66,20261113,50,20261208
-5,GMAB,Genmab A/S - American Depositary Shares,Healthcare,9,0.0451,2.03,-0.9,5.7,56.67,20261113,50,20261208
-6,ADI,Analog Devices  Inc. - Common Stock,Technology,18,0.0414,1.76,-8.1,-6.7,338.2,20261113,50,20261208
-7,FTNT,Fortinet  Inc. - Common Stock,Technology,43,0.0449,2.15,26.8,55.3,184.56,20261113,50,20261208
-8,BB,BlackBerry Limited Common Stock,Technology,35,0.0461,2.37,10.8,27.2,11.12,20261113,50,20261208
-9,P,Everpure  Inc. Class A common stock,Technology,25,0.0549,2.58,0.8,16.2,112.43,20261113,50,20261208
-10,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,36,0.0354,2.14,9.8,6.9,169.21,20261113,50,20261208
+1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,6,0.0611,1.0,-0.0,-0.5,153.88,20261113,50,20261209
+2,DELL,Dell Technologies Inc. Class C Common St,Technology,50,0.0619,1.19,-0.9,2.2,354.01,20261113,50,20261209
+3,AMD,Advanced Micro Devices  Inc. - Common St,Technology,8,0.058,1.03,-4.3,-13.9,437.85,20261113,50,20261209
+4,STX,Seagate Technology Holdings PLC - Ordina,Technology,39,0.0568,1.44,-6.8,6.3,537.92,20261113,50,20261209
+5,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0501,1.02,-0.8,17.5,208.56,20261113,50,20261209
+6,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.0437,1.06,-1.3,-6.1,41.83,20261113,50,20261209
+7,ENTG,Entegris  Inc. - Common Stock,Technology,49,0.0547,2.06,-4.1,5.2,147.39,20261113,50,20261209
+8,GMAB,Genmab A/S - American Depositary Shares,Healthcare,11,0.0448,2.03,-2.8,2.6,57.23,20261113,50,20261209
+9,ADI,Analog Devices  Inc. - Common Stock,Technology,10,0.0415,1.76,-1.5,-12.2,345.51,20261113,50,20261209
+10,GEV,GE Vernova Inc. Common Stock,Industrials,33,0.04,1.99,-9.5,-10.6,741.49,20261113,50,20261209

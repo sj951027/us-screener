@@ -56,9 +56,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180   # v2026-07-26: 주1회 SEC 벌크 2종(각 ~1.3GB) 겹치는 날 여유
     env:
-      # v26: 실행 출처(external-cron / manual). 입력값은 셸 변수로만 쓴다(명령 줄에 직접 끼워 넣지 않는다)
+      # v26: 실행 출처(external-cron / manual). 입력값은 셸 변수로만 쓴다(명령 줄에 직접 끼워 넣지 않는다). 출력에는 걸러 낸 RUN_SRC 를 쓴다(v28)
       RUN_SOURCE: ${{ github.event.inputs.source || github.event_name }}
     steps:
+      # v28: 출처 값은 영문·숫자·-_ 만 남겨 RUN_SRC 로 쓴다 — 로그 줄과 실패 알림 문구(폼 인자)에 그대로 들어가므로 &·줄바꿈 등을 걸러 둔다
+      - name: Run source
+        run: echo "RUN_SRC=$(printf '%s' "$RUN_SOURCE" | tr -cd 'A-Za-z0-9_-' | cut -c1-40)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -112,7 +116,7 @@ jobs:
           SESSION=$(python -c "import us_calendar as c; c.SESSION_ROLLOVER_H=$WF_ROLLOVER_H; print(c.session_date())")
           echo "US_SESSION_DATE=$SESSION" >> "$GITHUB_ENV"
           echo "RUN_DOW=$(US_SESSION_DATE=$SESSION python us_calendar.py)" >> "$GITHUB_ENV"
-          echo "실행 출처: ${RUN_SOURCE} · 세션 ${SESSION} · 시작 $(date -u +%Y-%m-%dT%H:%MZ)"   # v26
+          echo "실행 출처: ${RUN_SRC:-unknown} · 세션 ${SESSION} · 시작 $(date -u +%Y-%m-%dT%H:%MZ)"   # v26 · v28
           mkdir -p us-screener-data
           ls -la us-screener-data/ || true
 
@@ -288,4 +292,4 @@ jobs:
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SOURCE} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

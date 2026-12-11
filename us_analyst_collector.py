@@ -9,7 +9,8 @@ us_analyst_collector.py — 애널리스트 추정치 스냅샷 + 등급·목표
      **현재값만 온다 → 소급 불가.** 오늘부터 매 세션 쌓아야 1년 뒤 쓸 수 있다(옵션 스냅샷과 같은 성격). 유동성 상위 + 관측 모델 종목.
   ② rating_changes — upgrades_downgrades: 증권사별 등급·목표가 변경 **이력 전체가 시각과 함께 온다**(AAPL 2012~ 972건).
      → 소급 가능. 회당 HIST_PER_RUN 종목씩 순환하며 받고, REFRESH_DAYS 가 지나면 다시 받아 새 이벤트를 추가(INSERT OR IGNORE).
-PIT: rating_changes.ts = 이벤트 시각(그대로 사용). eps_snapshot.date = 세션 날짜(us_calendar, 실제 수집은 다음 날 새벽 ET) —
+PIT: rating_changes.ts = 이벤트 시각(그대로 사용). eps_snapshot.date = 세션 날짜(us_calendar). 실제 수집 시각은 시기마다 다르다 —
+  2026-09-28~12-10 은 다음 날 새벽~오전 ET(GitHub 스케줄 지연), 12-11 세션부터는 같은 날 저녁 ET 21시대(v26 외부 크론). DB 에는 수집 시각이 없다.
   연구에서는 **그 다음 거래일 앵커부터** 쓴다(스냅샷에 마감 뒤 변경이 섞일 수 있음).
 비치명: 종목별 예외는 건너뛰고 세고, 연속 실패가 STOP_AFTER_FAILS 에 닿으면 중단(차단 의심). 시간 예산 BUDGET_SEC.
 v27(2026-12-12): 야후가 막으면 yfinance 는 예외 대신 **빈 표**를 준다 → 예외 카운터로는 못 잡고 300종목을 다 돈 뒤에야 알았다
@@ -174,14 +175,28 @@ class YfLogTally(logging.Handler):
         return line + (f" — 첫 줄: {first}" if first else "")
 
 
-def probe_symbols(con, n=None):
-    """v27: 차단 확인용 종목 — 등급 이력이 가장 많은 n개(자료가 있는 것이 확실하다). 아직 이력이 없으면 빈 목록."""
+def probe_symbols(con, universe=None, n=None):
+    """v27: 차단 확인용 종목 — 등급 이력이 가장 많은 n개(자료가 있는 것이 확실하다). 아직 이력이 없으면 빈 목록.
+    v28: universe(지금 점수가 매겨지는 종목)를 주면 그 안에서 고른다 — 상장폐지·티커 변경된 종목이 뽑히면
+    그 종목이 비었다는 이유로 매일 '차단'으로 본다. 겹치는 종목이 하나도 없으면 전체에서 고른다."""
     n = PROBE_N if n is None else n
-    return [s for (s,) in con.execute(
-        "SELECT symbol FROM rating_changes GROUP BY symbol ORDER BY COUNT(*) DESC, symbol LIMIT ?", (n,))]
+    ranked = [s for (s,) in con.execute("SELECT symbol FROM rating_changes GROUP BY symbol ORDER BY COUNT(*) DESC, symbol")]
+    if universe:
+        inside = set(universe)
+        picked = [s for s in ranked if s in inside][:n]
+        if picked:
+            return picked
+    return ranked[:n]
 
 
-def probe_ok(fetch, symbols):
+def _count_exc(exc, e):
+    """v28: 예외 종류별 건수 — 429 는 로그가 아니라 예외(YFRateLimitError)로 올 수 있어 로그 집계만으로는 0건으로 보인다."""
+    if exc is not None:
+        k = type(e).__name__
+        exc[k] = exc.get(k, 0) + 1
+
+
+def probe_ok(fetch, symbols, exc=None):
     """v27: symbols 중 하나라도 등급 이력이 오면 True(정상), 전부 비면 False(차단 의심), 확인할 종목이 없으면 None."""
     if not symbols:
         return None
@@ -189,26 +204,26 @@ def probe_ok(fetch, symbols):
         try:
             if parse_ud(fetch(s)):
                 return True
-        except Exception:
-            pass
+        except Exception as e:
+            _count_exc(exc, e)
         time.sleep(PAUSE_SEC)
     return False
 
 
-def collect_snapshot(con, symbols, fetch, today8, t0):
+def collect_snapshot(con, symbols, fetch, today8, t0, confirm=None):
     """① eps_snapshot 적재. fetch(s) → (eps_trend, eps_revisions, earnings_estimate).
-    돌려주는 값: (성공 수, 없음/실패 수, 중단 사유 — 없으면 '', 차단으로 봤는지)."""
+    v28: 빈 응답이 EMPTY_STREAK_STOP 번 이어져도 confirm() 이 False(확인 종목도 빈 응답)일 때만 멈춘다.
+    스냅샷은 소급 불가라, 추정치 없는 종목이 목록 앞쪽에 몰린 것을 차단으로 잘못 보면 그날 분을 통째로 잃는다.
+    confirm 이 없거나 True/None(확인할 종목 없음)이면 계속 돈다(v27 이전과 같은 동작).
+    돌려주는 값: (성공 수, 없음/실패 수, 중단 사유 — 없으면 '', 차단으로 봤는지, 예외 종류별 건수)."""
     ok = fail = streak = empty_streak = 0
-    stop, blocked = "", False
+    stop, blocked, exc = "", False, {}
     for s in symbols:
         if time.time() - t0 > BUDGET_SEC:
             stop = "시간 예산"
             break
         if streak >= STOP_AFTER_FAILS:
             stop = f"연속 예외 {STOP_AFTER_FAILS}회"
-            break
-        if empty_streak >= EMPTY_STREAK_STOP:   # v27: 빈 표는 예외가 아니라 위 카운터로 안 잡혔다
-            stop, blocked = f"연속 빈 응답 {EMPTY_STREAK_STOP}회", True
             break
         try:
             rows = parse_eps(*fetch(s))
@@ -220,21 +235,27 @@ def collect_snapshot(con, symbols, fetch, today8, t0):
             else:
                 fail += 1   # 추정치 없는 종목(소형주)도 있다 — 예외 연속으로는 세지 않고 빈 응답 연속으로만 센다
                 empty_streak += 1
-        except Exception:
+                if empty_streak >= EMPTY_STREAK_STOP:   # v27: 빈 표는 예외가 아니라 위 카운터로 안 잡혔다
+                    if confirm is not None and confirm() is False:
+                        stop, blocked = f"연속 빈 응답 {EMPTY_STREAK_STOP}회 · 확인 종목도 빈 응답", True
+                        break
+                    empty_streak = 0   # 확인 종목은 온다(또는 확인 불가) — 원래 없는 종목이 몰린 것으로 보고 계속
+        except Exception as e:
             fail += 1
             streak += 1
+            _count_exc(exc, e)
         time.sleep(PAUSE_SEC)
     con.commit()
-    return ok, fail, stop, blocked
+    return ok, fail, stop, blocked, exc
 
 
 def collect_history(con, queue, fetch, probe_syms, now, t0):
     """② rating_changes 적재 + history_done 에 적을 행 결정. fetch(s) → upgrades_downgrades 표.
     0건 종목은 바로 '받음'으로 확정하지 않고 pending 에 둔다. 뒤에서 자료가 오거나 프로브가 통과하면 확정하고,
     빈 응답이 EMPTY_STREAK_STOP 번 이어진 뒤 프로브도 비면(또는 확인할 종목이 없으면) 차단으로 보고 그 구간을 버린다.
-    돌려주는 dict: ok·fail·empty·n_new·done_rows·stop(중단 사유)·blocked."""
+    돌려주는 dict: ok·fail·empty·n_new·done_rows·stop(중단 사유)·blocked·exc(예외 종류별 건수)."""
     ok = fail = empty = n_new = streak = empty_streak = 0
-    done_rows, pending, stop, blocked = [], [], "", False
+    done_rows, pending, stop, blocked, exc = [], [], "", False, {}
     for s in queue:
         if time.time() - t0 > BUDGET_SEC:
             stop = "시간 예산"
@@ -244,15 +265,17 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
             break
         try:
             rows = parse_ud(fetch(s))
-        except Exception:
+            if rows:   # v28: 저장도 try 안에서 — 한 종목의 저장 오류(묶을 수 없는 값 등)가 이력 수집 전체를 멈추지 않게(v27 에서 밖으로 나갔던 것)
+                con.executemany("INSERT OR IGNORE INTO rating_changes VALUES (?,?,?,?,?,?,?,?,?)", [(s,) + r for r in rows])
+        except Exception as e:
             fail += 1
             streak += 1
+            _count_exc(exc, e)
             time.sleep(PAUSE_SEC)
             continue
         ok += 1
         streak = 0
         if rows:
-            con.executemany("INSERT OR IGNORE INTO rating_changes VALUES (?,?,?,?,?,?,?,?,?)", [(s,) + r for r in rows])
             n_new += len(rows)
             done_rows += pending + [(s, now, len(rows))]   # 자료가 왔으니 앞의 0건은 차단이 아니었다
             pending, empty_streak = [], 0
@@ -261,7 +284,7 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
             empty_streak += 1
             pending.append((s, now, 0))
             if empty_streak >= EMPTY_STREAK_STOP:
-                if probe_ok(fetch, probe_syms):
+                if probe_ok(fetch, probe_syms, exc):
                     done_rows += pending               # 원래 0건인 종목이 몰린 것 — 정상
                     pending, empty_streak = [], 0
                 else:
@@ -270,11 +293,12 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
         time.sleep(PAUSE_SEC)
     if pending and not blocked:
         # 마지막 자료 뒤에 남은 0건(임계 미만) — 끝 무렵에 막혔을 수 있으니 한 번 확인. 확인할 종목이 없으면(None) 종전처럼 기록
-        if probe_ok(fetch, probe_syms) is False:
-            stop, blocked = f"끝 구간 빈 응답 {len(pending)}회 · 확인 종목도 빈 응답", True
+        if probe_ok(fetch, probe_syms, exc) is False:
+            tail = f"끝 구간 빈 응답 {len(pending)}회 · 확인 종목도 빈 응답"
+            stop, blocked = (f"{stop} · {tail}" if stop else tail), True   # v28: 앞서 멈춘 사유(시간 예산·연속 예외)를 지우지 않는다
         else:
             done_rows += pending
-    return {"ok": ok, "fail": fail, "empty": empty, "n_new": n_new, "done_rows": done_rows, "stop": stop, "blocked": blocked}
+    return {"ok": ok, "fail": fail, "empty": empty, "n_new": n_new, "done_rows": done_rows, "stop": stop, "blocked": blocked, "exc": exc}
 
 
 def run(force=False):
@@ -316,7 +340,16 @@ def run(force=False):
     def fetch_ud(s):
         return yf.Ticker(s).upgrades_downgrades
 
-    ok_s, fail_s, stop_s, snap_blocked = collect_snapshot(con, snap_syms, fetch_eps, today8, t0)
+    universe = guard_universe()
+    probes = probe_symbols(con, universe)
+    exc_all = {}
+
+    def confirm():   # v28: 스냅샷이 빈 응답 연속일 때 '자료가 확실히 있는 종목'으로 차단 여부 확인
+        return probe_ok(fetch_ud, probes, exc_all)
+
+    ok_s, fail_s, stop_s, snap_blocked, exc_s = collect_snapshot(con, snap_syms, fetch_eps, today8, t0, confirm)
+    for k, v in exc_s.items():
+        exc_all[k] = exc_all.get(k, 0) + v
     if snap_syms:
         print(f"💾 eps_snapshot {today8}: 성공 {ok_s} · 없음/실패 {fail_s} (대상 {len(snap_syms)})" + (f" · 중단: {stop_s}" if stop_s else ""))
         if ok_s == 0:   # v21: 유동성 상위 종목이 전부 빈 응답 = 차단·형식 변경 의심(빈 표는 예외가 아니라 연속 실패로 안 잡혔다)
@@ -330,16 +363,17 @@ def run(force=False):
             _soft_fail("ANALYST")
 
     # ② 이력 순환 — 남는 시간에
-    queue = history_queue(con, guard_universe(), dt.date.today())
+    queue = history_queue(con, universe, dt.date.today())
     now = dt.date.today().isoformat()
-    probes = probe_symbols(con)
-    h = {"ok": 0, "fail": 0, "empty": 0, "n_new": 0, "done_rows": [], "stop": "", "blocked": False}
+    h = {"ok": 0, "fail": 0, "empty": 0, "n_new": 0, "done_rows": [], "stop": "", "blocked": False, "exc": {}}
     if snap_blocked:
         h["stop"] = "스냅샷에서 차단 확인 — 이력 생략"   # 오류 줄은 위에서 이미 냈다
-    elif queue and probe_ok(fetch_ud, probes) is False:   # v27: 시작 전 확인 — 막혀 있으면 한 종목도 돌지 않는다
+    elif queue and probe_ok(fetch_ud, probes, exc_all) is False:   # v27: 시작 전 확인 — 막혀 있으면 한 종목도 돌지 않는다
         h["stop"], h["blocked"] = "시작 확인 종목 빈 응답", True
     else:
         h = collect_history(con, queue, fetch_ud, probes, now, t0)
+    for k, v in h["exc"].items():
+        exc_all[k] = exc_all.get(k, 0) + v
     ok_h, fail_h = h["ok"], h["fail"]
     if h["blocked"]:
         print(f"::error::❌ 등급 이력 {h['stop']}(확인 종목 {', '.join(probes) or '없음'}) — 야후 차단 의심 · "
@@ -358,6 +392,8 @@ def run(force=False):
     print(f"💾 rating_changes: 이번 {ok_h}종목(실패 {fail_h} · 빈 응답 {h['empty']} · 새 이력 {h['n_new']}건) · "
           f"누적 {n_r:,}건/{n_s:,}종목 · 이력 받은 종목 {n_done:,} ({secs:.0f}s)" + (f" · 중단: {h['stop']}" if h["stop"] else ""))
     print(f"  {tally.summary()}")
+    if exc_all:   # v28: 429 가 예외로 온 날은 위 로그 집계가 0건이어도 여기에 남는다
+        print("  [예외 종류] " + " · ".join(f"{k} {v}건" for k, v in sorted(exc_all.items(), key=lambda kv: (-kv[1], kv[0]))))
     print("✅ 애널리스트 — 관측 전용(점수 미투입). 스냅샷은 다음 거래일 앵커부터 사용.")
 
 
@@ -455,7 +491,9 @@ def self_test():
                        [("AA", f"2026-01-0{i}T00:00:00", "F", None, None, None, None, None, None) for i in range(1, 4)] +
                        [("BB", "2026-01-01T00:00:00", "F", None, None, None, None, None, None)] +
                        [("CC", f"2026-01-0{i}T00:00:00", "F", None, None, None, None, None, None) for i in range(1, 3)])
-        check("프로브 종목: 이력 많은 순", probe_symbols(c2, 2) == ["AA", "CC"] and probe_symbols(con_new()) == [])
+        check("프로브 종목: 이력 많은 순", probe_symbols(c2, n=2) == ["AA", "CC"] and probe_symbols(con_new()) == [])
+        check("프로브 종목(v28): 현재 유니버스 안에서 고름 · 겹치는 종목이 없으면 전체에서",
+              probe_symbols(c2, ["BB", "CC", "ZZ"], 2) == ["CC", "BB"] and probe_symbols(c2, ["ZZ"], 2) == ["AA", "CC"])
 
         snap_calls = []
 
@@ -465,13 +503,53 @@ def self_test():
                 return (trend, rev, est) if s in good else (empty_df, None, None)
             return f
 
-        ok_n, fail_n, stop, blk = collect_snapshot(con_new(), syms, eps_stub(set()), "20261211", time.time())
-        check(f"스냅샷 차단: 빈 응답 {n}회에서 중단", blk and ok_n == 0 and fail_n == n and len(snap_calls) == n)
+        ok_n, fail_n, stop, blk, _e = collect_snapshot(con_new(), syms, eps_stub(set()), "20261211", time.time(), lambda: False)
+        check(f"스냅샷 차단: 빈 응답 {n}회 + 확인 종목도 빈 응답이면 중단", blk and ok_n == 0 and fail_n == n and len(snap_calls) == n)
         snap_calls.clear()
         c3 = con_new()
-        ok_n, fail_n, stop, blk = collect_snapshot(c3, syms[:50], eps_stub(set(syms[:50]) - set(syms[10:10 + n - 1])), "20261211", time.time())
+        ok_n, fail_n, stop, blk, _e = collect_snapshot(c3, syms[:50], eps_stub(set(syms[:50]) - set(syms[10:10 + n - 1])), "20261211", time.time(), lambda: False)
         check("스냅샷: 빈 응답이 임계 미만이면 끝까지 · 4기간씩 적재",
               not blk and stop == "" and ok_n == 50 - (n - 1) and c3.execute("SELECT COUNT(*) FROM eps_snapshot").fetchone()[0] == ok_n * 4)
+        # ── v28 ──
+        ok_n, fail_n, stop, blk, _e = collect_snapshot(con_new(), syms[:60], eps_stub(set(syms[n + 5:60])), "20261211", time.time(), lambda: True)
+        check("스냅샷(v28): 앞쪽에 추정치 없는 종목이 몰려도 확인 종목이 오면 끝까지", not blk and stop == "" and ok_n == 60 - (n + 5))
+        for label, cf in (("확인 수단 없음", None), ("확인할 종목 없음(None)", lambda: None)):
+            ok_n, fail_n, stop, blk, _e = collect_snapshot(con_new(), syms[:60], eps_stub(set()), "20261211", time.time(), cf)
+            check(f"스냅샷(v28): {label}이면 멈추지 않는다(v27 이전 동작)", not blk and stop == "" and fail_n == 60)
+        ok_n, fail_n, stop, blk, _e = collect_snapshot(con_new(), syms[:50], eps_stub(set(syms[:50 - n])), "20261211", time.time(), lambda: False)
+        check(f"스냅샷(v28): 끝자락 정확히 {n}개 빈 응답도 차단으로 표시", blk and ok_n == 50 - n and "확인 종목도 빈 응답" in stop)
+
+        class Boom(Exception):
+            pass
+
+        def raising(s):
+            raise Boom("429")
+
+        ok_n, fail_n, stop, blk, e_s = collect_snapshot(con_new(), syms[:5], raising, "20261211", time.time(), lambda: False)
+        check("예외 종류 집계(v28): 스냅샷", e_s == {"Boom": 5} and fail_n == 5 and not blk)
+        e_p = {}
+        check("예외 종류 집계(v28): 프로브", probe_ok(raising, ["P1", "P2"], e_p) is False and e_p == {"Boom": 2})
+
+        bad = ud.copy()
+        bad["ToGrade"] = [["목록"], ["은"], ["못 묶는다"]]   # sqlite 가 묶지 못하는 값
+
+        def with_bad(s):
+            return bad if s == "S002" else ud
+
+        c4 = con_new()
+        h = collect_history(c4, syms[:5], with_bad, ["P1"], "2026-12-12", time.time())
+        check("저장 오류(v28): 그 종목만 실패로 세고 나머지는 계속·기록",
+              h["fail"] == 1 and h["ok"] == 4 and [r[0] for r in h["done_rows"]] == ["S000", "S001", "S003", "S004"]
+              and len(h["exc"]) == 1 and not h["blocked"])
+
+        def empties_then_raise(s):
+            if s in syms[:3]:
+                return empty_df
+            raise Boom("x")
+
+        h = collect_history(con_new(), syms[:3 + STOP_AFTER_FAILS + 5], empties_then_raise, ["P1"], "2026-12-12", time.time())
+        check("중단 사유(v28): 연속 예외로 멈춘 뒤 끝 구간 확인이 실패해도 앞 사유를 지우지 않는다",
+              h["blocked"] and h["stop"].startswith("연속 예외") and "끝 구간 빈 응답 3회" in h["stop"] and h["exc"].get("Boom", 0) >= STOP_AFTER_FAILS)
 
         tl = YfLogTally()
         lg = logging.getLogger("yf_selftest")

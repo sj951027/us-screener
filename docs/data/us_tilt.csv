@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,6,0.0611,1.0,-0.0,-0.5,153.88,20261113,50,20261209
-2,DELL,Dell Technologies Inc. Class C Common St,Technology,50,0.0619,1.19,-0.9,2.2,354.01,20261113,50,20261209
-3,AMD,Advanced Micro Devices  Inc. - Common St,Technology,8,0.058,1.03,-4.3,-13.9,437.85,20261113,50,20261209
-4,STX,Seagate Technology Holdings PLC - Ordina,Technology,39,0.0568,1.44,-6.8,6.3,537.92,20261113,50,20261209
-5,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0501,1.02,-0.8,17.5,208.56,20261113,50,20261209
-6,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.0437,1.06,-1.3,-6.1,41.83,20261113,50,20261209
-7,ENTG,Entegris  Inc. - Common Stock,Technology,49,0.0547,2.06,-4.1,5.2,147.39,20261113,50,20261209
-8,GMAB,Genmab A/S - American Depositary Shares,Healthcare,11,0.0448,2.03,-2.8,2.6,57.23,20261113,50,20261209
-9,ADI,Analog Devices  Inc. - Common Stock,Technology,10,0.0415,1.76,-1.5,-12.2,345.51,20261113,50,20261209
-10,GEV,GE Vernova Inc. Common Stock,Industrials,33,0.04,1.99,-9.5,-10.6,741.49,20261113,50,20261209
+1,ASX,ASE Technology Holding Co.  Ltd. America,Technology,42,0.0618,1.0,-12.5,-12.0,31.22,20261113,50,20261210
+2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,9,0.0612,1.0,-10.1,-6.0,145.17,20261113,50,20261210
+3,AMD,Advanced Micro Devices  Inc. - Common St,Technology,13,0.0586,1.03,-16.9,-20.9,407.45,20261113,50,20261210
+4,STX,Seagate Technology Holdings PLC - Ordina,Technology,21,0.0571,1.44,-13.3,0.6,504.57,20261113,50,20261210
+5,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0506,1.02,-15.5,10.0,196.28,20261113,50,20261210
+6,GKOS,Glaukos Corporation Common Stock,Healthcare,36,0.0512,1.72,-3.4,7.9,254.74,20261113,50,20261210
+7,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.0441,1.06,-11.6,-11.4,39.62,20261113,50,20261210
+8,GMAB,Genmab A/S - American Depositary Shares,Healthcare,14,0.045,2.03,-6.1,4.1,56.31,20261113,50,20261210
+9,FTNT,Fortinet  Inc. - Common Stock,Technology,37,0.0454,2.15,4.1,38.7,171.39,20261113,50,20261210
+10,P,Everpure  Inc. Class A common stock,Technology,19,0.0548,2.58,-8.6,7.0,109.08,20261113,50,20261210

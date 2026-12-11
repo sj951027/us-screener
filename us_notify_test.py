@@ -329,7 +329,8 @@ def main():
     # ── 휴장일 가드 ──────────────────────────────────────────────────
     # 미국 공휴일에도 cron 은 돌지만 새 데이터가 없어 '전날 기준일' 중복 알림이
     # 나가는 구멍(2026-07-12 발견). 최신 데이터 날짜 != 오늘(ET)이면 휴장으로
-    # 보고 전송 생략. 수동 실행(workflow_dispatch)은 TELEGRAM_FORCE=1 로 항상 전송.
+    # 보고 전송 생략. TELEGRAM_FORCE=1 이면 항상 전송 — v26: 워크플로 입력 force_notify=1 일 때만
+    #   (정기 실행도 외부 크론의 workflow_dispatch 라, 예전처럼 dispatch 면 강제로 두면 이 가드가 매일 꺼진다).
     from us_calendar import session_now   # v17: v11 의 'ET 06시 이전 = 전날 세션' 규칙을 한 곳에서
     now_session = session_now()
     today_et = now_session.strftime("%Y%m%d")

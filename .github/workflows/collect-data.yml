@@ -1,20 +1,31 @@
-# 미국판 데이터 수집 — GitHub Actions 자동 실행 (노트북 불필요)
-# 매일 02:17 UTC(화~토) = 한국 오전 11:17 · 전날 미국 거래일(월~금 ET) 마감분 수집 (v25: 03:17 → 02:17)
+# 미국판 데이터 수집 — GitHub Actions 실행 (노트북 불필요)
+# v26 2026-12-12: 실행 시각은 GitHub schedule 이 아니라 **외부 크론(cron-job.org)이 workflow_dispatch API 를 호출**해 정한다.
+#   매일 02:17 UTC(화~토) = 한국 오전 11:17 · 전날 미국 거래일(월~금 ET) 마감분 수집. 설정 절차: US_PROJECT_KNOWLEDGE.md §7.
+#   이유(실측): GitHub schedule 이벤트가 12월에 11~22시간 늦게 만들어져(12-01 19:31 · 12-09 15:02 · 12-10 16:57 UTC 시작)
+#   잡이 ET 09시를 넘겨 시작 → 세션이 하루 넘어가 옵션·추정치 스냅샷과 순위 알림이 생략됐다(12월 9세션 중 5세션, patch_note/v26).
 # v11 2026-09-17: 22:00 UTC → 03:17 UTC. GitHub 스케줄 지연(9월 ~2시간)으로 실행이 00:00 UTC(=20:00 ET) 전후로
 #   밀리면서 야후 일봉 당일분이 16%만 오는 결함이 9회 연속(실측: 루프가 20:00 ET 전에 끝나면 정상, 넘기면 16~80%).
 #   날짜 판정은 'ET 06시 이전이면 전날 세션'으로 바꿔(v11) 지연돼 ET 자정을 넘겨도 같은 거래일로 본다.
+#   → 외부 크론 시각도 20:00 ET 뒤여야 한다: 02:17 UTC 는 겨울 21:17 ET · 여름 22:17 ET(v25 근거 그대로).
 # 데이터 보관: git 커밋이 아니라 Release 자산(us-data.tar.gz) — repo 비대화 방지.
 # 수동 실행: Actions 탭 → collect-us-data → Run workflow
 name: collect-us-data
 
 on:
-  schedule:
-    # v25 2026-11-26: 03:17 → 02:17 UTC. GitHub 스케줄 지연이 11월에 6.7~10.3시간으로 늘어 11-24 실행이 13:37 UTC 에 시작
-    #   (세션 판정 한계 14:00 UTC = ET 09:00 까지 23분). 더 당기지 않는 이유: 20:00 ET(겨울 01:00 UTC) 직후는 당일 일봉이 빠지는
-    #   구간(v11 실측, 정상 확인된 가장 이른 시각 21:08 ET) — 02:17 UTC 는 겨울 21:17 ET · 여름 22:17 ET 로 그 뒤다.
-    - cron: '17 2 * * 2-6'   # v11: 정시 혼잡 회피(17분) · 화~토 UTC = 월~금 ET 세션
+  # v26: schedule 제거. 남겨 두면 11~22시간 뒤에 한 번 더 돌면서 세션을 잘못 판정해 '시세 없음' 알림만 낸다(스냅샷은 못 살린다).
+  #   외부 크론이 멈추면 실행 자체가 없으므로, cron-job.org 의 실패 알림과 매일 오던 텔레그램이 안 오는 것으로 알아챈다.
   workflow_dispatch:
     inputs:
+      source:
+        # v26: 누가 불렀는지 로그·실패 알림에 남긴다 — 외부 크론은 external-cron, Actions 탭에서 누르면 기본값 manual
+        description: '실행 출처 — 외부 크론은 external-cron 을 보낸다. 직접 누를 때는 그대로 둠'
+        required: false
+        default: 'manual'
+      force_notify:
+        # v26: 예전에는 workflow_dispatch 면 무조건 휴장일 가드를 무시하고 순위를 보냈다. 이제 정기 실행도 dispatch 라 기본은 '가드 적용'.
+        description: '순위 알림 강제 재전송 — 1 이면 휴장일 가드를 무시하고 (수동 실행 · 재전송) 표시로 보낸다. 보통은 비워 둠'
+        required: false
+        default: ''
       price_repair_dates:
         # v18: 두 입력의 역할이 헷갈려 설명에 ①②와 '언제 쓰는지'를 적는다(이름은 그대로 — 기존 기록과 호환)
         description: '① 시세 복구 — 빠진 시세 행을 다시 받을 날짜(YYYYMMDD, 콤마). 점수는 최근 10거래일 안이면 자동 보충. 보통은 비워 둠'
@@ -44,6 +55,9 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 180   # v2026-07-26: 주1회 SEC 벌크 2종(각 ~1.3GB) 겹치는 날 여유
+    env:
+      # v26: 실행 출처(external-cron / manual). 입력값은 셸 변수로만 쓴다(명령 줄에 직접 끼워 넣지 않는다)
+      RUN_SOURCE: ${{ github.event.inputs.source || github.event_name }}
     steps:
       - uses: actions/checkout@v4
 
@@ -98,6 +112,7 @@ jobs:
           SESSION=$(python -c "import us_calendar as c; c.SESSION_ROLLOVER_H=$WF_ROLLOVER_H; print(c.session_date())")
           echo "US_SESSION_DATE=$SESSION" >> "$GITHUB_ENV"
           echo "RUN_DOW=$(US_SESSION_DATE=$SESSION python us_calendar.py)" >> "$GITHUB_ENV"
+          echo "실행 출처: ${RUN_SOURCE} · 세션 ${SESSION} · 시작 $(date -u +%Y-%m-%dT%H:%MZ)"   # v26
           mkdir -p us-screener-data
           ls -la us-screener-data/ || true
 
@@ -245,8 +260,9 @@ jobs:
           US_DATA_DIR: ${{ github.workspace }}/us-screener-data
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          # 수동 실행은 휴장일 가드 무시하고 항상 전송 (스케줄 실행은 휴장 시 생략)
-          TELEGRAM_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          # v26: force_notify=1 일 때만 휴장일 가드를 무시하고 전송. 예전 조건(workflow_dispatch 면 항상 강제)을 두면
+          #   외부 크론 실행이 매일 강제 전송이 되어 휴장일에도 전날 순위가 나가고 '(수동 실행 · 재전송)' 표시가 붙는다.
+          TELEGRAM_FORCE: ${{ github.event.inputs.force_notify == '1' && '1' || '' }}
         run: python us_notify_test.py
 
       # v13: 업로드까지 끝낸 뒤에 복구 실패를 실행 결과로 남긴다(빨간 실패 + 아래 텔레그램 알림 유지).
@@ -272,4 +288,4 @@ jobs:
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SOURCE} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

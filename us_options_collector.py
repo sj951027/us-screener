@@ -53,6 +53,10 @@ DTE_MIN, DTE_MAX = 5, 75
 MAX_EXPIRIES = 2
 BUDGET_SEC = 2100
 SLEEP_SEC = 0.2
+EMPTY_RETRY_PAUSE_SEC = 1.0   # v08: 빈 응답 직후 같은 종목을 한 번 더 받기 전 대기(종전 코드의 1.0 을 이름만 붙임)
+# v30: 2차 수집(1차에서 못 받은 종목 재시도)에서 연속 이만큼 실패하면 아직 막혀 있는 것으로 보고 그만둔다.
+#   근거(정본 실측 10-01~12-11, 44일): 차단과 무관하게 비는 종목(옵션이 원래 없는 종목)은 하루 3~9개뿐이라 20연속 실패는 차단이 이어진다는 뜻.
+SECOND_PASS_GIVEUP = 20
 
 DDL = [
     """CREATE TABLE IF NOT EXISTS option_daily (
@@ -205,6 +209,74 @@ def plan_capacity(attempted, seconds, budget=BUDGET_SEC, floor=100):
     return max(floor, int(attempted / seconds * budget * 0.9))
 
 
+def collect_universe(con, universe, today8, snap, t0):
+    """대상 목록을 순서대로 받고(1차), 못 받은 종목을 끝에서 한 번 더 받는다(2차, v30). snap(sym) → 적재한 만기 수.
+    왜 2차인가(정본 실측 10-01~12-11): 빈 응답은 흩어져 있지 않고 **수집 시작 직후의 연속 구간**에 몰려 있었다 — 44일 중 28일에
+    앞머리 50종목 이상(많은 날 220~305종목)이 비었고 그 뒤는 거의 전부 받았다. 시세·시총 로테이션 직후 야후가 잠깐 막는 동안 시작하기 때문으로 추정.
+    목록 맨 앞이 관측 모델 종목과 유동성 최상위라 31일은 모델 종목 50개가 전부 빠졌다. v08 의 '1초 뒤 한 번 더'로는 막힘이 풀리지 않는다.
+    돌려주는 dict: ok·fail·empty·cut·again(1차에서 못 받은 수)·tried·recovered·stop2(2차 중단 사유)."""
+    ok = fail = empty = cut = 0
+    again = []   # 1차에서 못 받은 종목(목록 순서 유지) — (종목, 'empty' | 'fail')
+    for i, sym in enumerate(universe):
+        if time.time() - t0 > BUDGET_SEC:
+            cut = len(universe) - i
+            print(f"  ⚠️ 시간예산 {BUDGET_SEC}s 초과 — {cut}심볼 미수집. 스냅샷은 소급"
+                  f" 불가라 이 날짜분 꼬리는 영구 결손. 다음 실행 계획이 실측 속도로 자동 축소됨")
+            break
+        try:
+            n = snap(sym)
+            if not n:
+                # v08 리뷰 M1: yfinance 는 오류 시 예외 대신 빈 만기 목록 () 을 주기도 한다 →
+                #   0행이 '성공도 실패도 아닌' 채 무음 결손(실측 8/31 planned 518·done 348·fail 0,
+                #   모델 종목 0/50). 1회 재시도 후에도 0이면 empty 로 센다.
+                time.sleep(EMPTY_RETRY_PAUSE_SEC)
+                n = snap(sym)
+            if n:
+                ok += 1
+            else:
+                empty += 1
+                again.append((sym, "empty"))
+        except Exception:
+            fail += 1
+            again.append((sym, "fail"))
+        if i % 50 == 0:
+            con.commit()
+        time.sleep(SLEEP_SEC)
+    con.commit()
+    tried = recovered = streak = 0
+    stop2 = ""
+    if again and not cut:   # 예산을 다 쓴 날은 2차를 하지 않는다
+        t1 = time.time()
+        for sym, kind in again:
+            if time.time() - t0 > BUDGET_SEC:
+                stop2 = "시간 예산"
+                break
+            if streak >= SECOND_PASS_GIVEUP:
+                stop2 = f"연속 {SECOND_PASS_GIVEUP}종목 실패(아직 막혀 있음)"
+                break
+            tried += 1
+            try:
+                n = snap(sym)
+            except Exception:
+                n = 0
+            if n:
+                recovered += 1
+                streak = 0
+                ok += 1
+                if kind == "empty":
+                    empty -= 1
+                else:
+                    fail -= 1
+            else:
+                streak += 1
+            time.sleep(SLEEP_SEC)
+        con.commit()
+        print(f"↻ 2차 수집: 1차에서 못 받은 {len(again)}종목 중 {tried}종목 재시도 → {recovered}종목 회복 ({time.time() - t1:.0f}s)"
+              + (f" · 중단: {stop2}" if stop2 else ""))
+    return {"ok": ok, "fail": fail, "empty": empty, "cut": cut, "again": len(again),
+            "tried": tried, "recovered": recovered, "stop2": stop2}
+
+
 def run(force=False, max_symbols=TOP_N):
     try:
         import yfinance as yf
@@ -235,30 +307,8 @@ def run(force=False, max_symbols=TOP_N):
     print(f"▶ 옵션 스냅샷 {today8} — 대상 {len(universe)}심볼"
           f"(유동성 top{max_symbols} ∪ 관측 모델), 만기 {DTE_MIN}~{DTE_MAX}일 최대 {MAX_EXPIRIES}개")
     t0 = time.time()
-    ok = fail = empty = 0
-    cut = 0
-    for i, sym in enumerate(universe):
-        if time.time() - t0 > BUDGET_SEC:
-            cut = len(universe) - i
-            print(f"  ⚠️ 시간예산 {BUDGET_SEC}s 초과 — {cut}심볼 미수집. 스냅샷은 소급"
-                  f" 불가라 이 날짜분 꼬리는 영구 결손. 다음 실행 계획이 실측 속도로 자동 축소됨")
-            break
-        try:
-            n = snapshot_symbol(yf, con, sym, today8)
-            if not n:
-                # v08 리뷰 M1: yfinance 는 오류 시 예외 대신 빈 만기 목록 () 을 주기도 한다 →
-                #   0행이 '성공도 실패도 아닌' 채 무음 결손(실측 8/31 planned 518·done 348·fail 0,
-                #   모델 종목 0/50). 1회 재시도 후에도 0이면 empty 로 센다.
-                time.sleep(1.0)
-                n = snapshot_symbol(yf, con, sym, today8)
-            ok += 1 if n else 0
-            empty += 0 if n else 1
-        except Exception:
-            fail += 1
-        if i % 50 == 0:
-            con.commit()
-        time.sleep(SLEEP_SEC)
-    con.commit()
+    r = collect_universe(con, universe, today8, lambda sym: snapshot_symbol(yf, con, sym, today8), t0)
+    ok, fail, empty, cut = r["ok"], r["fail"], r["empty"], r["cut"]
     el = time.time() - t0
     con.execute("INSERT OR REPLACE INTO snapshot_log VALUES (?,?,?,?,?,?,?)",
                 (today8, len(universe), ok, fail, el, cut, empty))
@@ -275,6 +325,7 @@ def run(force=False, max_symbols=TOP_N):
 
 
 def self_test():
+    global SLEEP_SEC, EMPTY_RETRY_PAUSE_SEC, BUDGET_SEC   # v30: 2차 수집 검사에서 대기·예산을 잠시 바꾼다(끝에 복원)
     import pandas as pd
     print("== self-test (오프라인) ==")
     ok = True
@@ -334,6 +385,50 @@ def self_test():
     uni, last = pick_universe(o, top_n=2)
     check("유니버스: $5 가드로 PENNY 제외 · 모델 종목 합집합",
           "PENNY" not in uni and "MODELPICK" in uni and "BIG" in uni and last == "20260828")
+
+    # ── v30: 1차에서 못 받은 종목을 끝에서 다시 받기 (네트워크 0 — snap 을 스텁으로) ──
+    saved = (SLEEP_SEC, EMPTY_RETRY_PAUSE_SEC, BUDGET_SEC)
+    SLEEP_SEC = EMPTY_RETRY_PAUSE_SEC = 0
+    try:
+        syms = [f"S{i:03d}" for i in range(100)]
+        mem = sqlite3.connect(":memory:")
+
+        def stub(blocked_calls=0, never=(), raise_first=()):
+            st = {"n": 0, "seen": set()}
+
+            def f(sym):
+                st["n"] += 1
+                if sym in raise_first and sym not in st["seen"]:
+                    st["seen"].add(sym)
+                    raise RuntimeError("x")
+                if sym in never or st["n"] <= blocked_calls:
+                    return 0
+                return 2
+            f.state = st
+            return f
+
+        s = stub(blocked_calls=60)   # 처음 60회 호출(= 앞 30종목 × 2회)이 빈 응답 — 시작 직후의 일시 차단
+        r = collect_universe(mem, syms, "20261211", s, time.time())
+        check("앞머리 30종목 빈 응답 → 2차에서 전부 회복", r["again"] == 30 and r["recovered"] == 30 and r["ok"] == 100 and r["empty"] == 0)
+        check("2차는 못 받은 종목만 한 번씩(호출 60+70+30)", s.state["n"] == 160)
+        r = collect_universe(mem, syms, "20261211", stub(never={"S010", "S050", "S090"}), time.time())
+        check("원래 옵션이 없는 종목 3개 → 2차에서도 빈 채로 남고 나머지는 영향 없음",
+              r["again"] == 3 and r["tried"] == 3 and r["recovered"] == 0 and r["ok"] == 97 and r["empty"] == 3 and r["stop2"] == "")
+        s = stub(never=set(syms))
+        r = collect_universe(mem, syms, "20261211", s, time.time())
+        check(f"끝까지 막혀 있으면 2차는 {SECOND_PASS_GIVEUP}종목에서 그만둔다",
+              r["ok"] == 0 and r["empty"] == 100 and r["tried"] == SECOND_PASS_GIVEUP and "막혀" in r["stop2"] and s.state["n"] == 200 + SECOND_PASS_GIVEUP)
+        r = collect_universe(mem, syms, "20261211", stub(raise_first={"S005", "S006"}), time.time())
+        check("1차 예외 2종목도 2차에서 다시 받아 회복(실패 수에서 빠짐)", r["again"] == 2 and r["recovered"] == 2 and r["fail"] == 0 and r["ok"] == 100)
+        BUDGET_SEC = -1
+        s = stub()
+        r = collect_universe(mem, syms, "20261211", s, time.time())
+        check("시간 예산을 다 쓴 날은 2차를 하지 않는다", r["cut"] == 100 and r["tried"] == 0 and s.state["n"] == 0)
+        BUDGET_SEC = saved[2]
+        r = collect_universe(mem, syms, "20261211", stub(), time.time())
+        check("전부 받은 날은 2차 없음", r["again"] == 0 and r["tried"] == 0 and r["ok"] == 100)
+    finally:
+        SLEEP_SEC, EMPTY_RETRY_PAUSE_SEC, BUDGET_SEC = saved
     print("✅ self-test 통과" if ok else "❌ self-test 실패")
     sys.exit(0 if ok else 1)
 

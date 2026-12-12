@@ -434,6 +434,9 @@ score_daily 관측 누적(등록 전 관측이며 OOS 판정 재료 아님):
 
 ## §7. 트러블슈팅 (실측)
 
+- **등급 변경 이력의 최신 이벤트가 2026-11-12 에서 멈춤 (2026-12-12 정본 조회로 발견 · 원인 미확인)**: `rating_changes` 의 MAX(ts) 가 11-12 이고,
+  12-03~12-08 에 다시 받은 1,200종목에도 그 뒤 이벤트가 없다(11월 3,093건 — 다른 달 3,400~7,300건). 수집은 '성공'으로 찍히고 행수도 늘어(그 전 이벤트가 보충돼) 로그로는 안 보였다.
+  원천(야후 upgradeDowngradeHistory)이 멈춘 것으로 추정. 확인 전에는 11-12 이후 구간의 등급 변경을 '이벤트 없음'으로 읽지 않는다. 점검: `SELECT MAX(ts) FROM rating_changes`.
 - **외부 크론 (v26, 2026-12-12) — 설정·점검·토큰 교체**: 수집은 cron-job.org 잡 `us-screener collect-us-data (workflow_dispatch)` 가 GitHub API 를 불러 시작한다. GitHub schedule 은 없다.
   - 잡 설정: URL `https://api.github.com/repos/sj951027/us-screener/actions/workflows/collect-data.yml/dispatches` · POST ·
     일정 `17 11 * * 2-6`(잡 시간대 Asia/Seoul = 02:17 UTC 화~토, 한국은 서머타임이 없어 고정) · 본문 `{"ref":"main","inputs":{"source":"external-cron"}}` ·

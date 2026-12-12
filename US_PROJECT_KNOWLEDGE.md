@@ -442,6 +442,9 @@ score_daily 관측 누적(등록 전 관측이며 OOS 판정 재료 아님):
 - **등급 변경 이력의 최신 이벤트가 2026-11-12 에서 멈춤 (2026-12-12 정본 조회로 발견 · 원인 미확인)**: `rating_changes` 의 MAX(ts) 가 11-12 이고,
   12-03~12-08 에 다시 받은 1,200종목에도 그 뒤 이벤트가 없다(11월 3,093건 — 다른 달 3,400~7,300건). 수집은 '성공'으로 찍히고 행수도 늘어(그 전 이벤트가 보충돼) 로그로는 안 보였다.
   원천(야후 upgradeDowngradeHistory)이 멈춘 것으로 추정. 확인 전에는 11-12 이후 구간의 등급 변경을 '이벤트 없음'으로 읽지 않는다. 점검: `SELECT MAX(ts) FROM rating_changes`.
+  **12-12 직접 조회로 확인(실측)**: 노트북에서 yfinance 1.4.0 으로 AAPL 을 한 번 받았더니(03:38 UTC, 러너와 다른 IP·다른 버전) 971건 · 최신 이벤트 `2026-11-11 13:02:36` —
+  정본의 AAPL 최신값과 같고 11-12 이후 0건(11-01~11-11 에는 12건). 수집기·러너·버전 문제가 아니라 **야후가 주는 자료 자체가 11-12 무렵에서 멈춰 있다.**
+  일시적인지 중단인지는 모른다. 이 상태에서는 이력 순환(회당 300종목)이 새 자료 없이 요청만 쓴다 — 계속할지는 미결(GitHub 이슈 #3).
 - **외부 크론 (v26, 2026-12-12) — 설정·점검·토큰 교체**: 수집은 cron-job.org 잡 `us-screener collect-us-data (workflow_dispatch)` 가 GitHub API 를 불러 시작한다. GitHub schedule 은 없다.
   - 잡 설정: URL `https://api.github.com/repos/sj951027/us-screener/actions/workflows/collect-data.yml/dispatches` · POST ·
     일정 `17 17 * * 2-6`(잡 시간대 Asia/Seoul = 08:17 UTC 화~토, 한국은 서머타임이 없어 고정 — v29. 처음 이틀은 `17 11` = 02:17 UTC 였다) · 본문 `{"ref":"main","inputs":{"source":"external-cron"}}` ·

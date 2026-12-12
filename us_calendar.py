@@ -107,7 +107,7 @@ MARKET_SETTLE_ET = dt.time(16, 30)   # v19: 정규장 16:00 마감 + 30분 — �
 def last_complete_date():
     """v19: 저장해도 되는 마지막 봉 날짜(ET 달력, 'YYYYMMDD') — ET 16:30 이후면 오늘, 아니면 어제.
     장중 수동 실행이 미완성 당일 봉을, 장 마감 전후의 실행이 24시간 시리즈(USDKRW·DXY)의 진행 중인 봉을
-    (도입 당시 정기 실행은 04:30 ET 무렵, v26 부터는 21:17 ET 겨울·22:17 ET 여름)
+    (도입 당시 정기 실행은 04:30 ET 무렵, v29 부터는 03:17 ET 겨울·04:17 ET 여름)
     INSERT OR IGNORE 로 굳히지 않게(실측: 정본 USDKRW 에 20260927(일) 행)."""
     try:
         from zoneinfo import ZoneInfo

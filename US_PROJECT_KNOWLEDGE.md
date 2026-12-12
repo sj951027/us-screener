@@ -21,7 +21,7 @@
 ## §2. 아키텍처 (2026-07-12 완성 — 노트북 불필요)
 
 ```
-GitHub Actions (02:17 UTC 화~토 = 전날 미국 세션 마감분, 한국 오전 11:17 · v26 부터 외부 크론 cron-job.org 가 workflow_dispatch 로 호출 — GitHub schedule 은 지연 11~22시간으로 제거 · 시각 이력: v11 22:00 UTC → 03:17, v25 → 02:17)
+GitHub Actions (08:17 UTC 화~토 = 전날 미국 세션 마감분, 한국 17:17 · 미국 동부 03:17 겨울/04:17 여름 — v29 에서 02:17 → 08:17 · v26 부터 외부 크론 cron-job.org 가 workflow_dispatch 로 호출 — GitHub schedule 은 지연 11~22시간으로 제거 · 시각 이력: v11 22:00 UTC → 03:17, v25 → 02:17)
   1) Release "data-store"에서 us-data.tar.gz 내려받아 이전 상태 복원
   2) 수집기 9종 실행 (씨앗→시세→지수→시총순환→격주공매도→일별공매도→XBRL→실적일→내부자) → 시세 복구·점검(us_price_repair)
   3) us_page_data.py → score_daily 관측 적재(us_mus_v0 · us_rvdtc_a · us_mus_v1_ind) + docs/data/us_latest.csv·us_tilt.csv·us_history.json
@@ -124,6 +124,11 @@ score_daily 관측 누적(등록 전 관측이며 OOS 판정 재료 아님):
 
 ## §5. 결정 로그
 
+- 2026-12-12 (v29 patch_note/v29_20261212.md — 사용자 결정): **외부 크론 시각을 02:17 UTC → 08:17 UTC(한국 17:17, 미국 동부 03:17 겨울·04:17 여름)로.**
+  첫 정시 실행(48918216417, 02:17:08 UTC = 21:17 ET)에서 12-11 시세 2,460/6,481(38%) · 점수 적재 생략 · 옵션 619/1,000 · 추정치 0건. 호출·세션 판정·v28 코드는 정상이었고 원인은 시각이다 —
+  v11 의 '20:00 ET 직후 당일 일봉 결손'이 21:17 ET 에도 이어졌다(v25 의 '21:08 ET 면 정상'은 실행 1회 근거였고, 그 뒤로는 GitHub 지연 때문에 이 시각에 돈 적이 없었다).
+  08:17 UTC 는 10~11월 정상 실행 40여 회의 시작 시간대(07:42~13:37 UTC). 12-11 세션은 같은 날 17:17(한국) 실행이 다시 받는다(세션 한계 23:00).
+  같은 날 GitHub 이슈 #3~#7 생성(등급 변경 이력 정지 · 재실행 안전장치 · 수집 시각 저장 · 무응답 감시 · 애널리스트 후속). #1·#2 는 러너 확인 뒤 닫는다.
 - 2026-12-12 (v26 patch_note/v26_20261212.md · v27 patch_note/v27_20261212.md — GitHub 이슈 #1·#2, 사용자 결정):
   ① **수집 실행을 외부 크론(cron-job.org)의 workflow_dispatch 호출로 전환, GitHub schedule 제거, 세션 경계(ET 09시)는 그대로.**
   근거(실측): 12월 schedule 지연 11~22시간(시작 12-01 19:31 · 12-09 15:02 · 12-10 16:57 UTC)으로 9세션 중 5세션(11-30·12-01·12-08·12-09·12-10)의
@@ -419,7 +424,7 @@ score_daily 관측 누적(등록 전 관측이며 OOS 판정 재료 아님):
   ③ 기록 후보를 가중치 0 으로(H2f · H1s · 실적 공시 반응 뒤 지속 · 비정례 임원 매수 · 같은 회계연도 추정치 변경 — 정의 확정 뒤, 한꺼번에 등록하지 않음)
   ④ 내부자 2026q2~q3 새 분기 한정 확인.
 - **누적만 하는 자료**: 옵션 스냅샷(2026-08-31~)·추정치 스냅샷(2026-09-28~)·시총 순환(2026-07-12~) — 2027-09 무렵 검토(1년은 검토 시점이지 자동으로 검정 가능한 표본이 되는 기준이 아니다).
-- **운영 감시**: 외부 크론(v26) — 시작 시각이 02:17 UTC ± 수 분인지, 첫 주 수집률, cron-job.org 실패 알림, **토큰 만료일**(만료되면 실행 자체가 없다).
+- **운영 감시**: 외부 크론(v26·v29) — 시작 시각이 08:17 UTC ± 수 분인지, 첫 주 수집률(시세 90% 이상·옵션 완주율·추정치), cron-job.org 실패 알림, **토큰 만료일**(만료되면 실행 자체가 없다).
   세션 한계는 그대로 ET 09:00 = 겨울 14:00 UTC(수동 실행 때 해당). 옵션·추정치 전부 빈 응답(11-25 1회), 등급 이력 300종목 0건(10-01·10-07·12-01·12-09·12-10 — v27 조기 중단).
 - 생존편향 보정(listing_events 누적분)·size_amt→실시총 교체는 미착수 — 분할 이력 저장과 함께 다시 본다.
 
@@ -439,7 +444,7 @@ score_daily 관측 누적(등록 전 관측이며 OOS 판정 재료 아님):
   원천(야후 upgradeDowngradeHistory)이 멈춘 것으로 추정. 확인 전에는 11-12 이후 구간의 등급 변경을 '이벤트 없음'으로 읽지 않는다. 점검: `SELECT MAX(ts) FROM rating_changes`.
 - **외부 크론 (v26, 2026-12-12) — 설정·점검·토큰 교체**: 수집은 cron-job.org 잡 `us-screener collect-us-data (workflow_dispatch)` 가 GitHub API 를 불러 시작한다. GitHub schedule 은 없다.
   - 잡 설정: URL `https://api.github.com/repos/sj951027/us-screener/actions/workflows/collect-data.yml/dispatches` · POST ·
-    일정 `17 11 * * 2-6`(잡 시간대 Asia/Seoul = 02:17 UTC 화~토, 한국은 서머타임이 없어 고정) · 본문 `{"ref":"main","inputs":{"source":"external-cron"}}` ·
+    일정 `17 17 * * 2-6`(잡 시간대 Asia/Seoul = 08:17 UTC 화~토, 한국은 서머타임이 없어 고정 — v29. 처음 이틀은 `17 11` = 02:17 UTC 였다) · 본문 `{"ref":"main","inputs":{"source":"external-cron"}}` ·
     헤더 `Authorization: Bearer <토큰>` · `Accept: application/vnd.github+json` · `X-GitHub-Api-Version: 2022-11-28` · `Content-Type: application/json` ·
     알림 '실행 실패 시(1회부터)' 켬 · 재시도 안 씀(같은 세션 재실행은 옵션 스냅샷을 덮어쓴다). 성공 응답은 **204**.
   - 토큰: GitHub → Settings → Developer settings → Fine-grained tokens. 저장소 `sj951027/us-screener` 하나만, 권한 **Actions: Read and write** 하나만.

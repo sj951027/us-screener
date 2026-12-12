@@ -42,7 +42,7 @@ US_PROJECT_KNOWLEDGE.md가 이긴다.
 
 ## 운영 사실
 
-- 실행은 GitHub Actions 이고 시각은 외부 크론(cron-job.org)이 workflow_dispatch 로 정한다(02:17 UTC 화~토 = 전날 ET 세션, v26 —
+- 실행은 GitHub Actions 이고 시각은 외부 크론(cron-job.org)이 workflow_dispatch 로 정한다(08:17 UTC = 한국 17:17 화~토 = 전날 ET 세션, v26·v29 —
   GitHub schedule 은 제거. 설정·토큰 교체 절차는 US_PROJECT_KNOWLEDGE.md §7 '외부 크론'). 노트북 불필요. 최신 DB 정본은
   Release 자산(us-data.tar.gz):
   `https://github.com/sj951027/us-screener/releases/download/data-store/us-data.tar.gz`.
@@ -118,7 +118,7 @@ research/ 산출물, docs/data 자동 커밋, 문서만의 변경은 제외.
    기간(40거래일은 운영 확인용), 시총가중·배당 포함 S&P 500 병기, 종료 규칙 동결. 정본 §1 의 'OOS 40거래일'은 새 사전등록 확정 때 함께 고친다.
 3. 기록 후보(가중치 0, 정의 확정 뒤 — 한꺼번에 사전등록하지 않고 기록 품질을 본 뒤 1~2개로): H2f · H1s · 실적 공시 반응 뒤 지속 · 비정례 임원·이사 매수 · 같은 회계연도 추정치 변경.
 4. 내부자 2026q2~q3 새 분기에 한정한 확인(진짜 플래그 재실행은 09-11 에 Bonferroni 미달 — 유력 후보 아님).
-5. 운영 감시: v26(외부 크론) 뒤 시작 시각이 02:17 UTC ± 수 분인지·첫 주 수집률, 외부 크론 실패 알림·토큰 만료, 옵션·추정치 빈 응답 재발, 등급 이력 0건(v27 조기 중단 줄).
+5. 운영 감시: 외부 크론(v26·v29) 시작 시각이 08:17 UTC ± 수 분인지·첫 주 수집률(시세 90% 이상·옵션·추정치), 외부 크론 실패 알림·토큰 만료, 옵션·추정치 빈 응답 재발, 등급 이력 0건(v27 조기 중단 줄).
 6. 백로그: 형식 불량 short_interest 45,176행 정리, 8-K 최초 수집 시각 보존, score_repair_log, XBRL 기본키 재구성, research/REVIEW_pipeline_20260906.md 잔여 항목.
 7. 하지 않을 것: 재무 처리 문제를 둔 채 모형 추가, H1·H2 의 종목 수·기간을 바꿔 가며 같은 자료를 새 검증이라 부르기, 1라운드에서 덜 잃은 조합을 다음 모델로 삼기.
 

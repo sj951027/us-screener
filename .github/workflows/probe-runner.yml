@@ -1,0 +1,93 @@
+# 러너 시험 전용 (v31 2026-12-13) — 매일 도는 수집(collect-data.yml)과 따로, 러너에서 실제 야후를 상대로 미리 확인한다.
+#   ① 옵션 '2차 수집'(v30)이 앞머리 결손을 회복하는지  ② 러너가 받는 등급 변경 자료가 어디서 끊기는지(이슈 #3)
+# 결과는 올리지 않는다 — 정본(Release)·페이지 커밋·텔레그램에 아무 영향이 없다. 내려받은 DB 는 이 실행이 끝나면 사라지는 사본이다.
+# 버튼을 눌러야만 돈다: Actions 탭 → probe-runner → Run workflow (입력 칸은 그대로 둠)
+name: probe-runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      session_date:
+        description: '옵션을 받을 세션(YYYYMMDD). 비우면 정본의 시세 최신 거래일 — 보통 비워 둠'
+        required: false
+        default: ''
+      warmup:
+        description: '시세·시총 로테이션을 먼저 돌려 평소의 야후 부하를 만든다(yes/no). 평소 순서를 재현하려면 yes'
+        required: false
+        default: 'yes'
+
+permissions:
+  contents: read
+
+# 실제 수집과 같은 묶음 — 겹쳐서 돌지 않고 차례로 돈다(같은 시각에 야후 요청이 섞이지 않게)
+concurrency:
+  group: collect-us
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      US_DATA_DIR: ${{ github.workspace }}/us-screener-data
+      US_SEED_DB: ${{ github.workspace }}/us-screener-data/us_seed.db
+      PROBE_SESSION_INPUT: ${{ github.event.inputs.session_date }}
+      PROBE_WARMUP: ${{ github.event.inputs.warmup }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Download data store (버리는 사본 — 올리지 않는다)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-store --pattern 'us-data.tar.gz' --dir .
+          tar xzf us-data.tar.gz
+          ls -la us-screener-data/
+
+      - name: Session (옵션을 받을 세션 고정)
+        run: |
+          S=$(printf '%s' "$PROBE_SESSION_INPUT" | tr -cd '0-9' | cut -c1-8)
+          if [ -z "$S" ]; then S=$(python research/probe_runner_20261213.py session); fi
+          if [ "${#S}" != "8" ]; then echo "세션 날짜를 정하지 못했다: '$S'"; exit 1; fi
+          echo "US_SESSION_DATE=$S" >> "$GITHUB_ENV"
+          echo "시험 세션: $S · 시작 $(date -u +%Y-%m-%dT%H:%MZ)"
+
+      - name: Runner fingerprint
+        continue-on-error: true
+        run: |
+          ip=$(curl -s --max-time 10 https://api.ipify.org || true)
+          echo "RUNNER_IP=$(echo "${ip:-unknown}" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+          echo "출구 IP: ${ip:-unknown}"
+
+      # 평소 순서 재현: 실제 수집에서 옵션 단계는 시세 6,500종목 → 지수 → 시총 로테이션(401 묶음) 바로 뒤에 시작한다.
+      - name: Warm-up (시세·지수·시총 로테이션 — 사본에만 쓴다)
+        if: env.PROBE_WARMUP == 'yes'
+        continue-on-error: true
+        run: |
+          python us_ohlcv_collector.py
+          python us_market_series.py
+          python us_rotate_collector.py
+
+      - name: Options — 지우기 전 상태 기록 후 그 세션 행을 사본에서 삭제
+        run: python research/probe_runner_20261213.py reset "$US_SESSION_DATE" --throwaway-copy
+
+      - name: Options snapshot (v30 — '↻ 2차 수집' 줄을 본다)
+        timeout-minutes: 45
+        run: python us_options_collector.py --max-symbols 1000
+
+      - name: Options — 이번 실행이 받은 것
+        run: python research/probe_runner_20261213.py summary "$US_SESSION_DATE"
+
+      - name: Rating history (이슈 #3 — 러너가 받는 자료의 최신 날짜와 접속 주소)
+        continue-on-error: true
+        run: python research/probe_runner_20261213.py ratings
+
+      - name: Done (아무것도 올리지 않았다)
+        run: echo "시험 종료 — 정본·페이지·텔레그램 변경 없음. 사본은 이 실행과 함께 사라진다."

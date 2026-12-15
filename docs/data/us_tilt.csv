@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,ASX,ASE Technology Holding Co.  Ltd. America,Technology,40,0.0614,1.0,-8.7,-17.5,31.2,20261113,50,20261211
-2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,4,0.0607,1.0,-2.0,-11.8,148.86,20261113,50,20261211
-3,AMD,Advanced Micro Devices  Inc. - Common St,Technology,5,0.0585,1.03,-6.8,-24.0,420.28,20261113,50,20261211
-4,VIAV,Viavi Solutions Inc. - Common Stock,Technology,46,0.0573,1.41,1.4,-4.9,31.38,20261113,50,20261211
-5,STX,Seagate Technology Holdings PLC - Ordina,Technology,8,0.057,1.44,-6.2,-7.6,509.54,20261113,50,20261211
-6,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0484,1.02,-14.4,7.3,195.5,20261113,50,20261211
-7,GKOS,Glaukos Corporation Common Stock,Healthcare,19,0.0511,1.72,-3.9,3.5,255.85,20261113,50,20261211
-8,ENTG,Entegris  Inc. - Common Stock,Technology,34,0.055,2.06,-11.3,-8.3,141.39,20261113,50,20261211
-9,LSCC,Lattice Semiconductor Corporation - Comm,Technology,37,0.0576,2.16,3.5,21.4,149.03,20261113,50,20261211
-10,STM,STMicroelectronics N.V. Common Stock,Technology,6,0.0435,1.06,-2.9,-10.7,41.29,20261113,50,20261211
+1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,7,0.0606,1.28,0.5,-10.3,147.51,20261130,50,20261214
+2,AMD,Advanced Micro Devices  Inc. - Common St,Technology,10,0.0585,1.01,-4.7,-30.2,408.5,20261130,50,20261214
+3,STX,Seagate Technology Holdings PLC - Ordina,Technology,3,0.057,1.79,3.2,-3.6,525.71,20261130,50,20261214
+4,VIAV,Viavi Solutions Inc. - Common Stock,Technology,49,0.0573,2.15,3.5,-4.5,31.07,20261130,50,20261214
+5,P,Everpure  Inc. Class A common stock,Technology,17,0.0545,2.05,-0.9,-2.6,107.22,20261130,50,20261214
+6,STM,STMicroelectronics N.V. Common Stock,Technology,6,0.0438,1.0,-3.1,-14.8,39.57,20261130,50,20261214
+7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0483,2.06,-5.9,7.6,196.33,20261130,50,20261214
+8,ADI,Analog Devices  Inc. - Common Stock,Technology,5,0.0416,1.61,-3.7,-19.9,326.83,20261130,50,20261214
+9,TIGO,Millicom International Cellular S.A. - C,Communication Services,37,0.0293,1.0,6.0,6.3,85.91,20261130,50,20261214
+10,FTNT,Fortinet  Inc. - Common Stock,Technology,43,0.0441,2.51,-0.0,30.0,168.37,20261130,50,20261214

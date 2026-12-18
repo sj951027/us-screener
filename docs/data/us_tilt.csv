@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,AMD,Advanced Micro Devices  Inc. - Common St,Technology,8,0.0592,1.01,3.8,-9.9,454.45,20261130,50,20261216
-2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,6,0.0608,1.28,3.4,9.5,159.15,20261130,50,20261216
-3,STX,Seagate Technology Holdings PLC - Ordina,Technology,7,0.0588,1.79,5.5,13.7,567.56,20261130,50,20261216
-4,FROG,JFrog Ltd. - Ordinary shares,Technology,34,0.0659,2.33,2.5,1.4,111.47,20261130,50,20261216
-5,P,Everpure  Inc. Class A common stock,Technology,11,0.0559,2.05,7.0,16.9,121.16,20261130,50,20261216
-6,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.0456,1.0,5.0,-1.3,43.84,20261130,50,20261216
-7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0487,2.06,0.5,17.6,209.54,20261130,50,20261216
-8,ADI,Analog Devices  Inc. - Common Stock,Technology,14,0.0421,1.61,-1.8,-11.2,339.24,20261130,50,20261216
-9,TIGO,Millicom International Cellular S.A. - C,Communication Services,36,0.03,1.0,2.1,1.9,84.4,20261130,50,20261216
-10,FTNT,Fortinet  Inc. - Common Stock,Technology,23,0.0442,2.51,-1.0,41.3,174.13,20261130,50,20261216
+1,AMD,Advanced Micro Devices  Inc. - Common St,Technology,11,0.0609,1.01,24.5,0.7,507.18,20261130,50,20261217
+2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,7,0.0624,1.28,21.7,18.8,176.69,20261130,50,20261217
+3,STX,Seagate Technology Holdings PLC - Ordina,Technology,8,0.0599,1.79,25.0,25.1,630.78,20261130,50,20261217
+4,FROG,JFrog Ltd. - Ordinary shares,Technology,33,0.0662,2.33,10.9,12.7,118.43,20261130,50,20261217
+5,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.046,1.0,17.6,5.4,46.48,20261130,50,20261217
+6,P,Everpure  Inc. Class A common stock,Technology,19,0.0562,2.05,16.4,24.8,127.02,20261130,50,20261217
+7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0484,2.06,8.4,21.9,212.77,20261130,50,20261217
+8,ADI,Analog Devices  Inc. - Common Stock,Technology,12,0.0427,1.61,10.7,-5.1,362.86,20261130,50,20261217
+9,TIGO,Millicom International Cellular S.A. - C,Communication Services,32,0.0299,1.0,5.2,2.9,84.42,20261130,50,20261217
+10,MRNA,Moderna  Inc. - Common Stock,Healthcare,9,0.0564,2.88,1.4,17.0,242.05,20261130,50,20261217

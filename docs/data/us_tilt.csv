@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,AMD,Advanced Micro Devices  Inc. - Common St,Technology,11,0.0609,1.01,24.5,0.7,507.18,20261130,50,20261217
-2,MRVL,Marvell Technology  Inc. - Common Stock,Technology,7,0.0624,1.28,21.7,18.8,176.69,20261130,50,20261217
-3,STX,Seagate Technology Holdings PLC - Ordina,Technology,8,0.0599,1.79,25.0,25.1,630.78,20261130,50,20261217
-4,FROG,JFrog Ltd. - Ordinary shares,Technology,33,0.0662,2.33,10.9,12.7,118.43,20261130,50,20261217
-5,STM,STMicroelectronics N.V. Common Stock,Technology,5,0.046,1.0,17.6,5.4,46.48,20261130,50,20261217
-6,P,Everpure  Inc. Class A common stock,Technology,19,0.0562,2.05,16.4,24.8,127.02,20261130,50,20261217
-7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0484,2.06,8.4,21.9,212.77,20261130,50,20261217
-8,ADI,Analog Devices  Inc. - Common Stock,Technology,12,0.0427,1.61,10.7,-5.1,362.86,20261130,50,20261217
-9,TIGO,Millicom International Cellular S.A. - C,Communication Services,32,0.0299,1.0,5.2,2.9,84.42,20261130,50,20261217
-10,MRNA,Moderna  Inc. - Common Stock,Healthcare,9,0.0564,2.88,1.4,17.0,242.05,20261130,50,20261217
+1,MRVL,Marvell Technology  Inc. - Common Stock,Technology,28,0.062,1.28,17.7,20.4,175.2,20261130,50,20261218
+2,AMD,Advanced Micro Devices  Inc. - Common St,Technology,16,0.0596,1.01,22.0,-3.3,512.84,20261130,50,20261218
+3,STX,Seagate Technology Holdings PLC - Ordina,Technology,30,0.0599,1.79,20.4,18.9,613.57,20261130,50,20261218
+4,FROG,JFrog Ltd. - Ordinary shares,Technology,12,0.0662,2.33,16.2,5.3,120.49,20261130,50,20261218
+5,P,Everpure  Inc. Class A common stock,Technology,13,0.0554,2.05,27.0,32.7,133.66,20261130,50,20261218
+6,STM,STMicroelectronics N.V. Common Stock,Technology,6,0.0459,1.0,14.3,5.0,47.07,20261130,50,20261218
+7,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0485,2.06,14.5,14.5,223.88,20261130,50,20261218
+8,ADI,Analog Devices  Inc. - Common Stock,Technology,11,0.0427,1.61,8.4,-3.6,367.15,20261130,50,20261218
+9,TIGO,Millicom International Cellular S.A. - C,Communication Services,37,0.03,1.0,5.8,4.6,86.41,20261130,50,20261218
+10,FTNT,Fortinet  Inc. - Common Stock,Technology,8,0.0447,2.51,9.7,44.0,189.82,20261130,50,20261218

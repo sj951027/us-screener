@@ -293,14 +293,15 @@ jobs:
       #   아닌지(복구 게이트만 실패 — 정본은 반영됨) 바로 구분되게.
       - name: Failure alert (실패 시 텔레그램 한 줄)
         # v21: continue-on-error 스텝은 실패해도 job 은 성공이라 failure() 로 안 잡힌다 — 스텝별 outcome 을 조건에 직접 넣는다(Codex 검토 7)
+        # v36: 옵션 수집기가 삼킨 실패(예외·완주율 미달)도 SOFT_FAIL_OPTIONS 로 받는다(이슈 #13)
         if: >-
           failure() || cancelled() || steps.pages.outcome == 'failure' || steps.page_data.outcome == 'failure' ||
           steps.options.outcome == 'failure' || steps.analyst.outcome == 'failure' || steps.notify.outcome == 'failure' ||
-          env.SOFT_FAIL_PAGE == '1' || env.SOFT_FAIL_NOTIFY == '1' || env.SOFT_FAIL_ANALYST == '1'
+          env.SOFT_FAIL_PAGE == '1' || env.SOFT_FAIL_NOTIFY == '1' || env.SOFT_FAIL_ANALYST == '1' || env.SOFT_FAIL_OPTIONS == '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

@@ -10,7 +10,7 @@ us_notify_test.py 와 **동일한 점수 로직**(mom12+upratio63+size 순위합
 관측 컬럼**(관측 우선 원칙 — 검증 전 가중 금지).
 
 사용: python us_page_data.py            (GitHub Actions 가 매일 호출)
-      python us_page_data.py --asof 20260902            # 그날 기준으로만 계산해 출력(쓰기 없음, 점검용)
+      python us_page_data.py --asof 20260902            # 그날 기준으로만 계산해 출력(쓰기 없음, 점검용 — v37: 최신 거래일을 줘도 같다)
       python us_page_data.py --repair 20260902,20260903 # 부분 수집일 점수 재계산(감사 로그) — 수동 전용
 환경: US_DATA_DIR (기본 ../us-screener-data)
 원칙: 비치명(데이터 없으면 생략) · CSV 이름의 콤마는 공백 치환(JS 단순 파서 호환)
@@ -134,7 +134,9 @@ def main(asof=None, repair=False, catchup=False):
                  "— CSV·score_daily·틸트 적재 생략(반토막 유니버스 박제 방지). "
                  "다음 실행에서 시세가 채워지면 자동 보충(v09)."))
         con.close(); return
-    write_csv = (asof is None) or (asof == latest)   # 과거 날짜 재계산은 CSV(현재 표시)를 건드리지 않음
+    # v37: 최신일 CSV 갱신은 일반 실행과 --repair 에만 남긴다. 종전 `asof == latest` 는 --asof <최신 거래일> 도 참이라
+    #   '쓰기 없음' 점검이 CSV·히스토리·틸트 CSV 를 덮었다(이슈 #14). 자동 보충(catchup)은 최신일을 다루지 않는다.
+    write_csv = (asof is None) or (repair and asof == latest)   # 과거 날짜 재계산은 CSV(현재 표시)를 건드리지 않음
     verb = "REPAIR" if repair else "IGNORE"
     if repair:
         print(f"🛠 REPAIR {dates[-1]}: 완전성 {n_t:,}/{n_p:,}={ratio:.0%} · 기존 score_daily 행 삭제 후 재계산(감사 로그)")
@@ -315,7 +317,7 @@ def main(asof=None, repair=False, catchup=False):
         n_del = wcon.execute("DELETE FROM score_daily WHERE model=? AND date=?",
                              (MODEL_ID, ds[i])).rowcount
         print(f"🛠 REPAIR {ds[i]}: score_daily({MODEL_ID}) 기존 {n_del}행 삭제 → 재적재 {len(rows_sd)}행 (감사 로그)")
-    elif asof and asof != latest and not catchup:
+    elif asof and not catchup:   # v37: --asof 는 최신 거래일이어도 적재하지 않는다(종전엔 최신일이면 아래 INSERT 까지 갔다)
         print(f"(--asof {ds[i]}: score_daily 미적재 — --repair 로만 씀)")
         wcon.close()
         return

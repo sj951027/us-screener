@@ -28,6 +28,8 @@ us_options_collector.py — 옵션 체인 요약 스냅샷 → us_options.db `op
   v33: 같은 세션을 다시 돌릴 때 그 세션 스냅샷이 이미 완주율 COMPLETE_MIN 이상이면 건너뛴다(나중 시각 호가로 덮이지 않게).
   미만이면 종전처럼 전 종목을 다시 받아 덮는다. --force 는 이 가드도 무시한다.
   v34: 받기 시작한 시각(UTC)을 snapshot_log.started_utc 에 남긴다 — 수집 시각대가 세 번 바뀌었는데 DB 에 구분이 없었다(이슈 #5).
+  v36: 예외로 통째 실패하거나 완주율이 COMPLETE_MIN 미만인 실행은 종료 코드 0 은 그대로 두고 `::error::` 한 줄과
+  SOFT_FAIL_OPTIONS(워크플로 실패 알림)를 남긴다 — 정상 생략(휴장일 가드·같은 세션 건너뛰기)은 해당 없음(이슈 #13).
 
 사용:
     python us_options_collector.py               # 가드 하에 스냅샷
@@ -100,6 +102,21 @@ def et_today():
 def utc_stamp():
     """v34: 지금 시각(UTC) 'YYYY-MM-DDTHH:MM:SSZ' — 수집 시각 기록용(us_analyst_collector 도 이 함수를 쓴다)."""
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _soft_fail(tag):
+    """v36(v21 과 같은 패턴): 비치명으로 삼킨 실패를 워크플로 실패 알림에 알린다(GITHUB_ENV 에 SOFT_FAIL_<tag>=1). 로컬 실행에선 아무것도 안 함.
+    이 스크립트는 예외를 삼키고 exit 0 으로 끝나 continue-on-error 스텝의 outcome 이 success 였다(실측 2026-11-25: 0/1,002 인데 알림은 '옵션 success')."""
+    p = os.environ.get("GITHUB_ENV")
+    if p:
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(f"SOFT_FAIL_{tag}=1\n")
+
+
+def flag_failure(msg):
+    """v36: 옵션 단계의 삼킨 실패 한 건 — 로그에 `::error::` 한 줄 + SOFT_FAIL_OPTIONS. 종료 코드는 건드리지 않는다(관측 전용·비치명)."""
+    print(f"::error::❌ {msg}")
+    _soft_fail("OPTIONS")
 
 
 def session_done(con, today8):
@@ -349,6 +366,7 @@ def run(force=False, max_symbols=TOP_N):
     if universe and ok / len(universe) < COMPLETE_MIN:
         print(f"⚠️ 옵션 스냅샷 완주율 {ok}/{len(universe)} = {ok/len(universe):.0%} < {COMPLETE_MIN:.0%} "
               f"(빈 체인 {empty}·예외 {fail}) — 이 날짜분은 결손 많음(소급 불가). rate limit 의심")
+        flag_failure(f"옵션 스냅샷 {today8} 완주율 {ok}/{len(universe)} = {ok/len(universe):.0%} < {COMPLETE_MIN:.0%} — 이 날짜분 결손(소급 불가)")   # v36
     rows, days = con.execute(
         "SELECT COUNT(*), COUNT(DISTINCT date) FROM option_daily").fetchone()
     print(f"💾 option_daily 오늘 성공 {ok}심볼 · 실패 {fail} · 빈체인 {empty} · 잘림 {cut} · "
@@ -488,6 +506,65 @@ def self_test():
         check("전부 받은 날은 2차 없음", r["again"] == 0 and r["tried"] == 0 and r["ok"] == 100)
     finally:
         SLEEP_SEC, EMPTY_RETRY_PAUSE_SEC, BUDGET_SEC = saved
+
+    # ── v36: 삼킨 실패 표시(이슈 #13) — main() 을 끝까지 돌려 종료 코드 0 · SOFT_FAIL_OPTIONS · `::error::` 줄 수를 본다(네트워크 0) ──
+    import contextlib
+    import io
+    import tempfile
+    import types
+    from unittest import mock
+    me = sys.modules[__name__]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        tmp = Path(tmp)
+        fx = sqlite3.connect(tmp / "us_ohlcv.db")
+        fx.execute("CREATE TABLE daily_ohlcv (symbol TEXT, date TEXT, close REAL, volume REAL)")
+        fx.execute("CREATE TABLE score_daily (model TEXT, date TEXT, symbol TEXT, rank INT)")
+        fx.executemany("INSERT INTO daily_ohlcv VALUES (?,?,?,?)", [(f"S{i:02d}", "20261218", 50.0, 1e6 + i) for i in range(10)])
+        fx.commit()
+        fx.close()
+        envf = tmp / "github_env"
+
+        def trial(got=10, today="20261218", boom=None, keep=False):
+            """main() 한 번(대상 10종목 중 got 종목만 받는 날) → (예외 없이 끝났나, `::error::` 줄 수, GITHUB_ENV 에 적힌 내용, 로그).
+            keep=False 면 앞 시도의 us_options.db 를 지우고 시작한다(그 세션을 처음 받는 실행)."""
+            envf.write_text("", encoding="utf-8")
+            if not keep:
+                (tmp / "us_options.db").unlink(missing_ok=True)
+            buf = io.StringIO()
+            names = {f"S{i:02d}" for i in range(got)}
+            swap = dict(DATA_DIR=tmp, DB=tmp / "us_options.db", OHLCV_DB=tmp / "us_ohlcv.db", SLEEP_SEC=0, EMPTY_RETRY_PAUSE_SEC=0,
+                        et_today=lambda: today, snapshot_symbol=lambda yf, con, sym, d: int(sym in names))
+            if boom:
+                swap["run"] = boom
+            with mock.patch.multiple(me, **swap), mock.patch.dict(sys.modules, {"yfinance": types.ModuleType("yfinance")}), \
+                    mock.patch.dict(os.environ, {"GITHUB_ENV": str(envf)}), mock.patch.object(sys, "argv", ["us_options_collector.py"]), \
+                    contextlib.redirect_stdout(buf):
+                try:
+                    main()
+                    done = True
+                except BaseException:   # SystemExit 포함 — 어떤 경우에도 0 이 아닌 종료는 실패로 본다
+                    done = False
+            return done, buf.getvalue().count("::error::"), envf.read_text(encoding="utf-8"), buf.getvalue()
+
+        def boom(**_):
+            raise RuntimeError("모의 예외")
+
+        flagged = "SOFT_FAIL_OPTIONS=1\n"
+        check("v36 예외로 통째 실패: 종료 코드 0 유지 · SOFT_FAIL_OPTIONS=1 · ::error:: 한 줄", trial(boom=boom)[:3] == (True, 1, flagged))
+        check("v36 완주율 0%(0/10): 종료 코드 0 유지 · SOFT_FAIL_OPTIONS=1 · ::error:: 한 줄", trial(got=0)[:3] == (True, 1, flagged))
+        check(f"v36 완주율 70% < {COMPLETE_MIN:.0%}: 표시함", trial(got=7)[:3] == (True, 1, flagged))
+        r = trial(got=8)
+        check(f"v36 완주율 80%(경계값 {COMPLETE_MIN:.0%}): 표시 안 함", r[:3] == (True, 0, "") and "오늘 성공 8심볼" in r[3])
+        r = trial(today="20261219")
+        check("v36 휴장일 가드(정상 생략): 표시 안 함", r[:3] == (True, 0, "") and "옵션 스냅샷 생략" in r[3])
+        r = trial(got=10)
+        check("v36 정상일(10/10): 표시 안 함", r[:3] == (True, 0, "") and "오늘 성공 10심볼" in r[3])
+        r = trial(got=0, keep=True)   # 방금 10/10 으로 받은 세션을 다시 돌림 — 받지 않으므로 0% 가 될 일도 없다
+        check("v36 같은 세션 건너뛰기(v33, 정상 생략): 표시 안 함", r[:3] == (True, 0, "") and "이미 있음" in r[3])
+        with mock.patch.dict(os.environ), contextlib.redirect_stdout(io.StringIO()):
+            os.environ.pop("GITHUB_ENV", None)
+            flag_failure("로컬")
+        check("v36 로컬 실행(GITHUB_ENV 없음): 파일을 만들지 않고 줄만 찍는다", envf.read_text(encoding="utf-8") == "")
     print("✅ self-test 통과" if ok else "❌ self-test 실패")
     sys.exit(0 if ok else 1)
 
@@ -505,6 +582,7 @@ def main():
         run(force=args.force, max_symbols=args.max_symbols)
     except Exception as e:
         print(f"⚠️  옵션 스냅샷 실패(비치명 — 다음 실행에서 재시도): {e}")
+        flag_failure(f"옵션 스냅샷 예외로 중단(비치명): {e}")   # v36
 
 
 if __name__ == "__main__":

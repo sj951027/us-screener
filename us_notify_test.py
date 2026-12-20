@@ -21,6 +21,10 @@ mom12 + upratio63 + size(거래대금) 순위합의 당일 상위 종목을 텔�
 from us_calendar import baseline, index_dates_for, missing_sessions, trading_dates   # v18: us_page_data 와 같은 정의를 복제 대신 공유
 OOS_D0, OOS_LEN = "20261001", 40   # v21: research/PREREGISTER_us_20260927.md — 판정 후보 2개의 OOS 시계 표시용
 OOS_MODELS = {"us_mus_v0": "us_mus_v1", "us_mus_v1_ind": "us_mus_v1_ind"}   # 기록 model → 판정 id
+# v32: 판정이 끝난 라운드의 결과 한 줄(research/VERDICT_us_round1_20261128.md). 비어 있지 않으면 OOS 진행 표시(D../40) 대신 이 줄을 쓰고
+#   모든 모델을 '관측 N일'로 적는다. 다음 라운드를 사전등록하면 "" 로 비우고 OOS_D0·OOS_LEN·OOS_MODELS 를 그 라운드 값으로 바꾼다.
+OOS_VERDICT = "1라운드 판정 완료(11-28) — 채택 없음 · 지금은 전부 관측"
+RUN_SRC_CRON = "external-cron"   # v33: 정기 실행(외부 크론)이 워크플로 입력 source 로 보내는 값 — collect-data.yml · US_PROJECT_KNOWLEDGE.md §7
 SHORT_STALE_DAYS = 30   # v19: 격주 공매도는 15일 주기 + 게시 지연 ~8일 — 정상이면 결제일이 시세보다 최대 ~23일 늦다
 import argparse
 import os
@@ -145,6 +149,35 @@ def db_health():
     return line, warn   # v19: 경고는 호출측이 메시지 맨 위 상태줄로 올린다
 
 
+def status_header():
+    """v32: '관측 현황' 제목 줄 — 판정이 끝난 라운드는 진행 표시 대신 결과 한 줄(OOS_VERDICT)."""
+    if OOS_VERDICT:
+        return f"📈 <b>관측 현황</b> ({OOS_VERDICT} · h5 IC 는 판정 아님)"
+    return (f"📈 <b>관측 현황</b> (판정 후보 {len(OOS_MODELS)}개는 D0 {OOS_D0[4:6]}-{OOS_D0[6:]} 부터 "
+            f"OOS {OOS_LEN}거래일 · h5 IC 는 판정 아님)")
+
+
+def oos_tag(k_oos):
+    """v32: 판정 시계 표시. OOS_LEN 을 넘기면 더 세지 않는다(실측 12-12 알림 'OOS D51/40')."""
+    if not k_oos:
+        return f"OOS 시작 전(D0 {OOS_D0})"
+    if k_oos > OOS_LEN:
+        return f"OOS D{OOS_LEN}/{OOS_LEN} 완료(판정 대기)"
+    return f"OOS D{k_oos}/{OOS_LEN}"
+
+
+def run_label():
+    """순위 알림 제목 뒤의 표시. v19: force_notify=1(TELEGRAM_FORCE) → '(수동 실행 · 재전송)'.
+    v33: 워크플로 실행인데 출처(RUN_SRC)가 외부 크론이 아니면 '(수동 실행)' — v26 뒤로 같은 세션을 Actions 탭에서 다시 돌리면
+    정기 알림과 똑같은 모습으로 한 번 더 갔다(이슈 #4). 로컬 실행(RUN_SRC 없음)은 표시하지 않는다."""
+    if os.environ.get("TELEGRAM_FORCE", "").strip() == "1":
+        return " <i>(수동 실행 · 재전송)</i>"
+    src = os.environ.get("RUN_SRC", "").strip()
+    if src and src != RUN_SRC_CRON:
+        return " <i>(수동 실행)</i>"
+    return ""
+
+
 def build_message():
     """(메시지, 최신일, partial). partial=True 면 순위 없이 경고만(v08 — 반토막 유니버스 순위 전송 방지)."""
     con = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
@@ -216,8 +249,7 @@ def build_message():
             "SELECT symbol,name FROM listing_daily WHERE date=(SELECT MAX(date) FROM listing_daily)")}
         s.close()
     # 메시지는 순위만 간결히 — 점수·모멘텀 등 상세는 페이지에서 (2026-07-12 요청)
-    manual = os.environ.get("TELEGRAM_FORCE", "").strip() == "1"   # v19: 수동 실행 재전송을 매일 메시지와 구분
-    lines = ["🧪 <b>[US 테스트·관측]</b> 오늘의 상위 10" + (" <i>(수동 실행 · 재전송)</i>" if manual else ""),
+    lines = ["🧪 <b>[US 테스트·관측]</b> 오늘의 상위 10" + run_label(),   # v19·v33: 수동 실행을 매일 메시지와 구분
              f"기준일 {ds[i]} · 유니버스 {len(score):,}", ""]
     for r, (sym, _sc) in enumerate(top.items(), 1):
         lines.append(f"{r:2d}. <b>{sym}</b> — {names.get(sym, '')}")
@@ -251,7 +283,7 @@ def build_message():
                 k = max(0, min(8, round(8 * n_ / target)))
                 return "▓" * k + "░" * (8 - k)
 
-            lines += ["", f"📈 <b>관측 현황</b> (판정 후보 2개는 D0 {OOS_D0[4:6]}-{OOS_D0[6:]} 부터 OOS {OOS_LEN}거래일 · h5 IC 는 판정 아님)"]
+            lines += ["", status_header()]
             for m in models:
                 dts = [d_ for (d_,) in c2.execute(
                     "SELECT DISTINCT date FROM score_daily WHERE model=? ORDER BY date", (m,))]
@@ -270,10 +302,9 @@ def build_message():
                     ics.append(float(np.corrcoef(s[mm].rank(), b[mm].rank())[0, 1]))
                 perf = (f" · h5 IC {np.mean(ics):+.2f}(n{len(ics)})" if ics
                         else " · 측정 대기")
-                if m in OOS_MODELS:   # v21: 판정 시계는 D0 부터 센다(그 전 관측일은 판정에 안 씀)
+                if m in OOS_MODELS and not OOS_VERDICT:   # v21: 판정 시계는 D0 부터 센다(그 전 관측일은 판정에 안 씀) · v32: 판정이 끝났으면 관측 일수만
                     k_oos = sum(1 for d_ in dts if d_ >= OOS_D0)
-                    tag = f"OOS D{k_oos}/{OOS_LEN}" if k_oos else f"OOS 시작 전(D0 {OOS_D0})"
-                    lines.append(f"  {m} {_bar(k_oos)} {tag}{perf}")
+                    lines.append(f"  {m} {_bar(k_oos)} {oos_tag(k_oos)}{perf}")
                 else:
                     lines.append(f"  {m} 관측 {len(dts)}일{perf}")
         c2.close()

@@ -23,6 +23,7 @@
 자동: 외부 크론(cron-job.org)이 매일 정해진 시각에 `collect-us-data` 를 부른다(GitHub schedule 은 쓰지 않는다 — v26).
 수동: Actions 탭 → collect-us-data → Run workflow (입력 칸은 그대로. 순위 알림을 휴장일 가드와 무관하게 다시 받으려면 `force_notify` 에 1).
 러너에서 미리 확인할 때: Actions 탭 → probe-runner → Run workflow (시험 전용 — 아무것도 올리지 않는다, v31).
+외부 크론이 멈췄는지: `watch-external-cron` 이 09:17 · 11:17 UTC(화~토)에 확인해, 예정 시각 뒤에 수집 실행이 없으면 텔레그램을 보낸다(조회만 — v35).
 
 로컬에서 수집기를 돌리지 않는다(Release 정본과 갈라짐 — CLAUDE.md). `run_us_seed.bat` 은 7월 부트스트랩 잔재.
 로컬 분석은 Release `us-data.tar.gz` 를 받아 읽기 전용으로.

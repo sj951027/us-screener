@@ -1,0 +1,42 @@
+# 외부 크론 무응답 감시 (v35 2026-12-20, 이슈 #6) — 매일 도는 수집(collect-data.yml)과 따로 돈다.
+#   수집은 cron-job.org 가 workflow_dispatch 를 불러야 시작된다(v26). 외부 크론이 조용히 멈추면 실행 자체가 없어
+#   collect-data.yml 안의 실패 알림도 울리지 않는다. 이 워크플로는 **예정 시각(08:17 UTC 화~토) 뒤에 실행이 하나도 없으면** 텔레그램 한 줄을 보낸다.
+# 하는 일은 조회 하나(us_cron_watch.py): 수집을 시작하지 않고, 정본·페이지에 아무것도 쓰지 않는다.
+#   (늦게 시작한 수집은 세션을 잘못 판정한다 — v26 에서 schedule 을 없앤 이유. 그래서 여기서 대신 돌려 주지 않는다.)
+# 예약 두 번의 근거(patch_note/v35): 예정 + 1시간(09:17 UTC = 한국 18:17)에 첫 확인, 2시간 뒤(11:17 UTC) 한 번 더.
+#   둘 다 스냅샷 한계(미국 동부 09:00 = 여름 13:00 · 겨울 14:00 UTC) 전이라 정시에 오면 수동 실행으로 그날 스냅샷을 살릴 시간이 남는다.
+#   GitHub schedule 은 늦게 올 수 있다(이 저장소 12월 실측 11~22시간). 늦으면 그날 스냅샷은 못 살리지만 다음 날로 번지는 것은 막는다.
+# 무응답이면 실행이 빨갛게 끝난다(종료 코드 1) — 텔레그램이 막혀도 GitHub 의 실패 메일이 한 번 더 알린다.
+# 직접 확인: Actions 탭 → watch-external-cron → Run workflow (dry_run 에 1 을 넣으면 판정만 찍고 알림은 안 보낸다)
+name: watch-external-cron
+
+on:
+  schedule:
+    - cron: '17 9 * * 2-6'
+    - cron: '17 11 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '1 이면 판정만 로그에 찍고 텔레그램은 보내지 않는다. 비우면 실제 감시와 같게 동작'
+        required: false
+        default: ''
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # 표준 라이브러리만 쓴다 — 패키지 설치 없이 러너에 깔려 있는 python3 로 수 초 안에 끝난다
+      - name: Watch (예정 시각 뒤에 수집 실행이 있었나)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WATCH_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python3 us_cron_watch.py

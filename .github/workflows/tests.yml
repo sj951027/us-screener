@@ -10,7 +10,7 @@ on:
       - 'us_*.py'
       - 'research/test_*.py'
       - 'requirements.txt'
-      - '.github/workflows/tests.yml'
+      - '.github/workflows/**'     # v33·v35: research/test_issue_fixes 가 collect-data.yml · watch-cron.yml 의 내용을 읽는다
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
         run: |
           set -e
           for m in us_ohlcv_collector us_options_collector us_shortvol_collector us_xbrl_collector \
-                   us_earnings_collector us_insider_collector us_integrity us_analyst_collector; do
+                   us_earnings_collector us_insider_collector us_integrity us_analyst_collector us_cron_watch; do
             echo "::group::$m"; python "$m.py" --self-test; echo "::endgroup::"
           done
       - name: Unit tests (research/test_*.py)

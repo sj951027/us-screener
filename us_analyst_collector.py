@@ -11,7 +11,8 @@ us_analyst_collector.py — 애널리스트 추정치 스냅샷 + 등급·목표
      → 소급 가능. 회당 HIST_PER_RUN 종목씩 순환하며 받고, REFRESH_DAYS 가 지나면 다시 받아 새 이벤트를 추가(INSERT OR IGNORE).
 PIT: rating_changes.ts = 이벤트 시각(그대로 사용). eps_snapshot.date = 세션 날짜(us_calendar). 실제 수집 시각은 시기마다 다르다 —
   2026-09-28~12-10 은 다음 날 새벽~오전 ET(GitHub 스케줄 지연), 12-14 세션부터는 다음 날 새벽 ET 03:17 겨울·04:17 여름(v29 외부 크론).
-  12-11 세션만 같은 날 저녁 21:17 ET 에 한 번 시도됐다(빈 응답). DB 에는 수집 시각이 없다.
+  12-11 세션만 같은 날 저녁 21:17 ET 에 한 번 시도됐다(빈 응답). v34 부터 run_log.started_utc 에 스냅샷을 받기 시작한 시각(UTC)을 남긴다
+  (그 전 행은 NULL — 지난 시각은 research/collect_times_20261220.csv 의 실행 시작 시각으로 본다).
   연구에서는 **그 다음 거래일 앵커부터** 쓴다(스냅샷에 마감 뒤 변경이 섞일 수 있음).
 비치명: 종목별 예외는 건너뛰고 세고, 연속 실패가 STOP_AFTER_FAILS 에 닿으면 중단(차단 의심). 시간 예산 BUDGET_SEC.
 v27(2026-12-12): 야후가 막으면 yfinance 는 예외 대신 **빈 표**를 준다 → 예외 카운터로는 못 잡고 300종목을 다 돈 뒤에야 알았다
@@ -68,8 +69,32 @@ DDL = [
     "CREATE INDEX IF NOT EXISTS ix_rating_ts ON rating_changes(ts)",
     "CREATE TABLE IF NOT EXISTS history_done (symbol TEXT PRIMARY KEY, fetched TEXT, n INTEGER)",
     """CREATE TABLE IF NOT EXISTS run_log (
-        date TEXT PRIMARY KEY, snap_ok INTEGER, snap_fail INTEGER, hist_ok INTEGER, hist_fail INTEGER, seconds REAL)""",
+        date TEXT PRIMARY KEY, snap_ok INTEGER, snap_fail INTEGER, hist_ok INTEGER, hist_fail INTEGER, seconds REAL,
+        started_utc TEXT)""",
 ]
+# v34: 기존 DB 의 run_log 에 started_utc 추가(없을 때만) — 그 전 행은 NULL 로 남긴다
+MIGRATIONS = ["ALTER TABLE run_log ADD COLUMN started_utc TEXT"]
+
+
+def apply_ddl(con):
+    for d in DDL:
+        con.execute(d)
+    for m in MIGRATIONS:
+        try:
+            con.execute(m)
+        except sqlite3.OperationalError:
+            pass   # 이미 있음
+
+
+def write_run_log(con, today8, ok_s, fail_s, ok_h, fail_h, secs, snap_started):
+    """run_log 한 행(세션당 하나, 다시 돌리면 덮는다). v34: 열 이름을 적어 넣고 started_utc 를 함께 남긴다.
+    started_utc = **그 세션의 eps_snapshot 을 받기 시작한 시각(UTC)**. 이번 실행이 스냅샷을 받지 않았으면(snap_started None —
+    이미 있음·휴장일) 앞선 실행이 적어 둔 값을 지우지 않는다. 나머지 열은 종전처럼 이번 실행 값으로 덮는다."""
+    if snap_started is None:
+        row = con.execute("SELECT started_utc FROM run_log WHERE date=?", (today8,)).fetchone()
+        snap_started = row[0] if row else None
+    con.execute("""INSERT OR REPLACE INTO run_log (date, snap_ok, snap_fail, hist_ok, hist_fail, seconds, started_utc)
+                   VALUES (?,?,?,?,?,?,?)""", (today8, ok_s, fail_s, ok_h, fail_h, round(secs, 1), snap_started))
 
 
 def _num(v):
@@ -309,7 +334,7 @@ def run(force=False):
         print("⚠️ yfinance 없음 — 생략(비치명)")
         return
     from us_calendar import session_date
-    from us_options_collector import pick_universe   # 유동성 상위 ∪ 관측 모델(거래일 정의 공용)
+    from us_options_collector import pick_universe, utc_stamp   # 유동성 상위 ∪ 관측 모델(거래일 정의 공용) · v34 수집 시각
     # ETF·우선주 등 '자료 없음(404)' 경고가 종목마다 찍혀 로그를 덮는다(실측) — 찍지 않고 세어서 끝에 한 줄로(v27)
     tally = YfLogTally()
     ylog = logging.getLogger("yfinance")
@@ -318,9 +343,8 @@ def run(force=False):
     ylog.propagate = False
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB)
-    for d in DDL:
-        con.execute(d)
-    t0, today8 = time.time(), session_date()
+    apply_ddl(con)
+    t0, today8, started = time.time(), session_date(), utc_stamp()
     ok_s = fail_s = ok_h = fail_h = 0
 
     # ① 스냅샷 — 소급 불가라 먼저. 휴장일(시세 최신 거래일 ≠ 세션 날짜)이면 생략
@@ -348,11 +372,12 @@ def run(force=False):
     def confirm():   # v28: 스냅샷이 빈 응답 연속일 때 '자료가 확실히 있는 종목'으로 차단 여부 확인
         return probe_ok(fetch_ud, probes, exc_all)
 
+    snap_started = started if snap_syms else None   # v34: 이번 실행이 스냅샷을 받을 때만 시각을 적는다(건너뛰면 앞선 값 유지)
     ok_s, fail_s, stop_s, snap_blocked, exc_s = collect_snapshot(con, snap_syms, fetch_eps, today8, t0, confirm)
     for k, v in exc_s.items():
         exc_all[k] = exc_all.get(k, 0) + v
     if snap_syms:
-        print(f"💾 eps_snapshot {today8}: 성공 {ok_s} · 없음/실패 {fail_s} (대상 {len(snap_syms)})" + (f" · 중단: {stop_s}" if stop_s else ""))
+        print(f"💾 eps_snapshot {today8}: 성공 {ok_s} · 없음/실패 {fail_s} (대상 {len(snap_syms)} · 시작 {started})" + (f" · 중단: {stop_s}" if stop_s else ""))
         if ok_s == 0:   # v21: 유동성 상위 종목이 전부 빈 응답 = 차단·형식 변경 의심(빈 표는 예외가 아니라 연속 실패로 안 잡혔다)
             print(f"::error::❌ 애널리스트 스냅샷 {today8} 전부 빈 응답(시도 {fail_s}/{len(snap_syms)}종목) — 야후 차단/형식 변경 의심")
             _soft_fail("ANALYST")
@@ -385,7 +410,7 @@ def run(force=False):
         _soft_fail("ANALYST")
     con.executemany("INSERT OR REPLACE INTO history_done VALUES (?,?,?)", h["done_rows"])
     secs = time.time() - t0
-    con.execute("INSERT OR REPLACE INTO run_log VALUES (?,?,?,?,?,?)", (today8, ok_s, fail_s, ok_h, fail_h, round(secs, 1)))
+    write_run_log(con, today8, ok_s, fail_s, ok_h, fail_h, secs, snap_started)
     con.commit()
     n_r, n_s = con.execute("SELECT COUNT(*), COUNT(DISTINCT symbol) FROM rating_changes").fetchone()
     n_done = con.execute("SELECT COUNT(*) FROM history_done").fetchone()[0]
@@ -438,6 +463,25 @@ def self_test():
     con.executemany("INSERT INTO history_done VALUES (?,?,?)", [("A", "2026-09-20", 1), ("B", "2026-07-01", 1)])
     q = history_queue(con, ["A", "B", "C"], dt.date(2026, 9, 27))
     check("이력 순환: 안 받은 C → 오래된 B, 최근 A 제외", q == ["C", "B"])
+
+    # ── v34: 수집 시각 열 — 기존 행은 그대로(새 열만 NULL), 스냅샷을 건너뛴 재실행은 앞선 시각을 지우지 않는다 ──
+    old = sqlite3.connect(":memory:")   # 지금 정본의 모양(6열)
+    old.execute("CREATE TABLE run_log (date TEXT PRIMARY KEY, snap_ok INTEGER, snap_fail INTEGER, hist_ok INTEGER, hist_fail INTEGER, seconds REAL)")
+    old.execute("INSERT INTO run_log VALUES ('20261208',512,2,300,0,316.2)")
+    apply_ddl(old); apply_ddl(old)
+    new = sqlite3.connect(":memory:")
+    apply_ddl(new)
+    check("v34 마이그레이션: 구 run_log(6열)에 started_utc 추가 · 기존 값 그대로 · 새 DB 와 열 순서 같음(재실행 무해)",
+          old.execute("SELECT * FROM run_log").fetchall() == [("20261208", 512, 2, 300, 0, 316.2, None)]
+          and [r[1] for r in old.execute("PRAGMA table_info(run_log)")] == [r[1] for r in new.execute("PRAGMA table_info(run_log)")])
+    write_run_log(old, "20261214", 510, 4, 300, 0, 402.26, "2026-12-15T08:45:10Z")
+    check("write_run_log: 스냅샷을 받은 실행은 그 시작 시각을 적는다",
+          old.execute("SELECT * FROM run_log WHERE date='20261214'").fetchone() == ("20261214", 510, 4, 300, 0, 402.3, "2026-12-15T08:45:10Z"))
+    write_run_log(old, "20261214", 0, 0, 120, 0, 55.0, None)
+    check("write_run_log: 같은 세션 재실행(스냅샷 건너뜀)은 앞선 시작 시각을 지우지 않는다",
+          old.execute("SELECT hist_ok, started_utc FROM run_log WHERE date='20261214'").fetchone() == (120, "2026-12-15T08:45:10Z"))
+    write_run_log(old, "20261225", 0, 0, 0, 0, 3.0, None)
+    check("write_run_log: 스냅샷이 없는 세션(휴장일)은 NULL", old.execute("SELECT started_utc FROM run_log WHERE date='20261225'").fetchone() == (None,))
 
     # ── v27: 빈 응답 조기 중단 · 프로브 · 로그 집계 (네트워크 0 — fetch 를 스텁으로) ──
     global PAUSE_SEC

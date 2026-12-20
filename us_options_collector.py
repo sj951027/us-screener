@@ -25,10 +25,13 @@ us_options_collector.py — 옵션 체인 요약 스냅샷 → us_options.db `op
   다음 날은 다른 날짜다. 만성 결손 방지: 매 실행 snapshot_log 에 실측 속도를 남기고
   다음 실행이 그 속도로 계획을 예산 안에 자동 축소(모델 종목 우선이라 안 잘림) —
   잘리는 일이 반복되지 않고, 커버리지는 '유동성 상위 일관 프리픽스'로 유지된다.
+  v33: 같은 세션을 다시 돌릴 때 그 세션 스냅샷이 이미 완주율 COMPLETE_MIN 이상이면 건너뛴다(나중 시각 호가로 덮이지 않게).
+  미만이면 종전처럼 전 종목을 다시 받아 덮는다. --force 는 이 가드도 무시한다.
+  v34: 받기 시작한 시각(UTC)을 snapshot_log.started_utc 에 남긴다 — 수집 시각대가 세 번 바뀌었는데 DB 에 구분이 없었다(이슈 #5).
 
 사용:
     python us_options_collector.py               # 가드 하에 스냅샷
-    python us_options_collector.py --force       # 휴장일 가드 무시
+    python us_options_collector.py --force       # 휴장일 가드 · 같은 세션 건너뛰기 무시
     python us_options_collector.py --max-symbols 200
     python us_options_collector.py --self-test   # 오프라인 검증(네트워크 0)
 """
@@ -57,6 +60,8 @@ EMPTY_RETRY_PAUSE_SEC = 1.0   # v08: 빈 응답 직후 같은 종목을 한 번 
 # v30: 2차 수집(1차에서 못 받은 종목 재시도)에서 연속 이만큼 실패하면 아직 막혀 있는 것으로 보고 그만둔다.
 #   근거(정본 실측 10-01~12-11, 44일): 차단과 무관하게 비는 종목(옵션이 원래 없는 종목)은 하루 3~9개뿐이라 20연속 실패는 차단이 이어진다는 뜻.
 SECOND_PASS_GIVEUP = 20
+# v33: 완주율(받은 종목 / 대상) 기준. 종전 '결손 많음' 경고 줄에 숫자로 박혀 있던 0.8 에 이름을 붙이고, 같은 세션 재실행을 건너뛸지도 이 값으로 정한다.
+COMPLETE_MIN = 0.8
 
 DDL = [
     """CREATE TABLE IF NOT EXISTS option_daily (
@@ -68,10 +73,12 @@ DDL = [
     "CREATE INDEX IF NOT EXISTS ix_opt_sym_date ON option_daily(symbol, date)",
     """CREATE TABLE IF NOT EXISTS snapshot_log (
         date TEXT PRIMARY KEY, planned INTEGER, done INTEGER, fail INTEGER,
-        seconds REAL, cut INTEGER, empty INTEGER)""",
+        seconds REAL, cut INTEGER, empty INTEGER, started_utc TEXT)""",
 ]
 # v08: 기존 DB 의 snapshot_log 에 empty 컬럼 추가(없을 때만) — 8/31~9/4 행은 NULL 로 남김
-MIGRATIONS = ["ALTER TABLE snapshot_log ADD COLUMN empty INTEGER"]
+# v34: started_utc(받기 시작한 시각, UTC 'YYYY-MM-DDTHH:MM:SSZ') 추가 — 그 전 행은 NULL 로 남긴다(지난 시각은 research/collect_times_20261220.csv)
+MIGRATIONS = ["ALTER TABLE snapshot_log ADD COLUMN empty INTEGER",
+              "ALTER TABLE snapshot_log ADD COLUMN started_utc TEXT"]
 
 
 def apply_ddl(con):
@@ -88,6 +95,27 @@ def et_today():
     """ET 세션 날짜(YYYYMMDD). 규칙은 us_calendar 한 곳(v17 — v11 의 ET 06시 롤오버)."""
     from us_calendar import session_date
     return session_date()
+
+
+def utc_stamp():
+    """v34: 지금 시각(UTC) 'YYYY-MM-DDTHH:MM:SSZ' — 수집 시각 기록용(us_analyst_collector 도 이 함수를 쓴다)."""
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def session_done(con, today8):
+    """v33: 그 세션의 스냅샷이 이미 완주율 COMPLETE_MIN 이상으로 들어 있으면 (대상, 받은 종목), 아니면 None.
+    같은 세션을 다시 돌리면 option_daily 가 나중 시각의 호가로 덮이고, 둘째 실행이 빈 체인이 많으면 snapshot_log 수치만 나빠졌다(이슈 #4)."""
+    row = con.execute("SELECT planned, done FROM snapshot_log WHERE date=?", (today8,)).fetchone()
+    if not row or not row[0] or row[1] is None:
+        return None
+    return (row[0], row[1]) if row[1] / row[0] >= COMPLETE_MIN else None
+
+
+def write_log(con, today8, planned, r, seconds, started_utc):
+    """snapshot_log 한 행(세션당 하나, 다시 받으면 덮는다). v34: 열 이름을 적어 넣는다 — 열이 늘어도 자리 순서에 기대지 않게."""
+    con.execute("""INSERT OR REPLACE INTO snapshot_log (date, planned, done, fail, seconds, cut, empty, started_utc)
+                   VALUES (?,?,?,?,?,?,?,?)""",
+                (today8, planned, r["ok"], r["fail"], seconds, r["cut"], r["empty"], started_utc))
 
 
 def pick_universe(ohlcv_con, top_n=TOP_N):
@@ -297,6 +325,12 @@ def run(force=False, max_symbols=TOP_N):
         return
     con = sqlite3.connect(DB)
     apply_ddl(con)
+    have = session_done(con, today8)
+    if have and not force:   # v33
+        print(f"⏭  옵션 스냅샷 {today8} 이미 있음(받은 종목 {have[1]}/{have[0]} = {have[1] / have[0]:.0%} ≥ {COMPLETE_MIN:.0%})"
+              f" — 같은 세션 재실행은 건너뜀. --force 로 다시 받기")
+        con.close()
+        return
     prev = con.execute("""SELECT planned-cut, seconds FROM snapshot_log
                           WHERE date<? ORDER BY date DESC LIMIT 1""", (today8,)).fetchone()
     cap = plan_capacity(prev[0], prev[1]) if prev else None
@@ -306,20 +340,19 @@ def run(force=False, max_symbols=TOP_N):
         universe = universe[:cap]
     print(f"▶ 옵션 스냅샷 {today8} — 대상 {len(universe)}심볼"
           f"(유동성 top{max_symbols} ∪ 관측 모델), 만기 {DTE_MIN}~{DTE_MAX}일 최대 {MAX_EXPIRIES}개")
-    t0 = time.time()
+    t0, started = time.time(), utc_stamp()   # v34
     r = collect_universe(con, universe, today8, lambda sym: snapshot_symbol(yf, con, sym, today8), t0)
     ok, fail, empty, cut = r["ok"], r["fail"], r["empty"], r["cut"]
     el = time.time() - t0
-    con.execute("INSERT OR REPLACE INTO snapshot_log VALUES (?,?,?,?,?,?,?)",
-                (today8, len(universe), ok, fail, el, cut, empty))
+    write_log(con, today8, len(universe), r, el, started)
     con.commit()
-    if universe and ok / len(universe) < 0.8:
-        print(f"⚠️ 옵션 스냅샷 완주율 {ok}/{len(universe)} = {ok/len(universe):.0%} < 80% "
+    if universe and ok / len(universe) < COMPLETE_MIN:
+        print(f"⚠️ 옵션 스냅샷 완주율 {ok}/{len(universe)} = {ok/len(universe):.0%} < {COMPLETE_MIN:.0%} "
               f"(빈 체인 {empty}·예외 {fail}) — 이 날짜분은 결손 많음(소급 불가). rate limit 의심")
     rows, days = con.execute(
         "SELECT COUNT(*), COUNT(DISTINCT date) FROM option_daily").fetchone()
     print(f"💾 option_daily 오늘 성공 {ok}심볼 · 실패 {fail} · 빈체인 {empty} · 잘림 {cut} · "
-          f"누적 {rows:,}행/{days}일 ({el:.0f}s)")
+          f"누적 {rows:,}행/{days}일 ({el:.0f}s · 시작 {started})")
     print("✅ 옵션 스냅샷 — 관측 전용. OI=전일 마감분, IV=마감후 호가(랭킹용) 한계 유의.")
     con.close()
 
@@ -365,8 +398,8 @@ def self_test():
     check("plan_capacity: 표본 부족/정보 없음 → None",
           plan_capacity(5, 100) is None and plan_capacity(None, None) is None)
     check("plan_capacity: 최저 100 보장", plan_capacity(20, 100000) == 100)
-    check("snapshot_log 테이블 생성(empty 컬럼 포함)",
-          [r[1] for r in con.execute("PRAGMA table_info(snapshot_log)")][-1] == "empty")
+    check("snapshot_log 테이블 생성(empty · started_utc 컬럼 포함)",
+          [r[1] for r in con.execute("PRAGMA table_info(snapshot_log)")][-2:] == ["empty", "started_utc"])
     old = sqlite3.connect(":memory:")   # v08 마이그레이션: 구 스키마(6컬럼) DB 에 empty 추가
     old.execute("CREATE TABLE snapshot_log (date TEXT PRIMARY KEY, planned INTEGER, done INTEGER, fail INTEGER, seconds REAL, cut INTEGER)")
     old.execute("INSERT INTO snapshot_log VALUES ('20260831',518,348,0,235.1,0)")
@@ -374,6 +407,32 @@ def self_test():
     check("v08 마이그레이션: 구 snapshot_log 에 empty 컬럼 추가(재실행 무해)",
           old.execute("SELECT empty FROM snapshot_log").fetchone() == (None,)
           and old.execute("SELECT planned-cut, seconds FROM snapshot_log").fetchone() == (518, 235.1))
+
+    # ── v34: 수집 시각 열 — 기존 행은 그대로(새 열만 NULL), 새 DB 와 열 순서가 같다 ──
+    cols_new = [r[1] for r in con.execute("PRAGMA table_info(snapshot_log)")]
+    check("v34 마이그레이션: 구 6열 DB 도 새 DB 와 같은 열 순서 · 기존 값 그대로 · started_utc 는 NULL",
+          [r[1] for r in old.execute("PRAGMA table_info(snapshot_log)")] == cols_new
+          and old.execute("SELECT * FROM snapshot_log").fetchone() == ("20260831", 518, 348, 0, 235.1, 0, None, None))
+    v08 = sqlite3.connect(":memory:")   # 지금 정본의 모양(7열)
+    v08.execute("CREATE TABLE snapshot_log (date TEXT PRIMARY KEY, planned INTEGER, done INTEGER, fail INTEGER, seconds REAL, cut INTEGER, empty INTEGER)")
+    v08.execute("INSERT INTO snapshot_log VALUES ('20261211',1000,774,0,812.4,0,226)")
+    apply_ddl(v08); apply_ddl(v08)
+    check("v34 마이그레이션: 지금 정본 모양(7열)에 started_utc 추가 · 기존 값 그대로(재실행 무해)",
+          v08.execute("SELECT * FROM snapshot_log").fetchall() == [("20261211", 1000, 774, 0, 812.4, 0, 226, None)])
+    stamp = utc_stamp()
+    check("utc_stamp: 'YYYY-MM-DDTHH:MM:SSZ' 20자", len(stamp) == 20 and stamp[10] == "T" and stamp.endswith("Z"))
+    write_log(v08, "20261214", 1000, {"ok": 995, "fail": 0, "cut": 0, "empty": 5}, 906.0, "2026-12-15T08:31:02Z")
+    check("write_log: 열 이름으로 적재(started_utc 포함) · 직전 속도 조회(plan_capacity 입력)는 그대로",
+          v08.execute("SELECT * FROM snapshot_log WHERE date='20261214'").fetchone() == ("20261214", 1000, 995, 0, 906.0, 0, 5, "2026-12-15T08:31:02Z")
+          and v08.execute("SELECT planned-cut, seconds FROM snapshot_log WHERE date<'20261215' ORDER BY date DESC LIMIT 1").fetchone() == (1000, 906.0))
+
+    # ── v33: 같은 세션 재실행 — 이미 완주율 기준 이상이면 건너뛴다 ──
+    check(f"session_done: 완주율 {COMPLETE_MIN:.0%} 이상(995/1000)이면 건너뛸 대상", session_done(v08, "20261214") == (1000, 995))
+    check("session_done: 완주율 미만(774/1000)은 다시 받는다", session_done(v08, "20261211") is None)
+    check("session_done: 그 세션 기록이 없으면 받는다", session_done(v08, "20261215") is None)
+    v08.execute("INSERT INTO snapshot_log (date, planned, done) VALUES ('20261216', 1000, 800), ('20261217', 0, 0), ('20261218', 1000, NULL)")
+    check("session_done: 경계값(800/1000)은 건너뜀 · 대상 0 · 받은 수 NULL 은 받는다",
+          session_done(v08, "20261216") == (1000, 800) and session_done(v08, "20261217") is None and session_done(v08, "20261218") is None)
 
     # 유니버스: 픽스처 ohlcv/score_daily 로 가드·합집합 확인
     o = sqlite3.connect(":memory:")

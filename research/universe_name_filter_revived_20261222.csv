@@ -1,0 +1,52 @@
+symbol,kind,price_rows,last_price_date,close_avg20,amount_avg20_musd,passes_price_amount,name
+AB,MLP·파트너십 지분,751,20260710,36.12,11.9,1,AllianceBernstein Holding L.P.  Units
+ACU,보통주,751,20260710,46.72,0.9,0,Acme United Corporation. Common Stock
+AMX,ADR,751,20260710,26.38,33.5,1,"America Movil, S.A.B. de C.V. American Depositary Shares (each representing the right to receive twenty (20) Series B Shares"
+ARLP,MLP·파트너십 지분,751,20260710,24.27,6.9,1,"Alliance Resource Partners, L.P. - Common Units Representing Limited Partnership Interests"
+BEP,MLP·파트너십 지분,751,20260710,34.42,24.4,1,Brookfield Renewable Partners L.P. Limited Partnership Units
+BRSL,보통주,751,20260710,11.16,17.1,1,Brightstar Lottery PLC
+BRSP,보통주,751,20260710,5.48,12.5,1,"BrightSpire Capital, Inc. Class A Common Stock"
+BSBR,ADR,751,20260710,5.25,10.8,1,"Banco Santander Brasil SA American Depositary Shares, each representing one unit"
+BSM,MLP·파트너십 지분,751,20260710,13.9,4.1,1,"Black Stone Minerals, L.P. Common units representing limited partner interests"
+BSRT,신탁 지분,0,,,,0,BSR Real Estate Investment Trust Units
+BTSG,보통주,615,20260710,67.87,237.4,1,"BrightSpring Health Services, Inc. - Common Stock"
+CAPL,MLP·파트너십 지분,751,20260710,22.22,0.7,0,CrossAmerica Partners LP Common Units representing limited partner interests
+CQP,MLP·파트너십 지분,751,20260710,61.34,10.8,1,"Cheniere Energy Partners, LP Common Units"
+DKL,MLP·파트너십 지분,751,20260710,51.59,6.4,1,"Delek Logistics Partners, L.P. Common Units representing Limited Partner Interests"
+DLNG,MLP·파트너십 지분,751,20260710,3.56,0.1,0,Dynagas LNG Partners LP Common Units
+DMLP,MLP·파트너십 지분,751,20260710,25.85,4.5,1,"Dorchester Minerals, L.P. - Common Units Representing Limited Partnership Interests"
+ESBA,MLP·파트너십 지분,751,20260710,5.31,0.0,0,"Empire State Realty OP, L.P. Series ES Operating Partnership Units Representing Limited Partnership Interests"
+ET,MLP·파트너십 지분,751,20260710,19.17,160.2,1,Energy Transfer LP Common Units
+FISK,MLP·파트너십 지분,751,20260710,5.35,0.0,0,"Empire State Realty OP, L.P. Series 250 Operating Partnership Units Representing Limited Partnership Interests"
+FUNC,보통주,751,20260710,43.35,1.3,1,First United Corporation - Common Stock
+GEL,MLP·파트너십 지분,751,20260710,14.45,6.6,1,"Genesis Energy, L.P. Common Units"
+GHI,신탁 지분,751,20260710,5.56,0.4,0,Greystone Housing Impact Investors LP Beneficial Unit Certificates representing assignments of limited partnership interests
+GLP,MLP·파트너십 지분,751,20260710,46.37,7.9,1,Global Partners LP Common Units representing Limited Partner Interests
+IEP,MLP·파트너십 지분,751,20260710,7.3,5.9,1,Icahn Enterprises L.P. - Depositary Units representing Limited Partner Interests
+KNOP,MLP·파트너십 지분,751,20260710,10.36,0.9,0,KNOT Offshore Partners LP Common Units representing Limited Partner Interests
+KOF,ADR,751,20260710,106.58,16.3,1,"Coca Cola Femsa S.A.B. de C.V.  American Depositary Shares, each representing 10 Units (each Unit consists of 3 Series B Shares and 5 Series L Shares)"
+KRP,MLP·파트너십 지분,751,20260710,14.77,9.3,1,Kimbell Royalty Partners Common Units Representing Limited Partner Interests
+MANU,보통주,751,20260710,22.44,6.6,1,Manchester United Ltd. Class A Ordinary Shares
+MARPS,신탁 지분,751,20260710,4.54,0.1,0,Marine Petroleum Trust - Units of Beneficial Interest
+MMLP,MLP·파트너십 지분,751,20260710,2.38,0.1,0,Martin Midstream Partners L.P. - Common Units Representing Limited Partnership Interests
+MNR,MLP·파트너십 지분,678,20260710,12.71,4.5,1,Mach Natural Resources LP Common Units representing Limited Partner Interests
+MPLX,MLP·파트너십 지분,751,20260710,56.65,77.5,1,MPLX LP Common Units Representing Limited Partner Interests
+NEN,MLP·파트너십 지분,751,20260710,58.21,0.0,0,New England Realty Associates Limited Partnership Class A Depositary Receipts Evidencing Units of Limited Partnership
+NGL,MLP·파트너십 지분,751,20260710,15.78,4.2,1,NGL ENERGY PARTNERS LP Common Units representing Limited Partner Interests
+NMM,MLP·파트너십 지분,751,20260710,72.62,7.8,1,Navios Maritime Partners LP Common Units Representing Limited Partner Interests
+OGCP,MLP·파트너십 지분,751,20260710,5.63,0.0,0,"Empire State Realty OP, L.P. Series 60 Operating Partnership Units Representing Limited Partnership Interests"
+OZ,MLP·파트너십 지분,751,20260710,45.8,0.5,0,"Belpointe PREP, LLC Class A Units"
+PAA,MLP·파트너십 지분,751,20260710,22.14,51.6,1,"Plains All American Pipeline, L.P. - Common Units representing Limited Partner Interests"
+PRT,신탁 지분,751,20260710,2.22,0.1,0,PermRock Royalty Trust Units of Beneficial Interest
+PVL,신탁 지분,751,20260710,1.74,0.1,0,Permianville Royalty Trust Units of Beneficial Interest
+RLX,ADR,751,20260710,1.92,5.1,0,"RLX Technology Inc. American Depositary Shares, each representing the right to receive one (1) Class A ordinary share"
+SUN,MLP·파트너십 지분,751,20260710,66.06,25.6,1,Sunoco LP Common Units representing limited partner interests
+SUNC,MLP·파트너십 지분,168,20260710,66.54,29.3,1,"SunocoCorp LLC Common Units, representing limited liability company interests"
+TXO,MLP·파트너십 지분,751,20260710,12.67,1.6,1,"TXO Partners, L.P. Common Units Representing Limited Partner Interests"
+UAN,MLP·파트너십 지분,751,20260710,112.37,5.0,1,"CVR Partners, LP Common Units representing Limited Partner Interests"
+USAC,MLP·파트너십 지분,751,20260710,26.16,8.1,1,"USA Compression Partners, LP Common Units Representing Limited Partner Interests"
+VOC,신탁 지분,751,20260710,2.85,0.2,0,VOC Energy Trust Units of Beneficial Interest
+WDH,ADR,751,20260710,1.22,0.3,0,Waterdrop Inc. American Depositary Shares (each representing the right to receive 10 Class A Ordinary Shares)
+WES,MLP·파트너십 지분,751,20260710,43.72,43.5,1,"Western Midstream Partners, LP Common Units Representing Limited Partner Interests"
+WLKP,MLP·파트너십 지분,751,20260710,22.59,0.5,0,Westlake Chemical Partners LP Common Units representing limited partner interests
+XIFR,MLP·파트너십 지분,751,20260710,11.93,11.1,1,"XPLR Infrastructure, LP Common Units representing limited partner interests"

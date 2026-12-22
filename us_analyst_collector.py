@@ -20,6 +20,11 @@ v27(2026-12-12): 야후가 막으면 yfinance 는 예외 대신 **빈 표**를 �
   스냅샷은 바로 중단하고, 이력은 '자료가 확실히 있는 종목'(probe_symbols)으로 확인해 그것도 비면 중단한다.
   원래 0건인 종목(커버리지 없음)이 몰린 것과 차단을 가르기 위한 확인이다 — 차단으로 본 구간은 history_done 에 적지 않는다.
   yfinance 로그는 찍지 않되 종류별(401·429)로 세어 한 줄로 남긴다(v20 의 CRITICAL 일괄 차단은 사유까지 지웠다).
+v38(2026-12-22, 이슈 #19): 스냅샷이 **일부만** 들어온 날을 다룬다(정본 실측 10-13 419종목 · 11-13 115 · 11-17 366 — 평소 510 안팎).
+  ① 보유율(그 세션에 표에 있는 대상 종목 / 대상)이 SNAP_COMPLETE_MIN 미만이면 `::error::` 한 줄 + SOFT_FAIL_ANALYST.
+  ② 같은 세션을 다시 돌리면 보유율이 기준 이상일 때만 건너뛰고, 미만이면 **없는 종목만** 받는다(INSERT OR IGNORE — 이미 받은 값은 안 바뀐다).
+     run_log 의 snap_ok·snap_fail 은 이번 실행이 센 값이 아니라 표에서 다시 센 값이다(다시 돌려도 0 으로 덮이지 않는다).
+  ③ 1차에서 빈 응답·예외였던 종목을 끝에서 한 번 더 받는다(2차 — 옵션 v30 과 같은 모양). 1차가 중간에 멈춘 날은 하지 않는다.
 
 사용:
     python us_analyst_collector.py                 # 스냅샷(휴장일이면 생략) + 이력 순환
@@ -52,6 +57,13 @@ PAUSE_SEC = 0.3           # 종목 간 대기
 #   이력은 받은 3,668종목 중 565개(약 15%)가 원래 0건(12-10) — 독립이면 20연속은 사실상 안 나오지만
 #   몰려 있을 수 있어 이력 쪽은 프로브로 한 번 더 확인한다.
 EMPTY_STREAK_STOP = 20
+# v38: 스냅샷 보유율(그 세션에 표에 있는 대상 종목 / 대상) 기준 — 미만이면 실패 알림, 같은 세션 재실행 때 없는 종목을 이어받는다.
+#   근거(정본 12-19 판 run_log 51일): 부분 수집일 0.224(11-13) · 0.718(11-17) · 0.815(10-13), 나머지 47일은 0.996 이상.
+#   옵션의 0.8 을 그대로 쓰면 10-13(관측 모델 종목 전부 결손)을 놓친다. 0.82~0.99 어느 값이든 지난 51일의 판정은 같다.
+SNAP_COMPLETE_MIN = 0.95
+# v38: 2차 수집에서 연속 이만큼 못 받으면 아직 막혀 있는 것으로 보고 그만둔다(옵션 v30 의 SECOND_PASS_GIVEUP 과 같은 값).
+#   근거(같은 51일): 정상일에 원래 추정치가 없어 비는 종목은 대상 514 안팎 중 1~4개 — 20연속은 차단이 이어진다는 뜻.
+SNAP_SECOND_PASS_GIVEUP = 20
 PROBE_N = 3               # v27: 차단 확인에 쓰는 종목 수(등급 이력이 가장 많은 종목) — 하나만 쓰면 그 종목 사정에 전체가 걸린다
 LOG_FIRST_CHARS = 160     # v27: yfinance 로그 요약에 남기는 첫 줄 길이
 
@@ -89,7 +101,8 @@ def apply_ddl(con):
 def write_run_log(con, today8, ok_s, fail_s, ok_h, fail_h, secs, snap_started):
     """run_log 한 행(세션당 하나, 다시 돌리면 덮는다). v34: 열 이름을 적어 넣고 started_utc 를 함께 남긴다.
     started_utc = **그 세션의 eps_snapshot 을 받기 시작한 시각(UTC)**. 이번 실행이 스냅샷을 받지 않았으면(snap_started None —
-    이미 있음·휴장일) 앞선 실행이 적어 둔 값을 지우지 않는다. 나머지 열은 종전처럼 이번 실행 값으로 덮는다."""
+    이미 있음·휴장일) 앞선 실행이 적어 둔 값을 지우지 않는다. 나머지 열은 종전처럼 이번 실행 값으로 덮는다.
+    v38: 부르는 쪽(run)이 ok_s·fail_s 에 '표에서 다시 센 값'을 넘긴다 — 이 함수는 받은 값을 그대로 적는다."""
     if snap_started is None:
         row = con.execute("SELECT started_utc FROM run_log WHERE date=?", (today8,)).fetchone()
         snap_started = row[0] if row else None
@@ -236,12 +249,13 @@ def probe_ok(fetch, symbols, exc=None):
     return False
 
 
-def collect_snapshot(con, symbols, fetch, today8, t0, confirm=None):
+def collect_snapshot(con, symbols, fetch, today8, t0, confirm=None, missed=None):
     """① eps_snapshot 적재. fetch(s) → (eps_trend, eps_revisions, earnings_estimate).
     v28: 빈 응답이 EMPTY_STREAK_STOP 번 이어져도 confirm() 이 False(확인 종목도 빈 응답)일 때만 멈춘다.
     스냅샷은 소급 불가라, 추정치 없는 종목이 목록 앞쪽에 몰린 것을 차단으로 잘못 보면 그날 분을 통째로 잃는다.
     confirm 이 없거나 True/None(확인할 종목 없음)이면 계속 돈다(v27 이전과 같은 동작).
-    돌려주는 값: (성공 수, 없음/실패 수, 중단 사유 — 없으면 '', 차단으로 봤는지, 예외 종류별 건수)."""
+    돌려주는 값: (성공 수, 없음/실패 수, 중단 사유 — 없으면 '', 차단으로 봤는지, 예외 종류별 건수).
+    v38: missed(목록)를 주면 빈 응답·예외였던 종목을 순서대로 담는다(2차 수집 대상)."""
     ok = fail = streak = empty_streak = 0
     stop, blocked, exc = "", False, {}
     for s in symbols:
@@ -261,6 +275,8 @@ def collect_snapshot(con, symbols, fetch, today8, t0, confirm=None):
             else:
                 fail += 1   # 추정치 없는 종목(소형주)도 있다 — 예외 연속으로는 세지 않고 빈 응답 연속으로만 센다
                 empty_streak += 1
+                if missed is not None:
+                    missed.append(s)
                 if empty_streak >= EMPTY_STREAK_STOP:   # v27: 빈 표는 예외가 아니라 위 카운터로 안 잡혔다
                     if confirm is not None and confirm() is False:
                         stop, blocked = f"연속 빈 응답 {EMPTY_STREAK_STOP}회 · 확인 종목도 빈 응답", True
@@ -270,9 +286,107 @@ def collect_snapshot(con, symbols, fetch, today8, t0, confirm=None):
             fail += 1
             streak += 1
             _count_exc(exc, e)
+            if missed is not None:
+                missed.append(s)
         time.sleep(PAUSE_SEC)
     con.commit()
     return ok, fail, stop, blocked, exc
+
+
+def retry_snapshot(con, missed, fetch, today8, t0):
+    """v38: 2차 수집 — 1차에서 빈 응답·예외였던 종목을 한 번씩 더 받는다(옵션 v30 collect_universe 의 2차와 같은 규칙).
+    왜: 부분 수집일 10-13·11-13 은 목록 앞머리(관측 모델 종목)가 통째로 비었다 — 옵션에서 v30 이 고친 모양과 같다.
+    연속 SNAP_SECOND_PASS_GIVEUP 종목을 못 받거나 시간 예산이 끝나면 그만둔다.
+    돌려주는 값: (회복한 종목 수, 다시 받아 본 종목 수, 중단 사유 — 없으면 '', 예외 종류별 건수)."""
+    recovered = tried = streak = 0
+    stop, exc = "", {}
+    for s in missed:
+        if time.time() - t0 > BUDGET_SEC:
+            stop = "시간 예산"
+            break
+        if streak >= SNAP_SECOND_PASS_GIVEUP:
+            stop = f"연속 {SNAP_SECOND_PASS_GIVEUP}종목 실패(아직 막혀 있음)"
+            break
+        tried += 1
+        rows = []
+        try:
+            rows = parse_eps(*fetch(s))
+            if rows:
+                con.executemany("INSERT OR IGNORE INTO eps_snapshot VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                [(today8, s) + r for r in rows])
+        except Exception as e:
+            rows = []
+            _count_exc(exc, e)
+        if rows:
+            recovered += 1
+            streak = 0
+        else:
+            streak += 1
+        time.sleep(PAUSE_SEC)
+    con.commit()
+    return recovered, tried, stop, exc
+
+
+def snap_held(con, today8):
+    """v38: 그 세션에 eps_snapshot 행이 있는 종목 집합."""
+    return {s for (s,) in con.execute("SELECT DISTINCT symbol FROM eps_snapshot WHERE date=?", (today8,))}
+
+
+def snapshot_step(con, target, fetch, today8, t0, confirm, started):
+    """v38: ① 스냅샷 한 단계 — 건너뛰기·이어받기 판단, 1차·2차 수집, 로그·실패 알림, run_log 에 적을 값까지.
+    target = 이번 세션의 대상 종목(휴장일 가드에 걸린 실행은 run() 이 이 함수를 부르지 않는다).
+    돌려주는 dict: ok·fail(run_log 에 적을 값 — 표에서 다시 센 보유 종목 수 · 대상 중 없는 종목 수) · snap_started(v34) · blocked · exc."""
+    out = {"ok": 0, "fail": 0, "snap_started": None, "blocked": False, "exc": {}}
+    if not target:
+        return out
+    n_t = len(target)
+    held = snap_held(con, today8)
+    todo = [s for s in target if s not in held]
+
+    def recount():
+        h = snap_held(con, today8)
+        n_in = sum(1 for s in target if s in h)
+        out["ok"], out["fail"] = len(h), n_t - n_in
+        return n_in
+
+    if held:
+        n_in = n_t - len(todo)
+        if n_in / n_t >= SNAP_COMPLETE_MIN:
+            print(f"⏭ 애널리스트 스냅샷 {today8} 이미 있음(보유 {n_in}/{n_t} = {n_in / n_t:.1%} ≥ {SNAP_COMPLETE_MIN:.0%}) — 같은 세션 재실행은 건너뜀")
+            recount()
+            return out
+        print(f"↻ 애널리스트 스냅샷 {today8} 이어받기 — 보유 {n_in}/{n_t} = {n_in / n_t:.1%} < {SNAP_COMPLETE_MIN:.0%}, 없는 {len(todo)}종목만 받는다(이미 받은 값은 그대로)")
+        # v34: started_utc 는 첫 수집 시각을 유지한다 — 앞선 값이 없을 때만 이번 시각
+        prev = con.execute("SELECT started_utc FROM run_log WHERE date=?", (today8,)).fetchone()
+        out["snap_started"] = None if (prev and prev[0]) else started
+    else:
+        out["snap_started"] = started
+    missed = []
+    ok_s, fail_s, stop_s, blocked, exc = collect_snapshot(con, todo, fetch, today8, t0, confirm, missed)
+    out["blocked"], out["exc"] = blocked, exc
+    if missed and not stop_s:   # 1차가 중간에 멈춘 날(차단 확인·연속 예외·시간 예산)은 2차를 하지 않는다
+        rec, tried, stop2, exc2 = retry_snapshot(con, missed, fetch, today8, t0)
+        ok_s, fail_s = ok_s + rec, fail_s - rec
+        for k, v in exc2.items():
+            exc[k] = exc.get(k, 0) + v
+        if rec or stop2:   # 정상일(원래 추정치가 없는 1~4종목만 다시 받아 본 날)은 줄을 찍지 않는다
+            print(f"↻ 2차 수집: 1차에서 못 받은 {len(missed)}종목 중 {tried}종목 재시도 → {rec}종목 회복" + (f" · 중단: {stop2}" if stop2 else ""))
+    print(f"💾 eps_snapshot {today8}: 성공 {ok_s} · 없음/실패 {fail_s} (대상 {len(todo)} · 시작 {started})" + (f" · 중단: {stop_s}" if stop_s else ""))
+    n_in = recount()
+    if ok_s == 0:   # v21: 유동성 상위 종목이 전부 빈 응답 = 차단·형식 변경 의심(빈 표는 예외가 아니라 연속 실패로 안 잡혔다)
+        print(f"::error::❌ 애널리스트 스냅샷 {today8} 전부 빈 응답(시도 {fail_s}/{len(todo)}종목) — 야후 차단/형식 변경 의심")
+        _soft_fail("ANALYST")
+    elif blocked:   # v27: 받다가 막힌 경우 — 남은 종목의 이 날짜분은 소급 불가
+        print(f"::error::❌ 애널리스트 스냅샷 {today8} {ok_s}종목 뒤 {stop_s} — 야후 차단 의심, 남은 종목은 이 날짜분 결손")
+        _soft_fail("ANALYST")
+    elif stop_s.startswith("연속 예외"):
+        print(f"::error::❌ 애널리스트 스냅샷 {today8} {stop_s}로 중단 — 야후 차단/크럼 의심(비치명)")
+        _soft_fail("ANALYST")
+    elif n_in / n_t < SNAP_COMPLETE_MIN:   # v38: '조금은 받은 날'(실측 115/513)·시간 예산에 잘린 날 — 위 셋 어디에도 안 걸렸다
+        print(f"::error::❌ 애널리스트 스냅샷 {today8} 보유 {n_in}/{n_t} = {n_in / n_t:.1%} < {SNAP_COMPLETE_MIN:.0%} — 이 날짜분 결손(소급 불가). "
+              f"같은 세션을 다시 돌리면 없는 종목만 받는다")
+        _soft_fail("ANALYST")
+    return out
 
 
 def collect_history(con, queue, fetch, probe_syms, now, t0):
@@ -345,19 +459,18 @@ def run(force=False):
     con = sqlite3.connect(DB)
     apply_ddl(con)
     t0, today8, started = time.time(), session_date(), utc_stamp()
-    ok_s = fail_s = ok_h = fail_h = 0
+    ok_h = fail_h = 0
 
     # ① 스냅샷 — 소급 불가라 먼저. 휴장일(시세 최신 거래일 ≠ 세션 날짜)이면 생략
     oc = sqlite3.connect(f"file:{OHLCV_DB.as_posix()}?mode=ro", uri=True) if OHLCV_DB.exists() else None
     snap_syms, last = pick_universe(oc, SNAP_TOP_N) if oc else ([], None)
     if oc:
         oc.close()
-    if last != today8 and not force:
+    guarded = last != today8 and not force
+    if guarded:
         print(f"⏭ 애널리스트 스냅샷 생략 — 시세 최신 거래일 {last} ≠ 세션 {today8}(휴장일/수집 전)")
         snap_syms = []
-    elif con.execute("SELECT 1 FROM eps_snapshot WHERE date=? LIMIT 1", (today8,)).fetchone():
-        print(f"⏭ 애널리스트 스냅샷 {today8} 이미 있음(idempotent)")
-        snap_syms = []
+
     def fetch_eps(s):
         t = yf.Ticker(s)
         return t.eps_trend, t.eps_revisions, t.earnings_estimate
@@ -372,21 +485,14 @@ def run(force=False):
     def confirm():   # v28: 스냅샷이 빈 응답 연속일 때 '자료가 확실히 있는 종목'으로 차단 여부 확인
         return probe_ok(fetch_ud, probes, exc_all)
 
-    snap_started = started if snap_syms else None   # v34: 이번 실행이 스냅샷을 받을 때만 시각을 적는다(건너뛰면 앞선 값 유지)
-    ok_s, fail_s, stop_s, snap_blocked, exc_s = collect_snapshot(con, snap_syms, fetch_eps, today8, t0, confirm)
-    for k, v in exc_s.items():
+    # v38: 건너뛰기·이어받기·2차 수집·알림은 snapshot_step 한 곳에서. run_log 의 스냅샷 수치는 표에서 다시 센 값이다.
+    sn = snapshot_step(con, snap_syms, fetch_eps, today8, t0, confirm, started)
+    ok_s, fail_s, snap_started, snap_blocked = sn["ok"], sn["fail"], sn["snap_started"], sn["blocked"]   # snap_started: v34 — 이번 실행이 스냅샷을 받을 때만
+    if guarded or not snap_syms:   # 스냅샷을 보지 않은 실행(휴장일/수집 전) — 앞선 실행이 적어 둔 수치를 0 으로 덮지 않는다
+        prev = con.execute("SELECT snap_ok, snap_fail FROM run_log WHERE date=?", (today8,)).fetchone()
+        ok_s, fail_s = (prev[0] or 0, prev[1] or 0) if prev else (0, 0)
+    for k, v in sn["exc"].items():
         exc_all[k] = exc_all.get(k, 0) + v
-    if snap_syms:
-        print(f"💾 eps_snapshot {today8}: 성공 {ok_s} · 없음/실패 {fail_s} (대상 {len(snap_syms)} · 시작 {started})" + (f" · 중단: {stop_s}" if stop_s else ""))
-        if ok_s == 0:   # v21: 유동성 상위 종목이 전부 빈 응답 = 차단·형식 변경 의심(빈 표는 예외가 아니라 연속 실패로 안 잡혔다)
-            print(f"::error::❌ 애널리스트 스냅샷 {today8} 전부 빈 응답(시도 {fail_s}/{len(snap_syms)}종목) — 야후 차단/형식 변경 의심")
-            _soft_fail("ANALYST")
-        elif snap_blocked:   # v27: 받다가 막힌 경우 — 남은 종목의 이 날짜분은 소급 불가
-            print(f"::error::❌ 애널리스트 스냅샷 {today8} {ok_s}종목 뒤 {stop_s} — 야후 차단 의심, 남은 종목은 이 날짜분 결손")
-            _soft_fail("ANALYST")
-        elif stop_s.startswith("연속 예외"):
-            print(f"::error::❌ 애널리스트 스냅샷 {today8} {stop_s}로 중단 — 야후 차단/크럼 의심(비치명)")
-            _soft_fail("ANALYST")
 
     # ② 이력 순환 — 남는 시간에
     queue = history_queue(con, universe, dt.date.today())
@@ -595,6 +701,102 @@ def self_test():
         h = collect_history(con_new(), syms[:3 + STOP_AFTER_FAILS + 5], empties_then_raise, ["P1"], "2026-12-12", time.time())
         check("중단 사유(v28): 연속 예외로 멈춘 뒤 끝 구간 확인이 실패해도 앞 사유를 지우지 않는다",
               h["blocked"] and h["stop"].startswith("연속 예외") and "끝 구간 빈 응답 3회" in h["stop"] and h["exc"].get("Boom", 0) >= STOP_AFTER_FAILS)
+
+        # ── v38(이슈 #19): 보유율 알림 · 같은 세션 이어받기 · run_log 재계산 · 2차 수집 (네트워크 0) ──
+        import contextlib
+        import io
+        import tempfile
+        from unittest import mock
+        s100 = syms[:100]
+        day = "20261113"
+        flagged = "SOFT_FAIL_ANALYST=1\n"
+
+        def step(c, good, target=s100, confirm=lambda: True, flaky=()):
+            """snapshot_step 한 번 → (돌려준 dict, `::error::` 줄 수, GITHUB_ENV 내용, 로그, 요청한 종목 목록).
+            good = 추정치가 오는 종목, flaky = 첫 요청만 빈 응답이고 다시 받으면 오는 종목."""
+            seen, asked = set(), []
+
+            def f(sym):
+                asked.append(sym)
+                if sym in flaky and sym not in seen:
+                    seen.add(sym)
+                    return (empty_df, None, None)
+                return (trend, rev, est) if sym in good else (empty_df, None, None)
+
+            buf = io.StringIO()
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+                envf = Path(tmp) / "github_env"
+                envf.write_text("", encoding="utf-8")
+                with mock.patch.dict(os.environ, {"GITHUB_ENV": str(envf)}), contextlib.redirect_stdout(buf):
+                    out = snapshot_step(c, target, f, day, time.time(), confirm, "2026-11-14T08:40:00Z")
+                env = envf.read_text(encoding="utf-8")
+            return out, buf.getvalue().count("::error::"), env, buf.getvalue(), asked
+
+        c5 = con_new()
+        o, n_err, env, log, asked = step(c5, set(s100[70:]))   # 앞머리 70종목이 빈 날(실측 11-13 과 같은 모양)
+        check("v38 알림: 30/100 만 받은 날 → ::error:: 한 줄 · SOFT_FAIL_ANALYST=1 · run_log 값 30/70",
+              (n_err, env, o["ok"], o["fail"]) == (1, flagged, 30, 70) and "보유 30/100" in log and o["snap_started"] == "2026-11-14T08:40:00Z")
+        check(f"v38 2차 수집: 아직 막혀 있으면 {SNAP_SECOND_PASS_GIVEUP}종목에서 그만둔다(요청 100 + {SNAP_SECOND_PASS_GIVEUP})",
+              len(asked) == 100 + SNAP_SECOND_PASS_GIVEUP and "2차 수집" in log and "아직 막혀 있음" in log)
+        for got, want in ((96, 0), (95, 0), (94, 1)):
+            o, n_err, env, log, asked = step(con_new(), set(s100[:got]))
+            check(f"v38 알림: {got}/100 → {'표시함' if want else '표시 없음'}" + (f"(경계값 {SNAP_COMPLETE_MIN:.0%})" if got == 95 else ""),
+                  (n_err, env) == (want, flagged if want else "") and (o["ok"], o["fail"]) == (got, 100 - got))
+
+        # 같은 세션 재실행 — 30종목 보유 상태(c5)에서
+        write_run_log(c5, day, 30, 70, 0, 0, 12.0, "2026-11-14T08:40:00Z")
+        before = c5.execute("SELECT * FROM eps_snapshot ORDER BY date, symbol, period").fetchall()
+        trend2 = trend.copy()
+        trend2["current"] = [9.9, 9.9, 9.9, 9.9]   # 재실행 때 야후 값이 달라졌다고 가정
+        keep_trend, trend = trend, trend2
+        try:
+            o, n_err, env, log, asked = step(c5, set(s100))
+        finally:
+            trend = keep_trend
+        kept = c5.execute("SELECT * FROM eps_snapshot WHERE symbol>=? ORDER BY date, symbol, period", (s100[70],)).fetchall()
+        check("v38 이어받기: 없는 70종목만 요청(순서 유지) · 이미 받은 30종목 행은 값 불변",
+              asked == s100[:70] and kept == before and "이어받기" in log)
+        check("v38 이어받기: run_log 값이 표에서 다시 센 100/0 · 알림 없음 · started_utc 는 첫 수집 시각 유지(None 을 넘김)",
+              (o["ok"], o["fail"], n_err, env, o["snap_started"]) == (100, 0, 0, "", None)
+              and c5.execute("SELECT COUNT(DISTINCT symbol) FROM eps_snapshot WHERE eps_cur=9.9").fetchone()[0] == 70)
+        write_run_log(c5, day, o["ok"], o["fail"], 5, 0, 20.0, o["snap_started"])
+        check("v38 이어받기: run_log 한 행이 (100, 0, 첫 수집 시각)",
+              c5.execute("SELECT snap_ok, snap_fail, started_utc FROM run_log WHERE date=?", (day,)).fetchone() == (100, 0, "2026-11-14T08:40:00Z"))
+        o, n_err, env, log, asked = step(c5, set())   # 이미 다 있는 세션을 또 돌림(이번엔 야후가 전부 빈 응답이어도)
+        check("v38 건너뛰기: 보유율이 기준 이상이면 요청 0회 · run_log 수치 보존(100/0) · 알림 없음",
+              asked == [] and (o["ok"], o["fail"], n_err, env, o["snap_started"]) == (100, 0, 0, "", None) and "이미 있음" in log)
+        c6 = con_new()
+        step(c6, set(s100[:96]))
+        o, n_err, env, log, asked = step(c6, set(s100))
+        check("v38 건너뛰기: 96/100 보유(기준 이상)는 남은 4종목도 받지 않는다(종전 '이미 있음' 동작)", asked == [] and (o["ok"], o["fail"]) == (96, 4))
+        c7 = con_new()
+        step(c7, set(s100[70:]))
+        o, n_err, env, log, asked = step(c7, set(s100))   # run_log 행이 없는 상태에서 이어받기 → 이번 시각을 적는다
+        check("v38 이어받기: 앞선 started_utc 가 없으면 이번 시각", o["snap_started"] == "2026-11-14T08:40:00Z" and o["ok"] == 100)
+
+        # 2차 수집
+        o, n_err, env, log, asked = step(con_new(), set(s100), flaky=set(s100[:30]))
+        check("v38 2차 수집: 1차에서 빈 응답이던 앞머리 30종목 회복 → 100/0 · 알림 없음 · 요청 100 + 30",
+              (o["ok"], o["fail"], n_err, env, len(asked)) == (100, 0, 0, "", 130) and "30종목 회복" in log and "성공 100 · 없음/실패 0" in log)
+        o, n_err, env, log, asked = step(con_new(), set(s100[1:]))
+        check("v38 2차 수집: 정상일(원래 없는 1종목) → 한 번 더 받아 보되 줄은 찍지 않는다 · 알림 없음",
+              len(asked) == 101 and "2차 수집" not in log and (o["ok"], o["fail"], n_err) == (99, 1, 0) and "성공 99 · 없음/실패 1 (대상 100" in log)
+        o, n_err, env, log, asked = step(con_new(), set(s100[n:]), confirm=lambda: False)
+        check(f"v38 2차 수집: 1차가 차단 확인으로 멈춘 날은 하지 않는다(요청 {n}) · 알림은 종전 한 줄",
+              len(asked) == n and "2차 수집" not in log and (n_err, env) == (1, flagged) and o["blocked"] and (o["ok"], o["fail"]) == (0, 100))
+
+        def raise_all(sym):
+            raise Boom("x")
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            o = snapshot_step(con_new(), s100, raise_all, day, time.time(), lambda: True, "t")
+        check("v38 2차 수집: 1차가 연속 예외로 멈춘 날도 하지 않는다 · 예외 건수는 1차 것만",
+              "2차 수집" not in buf.getvalue() and o["exc"] == {"Boom": STOP_AFTER_FAILS} and buf.getvalue().count("::error::") == 1)
+        r, t, st, e2 = retry_snapshot(con_new(), s100[:5], raise_all, day, time.time())
+        check("v38 2차 수집: 예외는 못 받은 것으로 세고 종류별로 남긴다", (r, t, st, e2) == (0, 5, "", {"Boom": 5}))
+        check("v38 대상이 없으면(휴장일 가드) 아무것도 하지 않는다",
+              snapshot_step(con_new(), [], raise_all, day, time.time(), None, "t") == {"ok": 0, "fail": 0, "snap_started": None, "blocked": False, "exc": {}})
 
         tl = YfLogTally()
         lg = logging.getLogger("yf_selftest")

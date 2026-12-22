@@ -54,9 +54,8 @@ def load_symbols():
         "SELECT symbol, name FROM listing_daily WHERE date=? AND (etf IS NULL OR etf!='Y')",
         (last,)).fetchall()
     con.close()
-    BAD = ("WARRANT", " UNIT", "UNITS", " RIGHT", "RIGHTS")  # 야후 시세 없음(실측)
-    syms = [s for s, n in rows
-            if not any(b in (n or "").upper() for b in BAD)]
+    from us_ohlcv_collector import name_excluded   # v40: 이름 필터는 시세 수집기와 같은 함수(종전엔 같은 부분 문자열 목록의 복사본)
+    syms = [s for s, n in rows if not name_excluded(n)]
     return sorted({s.replace(".", "-").replace("$", "-P") for s in syms if s.isascii()})
 
 

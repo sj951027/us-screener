@@ -68,6 +68,13 @@ us_ohlcv_collector.py — 미국 전체 상장 일봉 수집 (백필 + 일일 �
   ④ v39 이전에 처리된 분할(event_checked 의 split)은 한 번 split_events 로 옮기고(비율 NULL · status='legacy'),
      분할일 단차가 큰 것만 다시 큐에 넣는다 — 재수집 응답에서 비율을 읽어 ②로 판정한다.
   ⑤ 포기한 실행에서 "봉인 안 함, 다음 실행 재시도"가 찍히던 문구를 실제 처리대로 고친다.
+
+[v40 2026-12-22 이름 필터를 단어 단위로 — patch_note/v40, 이슈 #16 A]
+  종전 필터는 증권명의 부분 문자열("WARRANT", " UNIT", "UNITS", " RIGHT", "RIGHTS")이라 "Common Units"(MLP) · "BrightSpring"(RIGHTS) ·
+  "United"( UNIT) · "the right to receive"(ADR 설명문)가 같이 걸렸다(정본 12-22 판: ET · MPLX · BTSG · PAA 등 51종목, 가격·거래대금 기준 통과 32).
+  ① name_excluded(): 단어 단위 + 문맥으로 판정(us_rotate_collector 도 이 함수를 쓴다). 우선 지분(Preferred/Preference … Units)은 계속 뺀다(사용자 결정 12-22).
+  ② 되살아나는 종목은 시세가 2026-07-10 에서 끊겨 있고 증분 창(7일)으로는 그 사이를 못 메운다 → 증분 전에 '마지막 저장일이 창보다 오래된 유니버스 종목'을
+     gap 사유로 큐에 넣어 전체 이력을 다시 받는다(구멍만 메우면 앞뒤의 adj_close 배당 조정 기준이 달라진다). 같은 마지막 저장일로는 한 번만 등록한다.
   결측 분포도 특이하다: 알파벳 10분위 전부 11~21% 로 균일(= 배치 순서·누적 요청량 탓이 아님)인데
   하이픈 심볼(우선주·클래스주) 93% vs 일반 심볼 11%. 러너 지역도 다르다(#53·#54 westcentralus 정상 → #55 eastus2 16%).
   **원인 미특정.** 지금까지 못 좁힌 이유는 수집기가 심볼별 실패를 `except Exception: pass` 로 통째로 삼켜
@@ -78,6 +85,7 @@ us_ohlcv_collector.py — 미국 전체 상장 일봉 수집 (백필 + 일일 �
 import argparse
 import datetime as dt
 import os
+import re
 import sqlite3
 import sys
 import time
@@ -102,7 +110,9 @@ from us_calendar import STRAY_FRAC  # noqa: E402  v18: 잔행 판정 기준은 u
 MSG_TOP = 8           # 사유별 집계에서 보여줄 상위 메시지 수
 MSG_KEEP = 180        # 메시지 1건 보관 길이(문자)
 SAMPLE_SYMS = 5       # 예시로 찍을 심볼 수
-REASON_PRI = {"split": 0, "cliff": 1, "div": 2}   # v08 처리 순서(분할 > 절벽 > 배당)
+REASON_PRI = {"split": 0, "cliff": 1, "div": 2, "gap": 2}   # v08 처리 순서(분할 > 절벽 > 배당). v40: gap(시세 구멍)은 배당과 같은 묶음
+# v40: 마지막 저장일이 최신 거래일보다 이만큼(달력일) 넘게 오래된 유니버스 종목은 증분 창으로 못 메운다 — 증분 창(period=7d)과 같은 값.
+GAP_MIN_DAYS = 7
 # v39: 분할 반영 여부를 판정할 수 있는 최소 비율(신주/구주가 이 배수 이상이거나 그 역수 이하). 판정은 분할일 인접 비율이
 #   '반영됨(1)'과 '반영 안 됨(1/비율)' 중 로그 거리로 가까운 쪽 — 경계는 그 중간(비율 1.5 면 ±22%)이다.
 #   근거(정본 12-22 판, 분할 이벤트 323건의 분할일 |ln 인접 비율|): 중앙 0.10(약 10%) — 무상증자·주식배당(1.02~1.25)은
@@ -140,6 +150,38 @@ DDL = [
 ]
 
 
+_RE_WARRANT = re.compile(r"\bWARRANTS?\b")
+_RE_UNIT = re.compile(r"\bUNITS?\b")
+_RE_UNIT_BUNDLE = re.compile(r"\bUNITS?\b.*\b(CONSISTING|WARRANTS?|RIGHTS?)\b")
+_RE_UNIT_EQUITY = re.compile(r"\b(COMMON|LIMITED PARTNER(SHIP)?|DEPOSITARY|CLASS [A-Z])\b[^,]*\bUNITS?\b"
+                             r"|\bUNITS? REPRESENTING\b|\bUNITS? OF BENEFICIAL INTEREST\b"
+                             r"|\bDEPOSITARY SHARES?\b.*\bUNITS?\b|\bL\.?P\.?\s+UNITS?\b|\bTRUST UNITS?\b|\bBENEFICIAL UNIT\b")
+_RE_PREF = re.compile(r"\b(PREFERRED|PREFERENCE)\b")
+_RE_RIGHTS = re.compile(r"\bRIGHTS\b")
+_RE_RIGHT = re.compile(r"\bRIGHT\b")
+_RE_RIGHT_ADR = re.compile(r"\bRIGHT TO (RECEIVE|PURCHASE|ACQUIRE)\b")
+
+
+def name_excluded(name):
+    """v40: 증권명으로 워런트·유닛·라이츠를 가린다(True = 수집 대상에서 제외). 야후에 시세가 없는 묶음 증권을 빼려는 것(2026-07-12 실측: -U/-W/-R 404).
+    - WARRANT(S) 단어가 있으면 제외.
+    - UNIT(S) 단어가 있으면 제외. 단 지분 꼴은 통과: "Common / Limited Partner(ship) / Depositary / Class X … Units", "Units representing …",
+      "Units of Beneficial Interest", "Depositary Shares, each representing N Units"(ADR), "L.P. Units", "Trust Units", "Beneficial Unit Certificates".
+      "Units … consisting / warrant / right"(SPAC 묶음)와 우선 지분(Preferred / Preference … Units)은 지분 꼴이어도 제외.
+    - RIGHTS 단어가 있으면 제외. 단수 RIGHT 는 "right to receive / purchase / acquire"(ADR 설명문)면 통과, 아니면 제외.
+    us_rotate_collector 도 이 함수를 쓴다(종전엔 같은 부분 문자열 목록이 두 파일에 복사돼 있었다)."""
+    n = (name or "").upper()
+    if _RE_WARRANT.search(n):
+        return True
+    if _RE_UNIT.search(n) and (_RE_UNIT_BUNDLE.search(n) or not _RE_UNIT_EQUITY.search(n) or _RE_PREF.search(n)):
+        return True
+    if _RE_RIGHTS.search(n):
+        return True
+    if _RE_RIGHT.search(n) and not _RE_RIGHT_ADR.search(n):
+        return True
+    return False
+
+
 def load_symbols():
     """us_seed.db 최신 상장 목록에서 ETF 제외 심볼. (us_seed_collector 선행 필요)"""
     if not SEED_DB.exists():
@@ -151,10 +193,8 @@ def load_symbols():
         (last,)).fetchall()
     con.close()
     # 워런트·유닛·라이츠 제외 — 야후에 시세 없음(2026-07-12 백필 실측: -U/-W/-R 404).
-    #   심볼 접미사로 자르면 BRK-B 같은 정상 클래스주가 다치므로 '증권명 키워드'로 거른다.
-    BAD = ("WARRANT", " UNIT", "UNITS", " RIGHT", "RIGHTS")
-    syms = [s for s, n in rows
-            if not any(b in (n or "").upper() for b in BAD)]
+    #   심볼 접미사로 자르면 BRK-B 같은 정상 클래스주가 다치므로 '증권명'으로 거른다. v40: 부분 문자열 → 단어 단위(name_excluded).
+    syms = [s for s, n in rows if not name_excluded(n)]
     # yfinance 표기: 우선주 등 '$'·'.' 계열 → '-' (예: BRK.B → BRK-B)
     return sorted({s.replace(".", "-").replace("$", "-P") for s in syms if s.isascii()})
 
@@ -436,6 +476,18 @@ def requeue_unadjusted(con, symbols, now, utc_cutoff):
     for sym, dates in by_sym.items():
         _enqueue_split(con, sym, dates, now, GIVE_UP_ATTEMPTS - 1)
     return len(by_sym)
+
+
+def register_gaps(con, symbols, now):
+    """v40: 증분 창으로는 못 메우는 시세 구멍 — 유니버스 종목인데 마지막 저장일이 DB 최신일보다 GAP_MIN_DAYS(달력일) 넘게 오래된 것 — 을
+    gap 사유로 큐에 넣는다(전체 이력 재수집). **증분 수집 전에** 불러야 한다(증분이 최근 행을 넣고 나면 구멍이 이력 안쪽에 숨는다).
+    같은 (종목, 마지막 저장일)은 event_checked 로 한 번만 등록된다 — 거래가 멈춘 종목이 매일 다시 등록되지 않는다. → 등록한 종목 목록."""
+    last = dict(con.execute("SELECT symbol, MAX(date) FROM daily_ohlcv GROUP BY symbol"))
+    if not last:
+        return []
+    g = max(last.values())
+    cut = (dt.date(int(g[:4]), int(g[4:6]), int(g[6:])) - dt.timedelta(days=GAP_MIN_DAYS)).strftime("%Y%m%d")
+    return [s for s in symbols if s in last and last[s] < cut and register_event(con, s, "gap", last[s], now)]
 
 
 def register_event(con, sym, kind, date8, now):
@@ -882,6 +934,40 @@ def self_test():
           "봉인(다시 받지 않음)" in log2 and "봉인 안 함" not in log2
           and cc.execute("SELECT * FROM cliff_checked").fetchall() == [("CLF", "20261118")] and cc.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0] == 0)
 
+    # ── v40(이슈 #16 A): 이름 필터를 단어 단위로 · 시세 구멍 재수집 등록 ──
+    keep = ["Energy Transfer LP Common Units", "MPLX LP Common Units Representing Limited Partner Interests",
+            "Icahn Enterprises L.P. - Depositary Units", "AllianceBernstein Holding L.P.  Units",
+            "America Movil, S.A.B. de C.V. American Depositary Shares (each representing the right to receive twenty Series B Shares)",
+            "Coca Cola Femsa S.A.B. de C.V.  American Depositary Shares, each representing 10 Units",
+            "Acme United Corporation. Common Stock", "BrightSpring Health Services, Inc. - Common Stock", "BrightSpire Capital, Inc. Class A Common Stock",
+            "BSR Real Estate Investment Trust Units", "Greystone Housing Impact Investors LP Beneficial Unit Certificates",
+            "Berkshire Hathaway Inc. Class B Common Stock", None]
+    drop = ["Irenic Acquisition Corp. - Unit", "Wilco 63 Corporation - Units", "Twelve Seas Investment Company III - Rights",
+            "XBP Global Holdings, Inc. - Warrant", "Spring Valley Acquisition Corp. IV - Warrants",
+            "AI Infrastructure Acquisition Corp. Units, each consisting of one Class A Ordinary Share and one Right",
+            "Pyrophyte Acquisition Corp. II Units, each consisting of one Class A ordinary share and one-half of one redeemable warrant",
+            "NextEra Energy, Inc. 7.299% Corporate Units", "BrightSpring Health Services, Inc. - Tangible Equity Unit",
+            "Energy Transfer L.P. Series I Fixed Rate Perpetual Preferred Units",
+            "Brookfield Renewable Partners L.P. 5.25% Class A Preferred Limited Partnership Units, Series 17",
+            "GasLog Partners LP 8.625% Series A Cumulative Redeemable Perpetual Fixed to Floating Rate Preference Units",
+            "Some Company Contingent Value Right"]
+    check(f"v40 이름 필터: 통과 {len(keep)}꼴(MLP · ADR 설명문 · United · Bright… · 신탁 지분)", not any(name_excluded(x) for x in keep))
+    check(f"v40 이름 필터: 제외 {len(drop)}꼴(워런트 · SPAC 유닛 · 라이츠 · 코퍼레이트 유닛 · 우선 지분)", all(name_excluded(x) for x in drop))
+    cgp = px_con({"OLD": [("20260709", 10.0), ("20260710", 10.0)], "NOW": [("20261218", 5.0), ("20261221", 5.0)],
+                  "WEEK": [("20261214", 5.0)], "OUT": [("20260710", 1.0)]})
+    check("v40 시세 구멍: 마지막 저장일이 창보다 오래된 유니버스 종목만 등록(경계 7일은 등록 안 함 · 유니버스 밖 제외 · 시세 없는 종목 제외)",
+          register_gaps(cgp, ["OLD", "NOW", "WEEK", "NEW"], "t") == ["OLD"]
+          and cgp.execute("SELECT symbol, reason, detail FROM adjust_queue").fetchall() == [("OLD", "gap", "20260710")])
+    full = frame(["20260709", "20260710", "20261218", "20261221"], [9.5, 9.6, 9.9, 10.0])
+    run_queue(cgp, {"OLD": full})
+    check("v40 시세 구멍: 전체 재수집으로 메우고(REPLACE) 완료 — 큐 제거 · event_checked 기록",
+          cgp.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0] == 0
+          and cgp.execute("SELECT COUNT(*), MIN(adj_close) FROM daily_ohlcv WHERE symbol='OLD'").fetchone() == (4, 9.5)
+          and cgp.execute("SELECT * FROM event_checked").fetchall() == [("OLD", "20260710", "gap")])
+    cgp.execute("DELETE FROM daily_ohlcv WHERE symbol='OLD' AND date>'20260710'")   # 거래가 멈춰 다시 받아도 그대로인 종목
+    check("v40 시세 구멍: 같은 마지막 저장일로는 다시 등록하지 않는다", register_gaps(cgp, ["OLD", "NOW"], "t") == [])
+    check("v40 큐 순서: gap 은 배당과 같은 묶음(분할 · 절벽 뒤)", REASON_PRI["gap"] == REASON_PRI["div"] > REASON_PRI["cliff"])
+
     # v09 2차 수집: 최신일 결측 판정(잔행 날짜 제외) + 가짜 fetch 로 보충
     con9 = sqlite3.connect(":memory:")
     for d in DDL:
@@ -1009,6 +1095,15 @@ def main():
                 print(f"[분할 이력] v39 이전 분할 {n_mig}건을 split_events 로 옮김 · 분할일 단차 {SPLIT_JUDGE_MIN}배 이상 {n_req}종목 재수집 등록")
         except Exception as e:
             print(f"  ⚠️ 분할 이력 옮기기 실패(비치명): {e}")
+        # v40: 증분 창으로 못 메우는 시세 구멍(필터 변경으로 되살아난 종목 등)을 전체 재수집 큐에 — 증분보다 먼저
+        try:
+            gaps = register_gaps(con, symbols, now)
+            con.commit()
+            if gaps:
+                print(f"[시세 구멍] 마지막 저장일이 {GAP_MIN_DAYS}일 넘게 오래된 유니버스 종목 {len(gaps)}개를 전체 재수집 큐에 "
+                      f"(예: {', '.join(gaps[:SAMPLE_SYMS])})")
+        except Exception as e:
+            print(f"  ⚠️ 시세 구멍 등록 실패(비치명): {e}")
         # v08 ③: 창 시작 = 마지막 저장일 − 7d (마지막 저장일이 7일 넘게 오래됐으면 그만큼 넓어짐 —
         #   Actions 장기 중단·연속 실패 뒤에도 자동 치유). 평소엔 기존 7일 창과 동일.
         last = con.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0]

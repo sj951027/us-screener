@@ -1,0 +1,31 @@
+symbol,cls,hits,flags,edge,exchange,amt_musd,close,name
+VMRK,보통주,common,reit_sbi,1,NYSE,361.98,66.19000244140625,Vivmark Residential Common Shares of Beneficial Interest
+ITUB,ADR,pref|adr|common,pref_adr,1,NYSE,184.65,6.889999866485596,Itau Unibanco Banco Holding SA American Depositary Shares (Each repstg 500 Preferred shares)
+PBR.A,ADR,pref|adr|common,pref_adr,1,NYSE,160.23,14.680000305175781,Petroleo Brasileiro S.A. Petrobras American Depositary Shares representing Preferred Shares
+AMH,보통주,common,reit_sbi,1,NYSE,120.48,33.02000045776367,American Homes 4 Rent Common Shares of Beneficial Interest
+BNS,우선주,pref|common,pfd_word,1,NYSE,106.69,79.01000213623047,Bank Nova Scotia Halifax Pfd 3 Ordinary Shares
+ARCC,기타-펀드,fund,bdc,1,NASDAQ,101.32,18.110000610351562,Ares Capital Corporation - Closed End Fund
+PEB,보통주,common,reit_sbi,1,NYSE,46.62,19.8700008392334,Pebblebrook Hotel Trust Common Shares of Beneficial Interest
+CDP,보통주,common,reit_sbi,1,NYSE,38.5,31.100000381469727,COPT Defense Properties Common Shares of Beneficial Interest
+CIB,ADR,pref|adr|common,pref_adr,1,NYSE,27.97,81.1500015258789,Grupo Cibest S.A. American Depositary Shares each representing four Preferred Shares
+RLJ,보통주,common,reit_sbi,1,NYSE,24.38,11.770000457763672,RLJ Lodging Trust Common Shares of Beneficial Interest $0.01 par value
+UE,보통주,common,reit_sbi,1,NYSE,23.57,19.600000381469727,Urban Edge Properties Common Shares of Beneficial Interest
+PMT,보통주,common,reit_sbi,1,NYSE,23.12,8.130000114440918,PennyMac Mortgage Investment Trust Common Shares of Beneficial Interest
+GBDC,기타-펀드,fund,bdc,1,NASDAQ,18.87,11.619999885559082,"Golub Capital BDC, Inc. - Closed End Fund"
+JPC,우선주,pref|fund,,1,NYSE,14.08,6.579999923706055,Nuveen Preferred & Income Opportunities Fund
+DHC,보통주,common,reit_sbi,1,NASDAQ,11.96,8.260000228881836,Diversified Healthcare Trust  - Common Shares of Beneficial Interest
+CODI,보통주,common,reit_sbi,1,NYSE,11.61,14.289999961853027,D/B/A Compass Diversified Holdings Shares of Beneficial Interest
+PSEC,기타-펀드,fund,bdc,1,NASDAQ,10.66,1.2699999809265137,Prospect Capital Corporation - Closed End Fund
+CLDT,보통주,common,reit_sbi,1,NYSE,10.23,12.979999542236328,Chatham Lodging Trust (REIT) Common Shares of Beneficial Interest
+BCAT,기타-펀드,fund|common,fund_trust,1,NYSE,9.09,12.270000457763672,BlackRock Capital Allocation Term Trust Common Shares of Beneficial Interest
+SVC,보통주,common,reit_sbi,1,NASDAQ,8.5,5.239999771118164,Service Properties Trust - Common Shares of Beneficial Interest
+ECAT,기타-펀드,fund|common,fund_trust,1,NYSE,8.47,12.180000305175781,BlackRock ESG Capital Allocation Term Trust Common Shares of Beneficial Interest
+BAR,보통주,common,reit_sbi,1,ARCA,7.93,35.56999969482422,GraniteShares Gold Trust Shares of Beneficial Interest
+OXLC,기타-펀드,fund,bdc,1,NASDAQ,7.86,5.090000152587891,Oxford Lane Capital Corp. - Closed End Fund
+PTA,우선주,pref|fund|common,,1,NYSE,7.43,16.420000076293945,Cohen & Steers Tax-Advantaged Preferred Securities and Income Fund Common Shares of Beneficial Interest
+MFIC,기타-펀드,fund,bdc,1,NASDAQ,7.34,9.779999732971191,MidCap Financial Investment Corporation - Closed End Fund
+OCSL,기타-펀드,fund,bdc,1,NASDAQ,6.66,11.130000114440918,Oaktree Specialty Lending Corporation - Closed End Fund
+CGBD,기타-펀드,fund,bdc,1,NASDAQ,6.59,10.960000038146973,"Carlyle Secured Lending, Inc. - Closed End Fund"
+BDJ,기타-펀드,fund,fund_trust,1,NYSE,6.24,8.09000015258789,Blackrock Enhanced Equity Dividend Trust
+BTX,기타-펀드,fund|common,fund_trust,1,NYSE,6.24,7.590000152587891,BlackRock Technology and Private Equity Term Trust Common Shares of Beneficial Interest
+SLRC,기타-펀드,fund,bdc,1,NASDAQ,6.06,10.960000038146973,SLR Investment Corp. - Closed End Fund

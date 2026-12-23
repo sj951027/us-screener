@@ -1,0 +1,79 @@
+상장 목록 최신일 20261221 · 비ETF 7,386 · 수집 대상(수집기와 같은 필터) 6,546
+
+[1] 수집 대상 분류: 보통주 5,209(79.6%) · 우선주 477(7.3%) · ADR 334(5.1%) · 기타-펀드 320(4.9%) · 기타-채권 163(2.5%) · MLP·파트너십 34(0.5%) · 신탁 지분 9(0.1%)
+    보조 표시: spac 224 · reit_sbi 23 · foreign_ord 900
+    그중 마지막 20거래일 거래대금 $1M · 종가 $5 이상 3,517: 보통주 3,052(86.8%) · 기타-펀드 202(5.7%) · ADR 145(4.1%) · 우선주 78(2.2%) · 기타-채권 37(1.1%) · MLP·파트너십 2(0.1%) · 신탁 지분 1(0.0%)
+    경계 사례(둘 이상 규칙에 걸려 우선순위로 갈렸거나 예외 표시가 붙은 것) 149 · 이름에 종류 표기가 없어 보통주로 둔 것(bare) 77
+    예외 표시: pref_adr 4 · bdc 20 · reit_sbi 23 · trust_common 4 · pfd_word 1 · fund_trust 49
+    겹침 꼴: fund|common 36 · fund 33 · pref|fund|common 24 · common 23 · pref|adr|common 10 · pref|fund 9 · pref|debt|common 5 · trust|common 4 · pref|debt|fund|common 3 · pref|common 1 · mlp|trust 1
+
+[2] 경계 사례 상위 30(거래대금 순, $M/일):
+    VMRK        362.0  → 보통주        [common; reit_sbi] Vivmark Residential Common Shares of Beneficial Interest
+    ITUB        184.7  → ADR        [pref|adr|common; pref_adr] Itau Unibanco Banco Holding SA American Depositary Shares (Each repstg 500 Preferred shares)
+    PBR.A       160.2  → ADR        [pref|adr|common; pref_adr] Petroleo Brasileiro S.A. Petrobras American Depositary Shares representing Preferred Shares
+    AMH         120.5  → 보통주        [common; reit_sbi] American Homes 4 Rent Common Shares of Beneficial Interest
+    BNS         106.7  → 우선주        [pref|common; pfd_word] Bank Nova Scotia Halifax Pfd 3 Ordinary Shares
+    ARCC        101.3  → 기타-펀드      [fund; bdc] Ares Capital Corporation - Closed End Fund
+    PEB          46.6  → 보통주        [common; reit_sbi] Pebblebrook Hotel Trust Common Shares of Beneficial Interest
+    CDP          38.5  → 보통주        [common; reit_sbi] COPT Defense Properties Common Shares of Beneficial Interest
+    CIB          28.0  → ADR        [pref|adr|common; pref_adr] Grupo Cibest S.A. American Depositary Shares each representing four Preferred Shares
+    RLJ          24.4  → 보통주        [common; reit_sbi] RLJ Lodging Trust Common Shares of Beneficial Interest $0.01 par value
+    UE           23.6  → 보통주        [common; reit_sbi] Urban Edge Properties Common Shares of Beneficial Interest
+    PMT          23.1  → 보통주        [common; reit_sbi] PennyMac Mortgage Investment Trust Common Shares of Beneficial Interest
+    GBDC         18.9  → 기타-펀드      [fund; bdc] Golub Capital BDC, Inc. - Closed End Fund
+    JPC          14.1  → 우선주        [pref|fund; ] Nuveen Preferred & Income Opportunities Fund
+    DHC          12.0  → 보통주        [common; reit_sbi] Diversified Healthcare Trust  - Common Shares of Beneficial Interest
+    CODI         11.6  → 보통주        [common; reit_sbi] D/B/A Compass Diversified Holdings Shares of Beneficial Interest
+    PSEC         10.7  → 기타-펀드      [fund; bdc] Prospect Capital Corporation - Closed End Fund
+    CLDT         10.2  → 보통주        [common; reit_sbi] Chatham Lodging Trust (REIT) Common Shares of Beneficial Interest
+    BCAT          9.1  → 기타-펀드      [fund|common; fund_trust] BlackRock Capital Allocation Term Trust Common Shares of Beneficial Interest
+    SVC           8.5  → 보통주        [common; reit_sbi] Service Properties Trust - Common Shares of Beneficial Interest
+    ECAT          8.5  → 기타-펀드      [fund|common; fund_trust] BlackRock ESG Capital Allocation Term Trust Common Shares of Beneficial Interest
+    BAR           7.9  → 보통주        [common; reit_sbi] GraniteShares Gold Trust Shares of Beneficial Interest
+    OXLC          7.9  → 기타-펀드      [fund; bdc] Oxford Lane Capital Corp. - Closed End Fund
+    PTA           7.4  → 우선주        [pref|fund|common; ] Cohen & Steers Tax-Advantaged Preferred Securities and Income Fund Common Shares of Beneficial 
+    MFIC          7.3  → 기타-펀드      [fund; bdc] MidCap Financial Investment Corporation - Closed End Fund
+    OCSL          6.7  → 기타-펀드      [fund; bdc] Oaktree Specialty Lending Corporation - Closed End Fund
+    CGBD          6.6  → 기타-펀드      [fund; bdc] Carlyle Secured Lending, Inc. - Closed End Fund
+    BDJ           6.2  → 기타-펀드      [fund; fund_trust] Blackrock Enhanced Equity Dividend Trust
+    BTX           6.2  → 기타-펀드      [fund|common; fund_trust] BlackRock Technology and Private Equity Term Trust Common Shares of Beneficial Interest
+    SLRC          6.1  → 기타-펀드      [fund; bdc] SLR Investment Corp. - Closed End Fund
+
+    신탁 지분 9 — 거래대금 상위: SBR: Sabine Royalty Trust Common Stock | SJT: San Juan Basin Royalty Trust Common Stock | CRT: Cross Timbers Royalty Trust Common Stock | MTR: Mesa Royalty Trust Common Stock | BSRT: BSR Real Estate Investment Trust Units | PRT: PermRock Royalty Trust Units of Beneficial Inter | MARPS: Marine Petroleum Trust - Units of Beneficial Int | PVL: Permianville Royalty Trust Units of Beneficial I
+
+    MLP·파트너십 34 — 거래대금 상위: HESM: Hess Midstream LP Class A Representing Limited P | PAGP: Plains GP Holdings, L.P. - Class A Shares repres | BEP: Brookfield Renewable Partners L.P. Limited Partn | ARLP: Alliance Resource Partners, L.P. - Common Units  | CQP: Cheniere Energy Partners, LP Common Units | BSM: Black Stone Minerals, L.P. Common units represen | DLNG: Dynagas LNG Partners LP Common Units | DMLP: Dorchester Minerals, L.P. - Common Units Represe
+
+    기타-펀드 320 — 거래대금 상위: ARCC: Ares Capital Corporation - Closed End Fund | PDI: PIMCO Dynamic Income Fund Common Stock | BXSL: Blackstone Secured Lending Fund Common Shares of | NEA: Nuveen AMT-Free Municipal Income Fund Common Sha | NAD: Nuveen Municipal Income Fund Shares of Beneficia | NMZ: Nuveen Municipal High Income Opportunity Fund Co | NVG: Nuveen AMT-Free Municipal Credit Income Fund | PDO: PIMCO Dynamic Income Opportunities Fund Common S
+
+    기타-채권 163 — 거래대금 상위: VXX: iPath Series B S&P 500 VIX Short-Term Futures ET | DGP: DB Gold Double Long ETN due February 15, 2038 | FNGD: MicroSectors FANG  Index -3X Inverse Leveraged E | DJP: iPath Bloomberg Commodity Index Total Return ETN | XELLL: Xcel Energy Inc. - 6.25% Junior Subordinated Not | TBB: AT&T Inc. 5.350% Global Notes due 2066 | SOJD: Southern Company (The) Series 2020A 4.95% Junior | DTK: DTE Energy Company 2025 Series H 6.25% Junior Su
+
+    ADR 334 — 거래대금 상위: SKHY: SK hynix Inc. - American Depositary Shares | ARM: Arm Holdings plc - American Depositary Shares | BABA: Alibaba Group Holding Limited American Depositar | PDD: PDD Holdings Inc. - American Depositary Shares | ARGX: argenx SE - American Depositary Shares | NOK: Nokia Corporation Sponsored American Depositary  | SHEL: Shell PLC American Depositary Shares (each repre | SE: Sea Limited American Depositary Shares, each rep
+
+    우선주 477 — 거래대금 상위: STRC: Strategy Inc - Variable Rate Series A Perpetual  | METAM: Meta Platforms, Inc. - Depositary Shares represe | BNS: Bank Nova Scotia Halifax Pfd 3 Ordinary Shares | GOOGN: Alphabet Inc. - Depositary Shares representing a | GOOGM: Alphabet Inc. - Depositary Shares representing a | BA$A: Boeing Company (The) Depositary Shares, each rep | ORCL$D: Oracle Corporation Depositary Shares, each repre | HPE$C: Hewlett Packard Enterprise Company 7.625% Series
+    표시 bare 77 — TSM: Taiwan Semiconductor Manufacturing Company L | V: Visa Inc. | T: AT&T Inc. | NEM: Newmont Corporation | MO: Altria Group, Inc. | TT: Trane Technologies plc
+    표시 spac 224 — SVAQ: Silicon Valley Acquisition Corp. - Class A O | IACQ: Irenic Acquisition Corp. - Class A Ordinary  | GSHR: Gesher Acquisition Corp. II - Class A Ordina | BACC: Blue Acquisition Corp. - Class A Ordinary Sh | SORN: Soren Acquisition Corp. - Class A Ordinary S | AACI: Armada Acquisition Corp. III - Class A Ordin
+    표시 reit_sbi 23 — VMRK: Vivmark Residential Common Shares of Benefic | AMH: American Homes 4 Rent Common Shares of Benef | PEB: Pebblebrook Hotel Trust Common Shares of Ben | CDP: COPT Defense Properties Common Shares of Ben | RLJ: RLJ Lodging Trust Common Shares of Beneficia | UE: Urban Edge Properties Common Shares of Benef
+    표시 bdc 20 — ARCC: Ares Capital Corporation - Closed End Fund | GBDC: Golub Capital BDC, Inc. - Closed End Fund | PSEC: Prospect Capital Corporation - Closed End Fu | OXLC: Oxford Lane Capital Corp. - Closed End Fund | MFIC: MidCap Financial Investment Corporation - Cl | OCSL: Oaktree Specialty Lending Corporation - Clos
+    표시 pref_adr 4 — ITUB: Itau Unibanco Banco Holding SA American Depo | PBR.A: Petroleo Brasileiro S.A. Petrobras American  | CIB: Grupo Cibest S.A. American Depositary Shares | AVAL: Grupo Aval Acciones y Valores S.A. ADR (Each
+    표시 fund_trust 49 — BCAT: BlackRock Capital Allocation Term Trust Comm | ECAT: BlackRock ESG Capital Allocation Term Trust  | BTX: BlackRock Technology and Private Equity Term | BDJ: Blackrock Enhanced Equity Dividend Trust | OPI: Office Properties Income Trust - Common shar | BSTZ: BlackRock Science and Technology Term Trust 
+
+[3] 가드 유니버스(us_mus_v0 점수 대상) 20260713~20261221 114일 · 하루 평균 3,344종목
+    종류 비중(일 평균): 보통주 86.9% · 기타-펀드 5.1% · ADR 4.4% · 우선주 2.8% · 기타-채권 0.6% · MLP·파트너십 0.1% · 신탁 지분 0.0%
+    순위 50 안 종류 비중(일 평균): 보통주 95.3% · ADR 4.5% · 우선주 0.2% · 인수 목적 회사 꼴 0.0%
+    순위 200 안 종류 비중(일 평균): 보통주 96.5% · ADR 3.2% · 우선주 0.2% · MLP·파트너십 0.1% · 인수 목적 회사 꼴 0.0%
+    거래일이 아닌 날의 행(휴장일 잔행) 제외: ['20260907']
+
+[4] '보통주만' 대조군의 편향 — 앵커 93일(20260713~20261119) · 다음 거래일 종가 진입 · 20거래일 · 블록 20일 부트스트랩 · 독립 창은 약 5개
+    벤치마크: 전체 동일가중 − 보통주만 동일가중                       -0.09%p  [-0.16%, -0.00%]   앵커별 범위 -0.43% ~ +0.42%
+      (참고) 전체 − 보통주만(인수 목적 회사 꼴 제외)                 -0.09%p  [-0.17%, -0.00%]   앵커별 범위 -0.43% ~ +0.43%
+    보통주 아닌 것 평균 − 보통주 평균                            -0.70%p  [-1.33%, -0.01%]   앵커별 범위 -3.47% ~ +3.02%
+    순위 50 초과수익: 전체 기준 − 보통주만 기준                     +0.09%p  [+0.00%, +0.17%]   앵커별 범위 -0.42% ~ +0.43%
+    순위 50 을 보통주로만 추렸을 때 − 그대로                       +0.09%p  [-0.19%, +0.39%]   앵커별 범위 -0.77% ~ +1.14%
+    횡단면 표준편차: 전체 − 보통주만                             -0.55%p  [-0.62%, -0.47%]   앵커별 범위 -0.81% ~ -0.26%
+    하위 10% 경계: 전체 − 보통주만                            +0.62%p  [+0.52%, +0.72%]   앵커별 범위 +0.11% ~ +1.37%
+    상위 10% 경계: 전체 − 보통주만                            -0.82%p  [-1.01%, -0.61%]   앵커별 범위 -1.55% ~ -0.05%
+    순위 50 안의 보통주 아닌 종목 수: 평균 2.4 · 최대 5 · 유니버스 평균 3,350 중 보통주 2,924
+    종류별 20거래일 수익(앵커 평균 · 횡단면 표준편차 · 종목 수): 보통주 -1.3%/14.2%/2924 · 기타-펀드 -1.7%/4.1%/169 · ADR -2.8%/13.6%/148 · 우선주 -1.6%/4.4%/87 · 기타-채권 -1.5%/6.7%/19 · MLP·파트너십 -2.2%/5.7%/2 · 신탁 지분 -3.2%/nan%/1
+
+→ research/sec_type_classify_20261222.csv (6,546행)
+→ research/sec_type_edge30_20261222.csv

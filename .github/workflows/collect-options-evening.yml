@@ -1,0 +1,98 @@
+# 옵션 저녁 분리 수집 (v41 2026-12-23, 이슈 #11 · 설계 research/DESIGN_us_options_evening_20261223.md)
+#   옵션 호가는 다음 날이 거래일인 새벽(정기 수집 시각)에 전부 0 이라 IV·스큐를 쓸 수 없었다. 옵션만 미국 저녁에 받는다.
+# 시각: 외부 크론(cron-job.org 둘째 잡)이 월~금 20:00 America/New_York 에 workflow_dispatch 로 부른다(한국 화~토 10:00, 여름 09:00).
+# 하는 일: 정본 tar 를 **읽기만** 해서 대상을 고르고, 결과는 작은 파일 us-options-evening.db.gz(최근 20세션)로만 올린다.
+#   정본에 합치는 일은 새벽 정기 실행(collect-data.yml 의 옵션 단계)이 한다. 이 실행이 망가져도 정본은 그대로다.
+# 직접 실행: Actions 탭 → collect-options-evening → Run workflow (입력 칸 그대로). 미국 동부 16:30 전에는 받지 않고 실패로 알린다.
+# 그만두려면: 외부 크론 둘째 잡을 끄고 Release 자산 us-options-evening.db.gz 를 지운다(파일이 남아 있으면 새벽 실행이 매일 '저녁 옵션 없음'을 알린다).
+name: collect-options-evening
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: '실행 출처 — 외부 크론은 external-cron 을 보낸다. 직접 누를 때는 그대로 둠'
+        required: false
+        default: 'manual'
+
+permissions:
+  contents: write
+
+# 정기 수집(collect-us)과 다른 묶음 — 같은 묶음이면 대기 중인 정기 실행이 밀려나 취소될 수 있다
+concurrency:
+  group: collect-options-evening
+  cancel-in-progress: false
+
+jobs:
+  evening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      US_DATA_DIR: ${{ github.workspace }}/us-screener-data
+      EV_DB: ${{ github.workspace }}/us-options-evening.db
+      RUN_SOURCE: ${{ github.event.inputs.source || github.event_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Download data store (읽기용 — 다시 올리지 않는다)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if gh release download data-store --pattern 'us-data.tar.gz' --dir . --clobber; then ok=1; break; fi
+            sleep 30
+          done
+          [ "$ok" = 1 ] || { echo "::error::❌ 정본 다운로드 실패"; exit 1; }
+          tar xzf us-data.tar.gz && rm us-data.tar.gz
+          # 세션 규칙은 정기 수집과 같다(미국 동부 09시 전 = 전날 세션)
+          echo "US_SESSION_DATE=$(python -c 'import us_calendar as c; c.SESSION_ROLLOVER_H=9; print(c.session_date())')" >> "$GITHUB_ENV"
+          echo "실행 출처: $(printf '%s' "$RUN_SOURCE" | tr -cd 'A-Za-z0-9_-' | cut -c1-40) · 시작 $(date -u +%Y-%m-%dT%H:%MZ)"
+
+      - name: Previous evening file (앞 세션 이어 담기)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 못 받은 채로 새로 만들어 올리면 아직 안 합쳐진 앞 세션이 사라진다 → 있는데 못 받으면 중단
+          names=$(gh release view data-store --json assets -q '.assets[].name')
+          if echo "$names" | grep -qx 'us-options-evening.db.gz'; then
+            for i in 1 2 3; do
+              if gh release download data-store --pattern 'us-options-evening.db.gz' --dir . --clobber && gunzip -f us-options-evening.db.gz; then ls -la "$EV_DB"; exit 0; fi
+              sleep 20
+            done
+            echo "::error::❌ 앞 저녁 파일을 내려받지 못함 — 덮어쓰지 않게 중단"; exit 1
+          fi
+          echo "앞 저녁 파일 없음 — 새로 만든다"
+
+      - name: Evening options
+        id: options
+        timeout-minutes: 75      # 예산 3,600초 + 2차 수집 마무리 여유
+        run: python us_options_collector.py --max-symbols 1000 --evening "$EV_DB"
+
+      - name: Upload evening file
+        id: upload
+        if: always() && env.EVENING_UPLOAD == '1'    # 새로 받기 시작한 실행만. 중간에 끊겨도 받은 만큼 올린다
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -c "import sqlite3,sys; r=sqlite3.connect(sys.argv[1]).execute('PRAGMA quick_check(1)').fetchone()[0]; print('quick_check', r); sys.exit(r!='ok')" "$EV_DB"
+          gzip -kf "$EV_DB"
+          gh release upload data-store "$EV_DB.gz" --clobber
+          echo "업로드 완료: $(du -h "$EV_DB.gz" | cut -f1)"
+
+      - name: Failure alert (실패 시 텔레그램 한 줄)
+        if: failure() || cancelled() || env.SOFT_FAIL_OPTIONS == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d text="❌ [US] 저녁 옵션 수집 ${{ job.status == 'success' && '일부 실패(완주율·IV·거래일 확인)' || job.status }} — 세션 ${US_SESSION_DATE:-?} · 올림 ${{ steps.upload.outcome || '안 함' }} · 정본은 그대로 — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null || true

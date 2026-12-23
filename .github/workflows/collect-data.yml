@@ -195,6 +195,24 @@ jobs:
           fi
           python us_page_data.py
 
+      # v41 2026-12-23: 저녁에 따로 받은 옵션 파일(collect-options-evening.yml)을 내려받는다 — 합치는 일은 다음 스텝이 한다(이슈 #11).
+      #   파일이 아직 없으면(저녁 수집 시작 전) 아무 일도 없고 종전처럼 돈다. 있는데 못 받으면 알리고 종전처럼 돈다.
+      - name: Evening options file
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! names=$(gh release view data-store --json assets -q '.assets[].name'); then names=ERR; fi
+          if [ "$names" != "ERR" ] && ! echo "$names" | grep -qx 'us-options-evening.db.gz'; then echo "저녁 옵션 파일 없음(저녁 수집 시작 전)"; exit 0; fi
+          for i in 1 2 3; do
+            if gh release download data-store --pattern 'us-options-evening.db.gz' --dir "$RUNNER_TEMP" --clobber \
+               && gunzip -f "$RUNNER_TEMP/us-options-evening.db.gz"; then ls -la "$RUNNER_TEMP/us-options-evening.db"; exit 0; fi
+            sleep 20
+          done
+          rm -f "$RUNNER_TEMP/us-options-evening.db"
+          echo "::error::❌ 저녁 옵션 파일을 내려받지 못함 — 이번 실행은 새벽 자료로 받는다"
+          echo "SOFT_FAIL_OPTIONS=1" >> "$GITHUB_ENV"
+
       # v05 2026-08-30 데이터 확장 4차: 옵션 요약 스냅샷 — 소급 불가 데이터라 선제 적재.
       #   page_data 뒤 = 오늘 score_daily 반영된 관측 모델 종목 포함. 비치명·휴장일 가드 내장.
       - name: Options snapshot (관측 전용)
@@ -204,7 +222,8 @@ jobs:
         env:
           US_DATA_DIR: ${{ github.workspace }}/us-screener-data
         # v06 2026-09-06: 첫 5일 실측(516/516 성공·잘림 0·211s)으로 확대 합의 조건 충족 → top1000
-        run: python us_options_collector.py --max-symbols 1000
+        # v41: 저녁 파일을 먼저 합친다 — 저녁 완주율 80% 이상이면 여기서 받지 않고, 미만이면 없는 종목만 받는다
+        run: python us_options_collector.py --max-symbols 1000 --merge-evening "$RUNNER_TEMP/us-options-evening.db"
 
       # v20 2026-09-27: 애널리스트 추정치 스냅샷(소급 불가 → 오늘부터 누적) + 등급·목표가 변경 이력(소급 가능, 회당 300종목 순환).
       #   관측 전용·비치명. 스냅샷은 유동성 상위 500 ∪ 관측 모델 종목(옵션 첫 적재와 같은 보수적 시작 — 실측 뒤 확대 검토).

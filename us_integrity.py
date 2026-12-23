@@ -32,7 +32,7 @@ TABLES = {
     "us_ohlcv.db": ["daily_ohlcv", "score_daily", "valuation_rotate", "short_interest"],
     "us_market.db": ["market_daily"],
     "us_seed.db": ["listing_daily", "index_membership"],
-    "us_options.db": ["option_daily"],
+    "us_options.db": ["option_daily", "option_term"],   # v41: option_term
     "us_shortvol.db": ["short_volume_daily"],
     "us_fundamentals.db": ["xbrl_facts", "earnings_events"],
     "us_analyst.db": ["eps_snapshot", "rating_changes"],   # v20

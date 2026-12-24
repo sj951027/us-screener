@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,P,Everpure  Inc. Class A common stock,Technology,9,0.0554,2.05,27.9,30.0,137.17,20261130,50,20261221
-2,FROG,JFrog Ltd. - Ordinary shares,Technology,10,0.0661,2.33,15.8,10.6,120.8,20261130,50,20261221
-3,STM,STMicroelectronics N.V. Common Stock,Technology,12,0.0457,1.0,19.3,7.9,47.11,20261130,50,20261221
-4,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0484,2.06,14.2,8.4,224.23,20261130,50,20261221
-5,ANET,Arista Networks  Inc. Common Stock,Technology,31,0.0441,1.7,21.9,21.7,230.67,20261130,50,20261221
-6,ADI,Analog Devices  Inc. - Common Stock,Technology,18,0.0426,1.61,12.7,-2.1,368.22,20261130,50,20261221
-7,GMAB,Genmab A/S - American Depositary Shares,Healthcare,28,0.0458,2.59,-0.8,2.2,52.48,20261130,50,20261221
-8,FTNT,Fortinet  Inc. - Common Stock,Technology,3,0.0448,2.51,15.9,48.4,195.13,20261130,50,20261221
-9,TIGO,Millicom International Cellular S.A. - C,Communication Services,34,0.03,1.0,1.3,11.0,86.99,20261130,50,20261221
-10,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,41,0.0357,2.16,7.8,7.3,172.22,20261130,50,20261221
+1,P,Everpure  Inc. Class A common stock,Technology,11,0.0537,2.05,14.9,37.8,139.19,20261130,50,20261223
+2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,39,0.0596,2.25,9.4,51.1,39.02,20261130,50,20261223
+3,FROG,JFrog Ltd. - Ordinary shares,Technology,26,0.0663,2.33,5.4,10.1,117.45,20261130,50,20261223
+4,STM,STMicroelectronics N.V. Common Stock,Technology,15,0.0458,1.0,3.3,4.4,45.28,20261130,50,20261223
+5,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0482,2.06,10.3,12.0,231.07,20261130,50,20261223
+6,ADI,Analog Devices  Inc. - Common Stock,Technology,9,0.0428,1.61,6.9,-4.0,362.62,20261130,50,20261223
+7,TIGO,Millicom International Cellular S.A. - C,Communication Services,23,0.0299,1.0,4.8,14.5,88.48,20261130,50,20261223
+8,MRNA,Moderna  Inc. - Common Stock,Healthcare,31,0.0535,2.88,14.2,18.9,252.12,20261130,50,20261223
+9,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,49,0.0357,2.16,5.5,8.7,172.36,20261130,50,20261223
+10,FTNT,Fortinet  Inc. - Common Stock,Technology,3,0.0448,2.51,14.5,52.1,199.41,20261130,50,20261223

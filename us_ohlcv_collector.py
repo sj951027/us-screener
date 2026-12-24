@@ -75,6 +75,12 @@ us_ohlcv_collector.py — 미국 전체 상장 일봉 수집 (백필 + 일일 �
   ① name_excluded(): 단어 단위 + 문맥으로 판정(us_rotate_collector 도 이 함수를 쓴다). 우선 지분(Preferred/Preference … Units)은 계속 뺀다(사용자 결정 12-22).
   ② 되살아나는 종목은 시세가 2026-07-10 에서 끊겨 있고 증분 창(7일)으로는 그 사이를 못 메운다 → 증분 전에 '마지막 저장일이 창보다 오래된 유니버스 종목'을
      gap 사유로 큐에 넣어 전체 이력을 다시 받는다(구멍만 메우면 앞뒤의 adj_close 배당 조정 기준이 달라진다). 같은 마지막 저장일로는 한 번만 등록한다.
+
+[v42 2026-12-24 분할 판정의 구멍 둘 — patch_note/v42, 이슈 #17]
+  v39 뒤 첫 두 실행(정본 12-24 판)에서 이슈 기준 27건 중 5건이 틀어진 채 완료로 남았다.
+  ① 재수집 응답에 분할 비율이 없으면(SNTI · YFOR · GNS · LRHC) 판정 없이 완료됐다 → 분할일 단차가 SPLIT_JUDGE_MIN 배 이상이면 unadjusted(비율 NULL)로 두고 재확인한다.
+  ② 병합 전 가격에 비율이 한 번 더 곱해진 이력(MGN: 1:40 병합인데 분할일에 1/40 로 떨어짐)을 '반영됨'으로 읽었다 → 인접 비율이 분할 비율 자체에 가장 가까우면 unadjusted.
+  ③ 이미 완료로 남은 행도 judge_idle 이 저장된 가격으로 다시 판정해 재확인 대상으로 되돌린다.
   결측 분포도 특이하다: 알파벳 10분위 전부 11~21% 로 균일(= 배치 순서·누적 요청량 탓이 아님)인데
   하이픈 심볼(우선주·클래스주) 93% vs 일반 심볼 11%. 러너 지역도 다르다(#53·#54 westcentralus 정상 → #55 eastus2 16%).
   **원인 미특정.** 지금까지 못 좁힌 이유는 수집기가 심볼별 실패를 `except Exception: pass` 로 통째로 삼켜
@@ -142,6 +148,7 @@ DDL = [
         symbol TEXT NOT NULL, date TEXT NOT NULL, kind TEXT NOT NULL, PRIMARY KEY (symbol, date, kind))""",
     # v39: 분할 이력(작업 세트 1) — date = 효력일(야후 Stock Splits 가 찍힌 날), ratio = 신주/구주(1:30 병합 = 0.0333),
     #   detected_utc = 비율을 처음 본 시각, status = pending | adjusted | unadjusted | unverified | legacy,
+    #   (v42: status='unadjusted' 이고 ratio 가 NULL 이면 '비율을 못 받았는데 단차가 남음' — 실제 급등락일 수도 있다)
     #   attempts = 반영 안 됨으로 판정된 재수집 횟수, checked_utc = 마지막으로 판정한 시각(= 그 종목 가격 이력의 재수집 기준 시각)
     """CREATE TABLE IF NOT EXISTS split_events (
         symbol TEXT NOT NULL, date TEXT NOT NULL, ratio REAL, detected_utc TEXT,
@@ -398,8 +405,8 @@ def _adjacent_ratio(con, sym, d8):
 def split_state(con, sym, d8, ratio):
     """v39: 저장된 가격에 그 분할이 반영됐는가 → 'adjusted' | 'unadjusted' | None(판정 불가).
     반영 안 된 이력은 분할일에 1/비율 만큼 뛴다(1:30 병합이면 30배, 2:1 분할이면 절반). 반영됐으면 그날의 실제 등락만 남는다.
-    r 이 로그 눈금에서 1/비율 쪽에 더 가까우면 반영 안 됨. 비율이 SPLIT_JUDGE_MIN 미만이거나 가격 행이 없으면 판정하지 않는다.
-    한계: 경계는 √(1/비율) 이다 — 2:1 분할이면 그날 실제 −29.3% 를 넘는 급락, 1:2 병합이면 +41% 를 넘는 급등이 겹칠 때 반영된 이력을
+    r 이 로그 눈금에서 1/비율 쪽에 더 가까우면 반영 안 됨. v42: 비율 자체에 더 가까우면(두 번 조정된 이력) 그것도 반영 안 됨으로 본다. 비율이 SPLIT_JUDGE_MIN 미만이거나 가격 행이 없으면 판정하지 않는다.
+    한계: 경계는 √(1/비율) 이다 — 2:1 분할이면 그날 실제 −29.3% 를 넘는 급락, 1:2 병합이면 +41% 를 넘는 급등이 겹칠 때(v42: 반대 방향도 — 1:2 병합일의 −29.3% 넘는 급락 등) 반영된 이력을
     미반영으로 읽는다. 그 경우 값은 덮어쓰지 않고(같은 값을 다시 받을 뿐) GIVE_UP_ATTEMPTS 회 뒤 unadjusted 로 남아 주 1회 다시 받는다."""
     import math
     if not ratio or ratio <= 0:
@@ -411,7 +418,14 @@ def split_state(con, sym, d8, ratio):
     if r is None or r <= 0:
         return None
     x = math.log(r)
-    return "unadjusted" if abs(x - jump) < abs(x) else "adjusted"
+    return "unadjusted" if min(abs(x - jump), abs(x + jump)) < abs(x) else "adjusted"
+
+
+def step_left(con, sym, d8):
+    """v42: 비율을 모르는 분할 — 분할일 인접 비율이 SPLIT_JUDGE_MIN 배 이상(또는 그 역수 이하)으로 남아 있나. 행이 없으면 False."""
+    import math
+    r = _adjacent_ratio(con, sym, d8)
+    return bool(r and r > 0 and abs(math.log(r)) >= math.log(SPLIT_JUDGE_MIN))
 
 
 def judge_symbol(con, sym, utc):
@@ -421,12 +435,21 @@ def judge_symbol(con, sym, utc):
         st = split_state(con, sym, d8, ratio) or "unverified"
         con.execute("UPDATE split_events SET status=?, checked_utc=? WHERE symbol=? AND date=?", (st, utc, sym, d8))
         out[d8] = st
+    # v42: 응답에 비율이 없던 분할 — 단차가 남아 있으면 완료로 보지 않는다. 단차가 없으면 종전처럼 상태를 그대로 둔다(고칠 것이 없다)
+    for d8, st0 in con.execute("SELECT date, status FROM split_events WHERE symbol=? AND ratio IS NULL", (sym,)).fetchall():
+        if step_left(con, sym, d8):
+            con.execute("UPDATE split_events SET status='unadjusted', checked_utc=? WHERE symbol=? AND date=?", (utc, sym, d8))
+            out[d8] = "unadjusted"
+        elif st0 == "unadjusted":   # 비율은 끝내 못 받았지만 다시 받은 가격에서 단차가 사라졌다
+            con.execute("UPDATE split_events SET status='adjusted', checked_utc=? WHERE symbol=? AND date=?", (utc, sym, d8))
+            out[d8] = "adjusted"
     return out
 
 
 def judge_idle(con, utc):
     """v39: 큐에 없는데 아직 판정 전(pending·legacy)이고 비율을 아는 분할을 저장된 가격으로 판정한다.
-    (이미 처리된 분할의 비율이 증분 창에서 뒤늦게 채워진 경우 등.) 반영 안 됨이면 checked_utc 를 비워 둬 곧바로 재확인 대상이 된다. → 판정한 수."""
+    (이미 처리된 분할의 비율이 증분 창에서 뒤늦게 채워진 경우 등.) 반영 안 됨이면 checked_utc 를 비워 둬 곧바로 재확인 대상이 된다. → 판정한 수.
+    v42: 비율 없이 완료된 분할(단차가 남은 것)과, 이미 adjusted 인데 지금 기준으로는 아닌 것(두 번 조정된 이력)도 재확인 대상으로 되돌린다."""
     n = 0
     for sym, d8, ratio in con.execute(
             "SELECT symbol, date, ratio FROM split_events WHERE status IN ('pending', 'legacy') AND ratio IS NOT NULL "
@@ -435,6 +458,12 @@ def judge_idle(con, utc):
         con.execute("UPDATE split_events SET status=?, checked_utc=? WHERE symbol=? AND date=?",
                     (st, None if st == "unadjusted" else utc, sym, d8))
         n += 1
+    for sym, d8, ratio in con.execute(   # v42
+            "SELECT symbol, date, ratio FROM split_events WHERE (status='adjusted' OR (status IN ('pending', 'legacy') AND ratio IS NULL)) "
+            "AND symbol NOT IN (SELECT symbol FROM adjust_queue)").fetchall():
+        if step_left(con, sym, d8) if ratio is None else split_state(con, sym, d8, ratio) == "unadjusted":
+            con.execute("UPDATE split_events SET status='unadjusted', checked_utc=NULL WHERE symbol=? AND date=?", (sym, d8))
+            n += 1
     return n
 
 
@@ -919,6 +948,52 @@ def self_test():
     record_splits(cm, "OKS", [("20261118", 3.0)], "u2")   # 증분 창에서 비율이 뒤늦게 채워진 legacy
     check("v39 judge_idle: 큐에 없는 legacy·pending 을 저장된 가격으로 판정(큐에 있는 종목은 건드리지 않음)",
           judge_idle(cm, "u3") == 1 and dict(cm.execute("SELECT symbol, status FROM split_events"))["OKS"] == "adjusted")
+
+    # ── v42(이슈 #17): 비율 없는 분할 · 두 번 조정된 이력 ──
+    cw = px_con({"DBL": list(zip(days, [156.0, 120.0, 3.0, 8.28])),       # 1:40 병합이 두 번 조정됨(실측 MGN 20260908 모양)
+                 "FALL": list(zip(days, [10.0, 10.0, 5.16, 4.0])),        # 1:6 병합이 반영됐고 그날 실제 −48%(실측 GCDT 모양)
+                 "D21": list(zip(days, [25.0, 25.0, 50.0, 50.5]))})       # 2:1 분할이 두 번 조정됨
+    check("v42 판정: 두 번 조정된 이력(1:40 병합일에 1/40 · 2:1 분할일에 2배) → unadjusted",
+          split_state(cw, "DBL", "20261118", 1 / 40) == "unadjusted" and split_state(cw, "D21", "20261118", 2.0) == "unadjusted")
+    check("v42 판정: 1:6 병합이 반영됐고 그날 실제 −48% → 여전히 adjusted", split_state(cw, "FALL", "20261118", 1 / 6) == "adjusted")
+    check("v42 판정(한계): 1:2 병합일의 실제 급락이 −29.3% 를 넘으면 두 번 조정으로 읽는다",
+          split_state(px_con({"X": list(zip(days, [10.0, 10.0, 7.0, 7.0]))}), "X", "20261118", 0.5) == "unadjusted")
+
+    noratio = frame(days, [0.097, 0.087, 2.79, 1.77])                     # 비율이 없는 응답(실측 SNTI 20261119 모양)
+    cn = px_con({"SNT": list(zip(days, [0.097, 0.087, 2.79, 1.77])), "SML": list(zip(days, [10.0, 10.2, 10.1, 10.3]))})
+    cn.executemany("INSERT INTO split_events (symbol, date, status) VALUES (?,'20261118','legacy')", [("SNT",), ("SML",)])
+    for s_ in ("SNT", "SML"):
+        _enqueue_split(cn, s_, ["20261118"], "t", 0)
+    log = run_queue(cn, {"SNT": noratio, "SML": frame(days, [10.0, 10.2, 10.1, 10.3])})
+    check("v42 비율 없는 응답: 단차가 남으면 큐 잔류 · 시도 +1 · event_checked 미기록 / 단차가 없으면 종전처럼 완료",
+          cn.execute("SELECT symbol, attempts FROM adjust_queue").fetchall() == [("SNT", 1)]
+          and cn.execute("SELECT * FROM event_checked").fetchall() == [("SML", "20261118", "split")]
+          and cn.execute("SELECT status, ratio, attempts FROM split_events WHERE symbol='SNT'").fetchone() == ("unadjusted", None, 1)
+          and cn.execute("SELECT status FROM split_events WHERE symbol='SML'").fetchone() == ("legacy",) and "완료 처리 안 함" in log)
+    for _ in range(GIVE_UP_ATTEMPTS - 1):
+        run_queue(cn, {"SNT": noratio})
+    check("v42 비율 없는 분할도 6회 뒤 큐에서 빠지고 주간 재확인에 걸린다",
+          cn.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0] == 0
+          and requeue_unadjusted(cn, ["SNT", "SML"], "t", "2000-01-01T00:00:00Z") == 0
+          and requeue_unadjusted(cn, ["SNT", "SML"], "t", "2999-01-01T00:00:00Z") == 1)
+    run_queue(cn, {"SNT": frame(days, [2.9, 2.6, 2.79, 1.77])})
+    check("v42 비율은 여전히 없어도 단차가 사라진 응답이면 완료(adjusted)",
+          cn.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0] == 0
+          and cn.execute("SELECT status, ratio FROM split_events WHERE symbol='SNT'").fetchone() == ("adjusted", None))
+
+    ci = px_con({"SNT": list(zip(days, [0.097, 0.087, 2.79, 1.77])), "SML": list(zip(days, [10.0, 10.2, 10.1, 10.3])),
+                 "DBL": list(zip(days, [156.0, 120.0, 3.0, 8.28])), "OKA": list(zip(days, [4.31, 3.40, 4.19, 3.80]))})
+    ci.executemany("INSERT INTO split_events (symbol, date, ratio, status, checked_utc) VALUES (?,'20261118',?,?,'u')",
+                   [("SNT", None, "legacy"), ("SML", None, "legacy"), ("DBL", 1 / 40, "adjusted"), ("OKA", 1 / 35, "adjusted")])
+    n_i = judge_idle(ci, "u2")
+    check("v42 judge_idle: 이미 완료로 남은 두 모양만 재확인 대상으로 되돌린다(정상 행은 상태·시각 그대로)",
+          n_i == 2 and ci.execute("SELECT symbol, status, checked_utc FROM split_events ORDER BY 1").fetchall()
+          == [("DBL", "unadjusted", None), ("OKA", "adjusted", "u"), ("SML", "legacy", "u"), ("SNT", "unadjusted", None)])
+    check("v42 되돌린 종목은 한 번 다시 받고, 여전히 틀어져 있으면 매일이 아니라 주 1회만",
+          requeue_unadjusted(ci, ["SNT", "SML", "DBL", "OKA"], "t", "2026-01-01T00:00:00Z") == 2
+          and run_queue(ci, {"SNT": noratio, "DBL": frame(days, [156.0, 120.0, 3.0, 8.28], {"20261118": 1 / 40})}) != ""
+          and ci.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0] == 0 and judge_idle(ci, "u3") == 0
+          and requeue_unadjusted(ci, ["SNT", "DBL"], "t", "2026-01-01T00:00:00Z") == 0)
 
     # 절벽·배당 사유는 종전대로 — 포기한 실행의 문구만 실제 처리대로
     cc = px_con({"CLF": list(zip(days, [10.0, 10.0, 5.0, 5.0])), "DIV": list(zip(days, [10.0, 10.0, 10.0, 10.0]))})

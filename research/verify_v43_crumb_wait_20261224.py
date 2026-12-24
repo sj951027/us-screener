@@ -9,6 +9,9 @@ verify_v43_crumb_wait_20261224.py — v43(이슈 #19: 크럼 확인 · 새 세�
   S3 휴장일 가드         : 거부 상태여도 확인·대기 없음 · 새 코드 = 종전 코드.
   S4 이미 받은 세션 재실행: 확인·대기 없음 · 스냅샷 0-diff.
 
+※ v45(2026-12-24) 뒤의 코드로 다시 돌리면 S3 · S4 가 실패한다 — 그 두 경우(휴장일 가드 · 이미 받은 세션 재실행)는 v45 가 일부러 바꾼 동작이고
+  research/verify_v45_history_wait_20261224.py 의 B · C 가 대신한다. 이 스크립트는 v43 커밋(66688fb)의 코드에 대한 기록이다.
+
 사용:  git show <종전 커밋>:us_analyst_collector.py > <폴더>/analyst_old.py
        python research/verify_v43_crumb_wait_20261224.py --data <us_analyst.db · us_ohlcv.db 폴더> --old <폴더>/analyst_old.py
 """

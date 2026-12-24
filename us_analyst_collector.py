@@ -29,6 +29,10 @@ v43(2026-12-24, 이슈 #19): 스냅샷을 받기 전에 확인 종목으로 야�
   실측(실행 9개 로그): 시총 순환 수집 1~2분 뒤에 이 단계가 시작한 실행은 5회 모두 크럼 요청이 429 → 요청 전부 401 → 0종목,
   사이에 옵션 수집이 10~15분 돈 실행은 4회 모두 511~513종목. v41 로 새벽 실행이 옵션을 건너뛰면서 앞의 조건이 매일 성립하게 됐다.
   yfinance 1.7.0 은 크럼 요청이 429 를 받으면 그 응답 문구를 크럼으로 저장한다(data.py `_get_crumb_basic`) — 같은 세션으로는 다시 받지 못한다.
+v45(2026-12-24, 이슈 #7): ① 등급 이력만 받는 실행(휴장일 가드 · 이미 받은 세션의 재실행)도 시작 확인이 비면 같은 크럼 대기를 거친다 — 종전엔 기다리지 않고
+  '시작 확인 종목 빈 응답'으로 끝나 실패 알림이 갔다(실측 12-16 · 12-23 정시 실행). 스냅샷 쪽에서 이미 확인·대기한 실행은 다시 기다리지 않는다.
+  ② 문구: 스냅샷이 0종목인 날의 오류 줄이 예외로 실패한 날에도 '전부 빈 응답'이던 것을 실제대로(전부 예외 / 빈 응답 · 예외 건수),
+     확인 종목이 하나도 없는 DB 에서 '확인 종목도 빈 응답(확인 종목 없음)'이던 것을 '확인할 종목 없음'으로.
 
 사용:
     python us_analyst_collector.py                 # 스냅샷(휴장일이면 생략) + 이력 순환
@@ -285,14 +289,15 @@ def reset_yahoo_session():
         return False
 
 
-def wait_for_crumb(fetch, probes, exc=None, reset=None, sleep=None):
+def wait_for_crumb(fetch, probes, exc=None, reset=None, sleep=None, failed=False):
     """v43: 스냅샷 전에 확인 종목(자료가 확실히 있는 종목)으로 크럼이 살아 있는지 본다. fetch(s) → upgrades_downgrades 표.
     비면 새 세션으로 바꿔 곧바로 한 번, 그래도 비면 CRUMB_RETRY_SEC 초 간격으로 CRUMB_RETRY_MAX 번까지 다시 받아 본다.
     기다리는 동안은 확인 종목 하나만 부른다(실패한 요청마다 크럼 요청이 두 번 더 나간다 — 제한을 덜 건드리려고).
-    → (True 정상 | False 끝내 거부 | None 확인할 종목 없음, 새 세션으로 받아 본 횟수, 기다린 초). 정상일은 요청 1회 · 출력 없음."""
+    → (True 정상 | False 끝내 거부 | None 확인할 종목 없음, 새 세션으로 받아 본 횟수, 기다린 초). 정상일은 요청 1회 · 출력 없음.
+    v45: failed=True 면 부르는 쪽이 방금 확인 종목 전부가 빈 것을 본 것이다 — 처음 확인을 건너뛰고 곧바로 새 세션부터."""
     if not probes:
         return None, 0, 0
-    if probe_ok(fetch, probes, exc):
+    if not failed and probe_ok(fetch, probes, exc):
         return True, 0, 0
     reset, sleep = reset or reset_yahoo_session, sleep or time.sleep
     print(f"⏳ 확인 종목({', '.join(probes)})이 빈 응답 — 야후 크럼 거부로 보고 새 세션으로 다시 받는다(최대 {CRUMB_RETRY_MAX + 1}회 · {CRUMB_RETRY_SEC}초 간격)")
@@ -306,7 +311,8 @@ def wait_for_crumb(fetch, probes, exc=None, reset=None, sleep=None):
             print(f"✅ 야후 크럼 확보 — 새 세션 {i + 1}회째 · 대기 {waited}초")
             return True, i + 1, waited
         print(f"  … 새 세션 {i + 1}회째도 빈 응답(대기 누적 {waited}초)")
-    print(f"⚠️ 새 세션 {CRUMB_RETRY_MAX + 1}회 · {waited}초를 기다려도 크럼 거부 — 그대로 수집을 시도한다")
+    # v45: 이력 순환 쪽(failed=True)은 여기서 끝낸다 — 수집을 시도하는 것은 스냅샷 쪽뿐이다
+    print(f"⚠️ 새 세션 {CRUMB_RETRY_MAX + 1}회 · {waited}초를 기다려도 크럼 거부 — " + ("이력 수집은 하지 않는다" if failed else "그대로 수집을 시도한다"))
     return False, CRUMB_RETRY_MAX + 1, waited
 
 
@@ -424,6 +430,7 @@ def snapshot_step(con, target, fetch, today8, t0, confirm, started):
         out["snap_started"] = started
     missed = []
     ok_s, fail_s, stop_s, blocked, exc = collect_snapshot(con, todo, fetch, today8, t0, confirm, missed)
+    n_exc1, kinds1 = sum(exc.values()), " · ".join(f"{k} {v}건" for k, v in sorted(exc.items(), key=lambda kv: (-kv[1], kv[0])))   # v45: 1차의 예외(오류 줄 문구용)
     out["blocked"], out["exc"] = blocked, exc
     if missed and not stop_s:   # 1차가 중간에 멈춘 날(차단 확인·연속 예외·시간 예산)은 2차를 하지 않는다
         rec, tried, stop2, exc2 = retry_snapshot(con, missed, fetch, today8, t0)
@@ -435,7 +442,9 @@ def snapshot_step(con, target, fetch, today8, t0, confirm, started):
     print(f"💾 eps_snapshot {today8}: 성공 {ok_s} · 없음/실패 {fail_s} (대상 {len(todo)} · 시작 {started})" + (f" · 중단: {stop_s}" if stop_s else ""))
     n_in = recount()
     if ok_s == 0:   # v21: 유동성 상위 종목이 전부 빈 응답 = 차단·형식 변경 의심(빈 표는 예외가 아니라 연속 실패로 안 잡혔다)
-        print(f"::error::❌ 애널리스트 스냅샷 {today8} 전부 빈 응답(시도 {fail_s}/{len(todo)}종목) — 야후 차단/형식 변경 의심")
+        # v45: 예외로 실패한 날에도 '전부 빈 응답'으로 찍혔다(이슈 #7 3) — 빈 응답만인 날의 문구는 그대로
+        what = "전부 빈 응답" if not n_exc1 else (f"전부 예외({kinds1})" if n_exc1 >= fail_s else f"전부 실패(빈 응답 {fail_s - n_exc1} · 예외 {n_exc1}: {kinds1})")
+        print(f"::error::❌ 애널리스트 스냅샷 {today8} {what}(시도 {fail_s}/{len(todo)}종목) — 야후 차단/형식 변경 의심")
         _soft_fail("ANALYST")
     elif blocked:   # v27: 받다가 막힌 경우 — 남은 종목의 이 날짜분은 소급 불가
         print(f"::error::❌ 애널리스트 스냅샷 {today8} {ok_s}종목 뒤 {stop_s} — 야후 차단 의심, 남은 종목은 이 날짜분 결손")
@@ -488,8 +497,8 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
                 if probe_ok(fetch, probe_syms, exc):
                     done_rows += pending               # 원래 0건인 종목이 몰린 것 — 정상
                     pending, empty_streak = [], 0
-                else:
-                    stop, blocked = f"연속 빈 응답 {EMPTY_STREAK_STOP}회 · 확인 종목도 빈 응답", True
+                else:   # v45: 확인할 종목이 없는 DB(등급 이력이 아직 없음)는 문구를 실제대로
+                    stop, blocked = f"연속 빈 응답 {EMPTY_STREAK_STOP}회 · " + ("확인 종목도 빈 응답" if probe_syms else "확인할 종목 없음"), True
                     break
         time.sleep(PAUSE_SEC)
     if pending and not blocked:
@@ -548,10 +557,12 @@ def run(force=False):
         return probe_ok(fetch_ud, probes, exc_all)
 
     # v43: 이번 실행이 스냅샷을 받아야 하면(대상이 있고 보유율이 기준 미만) 먼저 크럼을 확인하고, 거부되면 새 세션으로 다시 받으며 기다린다.
-    #   휴장일 가드에 걸린 실행 · 이미 받은 세션의 재실행은 종전대로(확인·대기 없음 — 등급 이력은 다음 실행이 다시 받는다).
+    #   휴장일 가드에 걸린 실행 · 이미 받은 세션의 재실행은 여기서는 확인하지 않는다(v45: 아래 이력 순환의 시작 확인에서 기다린다).
+    crumb_called = False   # v45: 한 실행에서 크럼 대기는 한 번만
     if snap_syms:
         held0 = snap_held(con, today8)
         if sum(1 for s in snap_syms if s in held0) / len(snap_syms) < SNAP_COMPLETE_MIN:
+            crumb_called = True
             _, n_reset, _ = wait_for_crumb(fetch_ud, probes, exc_all)
             if n_reset:   # 기다린 실행 — 시간 예산과 수집 시작 시각(v34)을 대기 뒤로 옮긴다
                 t0, started = time.time(), utc_stamp()
@@ -571,15 +582,22 @@ def run(force=False):
     h = {"ok": 0, "fail": 0, "empty": 0, "n_new": 0, "done_rows": [], "stop": "", "blocked": False, "exc": {}}
     if snap_blocked:
         h["stop"] = "스냅샷에서 차단 확인 — 이력 생략"   # 오류 줄은 위에서 이미 냈다
-    elif queue and probe_ok(fetch_ud, probes, exc_all) is False:   # v27: 시작 전 확인 — 막혀 있으면 한 종목도 돌지 않는다
-        h["stop"], h["blocked"] = "시작 확인 종목 빈 응답", True
     else:
-        h = collect_history(con, queue, fetch_ud, probes, now, t0)
+        ready = probe_ok(fetch_ud, probes, exc_all) if queue else None   # v27: 시작 전 확인 — 막혀 있으면 한 종목도 돌지 않는다
+        if ready is False and not crumb_called:
+            # v45: 등급 이력만 받는 실행(휴장일 가드 · 이미 받은 세션의 재실행)도 새 세션으로 크럼을 다시 받으며 기다린다(이슈 #7).
+            ready, n_reset, _ = wait_for_crumb(fetch_ud, probes, exc_all, failed=True)
+            if n_reset:
+                t0 = time.time()   # 시간 예산은 대기 뒤부터
+        if ready is False:
+            h["stop"], h["blocked"] = "시작 확인 종목 빈 응답", True
+        else:
+            h = collect_history(con, queue, fetch_ud, probes, now, t0)
     for k, v in h["exc"].items():
         exc_all[k] = exc_all.get(k, 0) + v
     ok_h, fail_h = h["ok"], h["fail"]
     if h["blocked"]:
-        print(f"::error::❌ 등급 이력 {h['stop']}(확인 종목 {', '.join(probes) or '없음'}) — 야후 차단 의심 · "
+        print(f"::error::❌ 등급 이력 {h['stop']}" + (f"(확인 종목 {', '.join(probes)})" if probes else "") + " — 야후 차단 의심 · "
               f"{ok_h}/{len(queue)}에서 중단, 빈 응답 구간은 history_done 미기록(다음 실행 재시도)")
         _soft_fail("ANALYST")
     elif h["stop"].startswith("연속 예외"):
@@ -898,6 +916,46 @@ def self_test():
         check("v43 대기 총합은 18~20분 안쪽 · 간격 3~4분(사용자 지정) · 대기 + 수집 예산이 스텝 제한 45분 안",
               180 <= CRUMB_RETRY_SEC <= 240 and CRUMB_RETRY_SEC * CRUMB_RETRY_MAX <= 1200 and CRUMB_RETRY_SEC * CRUMB_RETRY_MAX + BUDGET_SEC < 45 * 60)
         check("v43 확인할 종목이 없으면 아무것도 하지 않는다", crumb_case(0, probes=()) == ((None, 0, 0), [], 0, [], ""))
+
+        # ── v45(이슈 #7): 이미 확인이 빈 것을 본 쪽(이력 순환)에서 부르는 대기 · 오류 줄 문구 ──
+        def crumb_failed_case(ok_after):
+            asked, resets, sleeps = [], [], []
+
+            def f(sym):
+                asked.append(sym)
+                return ud if ok_after is not None and len(resets) >= ok_after else pd.DataFrame()
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                out = wait_for_crumb(f, ["P1", "P2", "P3"], {}, reset=lambda: resets.append(1), sleep=sleeps.append, failed=True)
+            return out, asked, len(resets), sleeps, buf.getvalue()
+
+        check("v45 failed=True: 처음 확인을 건너뛰고 곧바로 새 세션부터(확인 종목 하나씩)",
+              crumb_failed_case(2)[:4] == ((True, 2, CRUMB_RETRY_SEC), ["P1", "P1"], 2, [CRUMB_RETRY_SEC])
+              and crumb_failed_case(None)[0] == (False, CRUMB_RETRY_MAX + 1, CRUMB_RETRY_MAX * CRUMB_RETRY_SEC))
+        check("v45 failed=True 로 끝내 거부되면 '수집을 시도한다'가 아니라 '이력 수집은 하지 않는다'",
+              "이력 수집은 하지 않는다" in crumb_failed_case(None)[4] and "그대로 수집을 시도" not in crumb_failed_case(None)[4])
+
+        def err_line(fetch_fn, target):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                snapshot_step(con_new(), target, fetch_fn, day, time.time(), lambda: True, "t")
+            return [ln for ln in buf.getvalue().splitlines() if "::error::" in ln]
+
+        def half_raise(sym):   # 앞 5종목은 예외, 나머지는 빈 응답
+            if sym in s100[:5]:
+                raise Boom("x")
+            return (empty_df, None, None)
+
+        e_empty, e_exc, e_mix = err_line(lambda s_: (empty_df, None, None), s100[:10]), err_line(raise_all, s100[:10]), err_line(half_raise, s100[:10])
+        check("v45 문구: 빈 응답만인 날은 종전 그대로 '전부 빈 응답(시도 10/10종목)'",
+              e_empty == [f"::error::❌ 애널리스트 스냅샷 {day} 전부 빈 응답(시도 10/10종목) — 야후 차단/형식 변경 의심"])
+        check("v45 문구: 전부 예외인 날은 '전부 예외(Boom 10건)' · 섞인 날은 건수를 나눠 적는다(2차 수집의 예외는 세지 않는다)",
+              len(e_exc) == 1 and "전부 예외(Boom 10건)(시도 10/10종목)" in e_exc[0]
+              and len(e_mix) == 1 and "전부 실패(빈 응답 5 · 예외 5: Boom 5건)(시도 10/10종목)" in e_mix[0])
+        h = collect_history(con_new(), syms, stub(set()), [], "2026-12-12", time.time())
+        check("v45 문구: 확인할 종목이 없는 DB 의 이력 중단은 '확인할 종목 없음'(동작은 종전대로 중단)",
+              h["blocked"] and h["stop"] == f"연속 빈 응답 {EMPTY_STREAK_STOP}회 · 확인할 종목 없음" and h["done_rows"] == [])
         try:
             from yfinance import cache as yf_cache
             from yfinance.data import YfData

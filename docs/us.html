@@ -71,7 +71,7 @@
   <div class="warn">
     ⚠️ <b>검증 전 관측 페이지 — 매수신호 아님.</b> 이 점수는 첫 스캔(2026-07-12)의
     <b>in-sample 가설</b>입니다: 23앵커·생존편향 미보정·측정구간이 미국 상승장 편중.
-    본구축(9월~) 때 PREREGISTER + OOS 40거래일 판정 전까지는 순수 관측입니다.
+    이 점수의 상위 50은 1라운드 판정(2026-11-28 · 사전등록 09-27 → OOS 40거래일)에서 <b>채택되지 않았습니다</b>. 지금은 등록 모델이 없고 전부 관측입니다(판정: research/VERDICT_us_round1_20261128.md).
     근거: research/RESEARCH_us_first_scan_20260712.md
   </div>
 
@@ -135,7 +135,7 @@ const COLS = [
   ['ret_1w_pct','1주%','signed','최근 1주 수익률(참고 — 점수 미포함)'],
   ['ret_1m_pct','1개월%','signed','최근 1개월 수익률(참고 — 점수 미포함)'],
   ['dd52w_pct','52주고점%','signed','1년 최고가 대비 낙폭(참고)'],
-  ['close','종가$','num2','비조정 종가'],
+  ['close','종가$','num2','야후 close — 분할 반영 · 배당 미반영'],
   ['mktcap_busd','시총$B','num2','순환 수집 시총(최대 ~2주 전 값, 참고)'],
 ];
 
@@ -233,7 +233,7 @@ fetch('data/us_latest.csv?ts='+Date.now())
       `<div class="chip">유니버스 <b>${allRows.length}</b> (가드 통과)</div>`+
       `<div class="chip">구성 <b>12-1모멘텀 + 상승일비율 + 거래대금</b></div>`+
       `<div class="chip">가드 <b>$5 · $1M · 무변동컷</b></div>`+
-      `<div class="chip">갱신 <b>화~토 오후 (Actions, 예정 12:17 KST + 지연 최대 ~5시간)</b></div>`;
+      `<div class="chip">갱신 <b>화~토 17:17 KST 무렵 (외부 크론 → Actions)</b></div>`;
   })
   .catch(()=>{
     document.querySelector('#tbl tbody').innerHTML=
@@ -253,7 +253,7 @@ document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('foot').innerHTML =
   '※ <b>테스트·관측</b> 페이지 · 점수 높을수록 선호(매수 아님) · in-sample 가설(생존편향 미보정)<br>'+
-  '판정은 본구축(9월~) PREREGISTER + OOS 40거래일로만 · 데이터: yfinance adj_close · 한국판(dh-q7m3k)과 완전 별개';
+  '1라운드 판정(2026-11-28) 채택 없음 · 등록 모델 없음(전부 관측) · 판정은 사전등록(PREREGISTER) 뒤 OOS 로만 · 데이터: yfinance adj_close · 한국판(dh-q7m3k)과 완전 별개';
 </script>
 </body>
 </html>

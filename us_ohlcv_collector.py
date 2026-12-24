@@ -8,8 +8,8 @@ us_ohlcv_collector.py — 미국 전체 상장 일봉 수집 (백필 + 일일 �
 유니버스: us_seed.db 의 최신 listing_daily 에서 ETF 제외 보통주(~7천).
 저장: ../us-screener-data/us_ohlcv.db `daily_ohlcv`
   (symbol, date, open, high, low, close, adj_close, volume) PK(symbol,date)
-  - close = 비조정 종가, adj_close = 분할·배당 조정 종가 (auto_adjust=False)
-  - 조정계수 = adj_close/close 로 파생 가능 — 분할 감지용
+  - close = 분할 반영·배당 미반영 종가(야후 정의 — '당시 거래 가격'이 아니다), adj_close = 분할·배당 반영 종가 (auto_adjust=False)
+  - adj_close/close 로는 분할을 못 잡는다(둘 다 분할 반영 — 배당 조정분만 남는다). 분할 비율·효력일은 v39 부터 split_events 표에 쌓는다(과거 분할 백필 없음)
 
 모드:
   python us_ohlcv_collector.py --backfill   # 3년 백필. **재개 가능** — 중단돼도

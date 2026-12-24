@@ -229,7 +229,7 @@ jobs:
       #   관측 전용·비치명. 스냅샷은 유동성 상위 500 ∪ 관측 모델 종목(옵션 첫 적재와 같은 보수적 시작 — 실측 뒤 확대 검토).
       - name: Analyst snapshot (관측 전용)
         id: analyst
-        timeout-minutes: 30
+        timeout-minutes: 45       # v43: 30 → 45. 크럼 대기 최대 17.5분 + 수집 예산 20분 + 여유
         continue-on-error: true
         env:
           US_DATA_DIR: ${{ github.workspace }}/us-screener-data

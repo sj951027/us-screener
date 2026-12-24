@@ -25,6 +25,10 @@ v38(2026-12-22, 이슈 #19): 스냅샷이 **일부만** 들어온 날을 다룬�
   ② 같은 세션을 다시 돌리면 보유율이 기준 이상일 때만 건너뛰고, 미만이면 **없는 종목만** 받는다(INSERT OR IGNORE — 이미 받은 값은 안 바뀐다).
      run_log 의 snap_ok·snap_fail 은 이번 실행이 센 값이 아니라 표에서 다시 센 값이다(다시 돌려도 0 으로 덮이지 않는다).
   ③ 1차에서 빈 응답·예외였던 종목을 끝에서 한 번 더 받는다(2차 — 옵션 v30 과 같은 모양). 1차가 중간에 멈춘 날은 하지 않는다.
+v43(2026-12-24, 이슈 #19): 스냅샷을 받기 전에 확인 종목으로 야후 크럼이 살아 있는지 보고, 거부되면 **새 세션으로 크럼을 다시 받으며 기다린다**.
+  실측(실행 9개 로그): 시총 순환 수집 1~2분 뒤에 이 단계가 시작한 실행은 5회 모두 크럼 요청이 429 → 요청 전부 401 → 0종목,
+  사이에 옵션 수집이 10~15분 돈 실행은 4회 모두 511~513종목. v41 로 새벽 실행이 옵션을 건너뛰면서 앞의 조건이 매일 성립하게 됐다.
+  yfinance 1.7.0 은 크럼 요청이 429 를 받으면 그 응답 문구를 크럼으로 저장한다(data.py `_get_crumb_basic`) — 같은 세션으로는 다시 받지 못한다.
 
 사용:
     python us_analyst_collector.py                 # 스냅샷(휴장일이면 생략) + 이력 순환
@@ -64,6 +68,11 @@ SNAP_COMPLETE_MIN = 0.95
 # v38: 2차 수집에서 연속 이만큼 못 받으면 아직 막혀 있는 것으로 보고 그만둔다(옵션 v30 의 SECOND_PASS_GIVEUP 과 같은 값).
 #   근거(같은 51일): 정상일에 원래 추정치가 없어 비는 종목은 대상 514 안팎 중 1~4개 — 20연속은 차단이 이어진다는 뜻.
 SNAP_SECOND_PASS_GIVEUP = 20
+# v43: 크럼이 거부될 때 새 세션으로 다시 받아 보는 간격(초)과 대기 횟수. 근거(위 실행 9개): 순환 수집 뒤 1~2분에는 5회 모두 거부,
+#   10~15분 뒤에는 4회 모두 정상 — 그 사이 어디서 풀리는지는 모른다. 3분 30초 간격 5번이면 17분 30초까지 본다(사용자 지정 12-24: 3~4분 간격 · 총 18~20분 안쪽).
+#   워크플로의 이 스텝 제한은 45분 — 대기 17.5분 + 수집 예산 BUDGET_SEC 20분 + 여유.
+CRUMB_RETRY_SEC = 210
+CRUMB_RETRY_MAX = 5
 PROBE_N = 3               # v27: 차단 확인에 쓰는 종목 수(등급 이력이 가장 많은 종목) — 하나만 쓰면 그 종목 사정에 전체가 걸린다
 LOG_FIRST_CHARS = 160     # v27: yfinance 로그 요약에 남기는 첫 줄 길이
 
@@ -247,6 +256,58 @@ def probe_ok(fetch, symbols, exc=None):
             _count_exc(exc, e)
         time.sleep(PAUSE_SEC)
     return False
+
+
+def reset_yahoo_session():
+    """v43: yfinance 의 세션·쿠키·크럼을 버리고 새 세션으로 바꾼다 → 다음 요청이 쿠키와 크럼을 처음부터 다시 받는다. → 성공 여부.
+    디스크의 쿠키 캐시도 지운다(같은 러너의 앞 수집기들이 쓰던 쿠키가 거기 남아 있어, 안 지우면 새 세션이 그 쿠키를 다시 읽는다).
+    yfinance 내부 속성을 건드린다(requirements.txt 가 1.7.0 으로 고정) — 구조가 달라 실패하면 알리고 False."""
+    try:
+        from yfinance import cache as yf_cache
+        from yfinance.data import YfData
+        try:
+            from yfinance._http import new_session
+            sess = new_session()
+        except ImportError:   # _http 모듈이 없는 판(1.4 등)
+            from curl_cffi import requests as curl_requests
+            sess = curl_requests.Session(impersonate="chrome")
+        try:
+            yf_cache.get_cookie_cache().store("curlCffi", None)
+        except Exception:
+            pass   # 캐시를 못 지워도 세션·크럼은 새로 받는다
+        d = YfData()
+        d._set_session(sess)
+        with d._cookie_lock:
+            d._cookie, d._crumb, d._cookie_strategy = None, None, "basic"
+        return True
+    except Exception as e:
+        print(f"  ⚠️ 야후 세션 초기화 실패(비치명): {type(e).__name__}: {e}")
+        return False
+
+
+def wait_for_crumb(fetch, probes, exc=None, reset=None, sleep=None):
+    """v43: 스냅샷 전에 확인 종목(자료가 확실히 있는 종목)으로 크럼이 살아 있는지 본다. fetch(s) → upgrades_downgrades 표.
+    비면 새 세션으로 바꿔 곧바로 한 번, 그래도 비면 CRUMB_RETRY_SEC 초 간격으로 CRUMB_RETRY_MAX 번까지 다시 받아 본다.
+    기다리는 동안은 확인 종목 하나만 부른다(실패한 요청마다 크럼 요청이 두 번 더 나간다 — 제한을 덜 건드리려고).
+    → (True 정상 | False 끝내 거부 | None 확인할 종목 없음, 새 세션으로 받아 본 횟수, 기다린 초). 정상일은 요청 1회 · 출력 없음."""
+    if not probes:
+        return None, 0, 0
+    if probe_ok(fetch, probes, exc):
+        return True, 0, 0
+    reset, sleep = reset or reset_yahoo_session, sleep or time.sleep
+    print(f"⏳ 확인 종목({', '.join(probes)})이 빈 응답 — 야후 크럼 거부로 보고 새 세션으로 다시 받는다(최대 {CRUMB_RETRY_MAX + 1}회 · {CRUMB_RETRY_SEC}초 간격)")
+    waited = 0
+    for i in range(CRUMB_RETRY_MAX + 1):
+        if i:
+            sleep(CRUMB_RETRY_SEC)
+            waited += CRUMB_RETRY_SEC
+        reset()
+        if probe_ok(fetch, probes[:1], exc):
+            print(f"✅ 야후 크럼 확보 — 새 세션 {i + 1}회째 · 대기 {waited}초")
+            return True, i + 1, waited
+        print(f"  … 새 세션 {i + 1}회째도 빈 응답(대기 누적 {waited}초)")
+    print(f"⚠️ 새 세션 {CRUMB_RETRY_MAX + 1}회 · {waited}초를 기다려도 크럼 거부 — 그대로 수집을 시도한다")
+    return False, CRUMB_RETRY_MAX + 1, waited
 
 
 def collect_snapshot(con, symbols, fetch, today8, t0, confirm=None, missed=None):
@@ -459,6 +520,7 @@ def run(force=False):
     con = sqlite3.connect(DB)
     apply_ddl(con)
     t0, today8, started = time.time(), session_date(), utc_stamp()
+    t_run = t0   # v43: run_log.seconds 는 크럼 대기까지 포함한 전체 시간, 시간 예산(t0)은 대기가 끝난 뒤부터 잰다
     ok_h = fail_h = 0
 
     # ① 스냅샷 — 소급 불가라 먼저. 휴장일(시세 최신 거래일 ≠ 세션 날짜)이면 생략
@@ -484,6 +546,15 @@ def run(force=False):
 
     def confirm():   # v28: 스냅샷이 빈 응답 연속일 때 '자료가 확실히 있는 종목'으로 차단 여부 확인
         return probe_ok(fetch_ud, probes, exc_all)
+
+    # v43: 이번 실행이 스냅샷을 받아야 하면(대상이 있고 보유율이 기준 미만) 먼저 크럼을 확인하고, 거부되면 새 세션으로 다시 받으며 기다린다.
+    #   휴장일 가드에 걸린 실행 · 이미 받은 세션의 재실행은 종전대로(확인·대기 없음 — 등급 이력은 다음 실행이 다시 받는다).
+    if snap_syms:
+        held0 = snap_held(con, today8)
+        if sum(1 for s in snap_syms if s in held0) / len(snap_syms) < SNAP_COMPLETE_MIN:
+            _, n_reset, _ = wait_for_crumb(fetch_ud, probes, exc_all)
+            if n_reset:   # 기다린 실행 — 시간 예산과 수집 시작 시각(v34)을 대기 뒤로 옮긴다
+                t0, started = time.time(), utc_stamp()
 
     # v38: 건너뛰기·이어받기·2차 수집·알림은 snapshot_step 한 곳에서. run_log 의 스냅샷 수치는 표에서 다시 센 값이다.
     sn = snapshot_step(con, snap_syms, fetch_eps, today8, t0, confirm, started)
@@ -515,7 +586,7 @@ def run(force=False):
         print(f"::error::❌ {h['stop']}로 중단 — 야후 차단/크럼 의심(비치명, 다음 실행 재시도)")
         _soft_fail("ANALYST")
     con.executemany("INSERT OR REPLACE INTO history_done VALUES (?,?,?)", h["done_rows"])
-    secs = time.time() - t0
+    secs = time.time() - t_run
     write_run_log(con, today8, ok_s, fail_s, ok_h, fail_h, secs, snap_started)
     con.commit()
     n_r, n_s = con.execute("SELECT COUNT(*), COUNT(DISTINCT symbol) FROM rating_changes").fetchone()
@@ -797,6 +868,62 @@ def self_test():
         check("v38 2차 수집: 예외는 못 받은 것으로 세고 종류별로 남긴다", (r, t, st, e2) == (0, 5, "", {"Boom": 5}))
         check("v38 대상이 없으면(휴장일 가드) 아무것도 하지 않는다",
               snapshot_step(con_new(), [], raise_all, day, time.time(), None, "t") == {"ok": 0, "fail": 0, "snap_started": None, "blocked": False, "exc": {}})
+
+        # ── v43(이슈 #19): 크럼 확인 · 새 세션으로 다시 받기 · 대기 (네트워크 0 · 실제 대기 0) ──
+        def crumb_case(ok_after, probes=("P1", "P2", "P3")):
+            """확인 요청이 새 세션 ok_after 번째부터 통한다(0 = 처음부터, None = 끝내 안 됨) → (결과, 요청한 종목, 초기화 횟수, 대기 목록, 로그)."""
+            asked, resets, sleeps = [], [], []
+
+            def f(sym):
+                asked.append(sym)
+                return ud if ok_after is not None and len(resets) >= ok_after else pd.DataFrame()
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                out = wait_for_crumb(f, list(probes), {}, reset=lambda: resets.append(1), sleep=sleeps.append)
+            return out, asked, len(resets), sleeps, buf.getvalue()
+
+        out, asked, n_reset, sleeps, log = crumb_case(0)
+        check("v43 정상일: 확인 요청 1회 · 초기화 0 · 대기 0 · 출력 없음", (out, asked, n_reset, sleeps, log) == ((True, 0, 0), ["P1"], 0, [], ""))
+        out, asked, n_reset, sleeps, log = crumb_case(1)
+        check("v43 거부: 새 세션으로 바꾸자마자 통하면 기다리지 않는다(확인 3종목 → 초기화 1 → 1종목)",
+              (out, asked, n_reset, sleeps) == ((True, 1, 0), ["P1", "P2", "P3", "P1"], 1, []) and "크럼 확보" in log)
+        out, asked, n_reset, sleeps, log = crumb_case(4)
+        check(f"v43 거부: 새 세션 4회째에 통함 → 대기 3번({CRUMB_RETRY_SEC}초씩) · 기다리는 동안은 확인 종목 하나만",
+              (out, n_reset, sleeps) == ((True, 4, 3 * CRUMB_RETRY_SEC), 4, [CRUMB_RETRY_SEC] * 3) and asked == ["P1", "P2", "P3"] + ["P1"] * 4)
+        out, asked, n_reset, sleeps, log = crumb_case(None)
+        check(f"v43 끝내 거부: 새 세션 {CRUMB_RETRY_MAX + 1}회 · 대기 {CRUMB_RETRY_MAX}번 뒤 False(수집은 종전 경로로 시도)",
+              (out, n_reset, sleeps) == ((False, CRUMB_RETRY_MAX + 1, CRUMB_RETRY_MAX * CRUMB_RETRY_SEC), CRUMB_RETRY_MAX + 1, [CRUMB_RETRY_SEC] * CRUMB_RETRY_MAX)
+              and "::error::" not in log and "그대로 수집을 시도" in log)
+        check("v43 대기 총합은 18~20분 안쪽 · 간격 3~4분(사용자 지정) · 대기 + 수집 예산이 스텝 제한 45분 안",
+              180 <= CRUMB_RETRY_SEC <= 240 and CRUMB_RETRY_SEC * CRUMB_RETRY_MAX <= 1200 and CRUMB_RETRY_SEC * CRUMB_RETRY_MAX + BUDGET_SEC < 45 * 60)
+        check("v43 확인할 종목이 없으면 아무것도 하지 않는다", crumb_case(0, probes=()) == ((None, 0, 0), [], 0, [], ""))
+        try:
+            from yfinance import cache as yf_cache
+            from yfinance.data import YfData
+        except Exception as e:   # yfinance 가 없는 환경 — 러너 tests 는 requirements.txt 를 깐다
+            print(f"  (건너뜀) v43 세션 초기화 검사 — yfinance 없음: {type(e).__name__}")
+        else:
+            stored = []
+
+            class FakeCache:
+                def store(self, k, v):
+                    stored.append((k, v))
+
+            d = YfData()
+            old_sess, keep = d._session, (d._crumb, d._cookie, d._cookie_strategy)
+            d._crumb, d._cookie, d._cookie_strategy = "Too Many Requests", object(), "csrf"   # 429 뒤에 남는 상태
+            with mock.patch.object(yf_cache, "get_cookie_cache", lambda: FakeCache()):
+                done = reset_yahoo_session()
+            check("v43 세션 초기화: 새 세션 · 크럼·쿠키 비움 · 전략 basic · 디스크 쿠키 캐시 삭제(yfinance 내부 구조 확인)",
+                  done and d._session is not old_sess and d is YfData() and (d._crumb, d._cookie, d._cookie_strategy) == (None, None, "basic")
+                  and stored == [("curlCffi", None)])
+            with mock.patch.object(YfData, "_set_session", side_effect=RuntimeError("x")), contextlib.redirect_stdout(io.StringIO()) as b2, \
+                    mock.patch.object(yf_cache, "get_cookie_cache", lambda: FakeCache()):   # 검사가 이 기기의 실제 쿠키 캐시를 지우지 않게
+                done = reset_yahoo_session()
+            d._set_session(old_sess)   # 검사 전 상태로 되돌린다
+            d._crumb, d._cookie, d._cookie_strategy = keep
+            check("v43 세션 초기화: 구조가 달라 실패하면 예외 없이 False + 한 줄", done is False and "세션 초기화 실패" in b2.getvalue())
 
         tl = YfLogTally()
         lg = logging.getLogger("yf_selftest")

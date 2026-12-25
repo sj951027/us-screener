@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,P,Everpure  Inc. Class A common stock,Technology,11,0.0537,2.05,14.9,37.8,139.19,20261130,50,20261223
-2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,39,0.0596,2.25,9.4,51.1,39.02,20261130,50,20261223
-3,FROG,JFrog Ltd. - Ordinary shares,Technology,26,0.0663,2.33,5.4,10.1,117.45,20261130,50,20261223
-4,STM,STMicroelectronics N.V. Common Stock,Technology,15,0.0458,1.0,3.3,4.4,45.28,20261130,50,20261223
-5,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0482,2.06,10.3,12.0,231.07,20261130,50,20261223
-6,ADI,Analog Devices  Inc. - Common Stock,Technology,9,0.0428,1.61,6.9,-4.0,362.62,20261130,50,20261223
-7,TIGO,Millicom International Cellular S.A. - C,Communication Services,23,0.0299,1.0,4.8,14.5,88.48,20261130,50,20261223
-8,MRNA,Moderna  Inc. - Common Stock,Healthcare,31,0.0535,2.88,14.2,18.9,252.12,20261130,50,20261223
-9,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,49,0.0357,2.16,5.5,8.7,172.36,20261130,50,20261223
-10,FTNT,Fortinet  Inc. - Common Stock,Technology,3,0.0448,2.51,14.5,52.1,199.41,20261130,50,20261223
+1,P,Everpure  Inc. Class A common stock,Technology,27,0.0536,2.05,10.8,52.6,140.69,20261130,50,20261224
+2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,19,0.0591,2.25,11.0,56.7,40.01,20261130,50,20261224
+3,FROG,JFrog Ltd. - Ordinary shares,Technology,16,0.0659,2.33,-0.8,12.3,117.46,20261130,50,20261224
+4,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0476,2.06,8.3,16.3,230.47,20261130,50,20261224
+5,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,44,0.0357,2.16,3.9,12.4,172.72,20261130,50,20261224
+6,TIGO,Millicom International Cellular S.A. - C,Communication Services,23,0.0298,1.0,4.9,11.9,88.57,20261130,50,20261224
+7,GMAB,Genmab A/S - American Depositary Shares,Healthcare,24,0.0457,2.59,0.0,-6.2,53.05,20261130,50,20261224
+8,FTNT,Fortinet  Inc. - Common Stock,Technology,2,0.0446,2.51,12.6,52.6,202.14,20261130,50,20261224
+9,RXO,RXO  Inc. Common Stock,Industrials,50,0.033,2.26,0.2,2.9,29.73,20261130,50,20261224
+10,S,SentinelOne  Inc. Class A Common Stock,Technology,5,0.0453,2.81,7.8,44.0,34.57,20261130,50,20261224

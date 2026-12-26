@@ -8,6 +8,7 @@
 추가 전용 테이블(운영 코드에 DELETE 경로 없음 — 2026-09-27 전수 grep): 아래 TABLES.
   예외: score_daily 는 수동 --repair(REPAIR_DATES 입력)일 때만 지웠다 다시 넣으므로 그때만 감소 허용.
   제외: insider_tx(분기 단위 교체), adjust_queue·*_done·snapshot_log 등 상태 테이블.
+  split_events 는 status·attempts·checked_utc 가 바뀌지만 행은 추가만 된다 — 이 검사는 행수만 보므로 넣는다(v49. v39 는 상태가 바뀌는 표라는 이유로 뺐었다).
 
 사용(워크플로):
     python us_integrity.py snapshot OUT.json      # 다운로드 직후
@@ -29,9 +30,9 @@ if hasattr(sys.stdout, "reconfigure"):
 HERE = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("US_DATA_DIR", "").strip() or (HERE / ".." / "us-screener-data"))
 TABLES = {
-    "us_ohlcv.db": ["daily_ohlcv", "score_daily", "valuation_rotate", "short_interest"],
+    "us_ohlcv.db": ["daily_ohlcv", "score_daily", "valuation_rotate", "short_interest", "split_events"],   # v49: split_events
     "us_market.db": ["market_daily"],
-    "us_seed.db": ["listing_daily", "index_membership"],
+    "us_seed.db": ["listing_daily", "listing_events", "index_membership", "membership_events"],   # v49(이슈 #22): 이벤트 두 표 — 소급 불가 · 운영 코드에 DELETE·UPDATE 없음
     "us_options.db": ["option_daily", "option_term"],   # v41: option_term
     "us_shortvol.db": ["short_volume_daily"],
     "us_fundamentals.db": ["xbrl_facts", "earnings_events"],
@@ -159,10 +160,33 @@ def self_test():
     con.commit()
     check("지정 날짜가 다시 채워지면(행수 달라도) 허용", shrunk(before, counts(d), ["20260925"]) == [])
     check("지정 안 한 날짜의 감소는 재계산 중에도 차단", shrunk(before, counts(d), ["20260924"]) != [])
+    con.execute("CREATE TABLE split_events(symbol TEXT, date TEXT, status TEXT)")   # v49
+    con.executemany("INSERT INTO split_events VALUES (?,'20260925','pending')", [("A",), ("B",)])
+    con.commit()
+    sp0 = counts(d)
+    con.execute("UPDATE split_events SET status='adjusted'")
+    con.commit()
+    check("v49 split_events: 상태만 바뀐 것은 통과", shrunk(sp0, counts(d)) == [])
+    con.execute("DELETE FROM split_events WHERE symbol='B'")
+    con.commit()
+    check("v49 split_events: 행이 줄면 차단", shrunk(sp0, counts(d)) == [("us_ohlcv.db:split_events", 2, 1)])
     con.execute("DROP TABLE daily_ohlcv")
     con.commit()
     check("테이블이 사라지면 감소로 본다", ("us_ohlcv.db:daily_ohlcv", 10, 0) in shrunk(before, counts(d), ["20260925"]))
     con.close()
+    con = sqlite3.connect(d / "us_seed.db")   # v49
+    con.execute("CREATE TABLE listing_events(date TEXT, symbol TEXT, event TEXT)")
+    con.execute("CREATE TABLE membership_events(date TEXT, idx TEXT, symbol TEXT, event TEXT)")
+    con.executemany("INSERT INTO listing_events VALUES ('20261221',?,'NEW')", [("A",), ("B",)])
+    con.execute("INSERT INTO membership_events VALUES ('20261221','NDX100','A','ADDED')")
+    con.commit()
+    seed0 = counts(d)
+    con.execute("DELETE FROM listing_events WHERE symbol='B'")
+    con.execute("DELETE FROM membership_events")
+    con.commit()
+    con.close()
+    check("v49: 상장 목록 · 지수 구성 이벤트 표의 감소도 차단", [r for r in shrunk(seed0, counts(d)) if r[0].startswith("us_seed.db")]
+          == [("us_seed.db:listing_events", 2, 1), ("us_seed.db:membership_events", 1, 0)])
     check("quick_check 정상 DB", quick_check(d) == [])
     print("✅ self-test 통과" if ok else "❌ self-test 실패")
     return 0 if ok else 1

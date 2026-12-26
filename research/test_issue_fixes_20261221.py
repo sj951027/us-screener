@@ -35,7 +35,7 @@ class Issue13(unittest.TestCase):
 
     def test_alert_condition_includes_options(self):
         cond = self.alert[self.alert.index("if: >-"):self.alert.index("env:")]
-        for tag in ("PAGE", "NOTIFY", "ANALYST", "OPTIONS"):
+        for tag in ("PAGE", "NOTIFY", "ANALYST", "OPTIONS", "SEED", "XBRL"):     # v49: SEED · XBRL
             self.assertIn(f"env.SOFT_FAIL_{tag} == '1'", cond, tag)
         self.assertIn("steps.options.outcome == 'failure'", cond)      # 스텝 자체가 죽는 경우(시간 초과 등)는 종전 조건 그대로
 
@@ -43,7 +43,7 @@ class Issue13(unittest.TestCase):
         text = next(l for l in self.alert.splitlines() if "삼킨 실패" in l and "-d text=" in l)
         swallowed = text[text.index("삼킨 실패"):text.index("시세 복구")]
         self.assertIn("${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}", swallowed)
-        self.assertEqual(swallowed.count("env.SOFT_FAIL_"), 4)          # 점수·페이지 · 알림 · 옵션 · 애널리스트
+        self.assertEqual(swallowed.count("env.SOFT_FAIL_"), 6)          # 점수·페이지 · 알림 · 옵션 · 애널리스트 · v49: 상장목록·지수구성 · 재무
         self.assertIn("· 옵션 ${{ steps.options.outcome || '-' }}", text)   # 스텝 결과 표시는 그대로 둔다
 
     def test_collector_writes_the_same_tag(self):

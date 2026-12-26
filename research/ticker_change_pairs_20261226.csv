@@ -1,0 +1,125 @@
+﻿old,new,gone_date,new_date,old_name,new_name,by_cik,by_name,by_price,old_score_days,old_best_rank,old_last_rank,new_db_first,new_db_rows,new_yahoo_first,new_yahoo_rows,yahoo_bars_before_listing,new_score_days,confirmed
+MSGS,MSGK.V,20261026,20261020,Madison Square Garden Sports Corp. Class A Common Stock (New),Madison Square Garden Sports Corp. Class A Common Stock When-Issued,False,True,,74,68.0,143.0,,0,,0,0,0,True
+MSGS,MSGK,20261026,20261026,Madison Square Garden Sports Corp. Class A Common Stock (New),MSG Knickerbockers Corp. Class A Common Stock,True,False,True,74,68.0,143.0,20221007,1058,20230703,875,831,42,True
+BKH,HZN,20261116,20261116,Black Hills Corporation Common Stock,Bright Horizon Energy Corporation Common Stock,True,False,True,89,275.0,426.0,20261110,32,20230703,875,846,0,True
+ACHV,QUIT,20261109,20261109,"Achieve Life Sciences, Inc.  - Common Shares","Achieve Life Sciences, Inc.  - Common Shares",True,True,True,84,348.0,1638.0,20261102,38,20230703,875,841,0,True
+TOI,STLN,20260804,20260804,"The Oncology Institute, Inc. - Common Stock","Starling Oncology, Inc. - Common Stock",False,False,True,12,470.0,853.0,20260728,106,20230703,875,773,0,True
+HLX,HOS,20260902,20260902,"Helix Energy Solutions Group, Inc. Common Stock","Hornbeck Offshore Services, Inc. Common Stock",True,False,True,37,764.0,764.0,20260827,84,20230703,875,794,0,True
+VBNK,VRSA,20261116,20261116,VersaBank - Common Shares,Versa Bancorp - Common Stock,False,False,True,89,834.0,1062.0,20261109,33,20230703,875,846,0,True
+PSKY,SKYD,20261006,20261006,Paramount Skydance Corporation - Class B Common Stock,Skydance Corporation Class B Common Stock,True,False,True,60,842.0,842.0,20260928,63,20230703,875,817,0,True
+EQR,VMRK,20260818,20260818,Equity Residential Common Shares of Beneficial Interest,Vivmark Residential Common Shares of Beneficial Interest,False,False,True,26,861.0,1180.0,20221125,1024,20230703,875,783,49,True
+AVB,VMRK,20260817,20260818,"AvalonBay Communities, Inc. Common Stock",Vivmark Residential Common Shares of Beneficial Interest,False,False,True,25,929.0,1290.0,20221125,1024,20230703,875,783,49,True
+TCBI,TXCP,20261109,20261109,"Texas Capital Bancshares, Inc. Common Stock","Texas Capital Bancshares, Inc. Common Stock",True,True,True,83,1029.0,1444.0,20230420,925,20230703,875,841,18,True
+TCBI,TXCP$B,20261109,20261109,"Texas Capital Bancshares, Inc. Common Stock","Texas Capital Bancshares, Inc. Depositary Shares 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock Series B",True,True,False,83,1029.0,1444.0,20220527,1149,20230703,875,841,0,False
+XPON,ENGY,20261221,20261221,"Expion Energy, Inc. - Common Stock","Expion Energy, Inc. - Common Stock",False,True,True,16,1518.0,1900.0,20261214,9,20230703,875,870,0,True
+EBMT,OBMT,20261123,20261123,"Eagle Bancorp Montana, Inc. - Common Stock","Opportunity Bancorp, Inc. - Common Stock",True,False,True,16,1594.0,1874.0,20261120,24,20230703,875,851,0,True
+ISSC,IA,20260818,20260818,"Innovative Solutions and Support, Inc. - Common Stock","Innovative Solutions and Support, Inc. - Common Stock",True,True,True,26,1629.0,1629.0,20260811,96,20230703,875,783,0,True
+VRME,OPNW,20261001,20261001,"VerifyMe, Inc. - Common Stock","OpenWorld, Inc. - Common Stock",True,False,True,2,2057.0,2057.0,20220328,1192,20230703,875,814,6,True
+OMH,OMSW,20261207,20261207,Ohmyhome Limited - Class A Ordinary Shares,Ohmyswift Limited - Class A Ordinary Shares,True,False,True,9,2165.0,2165.0,20261201,18,20230703,875,860,0,True
+NXTC,AVRX,20261214,20261214,"NextCure, Inc. - Common Stock","Avere Therapeutics, Inc. - Common Stock",True,False,True,36,2605.0,2605.0,20211123,1277,20230703,875,865,6,True
+VYNE,YARW,20260728,20260728,VYNE Therapeutics Inc. - Common Stock,"Yarrow Bioscience, Inc. - Common Stock",False,False,True,1,2719.0,2719.0,20260720,112,20230703,875,768,0,True
+FGMC,BXBL,20260720,20260720,FG Merger II Corp. - Common stock,"BOXABL, Inc.  - Common stock",False,False,True,5,2820.0,3249.0,20260710,118,20250211,471,358,0,True
+SKK,RNTZ,20261012,20261012,SKK Holdings Limited - Class A Ordinary Shares,Rantizo - Class A Ordinary Shares,True,False,True,3,2860.0,2937.0,20261005,58,20241008,556,502,0,True
+PTLE,ZYN,20261112,20261112,PTL LTD - Class A Ordinary Shares,PTL LTD - Class A Ordinary Shares,True,True,True,8,2914.0,3014.0,20241016,549,20241016,549,519,0,True
+BBBY,NXH,20260817,20260817,"Bed Bath & Beyond, Inc. Common Stock","Neighborhood Intelligence, Inc.  - Common Stock",True,False,True,14,2970.0,3167.0,20260807,98,20230703,875,782,0,True
+MGPI,CASK,20261102,20261102,"MGP Ingredients, Inc. - Common Stock","Sempreon, Inc. - Common Stock",True,False,True,79,2982.0,3145.0,20221111,1030,20230703,872,836,26,True
+ATII,NANO,20261021,20261022,Archimedes Tech SPAC Partners II Co. - Ordinary Shares,Forge Nano Holdings Inc. - Common stock,False,False,True,19,2989.0,3032.0,20261014,51,20250403,435,389,0,True
+NHIC,NWCL,20260921,20260922,NewHold Investment Corp III - Class A Ordinary shares,newcleo plc - Ordinary Shares,False,False,True,28,3091.0,3124.0,20260914,73,20250417,425,357,0,True
+PCSC,FRNM,20260721,20260721,Perceptive Capital Solutions Corp - Class A Ordinary Shares,"Freenome, Inc. - Common stock",False,False,True,6,3177.0,3218.0,20260713,117,20240612,637,525,0,True
+SLE,SUPA,20261203,20261203,"Super League Enterprise, Inc. - Common Stock","Superplanet, Inc. - Common Stock",True,False,True,12,3214.0,3307.0,20261124,22,20230703,875,858,0,True
+HVII,ONEN,20260923,20260923,Hennessy Capital Investment Corp. VII - Ordinary Shares,ONE Nuclear Energy Inc. - Common Stock,True,False,True,13,3216.0,3220.0,20250206,474,20250206,474,407,0,True
+MSGY,FFTT,20261027,20261027,Masonglory Limited - Class A Ordinary Shares,Masonglory Limited - Class A Ordinary Shares,True,True,True,4,3236.0,3236.0,20261020,47,20250708,371,328,0,True
+HCWC,HOST,20260918,20260918,Healthy Choice Wellness Corp. Class A Common Stock,Host Digital Inc. Class A Common Stock,True,False,True,9,3256.0,3256.0,20260917,70,20240916,572,502,0,True
+GRAF,TONT,20260727,20260727,Graf Global Corp. Class A ordinary shares,Graf Global Corp. Class A ordinary shares,False,True,True,9,3275.0,3331.0,20260721,111,20240816,592,484,0,True
+LAB,TRLN,20261209,20261209,Standard BioTools Inc. - Common Stock,"Treeline Biosciences, Inc.  - Common Stock",True,False,True,4,3299.0,3299.0,20261202,17,20230703,875,862,0,True
+MBAV,VLOS,20260723,20260723,M3-Brigade Acquisition V Corp. - Class A Ordinary shares,Velos Acquisition I Corp. - Class A Ordinary shares,False,False,True,3,3321.0,3361.0,20260716,114,20240923,567,457,0,True
+UBXG,MF,20260720,20260720,U-BX Technology Ltd. - Class A Ordinary Shares,MindForge Inc. - Class A Ordinary Shares,False,False,True,4,3368.0,3409.0,20260714,116,20240328,689,576,0,True
+EVTV,AZIO,20260713,20260713,"Azio AI Holdings, Inc. - Common stock","Azio AI Holdings, Inc. - Common stock",False,True,True,0,,,20260706,122,20230703,875,757,0,True
+SVAC,GFUZ,20260713,20260713,Spring Valley Acquisition Corp. III - Class A Ordinary Shares,General Fusion Group Ltd. - Common Shares,False,False,True,0,,,20260702,123,20250930,312,194,0,True
+SKHYV,SKHY,20260713,20260713,SK hynix Inc. - American Depository Shares,SK hynix Inc. - American Depositary Shares,False,True,,0,,,20260710,118,20260710,118,0,0,True
+WAI,DPU,20260717,20260717,Top KingWin Ltd - Class A Ordinary Shares,Nexpu Ltd. - Class A Ordinary Shares,False,False,True,0,,,20230418,927,20230703,875,761,6,True
+ODV,OGG,20260720,20260720,Osisko Development Corp. Common Shares,Osisko Gold Group Inc. Common Shares,False,False,True,0,,,20260710,118,20230703,875,762,0,True
+YOOV,CIGL,20260721,20260721,Concorde International Group Ltd - Class A Ordinary Shares,Concorde International Group Ltd - Class A Ordinary Shares,False,True,,0,,,20260716,114,20260804,101,0,0,True
+WGRX,MEDS,20260722,20260722,"Wellgistics Health, Inc. - Common Stock","DataMeds AI, Inc. - Common Stock",False,False,True,0,,,20260716,114,20250221,464,353,0,True
+LMFA,PWCM,20260722,20260722,"LM Funding America, Inc. - Common Stock","PowerCompute, Inc. - Common Stock",False,False,True,0,,,20211228,1254,20230703,875,764,0,True
+GAMB,GRSD,20260723,20260723,Gambling.com Group Limited - Ordinary Shares,Grandstand Limited - Ordinary Shares,False,False,True,0,,,20260715,115,20230703,875,765,0,True
+GREE,VIP,20260724,20260724,Vulcan Infrastructure and Power Inc. - Class A Common Stock,Vulcan Infrastructure and Power Inc. - Class A Common Stock,False,True,True,0,,,20260717,113,20230703,875,766,0,True
+TRINI,TRNI,20260727,20260727,Trinity Capital Inc. - 7.875% Notes Due 2029,Trinity Capital Inc. 7.875% Notes Due 2029,False,False,True,0,,,20240722,611,20240722,611,503,0,True
+TRINZ,TRNZ,20260727,20260727,Trinity Capital Inc. - 7.875% Notes due 2029,Trinity Capital Inc. 7.875% Notes due 2029,False,False,True,0,,,20240327,690,20240327,690,582,0,True
+PSTV,CNSY,20260803,20260803,"PLUS THERAPEUTICS, Inc. - Common Stock","Cerenome, Inc. - Common Stock",False,False,True,0,,,20260727,107,20230703,875,772,0,True
+LSH,QNME,20260804,20260804,Lakeside Holding Limited - Common Stock,"Quanome Technologies, Inc. - Common Stock",False,False,True,0,,,20240628,626,20240628,626,524,0,True
+ADIG.V,ADIG,20260804,20260804,ADI Global Distribution Inc. Common Stock When-Issued,ADI Global Distribution Inc. Common Stock,False,True,,0,,,20260730,104,20260730,104,2,0,True
+BNZI,PARA,20260807,20260807,"Banzai International, Inc. - Class A Common Stock","Parabolic Technologies, Inc. - Class A Common Stock",False,False,True,0,,,20211221,1258,20230703,875,776,0,True
+QVC,QVCG,20260810,20260810,"QVC Group, Inc. - Common Stock","QVC Group, Inc. - Common Stock",False,True,,0,,,20260810,97,20260810,97,0,0,True
+BNRG,BRNX,20260814,20260814,Brenmiller Energy Ltd - Ordinary Shares,BrenX Ltd. - Ordinary Shares,True,False,True,0,,,20220527,1149,20230703,875,781,0,True
+IPCX,WATR,20260817,20260817,Inflection Point Acquisition Corp. III - Class A ordinary shares,Air Water Ventures Limited - Ordinary Shares,False,False,True,0,,,20260807,98,20250616,385,292,0,True
+GGRP,BTLN,20260820,20260820,"The Glimpse Group, Inc. - Common Stock","Brightline Interactive, Inc. - Common Stock",True,False,True,0,,,20211116,1282,20230703,875,785,0,True
+LBRDP,CHTRP,20260821,20260820,Liberty Broadband Corporation - Series A Cumulative Redeemable Preferred Stock,"Charter Communications, Inc. - Series A Cumulative Redeemable Preferred Stock",False,False,True,0,,,20230427,920,20230703,875,785,0,True
+SBEV,EDVA,20260824,20260824,"Splash Beverage Group, Inc. (NV) Common Stock","Endovia Health Sciences, Inc. Common Stock",True,False,True,0,,,20260818,91,20230703,875,787,0,True
+AIHS,VAI,20260828,20260828,Senmiao Technology Limited - Common Stock,Valor Energy Incorporated - Common Stock,True,False,True,0,,,20260820,89,20230703,875,791,0,True
+CMII,IPXG,20260828,20260828,Columbus Circle Capital Corp II - Class A Ordinary Shares,Inection Point Acquisition Corp. VII  - Class A Ordinary Shares,True,False,,0,,,20260819,74,20261202,1,0,0,True
+BCAR,XLAB,20260831,20260831,D. Boral ARC Acquisition I Corp. - Class A Ordinary Shares,Exascale Labs Holdings Inc. - Class A Common Stock,False,False,True,0,,,20260825,86,20250820,340,257,0,True
+AREN,PAAI,20260831,20260831,"The Arena Group Holdings, Inc. Common Stock","Paradium.AI, Inc. Common Stock",True,False,True,0,,,20220314,1202,20230703,875,792,0,True
+JAB,ATLQ,20260831,20260831,JAB Acquisition Corp I - Class A Ordinary Shares,JAB Acquisition Corp I - Class A Ordinary Shares,True,True,True,0,,,20260824,87,20260805,100,17,0,True
+BBCQ,PSQL,20260831,20260831,Bleichroeder Acquisition Corp. II - Class A Ordinary Shares,Pasqal Holding SA - Ordinary Shares,False,False,True,0,,,20260128,230,20260128,230,147,0,True
+YYGH,YFOR,20260902,20260902,YY Group Holding Limited - Class A Ordinary Shares,YYForce Inc. - Class A Ordinary Shares,True,False,True,0,,,20240422,673,20240422,673,592,0,True
+BTOG,SGRX,20260904,20260904,Bit Origin Limited - Class A Ordinary Shares,SANGRIX INC. - Class A Ordinary Shares,True,False,True,0,,,20211116,1282,20230703,875,796,0,True
+CYCN,KRSA,20260909,20260909,"Cyclerion Therapeutics, Inc. - Common Stock","Korsana Biosciences, Inc. - Ordinary Shares",True,False,True,0,,,20230119,988,20230703,875,798,69,True
+KWM,NXAT,20260909,20260909,"K Wave Media, Ltd. - Ordinary Shares",Nexus Advanced Technologies Inc. - Ordinary Shares,True,False,True,0,,,20250514,407,20250514,407,330,0,True
+GLMD,EOCN,20260910,20260910,Galmed Pharmaceuticals Ltd. - Ordinary Shares,Eocene Ltd. - Ordinary Shares,True,False,True,0,,,20260903,79,20230703,875,799,0,True
+RAY,ATTT,20260910,20260910,Raytech Holding Limited - Ordinary Shares,Atlas Trinity Tech Limited - Ordinary Shares,True,False,True,0,,,20260902,74,20240515,656,580,0,True
+PHGE,HLSQ,20260911,20260911,BiomX Inc. Common Stock,Tessera Defense and Homeland Security Inc. Common Stock,True,False,True,0,,,20260911,42,20230703,875,800,0,True
+ANY,DRK,20260917,20260917,Sphere 3D Corp. - Common Shares,DarkHorse Technologies Inc. - Common Shares,True,False,True,0,,,20260909,76,20230703,875,804,0,True
+HWH,ESYN,20260921,20260921,HWH International Inc. - Common Stock,EnerSyn Global Inc. - Common Stock,True,False,True,0,,,20220324,1194,20230703,875,806,0,True
+BRR,SVIA,20260921,20260921,"ProCap Financial, Inc. - Common Stock","Silvia, Inc. - Common Stock",True,False,True,0,,,20260915,72,20250609,390,321,0,True
+DOMO,HUCK,20260923,20260923,"Domo, Inc. - Class B Common Stock","Huckleberry.ai, Inc. - Class B Common Stock",True,False,True,0,,,20260916,71,20230703,875,808,0,True
+FGNXP,FGC,20260928,20260928,FG Nexus Inc. - 8.00% Cumulative Series A Preferred Stock,FG Communities Holdings Inc. - Common Stock,True,False,False,0,,,20260921,68,20230703,875,811,0,False
+FGNX,FGC,20260928,20260928,FG Nexus Inc. - Common Stock,FG Communities Holdings Inc. - Common Stock,True,False,True,0,,,20260921,68,20230703,875,811,0,True
+FGNXP,FGCPP,20260928,20260928,FG Nexus Inc. - 8.00% Cumulative Series A Preferred Stock,FG Communities Holdings Inc. - 8.00% Cumulative Series A Preferred Stock,True,False,True,0,,,20220902,1082,20230703,875,811,0,True
+FGNX,FGCPP,20260928,20260928,FG Nexus Inc. - Common Stock,FG Communities Holdings Inc. - 8.00% Cumulative Series A Preferred Stock,True,False,False,0,,,20220902,1082,20230703,875,811,0,False
+IPEX,GOW,20260928,20260928,Inflection Point Acquisition Corp. - Class A Ordinary Shares,GOWell Energy Technology - Ordinary shares,False,False,True,0,,,20260918,69,20250307,454,390,0,True
+AIXC,FFR,20260929,20260929,"AIxCrypto Holdings, Inc. - Common Stock",FF EAI Robotics Ecosystem Inc. - Common Stock,True,False,True,0,,,20260922,67,20230703,875,812,0,True
+VACI,NSTR,20261002,20261002,Viking Acquisition Corp. I Class A Ordinary Shares,"NorthStar Earth & Space Enterprises, Inc. Common Shares",True,False,,0,,,20261002,59,20261002,59,0,0,True
+COLA,SAIQ,20261002,20261002,Columbus Acquisition Corp - Ordinary Shares,WISeSat.Space Holdings Corp. - Ordinary Shares,False,False,True,0,,,20250317,448,20250317,448,388,9,True
+VTAK,VJET,20261006,20261006,"Catheter Precision, Inc. Common Stock","Flyte Aviation, Inc. Common Stock",True,False,True,0,,,20221222,1005,20230703,875,817,0,True
+WKEY,WQEY,20261006,20261006,WISeKey International Holding Ltd - American Depositary Shares,WISeQey Corp - Ordinary Shares,True,False,,0,,,20261005,58,20261005,58,0,0,True
+CTGG,CTHH,20261006,20261007,Qwest Corporation - 6.500% Notes due 2051,Qwest Corporation - 6.750% Notes due 2052,True,True,False,0,,,20260617,133,20260617,133,76,0,False
+CTHH,CTGG,20261006,20261007,Qwest Corporation - 6.750% Notes due 2052,Qwest Corporation - 6.500% Notes due 2051,True,True,False,0,,,20260617,133,20260617,133,76,0,False
+HKIT,BDAI,20261008,20261008,Hitek Global Inc. - Class A Ordinary Share,"Biddance AI Systems, Inc. - Class A Ordinary Share",True,False,True,0,,,20261001,60,20230703,875,819,0,True
+TCBIO,TCBI$B,20261008,20261008,"Texas Capital Bancshares, Inc. - Depositary Shares 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock Series B","Texas Capital Bancshares, Inc. Depositary Shares 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock Series B",True,True,,0,,,20261007,23,20261005,58,2,0,True
+QNCX,IRLA,20261012,20261012,"Quince Therapeutics, Inc. - Common Stock",IRulya Therapeutics Inc. - Common Stock,True,False,True,0,,,20261002,59,20230703,875,821,0,True
+MIMI,AXNX,20261012,20261012,Mint Incorporation Limited - Class A Ordinary Shares,Axonex AI Group Limited - Class A Ordinary Shares,True,False,True,0,,,20250110,492,20250110,492,438,0,True
+LRHC,SRTM,20261019,20261019,La Rosa Holdings Corp. - Common Stock,Stratum Holdings Corp. - Common Stock,True,False,True,0,,,20231009,807,20231009,807,758,0,True
+UUU,DCM,20261019,20261019,"Universal Safety Products, Inc. Common Stock","DeFi Capital Markets, Inc. Common Stock",True,False,True,0,,,20261012,53,20230703,875,826,0,True
+WPRT,AETR,20261026,20261026,Westport Fuel Systems Inc - Common Shares,Aetherion Technologies Inc. - Common Shares,True,False,True,0,,,20261019,48,20230703,875,831,0,True
+VSME,FCDH,20261026,20261026,VS Media Holdings Limited - Class A Ordinary Shares,Forcendra Holding Limited - Class A Ordinary Shares,True,False,True,0,,,20230927,815,20230927,815,771,0,True
+MSGR.V,MSGR,20261026,20261026,MSG Rangers Corp. Class A Common Stock When-Issued,MSG Rangers Corp. Class A Common Stock,False,True,,0,,,20261021,46,20261021,46,2,0,True
+PAPL,PTIV,20261026,20261026,Pineapple Financial Inc. Common Stock,Pineapple Financial Inc. Common Stock,True,True,True,0,,,20261016,49,20231101,790,746,0,True
+ADIL,AZR,20261028,20261028,"Adial Pharmaceuticals, Inc - Common Stock","Azora Therapeutics, Inc. - Common Stock",True,False,True,0,,,20261022,45,20230703,875,833,0,True
+GNTA,SAEN,20261103,20261103,Genenta Science S.p.A. - American Depositary Shares,Genenta Science S.p.A. - American Depositary Shares,True,True,True,0,,,20261027,42,20230703,875,837,0,True
+CCXI,AGLT,20261104,20261104,Churchill Capital Corp XI - Class A Ordinary Shares,"Agility Robotics, Inc. - Ordinary Shares",True,False,True,0,,,20261029,40,20260209,222,185,0,True
+INM,MTRI,20261109,20261109,InMed Pharmaceuticals Inc. - Common Shares,"Mentari Therapeutics, Inc. - Common Stock",True,False,True,0,,,20220624,1131,20230703,875,841,22,True
+TCBI$B,TXCP,20261109,20261109,"Texas Capital Bancshares, Inc. Depositary Shares 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock Series B","Texas Capital Bancshares, Inc. Common Stock",True,True,False,0,,,20230420,925,20230703,875,841,18,False
+TCBI$B,TXCP$B,20261109,20261109,"Texas Capital Bancshares, Inc. Depositary Shares 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock Series B","Texas Capital Bancshares, Inc. Depositary Shares 5.75% Fixed Rate Non-Cumulative Perpetual Preferred Stock Series B",True,True,True,0,,,20220527,1149,20230703,875,841,0,True
+EZRA,XGPU,20261109,20261109,"Reliance Global Group, Inc. - Common Stock","Reliance Global Group, Inc. - Common Stock",True,True,True,0,,,20261102,38,20230703,875,841,0,True
+KAZR,CRMN,20261111,20261111,Skyline Builders Group Holding Limited - Class A Ordinary Shares,Skyline Builders Group Holding Limited - Class A Ordinary Shares,True,True,True,0,,,20261104,36,20250220,465,433,0,True
+CLGN,OPHI,20261112,20261112,CollPlant Biotechnologies Ltd. - Ordinary Shares,OptiPhi Computing Ltd. - Ordinary Shares,True,False,True,0,,,20261106,34,20230703,875,844,0,True
+KOYN,FDGX,20261118,20261118,CSLM Digital Asset Acquisition Corp III - Class A Ordinary Shares,First Digital Acquisition Corp Ltd. - Class A Ordinary Shares,True,False,True,0,,,20261113,29,20250919,319,292,0,True
+RLYB,AVZO,20261123,20261123,Rallybio Corporation - Common Stock,"Avenzo Therapeutics, Inc. - Common Stock",True,False,True,0,,,20261123,23,20230703,875,851,0,True
+MACI,EVRL,20261123,20261123,Melar Acquisition Corp. I - Class A Ordinary Shares,Everli Global Holdings - Class A Common Stock,True,False,True,0,,,20261120,24,20240717,614,590,0,True
+BKHA,VESI,20261123,20261123,Black Hawk Acquisition Corporation - Class A Ordinary Shares,"Vesicor Therapeutics Holdings, Inc. - Class A Ordinary Shares",True,False,True,0,,,20261123,23,20240513,658,634,0,True
+FNGR,BFLR,20261124,20261124,"FingerMotion, Inc. - common stock","BlueFlare, Inc. - Common Stock",True,False,True,0,,,20261117,13,20230703,875,852,0,True
+PASG,RMTX,20261124,20261124,"Passage Bio, Inc. - Common Stock","Remix Therapeutics, Inc. - Common Stock",True,False,True,0,,,20220404,1187,20230703,875,852,0,True
+PBK,POWB,20261201,20261201,PowerBank Corporation - Common Stock,PowerBank Corporation - Common Stock,True,True,True,0,,,20240408,683,20240408,683,664,0,True
+IPXG,ELRY,20261203,20261203,Inection Point Acquisition Corp. VII  - Class A Ordinary Shares,"Elroy Air, Inc. - Common Stock",True,False,True,0,,,20261124,22,20260227,209,192,0,True
+CCHH,FDVS,20261204,20261204,CCH Holdings Ltd - Class A Ordinary Shares,Foodverse Holding Limited - Class A Ordinary Shares,True,False,True,0,,,20251003,309,20251003,309,293,0,True
+JBDI,ZYMX,20261207,20261207,JBDI Holdings Limited - Class A Ordinary Shares,JBDI Holdings Limited - Class A Ordinary Shares,True,True,True,0,,,20261201,18,20240827,585,570,0,True
+TGL,TSGB,20261207,20261207,Treasure Global Inc. - Common Stock,Treasure Global Inc. - Common Stock,True,True,True,0,,,20261130,19,20230703,875,860,0,True
+JATT,TLWR,20261209,20261209,JATT II Acquisition Corp - Ordinary Shares,Talawar Tx Inc. - Common stock,False,False,True,0,,,20261202,17,20260417,175,162,0,True
+OMEX,AOMC,20261210,20261210,"Odyssey Marine Exploration, Inc. - Common Stock",American Ocean Minerals Corporation - Common Stock,True,False,True,0,,,20261203,16,20230703,873,861,0,True
+ALIS,GVAI,20261211,20261211,Calisa Acquisition Corp - Ordinary shares,Goodvision AI Holding Limited - Class A Ordinary shares,True,False,True,0,,,20261203,16,20251119,276,265,0,True
+RYET,FMND,20261214,20261214,Ruanyun Edai Technology Inc. - Class A Ordinary Shares,Formind Group Inc. - Class A Ordinary Shares,True,False,True,0,,,20250408,432,20250408,432,422,0,True
+FULC,SLTE,20261214,20261214,"Fulcrum Therapeutics, Inc. - Common Stock","Slate Medicines, Inc. - Common Stock",True,False,True,0,,,20211221,1258,20230703,875,865,8,True
+KRAQ,NTAQ,20261215,20261215,KRAKacquisition Corp - Class A Ordinary Shares,KRAKacquisition Corp - Class A Ordinary Shares,True,True,True,0,,,20261208,13,20260320,194,185,0,True
+BOLD,AATD,20261221,20261221,"Boundless Bio, Inc. - Common Stock","Serapha Bio, Inc. - Common Stock",False,False,True,0,,,20240328,689,20240328,689,684,3,True
+RACC,OAKH,20261223,20261223,Research Alliance Corporation III - Class A Ordinary Shares,Oak Hill Bio Inc. - Common Stock,False,False,True,0,,,20261216,7,20260520,152,149,0,True

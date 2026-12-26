@@ -26,7 +26,29 @@ OOS_MODELS = {"us_mus_v0": "us_mus_v1", "us_mus_v1_ind": "us_mus_v1_ind"}   # �
 OOS_VERDICT = "1라운드 판정 완료(11-28) — 채택 없음 · 지금은 전부 관측"
 RUN_SRC_CRON = "external-cron"   # v33: 정기 실행(외부 크론)이 워크플로 입력 source 로 보내는 값 — collect-data.yml · US_PROJECT_KNOWLEDGE.md §7
 SHORT_STALE_DAYS = 30   # v19: 격주 공매도는 15일 주기 + 게시 지연 ~8일 — 정상이면 결제일이 시세보다 최대 ~23일 늦다
+# v49(이슈 #22): 표별 '최신 날짜가 N 넘게 그대로면 알림'. N = 수집 주기 + 자료가 원래 늦는 폭 — 한 주기를 통째로 놓친 뒤에야 넘는다.
+#   단위 session = 시세 거래일 수(그 표의 최신 날짜 뒤로 지난 거래일), day = 달력일(시세 최신일 − 그 표의 최신 날짜).
+#   기준을 과거에 대입한 값(정본 12-26 판): 매일 받는 표 7종에서 넘은 날은 옵션·추정치의 12-01 · 12-09 · 12-10 뿐이고, 셋 다 스냅샷을 연달아 잃은 날이다(patch_note/v49).
+#   넣지 않은 것: 등급 변경 이력(러너가 받는 원천이 2주쯤 늦다 — 이슈 #3, 넣으면 매일 뜬다) · 이벤트 표(주기가 없다) · 격주 공매도(아래 SHORT_STALE_DAYS 가 따로 본다)
+STALE_RULES = [
+    # (이름, DB, 최신 날짜 SQL, 단위, 주기, 지연)
+    ("상장목록", "us_seed.db", "SELECT MAX(date) FROM listing_daily", "session", 1, 0),                          # 매 실행 1회, 그 세션 라벨
+    ("SP500 구성", "us_seed.db", "SELECT MAX(date) FROM index_membership WHERE idx='SP500'", "session", 1, 0),
+    ("NDX100 구성", "us_seed.db", "SELECT MAX(date) FROM index_membership WHERE idx='NDX100'", "session", 1, 0),   # 9월에 40일 0행이던 표
+    ("시총 순환", "us_ohlcv.db", "SELECT MAX(date) FROM valuation_rotate", "session", 1, 0),                      # 시세가 덜 온 날은 정상적으로 건너뛴다(v46) — 이틀 연속이면 알림
+    ("일별공매도", "us_shortvol.db", "SELECT MAX(date) FROM short_volume_daily", "session", 1, 1),                # 게시 시각에 따라 다음 실행에서 잡히기도 한다
+    ("옵션", "us_options.db", "SELECT MAX(date) FROM option_daily", "session", 1, 0),
+    ("저녁 옵션", "us_options.db", "SELECT MAX(date) FROM option_term", "session", 1, 0),                         # v41 저녁 수집분에만 있는 표
+    ("추정치", "us_analyst.db", "SELECT MAX(date) FROM eps_snapshot", "session", 1, 0),
+    # SEC 벌크: 주간 가드 6일 + 실행이 화~토뿐이라 최대 7일마다 받는다. 받은 파일의 마지막 공시일은 긴 주말이면 4일 전(금 → 화)이다
+    ("재무", "us_fundamentals.db", "SELECT MAX(filed) FROM xbrl_facts", "day", 7, 4),
+    ("실적공표", "us_fundamentals.db", "SELECT MAX(filed) FROM earnings_events", "day", 7, 4),
+    # 분기 파일: 마지막 분기 말 + 한 분기(최대 92일) + 게시 지연. 지연은 실측 상한 57일(2026q3 를 2026-11-26 에 확인)을 올린 60 — 더 일찍 나오는지는 모른다
+    ("내부자", "us_fundamentals.db", "SELECT MAX(quarter) FROM insider_tx", "day", 92, 60),
+]
 import argparse
+import datetime as dt
+import html
 import os
 import sqlite3
 import sys
@@ -56,14 +78,73 @@ HIST_URL = "https://sj951027.github.io/us-screener/us_history.html"  # v20: 모�
 
 
 def _fmt_n(n):
-    """행수 축약: 1,234 → '1.2k', 1,672,410 → '167만'."""
-    if n is None:
-        return "?"
-    if n >= 10000:
-        return f"{n/10000:.0f}만"
-    if n >= 1000:
-        return f"{n/1000:.1f}k"
-    return str(n)
+    """행수 표시. v49: 줄이지 않고 그대로 — '만' 단위로 반올림하면 주당 수천 행 느는 표가 멈춰도 같은 숫자로 보였다(이슈 #22)."""
+    return "?" if n is None else f"{n:,}"
+
+
+def date8(v):
+    """v49: 표마다 다른 날짜 표기('20261224' · '2026-12-21' · '2026q3' = 분기 말일)를 'YYYYMMDD' 로."""
+    v = str(v)
+    if "q" in v:
+        y, q = v.split("q")
+        return y + {"1": "0331", "2": "0630", "3": "0930", "4": "1231"}[q]
+    return v.replace("-", "")[:8]
+
+
+def stale_tables(td):
+    """v49(이슈 #22): STALE_RULES 를 돈다. td = 시세 거래일 목록(오름차순) → ({이름: 최신 날짜 8자리}, 경고 목록).
+    DB·표가 아직 없으면 건너뛴다(최초 실행). 표는 있는데 비었거나 읽지 못하면 그것도 경고다."""
+    latest, warn = {}, []
+
+    def day(d8):
+        return dt.datetime.strptime(d8, "%Y%m%d")
+    for name, db, sql, unit, cycle, lag in STALE_RULES:
+        if not (DATA_DIR / db).exists():
+            continue
+        try:
+            c = sqlite3.connect(f"file:{DATA_DIR / db}?mode=ro", uri=True)
+            try:
+                v = c.execute(sql).fetchone()[0]
+            finally:
+                c.close()
+            if v is None:
+                warn.append(f"{name} 자료 없음(0행)")
+                continue
+            last = latest[name] = date8(v)
+            behind = sum(d > last for d in td) if unit == "session" else (day(td[-1]) - day(last)).days
+            if behind > cycle + lag:
+                warn.append(f"{name} 최신 {last} 에서 {behind}{'거래일' if unit == 'session' else '일'}째 그대로(기준 {cycle + lag})")
+        except sqlite3.OperationalError as e:
+            if "no such table" not in str(e):
+                warn.append(f"{name} 최신일 확인 실패({e})")
+        except Exception as e:
+            warn.append(f"{name} 최신일 확인 실패({e})")
+    return latest, warn
+
+
+def stale_line(td):
+    """v49: 순위를 보내지 않는 날(부분 수집 · 시세 0행)의 메시지에 덧붙일 줄 목록 — 시세가 며칠 덜 오는 동안 다른 표가 멈춘 것이 가려지지 않게."""
+    try:
+        warn = stale_tables(td)[1]
+    except Exception as e:
+        warn = [f"표별 최신일 점검 실패({e})"]
+    return [html.escape("⚠️ 멈춘 표: " + " · ".join(warn), quote=False)] if warn else []
+
+
+def delisted_by(day):
+    """v49(이슈 #21): day 까지 상장 목록에서 사라졌고 지금도 목록에 없는 종목(야후 표기). 유예 수집이 사라진 날의 봉을 다음 실행에 채우므로,
+    '직전 유니버스'에서 빼지 않으면 같은 종목이 이틀 연속 '당일 봉 없음'으로 잡힌다."""
+    if not SEED_DB.exists():
+        return set()
+    c = sqlite3.connect(f"file:{SEED_DB}?mode=ro", uri=True)
+    try:
+        return {s.replace(".", "-").replace("$", "-P") for (s,) in c.execute(
+            "SELECT symbol FROM listing_events WHERE event='DISAPPEARED' AND date<=? AND symbol NOT IN "
+            "(SELECT symbol FROM listing_daily WHERE date=(SELECT MAX(date) FROM listing_daily))", (day,))}
+    except sqlite3.OperationalError:   # 이벤트 표가 없는 DB
+        return set()
+    finally:
+        c.close()
 
 
 def db_health():
@@ -72,7 +153,12 @@ def db_health():
     (US_PROJECT_KNOWLEDGE.md §5 2026-08-19). 수집기 완료 != 데이터 존재 —
     핵심 테이블 행수를 매일 알림에 실어 사람 눈이 이상을 보게 한다.
     빈 테이블은 ⚠️ 표시. 조회 실패는 비치명('?')."""
-    parts, warn = [], []
+    parts, warn, latest = [], [], {}
+
+    def upto(name):
+        """v49: 행수 뒤에 붙이는 그 표의 최신 날짜."""
+        d = latest.get(name)
+        return f"(~{d[4:6]}-{d[6:]})" if d else ""
 
     def q(db, sql, label, fmt=_fmt_n):
         try:
@@ -108,6 +194,8 @@ def db_health():
         except Exception:
             holes = []
         c.close()
+        latest, stale = stale_tables(td)   # v49
+        warn += stale
         if holes:
             warn.append(f"점수 기록 빈 날 {', '.join(holes)} — 자동 보충 대기 중이면 정상, 이어지면 repair_dates")
         if len(td) >= 2:
@@ -134,9 +222,9 @@ def db_health():
     if (DATA_DIR / "us_shortvol.db").exists():  # [v07 2026-09-06] 일별 공매도 거래량 최신일
         parts.append(q("us_shortvol.db",
                        "SELECT MAX(date) FROM short_volume_daily", "일별공매도", str))
-    parts.append(q("us_fundamentals.db", "SELECT COUNT(*) FROM xbrl_facts", "재무"))
-    parts.append(q("us_fundamentals.db", "SELECT SUM(is_earnings) FROM earnings_events", "실적공표"))   # v21: v20 부터 8-K 전체 저장 — 실적공표만 센다
-    parts.append(q("us_fundamentals.db", "SELECT COUNT(*) FROM insider_tx", "내부자"))
+    parts.append(q("us_fundamentals.db", "SELECT COUNT(*) FROM xbrl_facts", "재무") + upto("재무"))
+    parts.append(q("us_fundamentals.db", "SELECT SUM(is_earnings) FROM earnings_events", "실적공표") + upto("실적공표"))   # v21: v20 부터 8-K 전체 저장 — 실적공표만 센다
+    parts.append(q("us_fundamentals.db", "SELECT COUNT(*) FROM insider_tx", "내부자") + upto("내부자"))
     if (DATA_DIR / "us_analyst.db").exists():   # v20: 애널리스트 등급변경 이력·추정치 스냅샷 최신일
         parts.append(q("us_analyst.db", "SELECT COUNT(*) FROM rating_changes", "등급변경"))
         parts.append(q("us_analyst.db", "SELECT MAX(date) FROM eps_snapshot", "추정치", str))
@@ -210,7 +298,7 @@ def build_message():
         return "\n".join([
             "⚠️ <b>[US] 시세 부분 수집 의심</b>",
             f"최신 세션 {gone[-1]} 시세 0행(지수 봉은 있음) = 0% — 순위·점수 적재 생략.",
-            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."]), gone[-1], True
+            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone)), gone[-1], True
     dates = all_dates[-LOOKBACK:]
     if len(dates) >= 2:  # [v08] 완전성 게이트 — us_page_data 와 같은 기준(전일의 90%)
         n_t, n_p = counts[dates[-1]], baseline(counts, dates[-1])
@@ -220,7 +308,7 @@ def build_message():
                 "⚠️ <b>[US] 시세 부분 수집 의심</b>",
                 f"최신일 {dates[-1]} 심볼 {n_t:,} / 최근 기준 {n_p:,} = {n_t/n_p:.0%} (기준 {COMPLETENESS_MIN:.0%})",
                 "오늘 순위·점수 적재는 생략됨(반토막 유니버스 박제 방지). 로그의 '2차 수집' 줄 확인.",
-                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."])
+                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates))
             return msg, dates[-1], True
     raw = pd.read_sql(
         "SELECT symbol,date,close,adj_close,volume FROM daily_ohlcv WHERE date>=?",
@@ -338,13 +426,14 @@ def build_message():
     try:  # [v03] DB 건강 요약 — 조용한 실패 감시(비치명). v19: 점검 결과를 맨 위 한 줄로(정상/조치 필요를 먼저 보이게)
         h_line, h_warn = db_health()
         try:   # v48: 당일 봉이 없는 종목(이슈 #23)
-            m_note, m_warn = missing_bars(rank_at(i - 1).index if i > 252 else [], RAWC[ds[i]])
+            left = delisted_by(ds[i - 1])   # v49: 직전 세션에 이미 목록에서 빠진 종목은 세지 않는다(빠진 날 한 번만)
+            m_note, m_warn = missing_bars([s for s in rank_at(i - 1).index if s not in left] if i > 252 else [], RAWC[ds[i]])
             h_line += m_note
             h_warn += m_warn
         except Exception as e:
             print(f"::warning::당일 봉 없는 종목 점검 실패(비치명): {e}")
         lines += ["", h_line]
-        lines.insert(0, ("⚠️ <b>점검 필요</b>: " + " · ".join(h_warn)) if h_warn else "✅ 수집·기록 점검 이상 없음")
+        lines.insert(0, ("⚠️ <b>점검 필요</b>: " + html.escape(" · ".join(h_warn), quote=False)) if h_warn else "✅ 수집·기록 점검 이상 없음")
     except Exception:
         pass
     lines += ["", "⚠️ <b>매수신호 아님</b> — 검증 전 관측(in-sample 가설, 생존편향 미보정)"]
@@ -371,6 +460,9 @@ def send(msg):
                       json={"chat_id": chat_id, "text": msg, "parse_mode": "HTML",
                             "disable_web_page_preview": True}, timeout=15)
     print("전송:", "OK" if r.ok else r.text[:200])
+    if not r.ok:   # v49: 거부된 전송은 조용히 끝났다 — 순위도 경고도 안 갔는데 워크플로는 성공이었다
+        print(f"::error::❌ 텔레그램이 메시지를 거부함(HTTP {r.status_code})")
+        _soft_fail("NOTIFY")
     return r.ok
 
 

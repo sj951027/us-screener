@@ -25,6 +25,8 @@ us_xbrl_collector.py — SEC XBRL 재무(companyfacts 벌크) → us_fundamental
 
 비치명: 네트워크 실패 시 경고 후 exit 0 (일일 파이프라인을 막지 않음). 가드 시각은
   '성공 시에만' 갱신 → 실패하면 다음날 자동 재시도.
+  v49(2026-12-26, 이슈 #22): 삼킨 실패(DB 열기 · 내려받기 · 0개 파싱 · 이미 있던 회사의 PARSE_OK_MIN 미만만 읽힘)는 `::error::` 한 줄 + SOFT_FAIL_XBRL 로
+  워크플로 실패 알림에 닿는다. 종료 코드는 그대로 0. 주간 가드로 건너뛴 실행은 실패가 아니다.
 
 사용:
     python us_xbrl_collector.py               # 주간 가드 하에 벌크 적재
@@ -54,6 +56,9 @@ UA = {"User-Agent": os.environ.get(
     "SEC_USER_AGENT", "us-screener research (github.com/sj951027; seok5139@gmail.com)")}
 
 GUARD_DAYS = 6
+# v49: 이미 재무가 있고 지금 상장 매핑에도 있는 회사 중 이번 파일에서 행이 나온 비율이 이보다 낮으면 실패로 본다(파싱 예외뿐 아니라 태그·단위가 바뀌어 0행이 되는 경우까지).
+#   근거: 2026-12-22 실행은 6,391/6,391 = 100%(정본 12-26 판으로 되짚음). 0.9 는 시세 완전성 게이트와 같은 값.
+PARSE_OK_MIN = 0.9
 MIN_END = "2019-01-01"
 MAX_FILED_LAG_DAYS = 400   # filed ≤ end+400일 만 적재 — 후속 보고서의 '전년동기 비교재수록'
                            # 중복을 걸러 DB 를 1/3 수준으로 다이어트(원공시+근접 정정은 보존).
@@ -82,6 +87,20 @@ DDL = [
     "CREATE TABLE IF NOT EXISTS xbrl_meta (key TEXT PRIMARY KEY, value TEXT)",
     "CREATE INDEX IF NOT EXISTS ix_xbrl_cik_end ON xbrl_facts(cik, end)",
 ]
+
+
+def _soft_fail(tag):
+    """v21 과 같은 패턴: 비치명으로 삼킨 실패를 워크플로 실패 알림에 알린다(GITHUB_ENV 에 SOFT_FAIL_<tag>=1). 로컬 실행에선 아무것도 안 함."""
+    p = os.environ.get("GITHUB_ENV")
+    if p:
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(f"SOFT_FAIL_{tag}=1\n")
+
+
+def report_fail(msg):
+    """v49: 삼킨 실패 한 건 — `::error::` 한 줄 + SOFT_FAIL_XBRL. 종료 코드는 건드리지 않는다(비치명)."""
+    print(f"::error::❌ {msg}")
+    _soft_fail("XBRL")
 
 
 def extract_rows(cik, facts):
@@ -176,7 +195,8 @@ def run_bulk(con, force=False):
 
 
 def _parse_zip(con, tmp, ciks):
-    n_ent = n_parsed = 0
+    n_ent = n_parsed = n_bad = 0
+    known, got = {r[0] for r in con.execute("SELECT DISTINCT cik FROM xbrl_facts")} & set(ciks), set()   # v49
     with zipfile.ZipFile(tmp) as zf:
         names = zf.namelist()
         print(f"  zip 내 filer {len(names):,}개 · 상장 매핑 {len(ciks):,}개만 파싱")
@@ -194,11 +214,13 @@ def _parse_zip(con, tmp, ciks):
                 facts = json.loads(zf.read(name))
                 rows = extract_rows(cik, facts)
             except Exception:
+                n_bad += 1         # v49: 세어 둔다
                 continue           # 개별 filer 파싱 실패는 건너뜀(비치명)
             if rows:
                 con.executemany(
                     "INSERT OR IGNORE INTO xbrl_facts VALUES (?,?,?,?,?,?,?,?,?,?)", rows)
                 n_parsed += 1
+                got.add(cik)
             if n_parsed and n_parsed % 1000 == 0:
                 con.commit()
                 print(f"  [{n_parsed:,} 상장사 파싱] zip {n_ent:,}/{len(names):,}")
@@ -209,11 +231,15 @@ def _parse_zip(con, tmp, ciks):
     con.execute("INSERT OR REPLACE INTO xbrl_meta VALUES ('last_attempt', ?)", (today,))
     if n_parsed == 0:   # v14: 0개 파싱은 성공이 아니다 — last_success 는 두고 시도일만 남겨 다음 주 재시도, ✅ 문구 생략
         con.commit()
-        print(f"❌ XBRL 파싱 0개 — last_success 미갱신(누적 {total:,}행 그대로). zip 내부 경로·형식 변경 의심, 다음 주 재시도")
+        report_fail(f"XBRL 파싱 0개(실패 {n_bad:,}개) — last_success 미갱신(누적 {total:,}행 그대로). zip 내부 경로·형식 변경 의심, 다음 주 재시도")
+        return
+    if len(known & got) < PARSE_OK_MIN * len(known):   # v49: 성공으로 적지 않는다(받은 행은 남긴다 — 추가 전용)
+        con.commit()
+        report_fail(f"XBRL 이미 있던 회사 {len(known):,}개 중 {len(known & got):,}개만 읽힘(파싱 예외 {n_bad:,}개) — last_success 미갱신. 형식 변경 의심, 다음 주 재시도")
         return
     con.execute("INSERT OR REPLACE INTO xbrl_meta VALUES ('last_success', ?)", (today,))
     con.commit()
-    print(f"💾 xbrl_facts 누적 {total:,}행 · {n_cik:,}개 회사 (파싱 {n_parsed:,}개)")
+    print(f"💾 xbrl_facts 누적 {total:,}행 · {n_cik:,}개 회사 (파싱 {n_parsed:,}개" + (f" · 실패 {n_bad:,}개" if n_bad else "") + ")")
     print("✅ XBRL 벌크 적재 완료 — 관측 전용(점수 미투입). PIT 조회는 filed ≤ 기준일.")
 
 
@@ -283,6 +309,76 @@ def self_test():
         "SELECT val FROM xbrl_facts WHERE tag='NetIncomeLoss' AND end='2025-12-27' "
         "AND filed <= '2026-02-15' ORDER BY filed DESC LIMIT 1").fetchone()[0]
     check("PIT 조회: 2/15 기준 정정 전 값(1.0e9)", pit == 1e9)
+
+    # ── v49(이슈 #22): 삼킨 실패 표시 — main() 을 끝까지 돌려 종료 코드 0 · SOFT_FAIL_XBRL · `::error::` 줄 수를 본다(네트워크 0) ──
+    import contextlib
+    import tempfile
+    from unittest import mock
+    me = sys.modules[__name__]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        tmp = Path(tmp)
+
+        def trial(files=None, boom=False, last=None, db_dir=None, known=0):
+            """→ (종료 코드 0 인가, ::error:: 줄 수, GITHUB_ENV, last_success). files = zip 안의 {이름: 내용} · known = 이미 재무가 있는 회사 수."""
+            for f in tmp.glob("us_fundamentals.db*"):
+                f.unlink()
+            envf = tmp / "github_env"
+            envf.write_text("", encoding="utf-8")
+            if last:
+                c = sqlite3.connect(tmp / "us_fundamentals.db")
+                c.execute(DDL[2])
+                c.execute("INSERT INTO xbrl_meta VALUES ('last_success', ?)", (last,))
+                c.commit()
+                c.close()
+            if known:
+                c = sqlite3.connect(tmp / "us_fundamentals.db")
+                c.execute(DDL[0])
+                c.executemany("INSERT INTO xbrl_facts (cik, tag, unit, end, filed, form) VALUES (?,'Assets','USD','2020-01-01','2020-02-01','10-Q')",
+                              [(i,) for i in range(1, known + 1)])
+                c.commit()
+                c.close()
+            body = io.BytesIO()
+            with zipfile.ZipFile(body, "w") as zf:
+                for name, text in (files or {}).items():
+                    zf.writestr(name, text)
+
+            class Session:
+                def get(self, url, **kw):
+                    if boom:
+                        raise OSError("403 Forbidden")
+                    r = mock.MagicMock()
+                    r.json.return_value = {str(i): {"cik_str": i, "ticker": f"T{i}", "title": "x"} for i in range(1, 11)}
+                    r.iter_content.return_value = [body.getvalue()]
+                    r.__enter__.return_value = r
+                    return r
+            buf, code = io.StringIO(), 0
+            with mock.patch("requests.Session", Session), mock.patch.multiple(me, DATA_DIR=db_dir or tmp, DB=(db_dir or tmp) / "us_fundamentals.db"), \
+                    mock.patch.dict(os.environ, {"GITHUB_ENV": str(envf), "RUNNER_TEMP": str(tmp)}), mock.patch.object(sys, "argv", ["x"]), contextlib.redirect_stdout(buf):
+                try:
+                    main()
+                except SystemExit as e:
+                    code = e.code
+            got = None
+            if (tmp / "us_fundamentals.db").exists():
+                c = sqlite3.connect(tmp / "us_fundamentals.db")
+                row = c.execute("SELECT value FROM xbrl_meta WHERE key='last_success'").fetchone()
+                c.close()
+                got = row and row[0]
+            return code in (0, None), buf.getvalue().count("::error::"), envf.read_text(encoding="utf-8"), got
+
+        good, today, flag = json.dumps(FIXTURE), dt.date.today().isoformat(), "SOFT_FAIL_XBRL=1\n"
+
+        def named(n_good, n_bad, broken="{깨짐"):
+            return {f"CIK{i:010d}.json": good if i <= n_good else broken for i in range(1, n_good + n_bad + 1)}
+        check("v49 최초 실행: 견줄 회사가 없으면 개별 파싱 실패가 있어도 성공", trial(named(3, 2)) == (True, 0, "", today))
+        check("v49 정상: 있던 회사 10개 중 9개(90% 경계)가 읽히면 성공 · last_success 갱신", trial(named(9, 1), known=10) == (True, 0, "", today))
+        check("v49 내려받기 실패(8월 SEC 403 모양): 종료 0 · ::error:: 한 줄 · SOFT_FAIL_XBRL", trial(boom=True) == (True, 1, flag, None))
+        check("v49 0개 파싱(내부 경로 변경): 실패 표시 · last_success 미갱신", trial({"data/x.json": good}) == (True, 1, flag, None))
+        check("v49 있던 회사 10개 중 8개만 읽힘(파싱 예외): 실패 표시 · last_success 미갱신", trial(named(8, 2), known=10) == (True, 1, flag, None))
+        check("v49 예외 없이 0행이 된 회사(태그 이름 변경)도 같은 기준으로 센다", trial(named(8, 2, broken='{"facts": {}}'), known=10) == (True, 1, flag, None))
+        check("v49 주간 가드로 건너뜀: 실패가 아니다", trial(boom=True, last=today) == (True, 0, "", today))
+        (tmp / "file").write_text("x", encoding="utf-8")
+        check("v49 DB 를 못 여는 경우: 실패 표시", trial(db_dir=tmp / "file")[:3] == (True, 1, flag))
     print("✅ self-test 통과" if ok else "❌ self-test 실패")
     sys.exit(0 if ok else 1)
 
@@ -298,12 +394,12 @@ def main():
     try:   # v19: DB 잠김·손상도 비치명 — try 밖이면 exit 1 로 'Run collectors' 스텝(뒤 수집기·점수·업로드)이 통째로 멈춘다
         con = ensure_db()
     except Exception as e:
-        print(f"⚠️  XBRL: us_fundamentals.db 열기 실패(비치명 — 다음 실행 재시도): {e}")
+        report_fail(f"XBRL: us_fundamentals.db 열기 실패(비치명 — 다음 실행 재시도): {e}")
         return
     try:
         run_bulk(con, force=args.force)
     except Exception as e:
-        print(f"⚠️  XBRL 수집 실패(비치명 — 다음 실행에서 재시도): {e}")
+        report_fail(f"XBRL 수집 실패(비치명 — 다음 실행에서 재시도): {e}")
     finally:
         con.close()
 

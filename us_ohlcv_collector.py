@@ -88,6 +88,17 @@ us_ohlcv_collector.py — 미국 전체 상장 일봉 수집 (백필 + 일일 �
   ② 분할일 이후 행이 아직 하나도 없으면 pending 으로 남기고, 다음 실행부터 judge_idle 이 저장된 가격으로 판정한다(그때 미반영이면 새 분할과 같이 6회까지 매일).
   ③ 이미 unverified 로 끝난 행도 judge_idle 이 다시 본다 — 단차가 남아 있으면 재확인 대상으로 되돌린다.
 
+[v49 2026-12-26 사라진 종목의 마지막 봉 · 새 종목의 과거 이력 — patch_note/v49, 이슈 #21 · #20]
+  ① 유예 수집: 상장 목록에서 빠진 종목(DISAPPEARED)을 GRACE_DAYS 동안 더 요청해 사라진 날까지의 봉만 채운다. 목록은 그 세션이 끝난 뒤에 찍으므로 사라진 날에도 거래가 있었을 수 있다.
+     그 날짜의 점수가 이미 적재된 봉만 저장한다 → 정기 실행과 빈 날 자동 보충의 score_daily 는 이 기능이 없을 때와 같다(다음 날 살 수 없는 종목이 순위에 들어가지 않는다).
+     수동 재계산(--repair)과 업종 게이트 모델만 빠진 날의 보충은 그 뒤에 채워진 봉까지 읽으므로 예외다.
+     새 응답의 가격 기준이 저장된 이력과 다르면(병합·분사가 코드 변경과 겹친 경우 — 실측 PBK 0.096 → 1.70) 봉만 끼우지 않고 전체 이력을 다시 받게 큐에 넣는다.
+     재조정 큐로 다시 받는 사라진 종목에도 같은 제한을 건다(마지막 봉이 급락이면 절벽 스캔이 큐에 넣는다).
+  ② 새 종목 전체 이력: 상장 목록에 새로 나타났고(NEW) 시세 행이 하나도 없는 종목을 new 사유로 재조정 큐에 넣어 전체 이력을 받는다. 야후가 과거를 며칠 늦게 옮기는 경우가 있어 과거가 안 왔으면 GRACE_DAYS 안에서 다시 받아 본다. 회사가 종목코드를 바꾸면 야후가 새 코드로 과거를 준다.
+     종전엔 7일 창만 받아 mom12 가 약 1년 비었다. 이미 행이 있는 종목(지난 코드 변경분)은 건드리지 않는다.
+  ③ 재수집 시작일을 늦어도 HISTORY_START 로. 종전엔 묶음 안 최고 저장일 기준이라 새 종목끼리 묶이면 최근 며칠만 받았다.
+  ④ 재수집 시간 상한(QUEUE_BUDGET_S). 넘으면 남은 묶음은 큐에 두고 다음 실행이 이어 받는다. 회당 종목 상한(REPAIR_CAP)은 그대로 — 새 종목도 그 안에서 받는다.
+
 [v10 계측 이어서]
   결측 분포도 특이하다: 알파벳 10분위 전부 11~21% 로 균일(= 배치 순서·누적 요청량 탓이 아님)인데
   하이픈 심볼(우선주·클래스주) 93% vs 일반 심볼 11%. 러너 지역도 다르다(#53·#54 westcentralus 정상 → #55 eastus2 16%).
@@ -124,9 +135,18 @@ from us_calendar import STRAY_FRAC  # noqa: E402  v18: 잔행 판정 기준은 u
 MSG_TOP = 8           # 사유별 집계에서 보여줄 상위 메시지 수
 MSG_KEEP = 180        # 메시지 1건 보관 길이(문자)
 SAMPLE_SYMS = 5       # 예시로 찍을 심볼 수
-REASON_PRI = {"split": 0, "cliff": 1, "div": 2, "gap": 2}   # v08 처리 순서(분할 > 절벽 > 배당). v40: gap(시세 구멍)은 배당과 같은 묶음
+REASON_PRI = {"split": 0, "cliff": 1, "div": 2, "gap": 2, "new": 2}   # v49: new(새 종목 전체 이력)도 배당 묶음 — 그 안에서는 먼저(select_queue). v08 처리 순서(분할 > 절벽 > 배당). v40: gap(시세 구멍)은 배당과 같은 묶음
 # v40: 마지막 저장일이 최신 거래일보다 이만큼(달력일) 넘게 오래된 유니버스 종목은 증분 창으로 못 메운다 — 증분 창(period=7d)과 같은 값.
 GAP_MIN_DAYS = 7
+# v49(이슈 #21): 사라진 종목을 더 요청하는 기간(달력일) — 증분 창과 같은 값. 이 안이면 사라진 날이 요청 창에 들어 있고, 주말·휴장일이 껴도 실행이 3번 이상 있다.
+#   근거(2026-12-26 조회): 사라진 지 14일 이내 35종목은 전부 야후에 남아 있고, 31일 지난 뒤로는 287종목 중 62개만 남아 있다.
+GRACE_DAYS = GAP_MIN_DAYS
+GRACE_CAP = 2 * CHUNK      # 유예 수집 회당 종목 상한(요청 2묶음). 실측 7일 합계 최대 35종목(research/us_listing_change_audit_20261226.py)
+GRACE_SCALE_TOL = 1e-3     # 유예: 같은 날짜의 새 종가·수정 종가가 저장값과 이 비율 넘게 다르면 가격 기준이 달라진 것으로 본다(같은 기준이면 부동소수 오차뿐)
+SCORE_MODEL = "us_mus_v0"  # 유예 봉을 저장해도 되는 날짜(점수 적재가 끝난 날) 판정용 — us_page_data.MODEL_ID
+# v49(이슈 #20): 재수집은 늦어도 이 날부터 — 첫 백필(2026-07-12)의 시작일이자 과거 구간 연구의 시작일(정본 §3-3 앵커 규칙 ①).
+HISTORY_START = "20230713"
+QUEUE_BUDGET_S = 600       # v49: 재수집 전체의 시간 상한(초). 평소 30~125종목이 1~2분이라 닿지 않는다 — 야후가 느려진 날 잡 한도(180분)를 지키는 용도
 # v39: 분할 반영 여부를 판정할 수 있는 최소 비율(신주/구주가 이 배수 이상이거나 그 역수 이하). 판정은 분할일 인접 비율이
 #   '반영됨(1)'과 '반영 안 됨(1/비율)' 중 로그 거리로 가까운 쪽 — 경계는 그 중간(비율 1.5 면 ±22%)이다.
 #   근거(정본 12-22 판, 분할 이벤트 323건의 분할일 |ln 인접 비율|): 중앙 0.10(약 10%) — 무상증자·주식배당(1.02~1.25)은
@@ -550,6 +570,116 @@ def register_gaps(con, symbols, now):
     return [s for s in symbols if s in last and last[s] < cut and register_event(con, s, "gap", last[s], now)]
 
 
+def listing_changes(symbols, days=GRACE_DAYS):
+    """v49: 상장 목록 이벤트 → (ends, gone, new), 모두 {종목(야후 표기): 날짜}.
+    ends = 사라졌고 지금 수집 대상에 없는 종목 전부의 사라진 날. gone = 그중 최신 라벨에서 days(달력일) 안에 사라졌고 수집 대상이던 것(ETF·워런트·유닛·라이츠 제외).
+    new = days 안에 새로 나타났고 지금 수집 대상(symbols)인 것."""
+    con = sqlite3.connect(f"file:{SEED_DB}?mode=ro", uri=True)
+    try:
+        last = con.execute("SELECT MAX(date) FROM listing_daily").fetchone()[0]
+        cut = (dt.datetime.strptime(last, "%Y%m%d") - dt.timedelta(days=days)).strftime("%Y%m%d")
+        universe, ends, gone, new = set(symbols), {}, {}, {}
+        for s, kind, d8 in con.execute("SELECT symbol, event, MAX(date) FROM listing_events GROUP BY symbol, event").fetchall():
+            y = s.replace(".", "-").replace("$", "-P")
+            if kind == "NEW" and y in universe and d8 >= cut:
+                new[y] = d8
+            elif kind == "DISAPPEARED" and y not in universe and s.isascii():
+                ends[y] = d8
+                if d8 >= cut:
+                    row = con.execute("SELECT name, etf FROM listing_daily WHERE symbol=? AND date<? ORDER BY date DESC LIMIT 1", (s, d8)).fetchone()
+                    if row and row[1] != "Y" and not name_excluded(row[0]):
+                        gone[y] = d8
+    finally:
+        con.close()
+    return ends, gone, new
+
+
+def scored_dates(con):
+    """v49: 점수(SCORE_MODEL)가 적재된 날짜 집합. 표가 없으면 빈 집합."""
+    try:
+        return {d for (d,) in con.execute("SELECT DISTINCT date FROM score_daily WHERE model=?", (SCORE_MODEL,))}
+    except sqlite3.OperationalError:
+        return set()
+
+
+def trim_delisted(sub, end, scored):
+    """v49: 사라진 종목의 응답에서 저장해도 되는 봉만 — 사라진 날(end)까지이면서, 그 날짜의 점수가 이미 적재됐거나 점수 기록이 시작되기 전인 것.
+    그 뒤의 봉은 장외 거래이거나 새 코드로 이어진 시세의 옛 코드 별칭이라 받지 않는다."""
+    first = min(scored, default="")
+    return sub[[d <= end and (d in scored or d < first) for d in sub.index.strftime("%Y%m%d")]]
+
+
+def register_new(con, new, now):
+    """v49(이슈 #20): 새로 나타났고 시세 행이 하나도 없는 종목을 new 사유로 큐에 넣는다(전체 이력). **증분 수집 전에** 불러야 한다 —
+    증분이 7일 치를 넣고 나면 '행이 없음'으로 가릴 수 없다. 이미 행이 있는 종목은 넣지 않으므로 지난 코드 변경분에 소급되지 않는다. → 등록한 종목 목록.
+    재확인: 이 경로로 한 번 받았는데 등장 전 창(GRACE_DAYS)보다 오래된 봉이 없으면 GRACE_DAYS 동안 실행마다 다시 넣는다 — 야후가 옛 코드의 이력을 며칠 늦게 옮기는 경우
+    (실측 새 코드 약 77개 중 6개: AVZO · VESI 등). 진짜 신규 상장도 같은 모양이라 몇 번 더 받지만 이력이 짧아 부담이 없다."""
+    out = []
+    for s, d8 in sorted(new.items()):
+        first = con.execute("SELECT MIN(date) FROM daily_ohlcv WHERE symbol=?", (s,)).fetchone()[0]
+        if first:
+            old = (dt.datetime.strptime(d8, "%Y%m%d") - dt.timedelta(days=GRACE_DAYS)).strftime("%Y%m%d")
+            if first < old or not con.execute("SELECT 1 FROM event_checked WHERE symbol=? AND kind='new'", (s,)).fetchone():
+                continue
+        key = now[:10].replace("-", "") if first else d8      # 재확인은 실행 날짜로 — 하루 한 번
+        if register_event(con, s, "new", key, now):
+            out.append(s)
+    return out
+
+
+def grace_scale_ok(con, s, sub):
+    """v49: 새 응답이 저장된 이력과 같은 가격 기준인가 — 겹치는 마지막 날짜의 종가·수정 종가를 견준다. 겹치는 날이 없으면 확인할 수 없으므로 False."""
+    for idx in reversed(sub.index):
+        row = con.execute("SELECT close, adj_close FROM daily_ohlcv WHERE symbol=? AND date=?", (s, idx.strftime("%Y%m%d"))).fetchone()
+        r = sub.loc[idx]
+        if row and row[0] and row[1] and r["Close"] > 0 and r["Adj Close"] > 0:
+            return abs(r["Close"] / row[0] - 1) <= GRACE_SCALE_TOL and abs(r["Adj Close"] / row[1] - 1) <= GRACE_SCALE_TOL
+    return False
+
+
+def collect_grace(con, gone, fetch_kw, now, cap=GRACE_CAP):
+    """v49(이슈 #21): 상장 목록에서 빠진 종목의 마지막 봉을 채운다. gone = {종목: 사라진 날 D}. → (요청 종목 수, 새 행 수, D 봉이 있는 종목 수).
+    저장하는 것은 trim_delisted 를 지난 봉뿐이다. 시세 수집은 점수 계산보다 먼저 돌므로 D 의 봉은 보통 다음 실행에서 들어간다. 있는 행은 건드리지 않는다(IGNORE).
+    창 안에 분할이 있거나 새 응답의 가격 기준이 저장된 이력과 다르면 봉만 끼우지 않고 split · gap 사유로 큐에 넣는다 — 전체 이력을 한 기준으로 다시 받으면서(process_queue 의 ends) 마지막 봉도 들어온다.
+    증분 수집이 상장 중인 종목에 하는 것(분할 기록 · 재조정 등록)과 같은 자리다."""
+    def has_last(s):
+        return con.execute("SELECT 1 FROM daily_ohlcv WHERE symbol=? AND date=?", (s, gone[s])).fetchone() is not None
+    todo = sorted((s for s in gone if not has_last(s)), key=lambda s: (gone[s], s))[:cap]   # 유예가 먼저 끝나는 것부터
+    if not todo:
+        return 0, 0, len(gone)
+    scored = scored_dates(con)
+    n, held = 0, []
+    for i in range(0, len(todo), CHUNK):
+        batch = todo[i:i + CHUNK]
+        try:
+            df = fetch_chunk(batch, actions=True, **fetch_kw)
+        except Exception as e:
+            print(f"  ⚠️ 유예 수집 묶음 실패(다음 실행 재시도): {e}")
+            continue
+        for s in batch:
+            try:
+                sub = sub_frame(df, s, len(batch))
+                if not len(sub) or not con.execute("SELECT 1 FROM daily_ohlcv WHERE symbol=? LIMIT 1", (s,)).fetchone():
+                    continue
+                splits = [(d8, r) for d8, r in split_rows(sub) if d8 <= gone[s]]   # 사라진 날 뒤의 분할은 새 코드 것
+                record_splits(con, s, splits, utc_stamp())
+                if splits:
+                    register_event(con, s, "split", splits[-1][0], now)
+                elif not grace_scale_ok(con, s, sub):
+                    register_event(con, s, "gap", gone[s], now)
+                if con.execute("SELECT 1 FROM adjust_queue WHERE symbol=?", (s,)).fetchone() or not grace_scale_ok(con, s, sub):
+                    held.append(s)
+                    continue   # 큐가 전체 이력으로 채운다. 이미 한 번 다시 받았는데도 기준이 다르면 저장하지 않는다
+                n += store(con, trim_delisted(sub, gone[s], scored), s)
+            except Exception:
+                continue   # 야후가 이미 지운 종목 — 유예 기간 동안 다음 실행이 다시 묻는다
+        con.commit()
+        time.sleep(SLEEP_BETWEEN)
+    if held:   # 야후는 목록에서 빠진 코드의 앞 이력을 지우고 최근 며칠만 남기기도 한다(실측 2026-12-26: MKTX · BOLD 등) — 그러면 겹치는 날이 없어 기준을 확인할 수 없다
+        print(f"  ↷ 유예: 가격 기준이 다르거나 확인할 수 없어 봉을 저장하지 않은 {len(held)}종목(전체 재수집 대기 포함) — {', '.join(held[:2 * SAMPLE_SYMS])}")
+    return len(todo), n, sum(has_last(s) for s in gone)
+
+
 def register_event(con, sym, kind, date8, now):
     """v08 이벤트 등록: 이미 처리한 (sym,date,kind) 는 무시. 큐에 있으면 우선순위가 높을 때만 승격
     (cliff 로 대기 중인 심볼에 진짜 split 이 오면 split 로). 반환: 등록/승격 여부."""
@@ -655,7 +785,7 @@ def select_queue(con, cap=REPAIR_CAP, reserve=DIV_RESERVE):
             return []
         return con.execute(
             "SELECT symbol, reason, detail FROM adjust_queue WHERE " + where +
-            " ORDER BY attempts, queued_at, symbol LIMIT ?", (limit,)).fetchall()
+            " ORDER BY reason != 'new', attempts, queued_at, symbol LIMIT ?", (limit,)).fetchall()   # v49: 배당 묶음 안에서 새 종목 먼저(하루 몇 개뿐)
     other = "reason NOT IN ('split', 'cliff')"          # div(및 미지정 사유) — v08 의 ELSE 2 와 같은 묶음
     splits = pick("reason = 'split'", cap)
     n_other = con.execute(f"SELECT COUNT(*) FROM adjust_queue WHERE {other}").fetchone()[0]
@@ -664,9 +794,10 @@ def select_queue(con, cap=REPAIR_CAP, reserve=DIV_RESERVE):
     return splits + cliffs + pick(other, cap - len(splits) - len(cliffs))
 
 
-def process_queue(con, cap=REPAIR_CAP):
+def process_queue(con, cap=REPAIR_CAP, ends=None):
     """adjust_queue 심볼의 전체 3년 이력 재수집(REPLACE). 성공 시 큐에서 제거,
-    reason='cliff' 는 cliff_checked 에 기록. 실패는 큐에 남아 다음 실행이 재시도."""
+    reason='cliff' 는 cliff_checked 에 기록. 실패는 큐에 남아 다음 실행이 재시도.
+    v49: ends = {상장 목록에서 사라진 종목: 사라진 날} — 이 종목들은 trim_delisted 를 거쳐 저장한다."""
     todo = select_queue(con, cap)
     if not todo:
         return 0
@@ -674,19 +805,24 @@ def process_queue(con, cap=REPAIR_CAP):
     print(f"[재조정] 큐 {n_left}심볼 중 {len(todo)}개 처리(상한 {cap}) — 전체 이력 재수집")
     # 시작일 = 배치 내 심볼들의 '최고(最古) 저장일' 최솟값 − 7일 여유.
     #   오늘−3년으로 하면 원백필보다 늦게 시작해 경계에 새 가짜 절벽이 남는다(결함 수정 v2).
+    #   v49: 단 늦어도 HISTORY_START 부터 — 새 종목만 모인 묶음이 최근 며칠만 받지 않게.
     fixed = 0
     utc = utc_stamp()
+    scored = scored_dates(con) if ends else set()
+    t0 = time.monotonic()
     for i in range(0, len(todo), CHUNK):
+        if time.monotonic() - t0 > QUEUE_BUDGET_S:   # v49: 시도 수는 올리지 않는다(요청하지 않았으므로)
+            print(f"::warning::재조정 시간 상한 {QUEUE_BUDGET_S}초 — {len(todo) - i}심볼은 큐에 두고 다음 실행이 이어 받음")
+            break
         batch = todo[i:i + CHUNK]
         syms = [t[0] for t in batch]
         d0 = con.execute(
             "SELECT MIN(date) FROM daily_ohlcv WHERE symbol IN (%s)"
             % ",".join("?" * len(syms)), syms).fetchone()[0]
+        start = dt.date(int(HISTORY_START[:4]), int(HISTORY_START[4:6]), int(HISTORY_START[6:]))
         if d0:
-            start = (dt.date(int(d0[:4]), int(d0[4:6]), int(d0[6:]))
-                     - dt.timedelta(days=7)).isoformat()
-        else:
-            start = (dt.date.today() - dt.timedelta(days=365 * BACKFILL_YEARS)).isoformat()
+            start = min(start, dt.date(int(d0[:4]), int(d0[4:6]), int(d0[6:])) - dt.timedelta(days=7))
+        start = start.isoformat()
         try:
             df = fetch_chunk(syms, start=start, actions=True)   # v39: 같은 응답에서 Stock Splits(비율)를 읽는다 — 요청 수 그대로
         except Exception as e:
@@ -700,6 +836,12 @@ def process_queue(con, cap=REPAIR_CAP):
         for sym, reason, detail in batch:
             try:
                 sub = sub_frame(df, sym, len(syms))
+                if ends and sym in ends:   # v49
+                    d_min = con.execute("SELECT MIN(date) FROM daily_ohlcv WHERE symbol=?", (sym,)).fetchone()[0]
+                    late = d_min and len(sub) and (sub.index[0].date() - dt.date(int(d_min[:4]), int(d_min[4:6]), int(d_min[6:]))).days > GAP_MIN_DAYS
+                    sub = trim_delisted(sub, ends[sym], scored)
+                    if late:   # 야후가 옛 코드의 앞 이력을 이미 지웠다 — 뒷부분만 덮으면 이력 안에 기준이 둘이 된다
+                        sub = sub[:0]
                 n = store(con, sub, sym, replace=True)
                 if n > 0:
                     dates = [dd for dd in (detail or "").split(",") if dd]
@@ -1133,6 +1275,139 @@ def self_test():
     check("v40 시세 구멍: 같은 마지막 저장일로는 다시 등록하지 않는다", register_gaps(cgp, ["OLD", "NOW"], "t") == [])
     check("v40 큐 순서: gap 은 배당과 같은 묶음(분할 · 절벽 뒤)", REASON_PRI["gap"] == REASON_PRI["div"] > REASON_PRI["cliff"])
 
+    # ── v49(이슈 #21 · #20): 사라진 종목의 마지막 봉 · 새 종목의 전체 이력 ──
+    import tempfile
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp49:
+        seed49 = Path(tmp49) / "us_seed.db"
+        cs = sqlite3.connect(seed49)
+        cs.execute("CREATE TABLE listing_daily (date TEXT, symbol TEXT, name TEXT, exchange TEXT, etf TEXT, financial_status TEXT)")
+        cs.execute("CREATE TABLE listing_events (date TEXT, symbol TEXT, event TEXT, exchange TEXT)")
+        old49 = [("GONE", "Gone Inc. Common Stock", "N"), ("BRK.X", "Brk Class X Common Stock", "N"), ("GETF", "Some ETF", "Y"), ("GWAR", "Gone Inc. - Warrant", "N"),
+                 ("PAST", "Past Inc. Common Stock", "N"), ("BACK", "Back Inc. Common Stock", "N"), ("STAY", "Stay Inc. Common Stock", "N")]
+        cs.executemany("INSERT INTO listing_daily VALUES ('20261117',?,?,'NYSE',?,'')", old49)
+        cs.executemany("INSERT INTO listing_daily VALUES ('20261118',?,?,'NYSE',?,'')", [("STAY", "Stay Inc. Common Stock", "N"), ("BACK", "Back Inc. Common Stock", "N"),
+                                                                                        ("FRSH", "Fresh Inc. Common Stock", "N"), ("NEWE", "New ETF", "Y")])
+        cs.executemany("INSERT INTO listing_events VALUES (?,?,?,'NYSE')", [(d, s, "DISAPPEARED") for d, s in (("20261118", "GONE"), ("20261118", "BRK.X"), ("20261118", "GETF"),
+                       ("20261118", "GWAR"), ("20261110", "PAST"), ("20261117", "BACK"))] + [("20261118", "BACK", "NEW"), ("20261118", "FRSH", "NEW"), ("20261118", "NEWE", "NEW")])
+        cs.commit()
+        cs.close()
+        with mock.patch.object(me, "SEED_DB", seed49):
+            u49 = load_symbols()
+            e49, g49, n49 = listing_changes(u49)
+    check("v49 목록 변경: 사라진 쪽은 수집 대상이던 것만(ETF · 워런트 · 7일 지난 것 · 다시 나타난 것 제외) · 야후 표기", g49 == {"GONE": "20261118", "BRK-X": "20261118"}
+          and e49 == {"GONE": "20261118", "BRK-X": "20261118", "GETF": "20261118", "GWAR": "20261118", "PAST": "20261110"})
+    check("v49 목록 변경: 새 쪽은 지금 수집 대상만", u49 == ["BACK", "FRSH", "STAY"] and n49 == {"BACK": "20261118", "FRSH": "20261118"})
+
+    cg9 = px_con({"GONE": [("20261116", 10.0)], "BRK-X": [("20261116", 5.0), ("20261117", 5.0)]})
+    cg9.execute("CREATE TABLE score_daily (model TEXT, date TEXT, symbol TEXT)")
+    cg9.executemany("INSERT INTO score_daily VALUES (?,?,'STAY')", [(SCORE_MODEL, "20261116"), (SCORE_MODEL, "20261117"), ("us_other", "20261118")])
+    fr49 = {"GONE": frame(days, [10.0, 11.0, 12.0, 13.0]), "BRK-X": frame(days[:3], [5.0, 5.0, 6.0])}
+    asked49 = []
+
+    def grace(frames, kw={"period": "7d"}, **more):
+        def fake(syms, **k):
+            asked49.append((list(syms), k))
+            return pd.concat({s_: frames[s_] for s_ in syms if s_ in frames}, axis=1)
+        with mock.patch.multiple(me, fetch_chunk=fake, SLEEP_BETWEEN=0), mock.patch("us_calendar.last_complete_date", lambda: "20991231"), contextlib.redirect_stdout(_io.StringIO()):
+            return collect_grace(cg9, g49, kw, "2026-11-20T08:00:00", **more)
+    r1 = grace(fr49)
+    check("v49 유예 1일째: 직전 거래일 봉은 채우고, 점수가 아직 없는 사라진 날(18일) 봉은 저장하지 않는다 · 있던 행은 그대로",
+          r1 == (2, 1, 0) and cg9.execute("SELECT symbol, date, close FROM daily_ohlcv ORDER BY 1,2").fetchall()
+          == [("BRK-X", "20261116", 5.0), ("BRK-X", "20261117", 5.0), ("GONE", "20261116", 10.0), ("GONE", "20261117", 11.0)])
+    check("v49 유예: 증분과 같은 창으로 한 묶음 요청", asked49 == [(["BRK-X", "GONE"], {"actions": True, "period": "7d"})])
+    cg9.execute("INSERT INTO score_daily VALUES (?,'20261118','STAY')", (SCORE_MODEL,))
+    cg9.execute("INSERT INTO score_daily VALUES (?,'20261119','STAY')", (SCORE_MODEL,))
+    r2 = grace(fr49)
+    check("v49 유예 2일째: 점수가 적재된 뒤 사라진 날 봉을 저장 · 그 뒤 날짜(19일)의 봉은 버린다",
+          r2 == (2, 2, 2) and cg9.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0] == "20261118")
+    asked49.clear()
+    check("v49 유예: 사라진 날 봉이 있으면 더 요청하지 않는다", grace(fr49) == (0, 0, 2) and asked49 == [])
+    cg9.execute("DELETE FROM daily_ohlcv WHERE date='20261118'")
+    check("v49 유예: 야후가 지운 종목 · 응답 실패는 건너뛴다(나머지는 저장)", grace({"GONE": fr49["GONE"]}) == (2, 1, 1))
+    cg9.execute("DELETE FROM daily_ohlcv WHERE date='20261118'")
+    check("v49 유예: 회당 상한", grace(fr49, cap=1)[0] == 1)
+    cg9.execute("DROP TABLE score_daily")
+    check("v49 유예: 점수 표가 없으면 아무것도 저장하지 않는다", grace(fr49)[1] == 0)
+
+    # 코드 변경·폐지가 병합과 겹침(실측 PBK: 저장 0.096 → 새 기준 1.70 = 17.7배라 정수비 절벽 스캔도 못 잡는다)
+    def pbk(new_px, splits=None, first=0, checked=()):
+        """저장 이력은 옛 기준, 응답은 new_px. → (저장된 봉, 큐, split_events) — 유예 뒤 큐까지 처리."""
+        c = px_con({"PBK": [("20250102", 0.2), ("20261116", 0.1), ("20261117", 0.096)]})
+        c.execute("CREATE TABLE score_daily (model TEXT, date TEXT, symbol TEXT)")
+        c.executemany("INSERT INTO score_daily VALUES (?,?,'STAY')", [(SCORE_MODEL, d8) for d8 in days])
+        c.executemany("INSERT INTO event_checked VALUES ('PBK',?,?)", list(checked))
+        d_all, p_all = ["20250102"] + days[:3], new_px
+
+        def fake(syms, start=None, period=None, **k):
+            lo = 1 if period else first
+            return pd.concat({"PBK": frame(d_all[lo:], p_all[lo:], splits)}, axis=1)
+        with mock.patch.multiple(me, fetch_chunk=fake, SLEEP_BETWEEN=0), mock.patch("us_calendar.last_complete_date", lambda: "20991231"), contextlib.redirect_stdout(_io.StringIO()):
+            collect_grace(c, {"PBK": "20261118"}, {"period": "7d"}, "2026-11-20T08:00:00")
+            mid = c.execute("SELECT reason, detail FROM adjust_queue").fetchall()
+            process_queue(c, ends={"PBK": "20261118"})
+        return [v for (v,) in c.execute("SELECT close FROM daily_ohlcv ORDER BY date")], mid, c.execute("SELECT date, status FROM split_events").fetchall()
+    new_scale = [3.6, 1.8, 1.73, 1.70]
+    check("v49 유예: 가격 기준이 다르면 봉만 끼우지 않고 전체를 다시 받아 한 기준으로(병합일이 응답에 없어도)", pbk(new_scale) == (new_scale, [("gap", "20261118")], []))
+    check("v49 유예: 창 안의 분할은 비율을 기록하고 split 사유로", pbk(new_scale, {"20261118": 1 / 18}) == (new_scale, [("split", "20261118")], [("20261118", "adjusted")]))
+    check("v49 유예: 야후가 앞 이력을 지웠으면 덮지 않는다(저장된 옛 기준 그대로 · 가짜 급등 없음)", pbk(new_scale, first=1)[0] == [0.2, 0.1, 0.096])
+    check("v49 유예: 이미 다시 받아 봤는데 기준이 여전히 다르면 저장하지 않는다", pbk(new_scale, checked=[("20261118", "gap")])[:2] == ([0.2, 0.1, 0.096], []))
+    check("v49 유예: 기준이 같으면 마지막 봉만 더한다", pbk([0.2, 0.1, 0.096, 0.05])[:2] == ([0.2, 0.1, 0.096, 0.05], []))
+
+    # 마지막 봉이 급락이면 절벽 스캔이 큐에 넣는다 — 전체 재수집도 사라진 날 뒤 · 점수 전 날짜의 봉은 저장하지 않는다
+    cd9 = px_con({"GONE": [("20261116", 10.0), ("20261117", 5.0)], "LIVE": [("20261116", 10.0), ("20261117", 5.0)]})
+    cd9.execute("CREATE TABLE score_daily (model TEXT, date TEXT, symbol TEXT)")
+    cd9.executemany("INSERT INTO score_daily VALUES (?,?,'STAY')", [(SCORE_MODEL, "20261116"), (SCORE_MODEL, "20261117")])
+    cd9.executemany("INSERT INTO adjust_queue VALUES (?,'cliff','20261117','t',0)", [("GONE",), ("LIVE",)])
+    full49 = frame(["20250102"] + days, [9.0, 10.0, 5.0, 4.0, 3.0])
+    with mock.patch.multiple(me, fetch_chunk=lambda syms, **k: pd.concat({s_: full49 for s_ in syms}, axis=1), SLEEP_BETWEEN=0), \
+            mock.patch("us_calendar.last_complete_date", lambda: "20991231"), contextlib.redirect_stdout(_io.StringIO()):
+        process_queue(cd9, ends={"GONE": "20261118"})
+    got49 = {s_: [d8 for (d8,) in cd9.execute("SELECT date FROM daily_ohlcv WHERE symbol=? ORDER BY date", (s_,))] for s_ in ("GONE", "LIVE")}
+    check("v49 재조정: 사라진 종목은 점수 기록 전의 과거 + 적재된 날짜까지만 · 상장 중인 종목은 종전대로 전부",
+          got49 == {"GONE": ["20250102", "20261116", "20261117"], "LIVE": ["20250102"] + days})
+
+    cn9 = px_con({"BACK": [("20261112", 3.0)], "OLDC": [("20230901", 1.0), ("20261118", 1.0)]})
+    check("v49 새 종목: 시세 행이 없는 것만 등록(다시 나타난 종목 · 이미 받던 종목 제외) · 다시 불러도 같다", register_new(cn9, n49, "t") == ["FRSH"]
+          and cn9.execute("SELECT symbol, reason, detail, attempts FROM adjust_queue").fetchall() == [("FRSH", "new", "20261118", 0)] and register_new(cn9, n49, "t") == [])
+    cl9 = px_con({"SEEN": [("20261118", 9.0)]})                   # 야후가 과거를 늦게 옮기는 새 코드(실측 AVZO 모양)
+    lag = {"n": 0}
+
+    def fake_lag(syms, start=None, **k):
+        lag["n"] += 1
+        return pd.concat({s_: frame(["20240102"] + days[2:], [8.0, 21.0, 22.0]) if lag["n"] >= 3 else frame(days[2:], [21.0, 22.0]) for s_ in syms}, axis=1)
+    runs49 = []
+    with mock.patch.multiple(me, fetch_chunk=fake_lag, SLEEP_BETWEEN=0), mock.patch("us_calendar.last_complete_date", lambda: "20991231"), contextlib.redirect_stdout(_io.StringIO()):
+        for k9 in range(5):
+            runs49.append(register_new(cl9, {"LATE": "20261118", "SEEN": "20261118"}, f"2026-11-{19 + k9}T08:00:00"))
+            process_queue(cl9)
+    check("v49 새 종목 재확인: 과거가 올 때까지 실행마다 · 오면 멈춘다 · 이 경로로 받은 적 없는 종목(지난 변경분)은 안 건드린다",
+          runs49 == [["LATE"], ["LATE"], ["LATE"], [], []] and cl9.execute("SELECT MIN(date) FROM daily_ohlcv WHERE symbol='LATE'").fetchone()[0] == "20240102")
+    store(cn9, frame(days[1:3], [20.0, 21.0]), "FRSH")          # 같은 실행의 증분이 먼저 넣은 최근 봉
+    starts = []
+
+    def fake_full(syms, start=None, **k):
+        starts.append(start)
+        return pd.concat({s_: frame(["20240102", "20250103"] + days[:3], [8.0, 9.0, 19.0, 20.0, 21.0]) for s_ in syms}, axis=1)
+    with mock.patch.multiple(me, fetch_chunk=fake_full, SLEEP_BETWEEN=0), mock.patch("us_calendar.last_complete_date", lambda: "20991231"), contextlib.redirect_stdout(_io.StringIO()):
+        process_queue(cn9)
+        n_px = cn9.execute("SELECT COUNT(*), MIN(date) FROM daily_ohlcv WHERE symbol='FRSH'").fetchone()
+        again = register_new(cn9, n49, "t")
+        cn9.execute("INSERT INTO adjust_queue VALUES ('OLDC','div','20261118','t',0)")
+        cn9.execute("INSERT INTO daily_ohlcv VALUES ('OLDC','20221104',1,1,1,1,1,1)")
+        process_queue(cn9)
+    check("v49 새 종목: 새 종목만 모인 묶음도 HISTORY_START 부터 받아 과거가 붙는다 · 한 번만", starts[0] == "2023-07-13" and n_px == (5, "20240102") and again == []
+          and ("FRSH", "20261118", "new") in cn9.execute("SELECT * FROM event_checked").fetchall())
+    check("v49 재수집 시작일: 더 오래된 이력이 있는 종목은 종전대로 최고 저장일 − 7일", starts[1] == "2022-10-28")
+    cn9.executemany("INSERT INTO adjust_queue VALUES (?,?,'','t',0)", [(f"D{i:03}", "div") for i in range(300)] + [("ZNEW", "new")] + [(f"C{i:03}", "cliff") for i in range(300)])
+    sel = select_queue(cn9, cap=200, reserve=50)
+    check("v49 큐: 새 종목은 배당 묶음 안에서 먼저 · 회당 상한 200 은 그대로", len(sel) == 200 and ("ZNEW", "new", "") in sel and sum(r[1] == "cliff" for r in sel) == 150)
+    buf49, clock = _io.StringIO(), iter([0.0, 1.0, QUEUE_BUDGET_S + 1.0])
+    with mock.patch.multiple(me, fetch_chunk=fake_full, SLEEP_BETWEEN=0), mock.patch("us_calendar.last_complete_date", lambda: "20991231"), \
+            mock.patch.object(time, "monotonic", lambda: next(clock)), contextlib.redirect_stdout(buf49):
+        process_queue(cn9)
+    check("v49 시간 상한: 첫 묶음 뒤 멈추고 나머지는 시도 수 그대로 큐에 남는다", "150심볼은 큐에 두고" in buf49.getvalue()
+          and cn9.execute("SELECT COUNT(*), MAX(attempts) FROM adjust_queue").fetchone() == (601 - 50, 0))
+
     # v09 2차 수집: 최신일 결측 판정(잔행 날짜 제외) + 가짜 fetch 로 보충
     con9 = sqlite3.connect(":memory:")
     for d in DDL:
@@ -1269,6 +1544,16 @@ def main():
                       f"(예: {', '.join(gaps[:SAMPLE_SYMS])})")
         except Exception as e:
             print(f"  ⚠️ 시세 구멍 등록 실패(비치명): {e}")
+        # v49: 새 종목 전체 이력 등록(이슈 #20) — 증분보다 먼저 · 사라진 종목(이슈 #21)은 증분 뒤에 따로 받는다
+        ends, gone = {}, {}
+        try:
+            ends, gone, new = listing_changes(symbols)
+            added = register_new(con, new, now)
+            con.commit()
+            if added:
+                print(f"[새 종목] 전체 이력 수집 큐에 {len(added)}개 (예: {', '.join(added[:SAMPLE_SYMS])})")
+        except Exception as e:
+            print(f"  ⚠️ 상장 목록 변경 읽기 실패(비치명): {e}")
         # v08 ③: 창 시작 = 마지막 저장일 − 7d (마지막 저장일이 7일 넘게 오래됐으면 그만큼 넓어짐 —
         #   Actions 장기 중단·연속 실패 뒤에도 자동 치유). 평소엔 기존 7일 창과 동일.
         last = con.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0]
@@ -1310,6 +1595,12 @@ def main():
         print(f"[증분 결측] 빈 프레임 {n_empty} · 응답에 심볼 없음 {n_nokey} · 예외 {n_exc} "
               f"(대상 {len(symbols)})")
         print(cap.report("증분"))
+        if gone:   # v49: 증분 묶음과 섞지 않는다 — 위 집계(신규 행 · 결측 · 사유)와 수확량 점검은 종전 그대로
+            try:
+                n_ask, n_new, n_last = collect_grace(con, gone, fetch_kw, now)
+                print(f"[유예 수집] 최근 {GRACE_DAYS}일에 목록에서 사라진 {len(gone)}종목 중 {n_ask}개 요청 · 신규 {n_new}행 · 사라진 날 봉까지 있는 종목 {n_last}/{len(gone)}")
+            except Exception as e:
+                print(f"  ⚠️ 유예 수집 실패(비치명): {e}")
         from us_calendar import session_weekday   # v17: v11 의 UTC−11 근사 대신 공용 세션 규칙(서머타임 반영)
         if total == 0 and session_weekday() < 5:
             print("⚠️ 평일인데 증분 0행 — 휴장일이 아니면 수집 실패(rate limit/네트워크). "
@@ -1372,7 +1663,7 @@ def main():
 
         # 큐 처리 — 심볼 전체 이력 재수집(REPLACE), 회당 상한
         try:
-            process_queue(con)
+            process_queue(con, ends=ends)
         except Exception as e:
             print(f"  ⚠️ 재조정 처리 실패(비치명 — 큐 잔류, 다음 실행 재시도): {e}")
 

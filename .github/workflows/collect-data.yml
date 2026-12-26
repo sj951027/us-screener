@@ -44,6 +44,11 @@ on:
         description: '③ 빈 새 시작 허용 — 정본이 모두 사라졌을 때만 yes (평소엔 비워 둠)'
         required: false
         default: ''
+      accept_listing_drop:
+        # v49(이슈 #22): 상장 목록이 한꺼번에 많이 빠져 저장이 막혔을 때, 진짜 대량 폐지로 확인된 세션 하나만 통과시킨다
+        description: '④ 상장 목록 · 지수 구성 급감 승인 — 실패 알림의 "상장목록·지수구성" 을 보고 로그의 "급감" 줄이 진짜로 확인됐을 때만, 그 줄에 적힌 날짜(YYYYMMDD). 보통은 비워 둠'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -146,6 +151,7 @@ jobs:
         env:
           US_DATA_DIR: ${{ github.workspace }}/us-screener-data
           US_SEED_DB: ${{ github.workspace }}/us-screener-data/us_seed.db
+          ACCEPT_LISTING_DROP: ${{ github.event.inputs.accept_listing_drop }}   # v49
           # v2026-08-19: SEC 403 대응 — 기본 UA(괄호/세미콜론/URL 포함)가 차단 용의자.
           #   SEC 권장 형식은 '이름 이메일' 단순형. 수집기 3종 모두 이 변수를 읽는다.
           SEC_USER_AGENT: "us-screener seok5139@gmail.com"
@@ -313,14 +319,16 @@ jobs:
       - name: Failure alert (실패 시 텔레그램 한 줄)
         # v21: continue-on-error 스텝은 실패해도 job 은 성공이라 failure() 로 안 잡힌다 — 스텝별 outcome 을 조건에 직접 넣는다(Codex 검토 7)
         # v36: 옵션 수집기가 삼킨 실패(예외·완주율 미달)도 SOFT_FAIL_OPTIONS 로 받는다(이슈 #13)
+        # v49: 'Run collectors' 안의 상장 목록·지수 구성(SEED)과 재무(XBRL)도 같은 방식으로(이슈 #22)
         if: >-
           failure() || cancelled() || steps.pages.outcome == 'failure' || steps.page_data.outcome == 'failure' ||
           steps.options.outcome == 'failure' || steps.analyst.outcome == 'failure' || steps.notify.outcome == 'failure' ||
-          env.SOFT_FAIL_PAGE == '1' || env.SOFT_FAIL_NOTIFY == '1' || env.SOFT_FAIL_ANALYST == '1' || env.SOFT_FAIL_OPTIONS == '1'
+          env.SOFT_FAIL_PAGE == '1' || env.SOFT_FAIL_NOTIFY == '1' || env.SOFT_FAIL_ANALYST == '1' || env.SOFT_FAIL_OPTIONS == '1' ||
+          env.SOFT_FAIL_SEED == '1' || env.SOFT_FAIL_XBRL == '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

@@ -92,6 +92,12 @@ def main():
             if n is not None:
                 total += n
             time.sleep(0.5)
+    # v51(이슈 #10): 응답은 왔는데 그 세션 봉이 없는 날 — 위 재시도(빈 응답용)에는 안 걸린다. 휴장일과 구별되게 한 줄 남긴다(재발 횟수를 세는 줄이기도 하다).
+    #   여기서 더 재시도하지는 않는다: 실측 3회 중 같은 날 다시 본 2회가 5시간 뒤에야 왔거나(12-15 세션) 그날 밤까지 비어 있었다(12-22 세션). 09-22 세션은 사흘 뒤 실행에서 왔다.
+    from us_calendar import quotes_late, session_date
+    spx = con.execute("SELECT MAX(date) FROM market_daily WHERE series='SPX'").fetchone()[0]
+    if quotes_late(session_date(), spx):
+        print(f"::warning::지수 미수신 — 세션 {session_date()} 은 거래소 달력상 거래일인데 SPX 최신 봉은 {spx}(휴장 아님)")
     n = con.execute(
         "SELECT series, COUNT(*) FROM market_daily GROUP BY series").fetchall()
     con.close()

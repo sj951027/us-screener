@@ -26,7 +26,7 @@ us_options_collector.py — 옵션 체인 요약 스냅샷 → us_options.db `op
   다음 실행이 그 속도로 계획을 예산 안에 자동 축소(모델 종목 우선이라 안 잘림) —
   잘리는 일이 반복되지 않고, 커버리지는 '유동성 상위 일관 프리픽스'로 유지된다.
   v33: 같은 세션을 다시 돌릴 때 그 세션 스냅샷이 이미 완주율 COMPLETE_MIN 이상이면 건너뛴다(나중 시각 호가로 덮이지 않게).
-  미만이면 종전처럼 전 종목을 다시 받아 덮는다. --force 는 이 가드도 무시한다.
+  미만이면 없는 종목만 받는다(v51 — 종전엔 전 종목을 다시 받아 앞 실행의 값을 덮고 기록 수치도 나빠졌다, 이슈 #4). --force 는 이 가드도 무시한다.
   v34: 받기 시작한 시각(UTC)을 snapshot_log.started_utc 에 남긴다 — 수집 시각대가 세 번 바뀌었는데 DB 에 구분이 없었다(이슈 #5).
   v36: 예외로 통째 실패하거나 완주율이 COMPLETE_MIN 미만인 실행은 종료 코드 0 은 그대로 두고 `::error::` 한 줄과
   SOFT_FAIL_OPTIONS(워크플로 실패 알림)를 남긴다 — 정상 생략(휴장일 가드·같은 세션 건너뛰기)은 해당 없음(이슈 #13).
@@ -632,7 +632,11 @@ def run(force=False, max_symbols=TOP_N, evening_file=None):
     if not universe:
         print("⚠️ 유니버스 산출 실패(us_ohlcv 없음?) — 생략(비치명)")
         return
-    if last_ohlcv != today8 and not force:
+    from us_calendar import quotes_late
+    late = not force and quotes_late(today8, last_ohlcv)
+    if late:   # v51(이슈 #10): 휴장이 아니라 시세만 안 온 날 — 저녁 수집분이 있으면 아래에서 건너뛰고, 없으면 새벽 자료라도 받는다(소급 불가)
+        print(f"⚠️ 시세 최신 거래일은 {last_ohlcv} 이지만 세션 {today8} 은 거래소 달력상 거래일 — 시세 미수신으로 보고 옵션은 계속한다")
+    if last_ohlcv != today8 and not force and not late:
         print(f"⏭  옵션 스냅샷 생략 — ohlcv 최신일 {last_ohlcv} ≠ 오늘 ET {today8}"
               f"(휴장일/수집 전). --force 로 무시 가능")
         return
@@ -644,12 +648,13 @@ def run(force=False, max_symbols=TOP_N, evening_file=None):
               f" — 같은 세션 재실행은 건너뜀. --force 로 다시 받기")
         con.close()
         return
-    held = set() if force else evening_symbols(con, today8)   # v41: 저녁에 받은 종목은 다시 받지 않는다(새벽 호가로 덮이지 않게)
+    even = set() if force else evening_symbols(con, today8)   # v41: 저녁에 받은 종목은 다시 받지 않는다(새벽 호가로 덮이지 않게)
+    held = even if force else {s for (s,) in con.execute("SELECT DISTINCT symbol FROM option_daily WHERE date=?", (today8,))}   # v51(이슈 #4): 앞 실행이 받은 종목도
     full = len(universe)
     if held:
         universe = [s for s in universe if s not in held]
-        print(f"  ↻ 저녁 수집분 {len(held)}종목은 그대로 두고 없는 {len(universe)}종목만 받는다")
-    elif evening_file and not force:
+        print(f"  ↻ " + ("저녁 수집분" if held == even else f"이미 받은(저녁 {len(even)})") + f" {len(held)}종목은 그대로 두고 없는 {len(universe)}종목만 받는다")
+    if not even and evening_file and not force:
         flag_failure(f"저녁 옵션 {today8} 없음 — 새벽 자료로 받는다(다음 날이 거래일이면 IV·스큐는 빈다)")
     # v41: 저녁 세션의 속도(만기를 더 받아 느리다)로 새벽 계획을 줄이지 않는다
     prev = con.execute("""SELECT planned-cut, seconds FROM snapshot_log
@@ -971,10 +976,37 @@ def self_test():
         check("v41 저녁 70%: 근월 2개는 option_daily, 30·60일을 끼우는 만기까지 option_term", len(d7) == 14 and {r[2] for r in d7} == {"2026-12-31", "2027-01-08"}
               and {r[2] for r in t7} == {"2026-12-31", "2027-01-08", "2027-01-15", "2027-01-29", "2027-02-19", "2027-03-19"} and len(t7) == 42 and env == "EVENING_UPLOAD=1\n" + flagged)
         check("v41 저녁: 정본 DB 는 만들지도 건드리지도 않는다", not main_db.exists())
-        out, env = go(FakeYF(), M)   # 시세 최신일 12-21 ≠ 세션 12-22 = 이슈 #10 과 같은 날
-        check("v41 새벽 · 시세가 안 온 날에도 저녁 자료는 합쳐진다", "옵션 스냅샷 생략" in out and dump(main_db, "option_daily") == d7 and dump(main_db, "option_term") == t7 and env == "")
-        go(FakeYF(), M)
+        out, env = go(FakeYF(), M, settled="20261221")   # 시세 최신일 12-21 ≠ 세션 12-22 이고 그 세션이 안 끝난 시각 — 합치기만 한다(v51 뒤에도 그대로)
+        check("v41 새벽 · 휴장일 확인에 걸려도 저녁 자료는 합쳐진다", "옵션 스냅샷 생략" in out and dump(main_db, "option_daily") == d7 and dump(main_db, "option_term") == t7 and env == "")
+        go(FakeYF(), M, settled="20261221")
         check("v41 합치기를 두 번 해도 같다", dump(main_db, "option_daily") == d7 and dump(main_db, "option_term") == t7 and len(dump(main_db, "snapshot_log")) == 1)
+        solo = tmp / "solo.db"   # v51(이슈 #4): 저녁 자료 없이 70% 받은 세션을 다시 돌린다 — 앞 실행의 값이 덮이면 안 된다
+        with mock.patch.object(me, "DB", solo):
+            for live, dead_ in ((7, False), (10, True)):
+                y = FakeYF(live=live, dead=dead_)
+                envf.write_text("", encoding="utf-8")
+                import us_calendar
+                with mock.patch.multiple(me, DATA_DIR=tmp, OHLCV_DB=tmp / "us_ohlcv.db", SLEEP_SEC=0, EMPTY_RETRY_PAUSE_SEC=0, et_today=lambda: "20261222"), \
+                        mock.patch.object(us_calendar, "last_complete_date", lambda: "20261222"), mock.patch.dict(sys.modules, {"yfinance": y}), \
+                        mock.patch.dict(os.environ, {"GITHUB_ENV": str(envf)}), mock.patch.object(sys, "argv", ["x"]), contextlib.redirect_stdout(io.StringIO()):
+                    main()
+                if live == 7:
+                    first = dump(solo, "option_daily")
+        check("v51 새벽 70% 뒤 재실행: 없는 3종목만 받고 앞 값은 그대로 · 기록은 합친 수(10/10)", {s for s, _ in y.calls} == {"S07", "S08", "S09"} and len(first) == 14
+              and [r for r in dump(solo, "option_daily") if r[1] < "S07"] == first and dump(solo, "snapshot_log")[0][:3] == ("20261222", 10, 10))
+        keep = tmp / "keep.db"   # v51(이슈 #10): 세션은 끝났는데 그날 시세가 없다 — 없는 종목은 이날 받지 않으면 다시 못 받는다
+        keep.write_bytes(main_db.read_bytes())
+        y = FakeYF(dead=True)
+        out, env = go(y, M)
+        check("v51 시세 미수신 · 저녁 70%: 없는 3종목만 받고 저녁 행은 그대로", "시세 미수신" in out and {s for s, _ in y.calls} == {"S07", "S08", "S09"}
+              and [r for r in dump(main_db, "option_daily") if r[1] < "S07"] == d7 and dump(main_db, "snapshot_log")[0][:3] == ("20261222", 10, 10) and env == "")
+        y = FakeYF()
+        out, env = go(y, M)
+        check("v51 시세 미수신 · 이미 80% 이상이면 요청 0회", y.calls == [] and "이미 있음" in out)
+        main_db.write_bytes(keep.read_bytes())
+        y = FakeYF()
+        out, env = go(y, M, today="20261225", settled="20261225")
+        check("v51 정기 휴장일은 종전처럼 생략 · 요청 0회 · 알림 없음", y.calls == [] and "옵션 스냅샷 생략" in out and env == "")
         fx.executemany("INSERT INTO daily_ohlcv VALUES (?,?,?,?)", [(f"S{i:02d}", "20261222", 50.0, 1e6 + i) for i in range(10)])
         fx.commit()
         fx.close()

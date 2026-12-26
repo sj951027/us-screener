@@ -124,6 +124,7 @@ jobs:
           WF_ROLLOVER_H=9
           SESSION=$(python -c "import us_calendar as c; c.SESSION_ROLLOVER_H=$WF_ROLLOVER_H; print(c.session_date())")
           echo "US_SESSION_DATE=$SESSION" >> "$GITHUB_ENV"
+          echo "US_SETTLED_DATE=$(python -c 'import us_calendar as c; print(c.last_complete_date())')" >> "$GITHUB_ENV"   # v51: 마감된 마지막 날짜도 잡 시작에 고정(us_calendar.quotes_late)
           echo "RUN_DOW=$(US_SESSION_DATE=$SESSION python us_calendar.py)" >> "$GITHUB_ENV"
           echo "실행 출처: ${RUN_SRC:-unknown} · 세션 ${SESSION} · 시작 $(date -u +%Y-%m-%dT%H:%MZ)"   # v26 · v28
           mkdir -p us-screener-data
@@ -146,6 +147,11 @@ jobs:
           ip=$(echo "$ip" | tr -d '[:space:]')
           echo "RUNNER_IP=${ip:-unknown}" >> "$GITHUB_ENV"   # 이후 스텝에 자동 전달 → us_ohlcv_collector 가 찍는다
           echo "출구 IP: ${ip:-unknown}"
+          # v51(이슈 #3 · #10): 야후는 접속한 서버마다 자료가 다르다(등급 이력의 끝: 69.147.65.x 11-12 · 69.147.80.x 12-09, 2026-12-26 실측).
+          #   그날 어느 쪽에 붙는지 남긴다 — 주소 조회만 하고 접속 주소를 바꾸지는 않는다.
+          for h in query1 query2; do
+            echo "야후 접속 주소 $h: $(getent ahostsv4 "$h.finance.yahoo.com" | awk '{print $1}' | sort -u | paste -sd' ' || true)"
+          done
 
       - name: Run collectors
         env:

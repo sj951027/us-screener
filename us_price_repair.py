@@ -8,7 +8,7 @@ import datetime as dt
 import sqlite3
 import time
 
-from us_calendar import STRAY_FRAC, baseline, date_counts, index_dates_for, missing_sessions   # v18: 공용 정의(이 모듈 경로로도 계속 import 가능)
+from us_calendar import STRAY_FRAC, baseline, date_counts, index_dates_for, is_scheduled_session, missing_sessions   # v18: 공용 정의(이 모듈 경로로도 계속 import 가능)
 
 MIN_COVERAGE = .9
 AUDIT_DAYS = 20
@@ -133,7 +133,9 @@ def main():
             # v18: 휴장일 잔행은 경고 대신 안내. v21: 지수 봉이 있는 날은 잔행으로 격하하지 않는다(행수가 적어도 부분 수집),
             #   지수 봉이 없어도 행수가 정상이면 잔행이 아니다(지수 수집 누락 — Codex 검토 3)
             holiday = not (idx and day in idx) and have < STRAY_FRAC * expected
-            if holiday:
+            if holiday and is_scheduled_session(day):   # v51(이슈 #10): 정기 휴장일이 아닌데 지수 봉도 없다(실측 12-15 40행 · 12-22 110행)
+                print(f'::warning::시세 점검 {day}: {have}행 · 지수 봉도 없음 — 거래소 달력상 거래일이라 시세 미수신 의심(봉이 들어오면 이후 실행이 자동 보충)')
+            elif holiday:
                 print(f'::notice::시세 점검 {day}: {have}행 — 휴장일 잔행 추정(조치 불필요)')
             elif have == 0:
                 print(f'::warning::시세 점검 {day}: 시세 0행(지수 봉은 있음) — 전면 수집 실패. price_repair_dates={day} 로 복구')

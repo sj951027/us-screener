@@ -18,7 +18,7 @@ mom12 + upratio63 + size(거래대금) 순위합의 당일 상위 종목을 텔�
 [v09 2026-09-11] 잔행 날짜(휴장일에 야후가 흘린 1~2행 — 실측 20260907 CREG) 를 거래일에서 제외(게이트
 분모·계산 창 모두, us_page_data 와 동일 기준). 부분 수집 메시지는 '다음 실행 자동 보충' 안내로 변경.
 """
-from us_calendar import baseline, index_dates_for, missing_sessions, trading_dates   # v18: us_page_data 와 같은 정의를 복제 대신 공유
+from us_calendar import baseline, index_dates_for, is_scheduled_session, missed_between, missing_sessions, quotes_late, trading_dates   # v18: us_page_data 와 같은 정의를 복제 대신 공유
 OOS_D0, OOS_LEN = "20261001", 40   # v21: research/PREREGISTER_us_20260927.md — 판정 후보 2개의 OOS 시계 표시용
 OOS_MODELS = {"us_mus_v0": "us_mus_v1", "us_mus_v1_ind": "us_mus_v1_ind"}   # 기록 model → 판정 id
 # v32: 판정이 끝난 라운드의 결과 한 줄(research/VERDICT_us_round1_20261128.md). 비어 있지 않으면 OOS 진행 표시(D../40) 대신 이 줄을 쓰고
@@ -466,6 +466,24 @@ def send(msg):
     return r.ok
 
 
+def no_quote_notice(session, latest, idx_dates):
+    """시세가 없어 순위를 안 보내는 평일의 한 줄. v21: 지수 봉이 있으면 시세 수집 실패. v51(이슈 #10): 지수 봉도 없으면 거래소 달력으로
+    '시세 미수신'(12-15 · 12-22 세션이 '휴장일 가능성 높음'으로 갔다) · 정기 휴장일 · 아직 안 끝난 세션(장중 수동 실행)을 가른다."""
+    spx = max(idx_dates) if idx_dates else None
+    head = f"[US] 오늘(ET {session}) 시세 없음 — 최신 {latest}."
+    if spx and spx >= session:
+        return f"⏭ {head} 지수(SPX)는 {session} 봉이 있음 → 시세 수집 실패(로그 '증분 완료' 확인)"
+    if quotes_late(session, latest):
+        return (f"⚠️ {head} 지수(SPX)도 {spx or '-'} 까지지만 거래소 달력상 거래일 → 휴장이 아니라 시세 미수신(야후 지연 의심). "
+                "순위는 생략, 시세·점수는 봉이 들어온 뒤의 실행이 자동 보충(보통 다음 실행). 옵션·추정치는 시세와 별개로 받는다(실패하면 실패 알림이 따로 온다). 임시 휴장이면 정상")
+    skipped = missed_between(latest, session)
+    if skipped:   # 휴장일·장중 실행인데 그 앞 거래일도 비어 있다
+        return f"⚠️ {head} 이 세션은 휴장이거나 아직 안 끝났지만, 그 앞 거래일 {', '.join(skipped)} 시세도 없음 → 시세 미수신(지수는 {spx or '-'} 까지)"
+    if not is_scheduled_session(session):
+        return f"⏭ {head} 거래소 정기 휴장일 — 정상(지수도 {spx or '-'} 까지)"
+    return f"⏭ {head} 그 세션이 아직 끝나지 않은 시각의 실행 — 마감 뒤 정기 실행이 받는다(지수 {spx or '-'} 까지)"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -478,7 +496,8 @@ def main():
     if args.dry_run:
         return
     if partial:      # [v08] 부분 수집 경고는 휴장 가드와 무관하게 전송(조용한 실패 방지)
-        send(msg)
+        first, sep, rest = msg.partition("\n")
+        send(first + run_label() + sep + rest)   # v51(이슈 #4): 순위가 아닌 알림에도 수동 실행 표시
         return
     # ── 휴장일 가드 ──────────────────────────────────────────────────
     # 미국 공휴일에도 cron 은 돌지만 새 데이터가 없어 '전날 기준일' 중복 알림이
@@ -489,15 +508,13 @@ def main():
     now_session = session_now()
     today_et = now_session.strftime("%Y%m%d")
     if os.environ.get("TELEGRAM_FORCE", "").strip() != "1" and latest != today_et:
-        print(f"⏭ 휴장일 추정(최신 {latest} ≠ 오늘 ET {today_et}) — 순위 전송 생략.")
+        print(f"⏭ 오늘 시세 없음(최신 {latest} ≠ 오늘 ET {today_et}) — 순위 전송 생략.")
         # [v08] 평일인데 오늘 시세가 없으면 한 줄만 보낸다 — 휴장일이면 정상, 아니면 수집 실패
         #   (리뷰 H4: 0행 수집일이 휴장일로 위장돼 아무도 몰랐던 구멍). 연 ~10회 휴장일 잡음은 감수.
         if now_session.weekday() < 5:
-            idx_n = index_dates_for(OHLCV_DB)   # v21: 지수 봉으로 휴장/수집 실패를 가려 문구를 단정한다
-            spx_last = max(idx_n) if idx_n else None
-            why = (f"지수(SPX)는 {today_et} 봉이 있음 → 시세 수집 실패(로그 '증분 완료' 확인)" if spx_last and spx_last >= today_et
-                   else f"지수(SPX)도 {spx_last or '-'} 까지 → 휴장일 가능성 높음(수집 실패면 지수도 함께 실패한 것)")
-            send(f"⏭ [US] 오늘(ET {today_et}) 시세 없음 — 최신 {latest}. {why}")
+            notice = no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()   # v21 · v51(수동 실행 표시)
+            print(notice)   # v51: 어떤 문구가 갔는지 로그에도 남긴다(종전엔 '전송: OK' 만 남았다)
+            send(notice)
         return
     send(msg)
 

@@ -33,6 +33,8 @@ v45(2026-12-24, 이슈 #7): ① 등급 이력만 받는 실행(휴장일 가드 
   '시작 확인 종목 빈 응답'으로 끝나 실패 알림이 갔다(실측 12-16 · 12-23 정시 실행). 스냅샷 쪽에서 이미 확인·대기한 실행은 다시 기다리지 않는다.
   ② 문구: 스냅샷이 0종목인 날의 오류 줄이 예외로 실패한 날에도 '전부 빈 응답'이던 것을 실제대로(전부 예외 / 빈 응답 · 예외 건수),
      확인 종목이 하나도 없는 DB 에서 '확인 종목도 빈 응답(확인 종목 없음)'이던 것을 '확인할 종목 없음'으로.
+v51(2026-12-26, 이슈 #10 · #3): ① 시세가 안 왔어도 거래소 달력상 거래일이고 그 세션이 끝났으면 추정치를 받는다(종전엔 '휴장일'로 건너뛰어 12-22 세션을 잃었다).
+  ② 등급 이력이 어디까지 왔는지(이번에 받은 이벤트의 최신 시각)를 로그에 남긴다 — 야후 서버마다 끝나는 날이 다르다(12-26 실측: 서버 이름 usw2 는 12-09 · use1 은 11-12, 한국이 붙는 sg3 은 12-23 이벤트까지 확인).
 
 사용:
     python us_analyst_collector.py                 # 스냅샷(휴장일이면 생략) + 이력 순환
@@ -466,6 +468,7 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
     돌려주는 dict: ok·fail·empty·n_new·done_rows·stop(중단 사유)·blocked·exc(예외 종류별 건수)."""
     ok = fail = empty = n_new = streak = empty_streak = 0
     done_rows, pending, stop, blocked, exc = [], [], "", False, {}
+    last_ts = ""   # v51: 이번에 받은 이벤트 중 가장 늦은 시각(이슈 #3)
     for s in queue:
         if time.time() - t0 > BUDGET_SEC:
             stop = "시간 예산"
@@ -487,6 +490,7 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
         streak = 0
         if rows:
             n_new += len(rows)
+            last_ts = max(last_ts, max(r[0] for r in rows))
             done_rows += pending + [(s, now, len(rows))]   # 자료가 왔으니 앞의 0건은 차단이 아니었다
             pending, empty_streak = [], 0
         else:
@@ -508,7 +512,7 @@ def collect_history(con, queue, fetch, probe_syms, now, t0):
             stop, blocked = (f"{stop} · {tail}" if stop else tail), True   # v28: 앞서 멈춘 사유(시간 예산·연속 예외)를 지우지 않는다
         else:
             done_rows += pending
-    return {"ok": ok, "fail": fail, "empty": empty, "n_new": n_new, "done_rows": done_rows, "stop": stop, "blocked": blocked, "exc": exc}
+    return {"ok": ok, "fail": fail, "empty": empty, "n_new": n_new, "done_rows": done_rows, "stop": stop, "blocked": blocked, "exc": exc, "last_ts": last_ts}
 
 
 def run(force=False):
@@ -517,7 +521,7 @@ def run(force=False):
     except ImportError:
         print("⚠️ yfinance 없음 — 생략(비치명)")
         return
-    from us_calendar import session_date
+    from us_calendar import quotes_late, session_date
     from us_options_collector import pick_universe, utc_stamp   # 유동성 상위 ∪ 관측 모델(거래일 정의 공용) · v34 수집 시각
     # ETF·우선주 등 '자료 없음(404)' 경고가 종목마다 찍혀 로그를 덮는다(실측) — 찍지 않고 세어서 끝에 한 줄로(v27)
     tally = YfLogTally()
@@ -538,6 +542,9 @@ def run(force=False):
     if oc:
         oc.close()
     guarded = last != today8 and not force
+    if guarded and quotes_late(today8, last):   # v51(이슈 #10): 추정치는 그날 시세와 무관하고 소급이 안 된다 — 휴장이 아니면 받는다
+        guarded = False
+        print(f"⚠️ 시세 최신 거래일은 {last} 이지만 세션 {today8} 은 거래소 달력상 거래일 — 시세 미수신으로 보고 추정치는 받는다(대상은 {last} 까지의 시세로 고름)")
     if guarded:
         print(f"⏭ 애널리스트 스냅샷 생략 — 시세 최신 거래일 {last} ≠ 세션 {today8}(휴장일/수집 전)")
         snap_syms = []
@@ -579,7 +586,7 @@ def run(force=False):
     # ② 이력 순환 — 남는 시간에
     queue = history_queue(con, universe, dt.date.today())
     now = dt.date.today().isoformat()
-    h = {"ok": 0, "fail": 0, "empty": 0, "n_new": 0, "done_rows": [], "stop": "", "blocked": False, "exc": {}}
+    h = {"ok": 0, "fail": 0, "empty": 0, "n_new": 0, "done_rows": [], "stop": "", "blocked": False, "exc": {}, "last_ts": ""}
     if snap_blocked:
         h["stop"] = "스냅샷에서 차단 확인 — 이력 생략"   # 오류 줄은 위에서 이미 냈다
     else:
@@ -612,6 +619,8 @@ def run(force=False):
     con.close()
     print(f"💾 rating_changes: 이번 {ok_h}종목(실패 {fail_h} · 빈 응답 {h['empty']} · 새 이력 {h['n_new']}건) · "
           f"누적 {n_r:,}건/{n_s:,}종목 · 이력 받은 종목 {n_done:,} ({secs:.0f}s)" + (f" · 중단: {h['stop']}" if h["stop"] else ""))
+    if h["last_ts"]:   # v51(이슈 #3): 야후는 접속한 서버마다 등급 이력이 끝나는 날이 다르다 — 실행마다 어디까지 받았는지 남긴다(종목이 적은 날은 서버의 끝이 아닐 수 있다)
+        print(f"  [등급 이력 최신 이벤트] 이번에 받은 {ok_h}종목 중 가장 늦은 것 {h['last_ts']}Z")
     print(f"  {tally.summary()}")
     if exc_all:   # v28: 429 가 예외로 온 날은 위 로그 집계가 0건이어도 여기에 남는다
         print("  [예외 종류] " + " · ".join(f"{k} {v}건" for k, v in sorted(exc_all.items(), key=lambda kv: (-kv[1], kv[0]))))

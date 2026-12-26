@@ -118,6 +118,72 @@ def last_complete_date():
     return d.strftime("%Y%m%d")
 
 
+# ── 거래소 정기 휴장일 달력 (v51, 이슈 #10) ──
+# 왜: 야후가 그 세션 봉을 지수(SPX)까지 안 준 날(실측 2026-09-22 · 12-15 · 12-22 세션)은 시세 DB 만 봐서는 휴장일과 구별되지 않는다.
+#   여기서는 '봉이 없는 까닭'을 가르는 데만 쓴다 — 시세가 있는 날의 거래일 판정(is_trading_day · trading_dates)과 점수 경로는 이 달력을 보지 않는다.
+# 대조(실측): 2000-01-03 ~ 2026-12-24 평일 7,039일의 ^GSPC 일봉과 비교해 '달력은 휴장인데 봉이 있는 날' 0일, '달력은 거래일인데 봉이 없는 날' 10일 —
+#   전부 임시 휴장이다(2001-09-11~14 · 2004-06-11 · 2007-01-02 · 2012-10-29~30 · 2018-12-05 · 2025-01-09). 임시 휴장은 미리 알 수 없어 넣지 않는다.
+def _nth_weekday(y, m, wd, n):
+    """y년 m월의 n번째 wd 요일(월=0)."""
+    first = dt.date(y, m, 1)
+    return first + dt.timedelta(days=(wd - first.weekday()) % 7 + 7 * (n - 1))
+
+
+def _easter(y):
+    """그레고리력 부활절(일요일) — 성금요일 계산용."""
+    a, (b, c) = y % 19, divmod(y, 100)
+    d, e = divmod(b, 4)
+    h = (19 * a + b - d - (8 * b + 13) // 25 + 15) % 30
+    i, k = divmod(c, 4)
+    w = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 19 * w) // 433
+    month = (h + w - 7 * m + 90) // 25
+    return dt.date(y, month, (h + w - 7 * m + 33 * month + 19) % 32)
+
+
+def _observed(d):
+    """토요일이면 앞 금요일, 일요일이면 뒤 월요일에 쉰다."""
+    return d + dt.timedelta(days={5: -1, 6: 1}.get(d.weekday(), 0))
+
+
+def exchange_holidays(year):
+    """뉴욕증권거래소 정기 휴장일(그 해에 실제로 쉬는 날짜 집합). 조기 폐장일은 거래일이다."""
+    out = {_nth_weekday(year, 1, 0, 3), _nth_weekday(year, 2, 0, 3), _easter(year) - dt.timedelta(days=2),   # 마틴 루서 킹 · 대통령의 날 · 성금요일
+           _nth_weekday(year, 6, 0, 1) - dt.timedelta(days=7), _observed(dt.date(year, 7, 4)),               # 현충일(5월 마지막 월요일) · 독립기념일
+           _nth_weekday(year, 9, 0, 1), _nth_weekday(year, 11, 3, 4), _observed(dt.date(year, 12, 25))}      # 노동절 · 추수감사절 · 성탄절
+    if dt.date(year, 1, 1).weekday() != 5:   # 새해 첫날이 토요일이면 앞 금요일(전년 말)에 쉬지 않는다
+        out.add(_observed(dt.date(year, 1, 1)))
+    if year >= 2022:                         # 준틴스 — 거래소는 2022년부터
+        out.add(_observed(dt.date(year, 6, 19)))
+    return out
+
+
+def is_scheduled_session(d8):
+    """'YYYYMMDD' 가 거래소 달력상 거래일인가(평일이고 정기 휴장일이 아님)."""
+    d = dt.date(int(d8[:4]), int(d8[4:6]), int(d8[6:]))
+    return d.weekday() < 5 and d not in exchange_holidays(d.year)
+
+
+def quotes_late(session, last):
+    """v51: 시세 최신 거래일 last 가 세션 session 보다 이른 까닭이 휴장이 아니라 '그 세션 봉을 못 받음'인가.
+    달력상 거래일이고 그 세션이 이미 끝났을 때만 True — 장중·개장 전 수동 실행(수집 전)과 정기 휴장일은 False.
+    '이미 끝났나'는 워크플로가 잡 시작 때 고정한 US_SETTLED_DATE 로 본다(없으면 지금 시각) — 단계마다 다시 보면 미국 동부 16:30 직전에 시작한
+    수동 실행이 시세는 '아직', 옵션은 '끝남'으로 갈려 멀쩡한 날을 미수신으로 읽는다."""
+    import os
+    settled = os.environ.get("US_SETTLED_DATE", "").strip() or last_complete_date()
+    return bool(last) and last < session <= settled and is_scheduled_session(session)
+
+
+def missed_between(last, session):
+    """v51: 시세 최신일 last 와 세션 session 사이(양 끝 제외)에 낀 달력상 거래일 목록 — 휴장일·장중 실행이라도 그 앞 세션이 비어 있으면 드러나게."""
+    d, out = dt.date(int(last[:4]), int(last[4:6]), int(last[6:])) + dt.timedelta(days=1), []
+    while (k := d.strftime("%Y%m%d")) < session:
+        if is_scheduled_session(k):
+            out.append(k)
+        d += dt.timedelta(days=1)
+    return out
+
+
 def baseline(counts, day):
     """완전성 분모(v12): day 이전 BASELINE_WINDOW 관측일의 최대 행수. 앞선 날이 없으면 그날 행수."""
     prior = [counts[d] for d in sorted(counts) if d < day][-BASELINE_WINDOW:]

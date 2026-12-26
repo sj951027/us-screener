@@ -85,7 +85,7 @@ def latest_before(tab, t8, days=400):
     sub = tab[(tab.filed8 < t8) & (tab.filed8 >= lo)]
     return sub.drop_duplicates("symbol", keep="last").set_index("symbol")["val"]
 
-xb = pd.read_sql("""select cik, tag, end, val, fy, fp, form, filed from xbrl_facts
+xb = pd.read_sql("""select cik, tag, end, val, fy, fp, form, filed, accn from xbrl_facts
     where tag in ('EntityCommonStockSharesOutstanding','CommonStockSharesOutstanding','StockholdersEquity',
     'NetIncomeLoss','Assets','OperatingIncomeLoss','Revenues','RevenueFromContractWithCustomerExcludingAssessedTax',
     'SalesRevenueNet','EarningsPerShareDiluted','EarningsPerShareBasic')""", fc)
@@ -99,8 +99,11 @@ EQ = expand(xb[xb.tag == "StockholdersEquity"], "val")
 NI = expand(xb[(xb.tag == "NetIncomeLoss") & (xb.fp == "FY") & xb.form.str.startswith("10-K")], "val")
 
 # 분기 시계열(YTD 차분): 매출·영업이익. 같은 (cik,end8,fp) 는 최초 공시(filed 최소)만 = PIT
+# 2026-12-26 수정(이슈 #24 B): fy·fp 는 값의 기간이 아니라 공시 문서의 것이라, 분기 매출을 함께 싣는 10-K 는 3·6·9월 말 값도 fp=FY 다.
+#   공시마다 종료일이 가장 늦은 값만 남긴 뒤 차분한다. 9-16 결과(RESEARCH_us_bigwin_scan_20260916.md · us_bigwin_*.csv)는 고치기 전 식으로 낸 것이다.
 def quarterly(tags, form_prefix=("10-Q", "10-K")):
     e = xb[xb.tag.isin(tags) & xb.form.str.startswith(form_prefix) & xb.fp.isin(["Q1", "Q2", "Q3", "FY"])].copy()
+    e = e[e.end8 == e.groupby(["cik", "accn"]).end8.transform("max")]
     e["pri"] = e.tag.map({t: k for k, t in enumerate(tags)})
     e = e.sort_values(["filed8", "pri"]).drop_duplicates(["cik", "end8", "fp"], keep="first")
     e["qn"] = e.fp.map({"Q1": 1, "Q2": 2, "Q3": 3, "FY": 4})

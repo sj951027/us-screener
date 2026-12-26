@@ -76,6 +76,18 @@ def session_anchor(con):
     return et_today()
 
 
+def snapshot_label(con):
+    """v46(이슈 #24 C): 이번 실행의 시총에 붙일 날짜. 시세 최신일이 이번 세션과 다르면 None — 저장하지 않는다.
+    시총은 '지금 가격'이라 그날 시세가 거의 안 들어온 실행(12-16 · 12-23)에서는 다음 거래일 가격에 전날 날짜가 붙었고(1거래일 룩어헤드),
+    미국 장중에 돈 실행도 같다. 휴장일 실행도 None 이 된다(지수 봉으로는 '휴장'과 '그날 시세가 안 옴'을 못 가른다 — 12-16 에는 지수도 안 왔다).
+    주말 세션은 직전 금요일로 본다."""
+    want = dt.datetime.strptime(et_today(), "%Y%m%d").date()
+    while want.weekday() >= 5:
+        want -= dt.timedelta(days=1)
+    label = session_anchor(con)
+    return label if label == want.strftime("%Y%m%d") else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", type=int, default=600)
@@ -93,7 +105,14 @@ def main():
     pos_row = con.execute("SELECT v FROM rotate_state WHERE k='pos'").fetchone()
     pos = pos_row[0] % len(symbols) if pos_row else 0
     batch = [symbols[(pos + i) % len(symbols)] for i in range(min(args.batch, len(symbols)))]
-    today = session_anchor(con)   # v16: 최근 거래일 앵커. 2026-09-17~26 행은 러너 UTC 날짜라 +1일 라벨, 09-26(토) 1,066행 잔존
+    today = snapshot_label(con)   # v46: 세션과 시세 최신일이 같을 때만
+    if today is None:
+        print(f"⏭  시총 순환 생략: 세션 {et_today()} 인데 시세 최신일은 {session_anchor(con)} — 휴장일이거나, 그날 시세가 덜 들어왔거나, 그 세션이 아직 안 끝난 시각(미국 낮)의 실행. "
+              f"날짜가 어긋난 시총을 남기지 않는다(위치 {pos} 유지, 다음 실행이 같은 구간을 받는다)")
+        con.commit()
+        con.close()
+        return
+    # v16: 최근 거래일 앵커. 라벨 2026-08-27~09-26 행은 러너 UTC 날짜라 +1일 라벨, 09-26(토) 1,066행 잔존
     print(f"[순환] 위치 {pos}/{len(symbols)} 부터 {len(batch)}종목 "
           f"(전체 한 바퀴 ≈ {len(symbols)//args.batch + 1}일)")
 

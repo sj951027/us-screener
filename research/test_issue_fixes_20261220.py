@@ -123,7 +123,7 @@ class Issue4(unittest.TestCase):
 
 
 class Issue6(unittest.TestCase):
-    """감시 워크플로는 조회만 하고, 예약 시각이 '예정 + 유예' 뒤 · 스냅샷 한계 앞이어야 한다."""
+    """감시 워크플로는 조회만 하고, GitHub schedule 이 제때 오든 늦게 오든 '예정 + 유예' 뒤 · 스냅샷 한계 앞에 도는 예약이 있어야 한다."""
 
     def setUp(self):
         self.wf = (ROOT / ".github" / "workflows" / "watch-cron.yml").read_text(encoding="utf-8")
@@ -139,13 +139,17 @@ class Issue6(unittest.TestCase):
         self.assertGreaterEqual(len(crons), 1)
         exp_min = watch.EXPECT_UTC[0] * 60 + watch.EXPECT_UTC[1]
         summer_limit = watch.rescue_deadline(watch.parse_time("2026-07-14T08:17:00Z"))   # 여름이 더 이르다(13:00 UTC)
-        for mm, hh, dow in crons:
-            at = int(hh) * 60 + int(mm)
-            self.assertGreaterEqual(at, exp_min + watch.GRACE_MIN, (hh, mm))             # 유예가 지난 뒤에 확인
-            if summer_limit is not None:
-                self.assertLess(at, summer_limit.hour * 60 + summer_limit.minute, (hh, mm))
+        limit = summer_limit.hour * 60 + summer_limit.minute if summer_limit is not None else 13 * 60
+        at = [int(hh) * 60 + int(mm) for mm, hh, _ in crons]
+        for _, _, dow in crons:
             lo, hi = (int(x) for x in dow.split("-"))                                     # 수집과 같은 요일(화~토)
             self.assertEqual(tuple(range(lo, hi + 1)), watch.EXPECT_ISO_DOW)
+        self.assertLess(max(at), limit)
+        # v52: 예약이 모두 유예 뒤일 필요는 없다 — 늦게 오는 만큼 앞당긴 예약을 더했다. 대신 지연이 0 일 때와 실측 최소 · 최대(12-22 ~ 12-25 의 8회)일 때
+        #   각각 두 번 이상 '예정 + 유예' ~ 여름 한계 안에 돌아야 한다(한 번이 빠져도 다른 한 번이 본다 — v35).
+        for delay in (0, 6 * 60 + 33, 7 * 60 + 27):
+            hit = [a for a in at if exp_min + watch.GRACE_MIN <= a + delay < limit]
+            self.assertGreaterEqual(len(hit), 2, f"지연 {delay}분")
 
     def test_expected_time_matches_documented_cron(self):
         kn = (ROOT / "US_PROJECT_KNOWLEDGE.md").read_text(encoding="utf-8")

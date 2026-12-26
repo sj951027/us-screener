@@ -45,6 +45,9 @@ SEED_DB = DATA_DIR / "us_seed.db"
 TOP_N = 10
 LOOKBACK = 260   # mom12(252) + 여유
 COMPLETENESS_MIN = 0.9  # [v08] 완전성 게이트 기준(us_page_data 와 동일)
+# v48(이슈 #23): 완전성 게이트(90%)는 통과하지만 일부 종목의 당일 봉이 없는 날. 점수는 그 좁은 유니버스로 굳는다(us_page_data 는 같은 날짜를 다시 적재하지 않는다).
+MISSING_FRAC_MIN = 0.005   # 직전 유니버스 중 당일 봉 없음이 이 비율 이상이면 건강 줄에 적는다 — 실측 116세션 중 20일(patch_note/v48_20261226.md)
+MISSING_RANK_MAX = 200     # 직전 순위가 이 안인 종목이 빠지면 비율과 무관하게 맨 위 ⚠️ 줄에 종목명
 
 
 PAGE_URL = "https://sj951027.github.io/us-screener/us.html"  # 전체 표(GitHub Pages)
@@ -149,6 +152,24 @@ def db_health():
     return line, warn   # v19: 경고는 호출측이 메시지 맨 위 상태줄로 올린다
 
 
+def missing_bars(prev_ranked, close_today):
+    """v48(이슈 #23): 직전 유니버스(직전 세션에 가드를 통과해 순위가 매겨진 종목, 높은 순) 중 당일 봉이 없는 종목 → (건강 줄에 덧붙일 말, 경고 목록).
+    비율이 MISSING_FRAC_MIN 이상이면 건강 줄에 수를 적고, 직전 순위 MISSING_RANK_MAX 안 종목이 빠졌으면 비율과 무관하게 이름을 경고로 올린다.
+    직전 순위는 저장된 기록이 아니라 지금 봉으로 다시 매긴 것이다 — 이틀 연속 빠진 종목은 전날 봉이 그 사이 채워졌어도
+    전날 기록에는 없어서 기록으로 세면 안 잡힌다. 전날 봉도 아직 없는 종목은 직전 유니버스에 못 들어 세지 않는다(첫날에만 표시)."""
+    prev = list(prev_ranked)
+    if not prev:
+        return "", []
+    have = set(close_today.index[close_today > 0])
+    gone = [(k, s) for k, s in enumerate(prev, 1) if s not in have]
+    note = f" · 당일 봉 없음 {len(gone):,}종목({len(gone) / len(prev):.1%})" if len(gone) / len(prev) >= MISSING_FRAC_MIN else ""
+    top = [f"{s}({k}위)" for k, s in gone if k <= MISSING_RANK_MAX]
+    if not top:
+        return note, []
+    more = f" 외 {len(top) - TOP_N}" if len(top) > TOP_N else ""
+    return note, [f"직전 순위 {MISSING_RANK_MAX} 안 {len(top)}종목 당일 봉 없음: {', '.join(top[:TOP_N])}{more} — 오늘 점수에서 빠짐(시세 미수신 또는 상장폐지·종목코드 변경)"]
+
+
 def status_header():
     """v32: '관측 현황' 제목 줄 — 판정이 끝난 라운드는 진행 표시 대신 결과 한 줄(OOS_VERDICT)."""
     if OOS_VERDICT:
@@ -218,28 +239,32 @@ def build_message():
     i = len(ds) - 1
     R = C.pct_change(axis=1, fill_method=None)
     AMT = RAWC * V
-    # 가드
-    w = R[ds[i - 20: i + 1]]
-    n = w.notna().sum(axis=1)
-    rv = w.std(axis=1, ddof=1)
-    amt20 = AMT[ds[i - 19: i + 1]].mean(axis=1)
-    ok = (rv >= 0.003) & ((w == 0).sum(axis=1) / n.where(n > 0) <= 0.5) & \
-         (RAWC[ds[i]] >= 5.0) & (amt20 >= 1e6)
-    # 팩터
-    w63 = R[ds[i - 62: i + 1]]
-    F = pd.DataFrame(index=C.index)
-    F["mom12"] = C[ds[i - 21]] / C[ds[i - 252]] - 1
-    F["upratio63"] = (w63 > 0).sum(axis=1) / w63.notna().sum(axis=1)
-    F["size_amt"] = np.log10(amt20.where(amt20 > 0))
-    F = F[ok.reindex(F.index).fillna(False)]
-    score = None
-    for j, f in enumerate(["mom12", "upratio63", "size_amt"]):
-        rk = F[f].rank(pct=True, ascending=True)
-        filled = rk if j == 0 else rk.fillna(0.5)
-        if j == 0:
-            core = rk.notna()
-        score = filled if score is None else score + filled
-    score = score.where(core).dropna().sort_values(ascending=False)
+    def rank_at(k):
+        """k 번째 거래일(ds 위치)의 순위합 점수 — 가드 통과 종목만, 높은 순. v48: 직전 세션도 같은 식으로 재려고 함수로 묶음(식은 그대로)."""
+        # 가드
+        w = R[ds[k - 20: k + 1]]
+        n = w.notna().sum(axis=1)
+        rv = w.std(axis=1, ddof=1)
+        amt20 = AMT[ds[k - 19: k + 1]].mean(axis=1)
+        ok = (rv >= 0.003) & ((w == 0).sum(axis=1) / n.where(n > 0) <= 0.5) & \
+             (RAWC[ds[k]] >= 5.0) & (amt20 >= 1e6)
+        # 팩터
+        w63 = R[ds[k - 62: k + 1]]
+        F = pd.DataFrame(index=C.index)
+        F["mom12"] = C[ds[k - 21]] / C[ds[k - 252]] - 1
+        F["upratio63"] = (w63 > 0).sum(axis=1) / w63.notna().sum(axis=1)
+        F["size_amt"] = np.log10(amt20.where(amt20 > 0))
+        F = F[ok.reindex(F.index).fillna(False)]
+        score = None
+        for j, f in enumerate(["mom12", "upratio63", "size_amt"]):
+            rk = F[f].rank(pct=True, ascending=True)
+            filled = rk if j == 0 else rk.fillna(0.5)
+            if j == 0:
+                core = rk.notna()
+            score = filled if score is None else score + filled
+        return score.where(core).dropna().sort_values(ascending=False)
+
+    score = rank_at(i)
     top = score.head(TOP_N)
     # 이름
     names = {}
@@ -312,6 +337,12 @@ def build_message():
         pass
     try:  # [v03] DB 건강 요약 — 조용한 실패 감시(비치명). v19: 점검 결과를 맨 위 한 줄로(정상/조치 필요를 먼저 보이게)
         h_line, h_warn = db_health()
+        try:   # v48: 당일 봉이 없는 종목(이슈 #23)
+            m_note, m_warn = missing_bars(rank_at(i - 1).index if i > 252 else [], RAWC[ds[i]])
+            h_line += m_note
+            h_warn += m_warn
+        except Exception as e:
+            print(f"::warning::당일 봉 없는 종목 점검 실패(비치명): {e}")
         lines += ["", h_line]
         lines.insert(0, ("⚠️ <b>점검 필요</b>: " + " · ".join(h_warn)) if h_warn else "✅ 수집·기록 점검 이상 없음")
     except Exception:

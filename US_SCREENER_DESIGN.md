@@ -37,7 +37,7 @@
 
 | 테이블 | 내용 | 소스 | 비고 |
 |---|---|---|---|
-| daily_ohlcv | **전체 상장(NYSE+NASDAQ ~8천)** OHLCV(조정+비조정)·거래량·주식수 | yfinance | 3년 백필 + 매일 증분. 분할·배당 조정계수 별도 컬럼 |
+| daily_ohlcv | **전체 상장(NYSE+NASDAQ ~8천)** OHLCV(close = 분할 반영·배당 미반영, adj_close = 분할·배당 반영)·거래량·주식수 | yfinance | 3년 백필 + 매일 증분. 분할·배당 조정계수 별도 컬럼(→ 실제로는 adj_close 열 + 분할 비율 `split_events` 표(v39~), 정본 §3) |
 | valuation_daily | trailingPE·PB·PS·배당수익률·시총 | yfinance info | **day 1부터 일일 스냅샷 적재**(P0 교훈) |
 | index_membership | S&P500·NDX 구성 종목 일일 기록 | 위키피디아/공식 | 'big 플래그'용 + **편출입이 곧 생존편향** — 매일 diff 로그 |
 | universe_events | 상폐·티커변경·SUSPENDED | 유니버스 diff | 한국판 universe_events 이식 |

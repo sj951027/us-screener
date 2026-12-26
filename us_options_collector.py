@@ -682,7 +682,7 @@ def run(force=False, max_symbols=TOP_N, evening_file=None):
         "SELECT COUNT(*), COUNT(DISTINCT date) FROM option_daily").fetchone()
     print(f"💾 option_daily 오늘 성공 {ok}심볼 · 실패 {fail} · 빈체인 {empty} · 잘림 {cut} · "
           f"누적 {rows:,}행/{days}일 ({el:.0f}s · 시작 {started})")
-    print("✅ 옵션 스냅샷 — 관측 전용. OI=전일 마감분, IV=마감후 호가(랭킹용) 한계 유의.")
+    print("✅ 옵션 스냅샷 — 관측 전용. OI=전일 마감분, IV=마감후 호가(절대값 비교 금지 · 2026-09-21~v41 전 거래일 새벽 수집분은 결측으로 읽음) 한계 유의.")
     con.close()
 
 

@@ -17,7 +17,8 @@ sys.path.insert(0, str(ROOT))
 import us_notify_test as notify  # noqa: E402
 
 N = 400          # 가드 통과 종목 수 — 0.5% = 2종목
-TOP10 = ["S383", "S384", "S382", "S377", "S385", "S378", "S376", "S371", "S386", "S381"]   # v47 코드가 같은 합성 DB 에서 낸 상위 10
+# v47 코드가 같은 합성 DB 에서 낸 상위 10. 한 묶음 = 점수가 똑같은 종목 — 동점끼리의 순서는 정렬 구현(판다스 판·CPU)에 따라 달라지므로 정하지 않는다
+TOP10 = [{"S370"}, {"S383", "S384"}, {"S382"}, {"S377"}, {"S385"}, {"S378"}, {"S376"}, {"S371", "S386"}]
 CHEAP = "CHEAP"  # 종가 $5 미만이라 유니버스 밖
 
 
@@ -69,7 +70,7 @@ def synth(root, drop=(), periods=270):
     for i, d in enumerate(dates):
         for s in range(N):
             v = 20 + i * .01 * (1 + s / 25) + np.sin(i + s) * .5      # 번호가 클수록 오래 많이 오름 → 순위가 높다
-            rows.append((f"S{s:03}", d, v, v, 1e9 if s == 200 and i == periods - 20 else 1e6))   # 20일 거래대금 창의 첫날에만 튄다 — 창이 하루 줄면 순위가 달라진다
+            rows.append((f"S{s:03}", d, v, v, 1e9 if s == 370 and i == periods - 20 else 1e6))   # 20일 거래대금 창의 첫날에만 튄다 — 창이 하루 줄면 S370 이 1위에서 11위로 내려간다
         rows.append((CHEAP, d, 2 + np.sin(i) * .1, 2 + np.sin(i) * .1, 1e7))
     c.executemany("INSERT INTO daily_ohlcv VALUES (?,?,?,?,?)", [r for r in rows if (r[0], r[1]) not in gone])
     c.execute("CREATE TABLE score_daily(model TEXT, date TEXT, symbol TEXT, rank INTEGER, score REAL, industry TEXT)")
@@ -103,7 +104,11 @@ class InMessage(unittest.TestCase):
         lines, _ = self.build()
         self.assertEqual(lines[0], "✅ 수집·기록 점검 이상 없음")
         self.assertIn("🗄 줄", lines)                                                  # 덧붙는 말 없음(줄 전체가 같다)
-        self.assertEqual([l.split("<b>")[1].split("</b>")[0] for l in lines if l[:3].strip().rstrip(".").isdigit()], TOP10)
+        got = [l.split("<b>")[1].split("</b>")[0] for l in lines if l[:3].strip().rstrip(".").isdigit()]
+        self.assertEqual(len(got), sum(map(len, TOP10)))
+        for tied in TOP10:
+            self.assertEqual(set(got[:len(tied)]), tied)
+            got = got[len(tied):]
 
     def test_guard_failing_symbol_is_not_counted(self):
         self.assertIn("🗄 줄", self.build([(CHEAP, 1)])[0])
@@ -116,7 +121,7 @@ class InMessage(unittest.TestCase):
     def test_top_ranked_missing_is_warned_with_name(self):
         lines, _ = self.build([("S399", 1)])                                            # 0.25% — 건강 줄에는 안 적힘
         self.assertIn("🗄 줄", lines)
-        self.assertRegex(lines[0], r"^⚠️ <b>점검 필요</b>: 직전 순위 200 안 1종목 당일 봉 없음: S399\(23위\)")   # 직전 세션(i-1)의 순위
+        self.assertRegex(lines[0], r"^⚠️ <b>점검 필요</b>: 직전 순위 200 안 1종목 당일 봉 없음: S399\((23|24)위\)")   # 직전 세션(i-1)의 순위(S390 과 동점) — 오늘 순위라면 26~27위
 
     def test_second_day_in_a_row_is_still_warned(self):
         """이틀째 빠진 종목 — 전날 봉은 이번 실행의 7일 창이 채웠고 전날 점수 기록에는 없다(기록의 종목은 S001 하나뿐)."""

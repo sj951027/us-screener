@@ -1,0 +1,11 @@
+file,block,cols,dates,first,last,n,missing,holes
+10_Portfolios_Prior_12_2,Average Equal Weighted Returns -- Monthly,10,1198,192701,202610,11980,0,0
+10_Portfolios_Prior_12_2,Average Firm Size,10,1198,192701,202610,11980,0,0
+10_Portfolios_Prior_12_2,Number of Firms in Portfolios,10,1198,192701,202610,11980,0,0
+10_Portfolios_Prior_12_2,Value Weight Returns -- Monthly,10,1198,192701,202610,11980,0,0
+10_Portfolios_Prior_12_2_Daily,Average Equal Weighted Returns -- Daily,10,26259,19261103,20261030,262590,0,0
+10_Portfolios_Prior_12_2_Daily,Average Value Weighted Returns -- Daily,10,26259,19261103,20261030,262590,0,0
+6_Portfolios_ME_Prior_12_2_Daily,Average Equal Weighted Returns -- Daily,6,26259,19261103,20261030,157554,0,0
+6_Portfolios_ME_Prior_12_2_Daily,Average Value Weighted Returns -- Daily,6,26259,19261103,20261030,157554,0,0
+F-F_Momentum_Factor_daily,main,1,26259,19261103,20261030,26259,0,0
+F-F_Research_Data_Factors_daily,main,4,26360,19260701,20261030,105440,0,0

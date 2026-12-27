@@ -1,0 +1,76 @@
+file,block,cols,dates,first,last,n,missing,miss_first,miss_last,holes
+25_Portfolios_ME_VAR_5x5,Average Equal Weighted Returns -- Monthly,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,Average Market Cap,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,Average Value Weighted Returns -- Monthly,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,Number of Firms in Portfolios,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,Where Mth is a month from June of t to June of t+1,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,Where Mth is a month from June of t to June of t+1 #2,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,Where Mth is a month from June of t to June of t+1 #3,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Dec t-1,25,760,196307,202610,19000,0.0,,,0
+25_Portfolios_ME_VAR_5x5,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Jun t,25,760,196307,202610,19000,0.0,,,0
+6_Portfolios_2x3,Average Equal Weighted Returns -- Monthly,6,1204,192607,202610,7224,0.0,,,0
+6_Portfolios_2x3,Average Market Cap,6,1204,192607,202610,7224,0.0,,,0
+6_Portfolios_2x3,Average Value Weighted Returns -- Monthly,6,1204,192607,202610,7224,0.0,,,0
+6_Portfolios_2x3,Number of Firms in Portfolios,6,1204,192607,202610,7224,0.0,,,0
+6_Portfolios_2x3,Where Mth is a month from June of t to June of t+1,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_2x3,Where Mth is a month from June of t to June of t+1 #2,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_2x3,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Dec t-1,6,1204,192607,202610,7224,0.0,,,0
+6_Portfolios_2x3,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Jun t,6,1204,192607,202610,7224,0.0,,,0
+6_Portfolios_ME_INV_2x3,Average Equal Weighted Returns -- Monthly,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,Average Market Cap,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,Average Value Weighted Returns -- Monthly,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,Number of Firms in Portfolios,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,Where Mth is a month from June of t to June of t+1,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,Where Mth is a month from June of t to June of t+1 #2,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Dec t-1,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_INV_2x3,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Jun t,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,Average Equal Weighted Returns -- Monthly,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,Average Market Cap,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,Average Value Weighted Returns -- Monthly,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,Number of Firms in Portfolios,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,Where Mth is a month from June of t to June of t+1,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,Where Mth is a month from June of t to June of t+1 #2,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Dec t-1,6,760,196307,202610,4560,0.0,,,0
+6_Portfolios_ME_OP_2x3,and BE(Fiscal Year t-1) is adjusted for net stock issuance to Jun t,6,760,196307,202610,4560,0.0,,,0
+F-F_Momentum_Factor,main,1,1198,192701,202610,1198,0.0,,,0
+F-F_Research_Data_5_Factors_2x3,main,6,760,196307,202610,4560,0.0,,,0
+F-F_Research_Data_5_Factors_2x3_daily,main,6,15940,19630701,20261030,95640,0.0,,,0
+F-F_Research_Data_Factors,main,4,1204,192607,202610,4816,0.0,,,0
+Portfolios_Formed_on_BE-ME,Average Firm Size,19,1204,192607,202610,22833,43.0,194411,196306,43
+Portfolios_Formed_on_BE-ME,Equal Weight Returns -- Monthly,19,1204,192607,202610,22833,43.0,194411,196306,43
+Portfolios_Formed_on_BE-ME,Number of Firms in Portfolios,19,1204,192607,202610,22876,0.0,,,0
+Portfolios_Formed_on_BE-ME,Value Weight Returns -- Monthly,19,1204,192607,202610,22833,43.0,194411,196306,43
+Portfolios_Formed_on_BE-ME_Daily,Average Equal Weighted Returns -- Daily,19,26360,19260701,20261030,499846,994.0,19280220,19630628,994
+Portfolios_Formed_on_BE-ME_Daily,Average Value Weighted Returns -- Daily,19,26360,19260701,20261030,499846,994.0,19280220,19630628,994
+Portfolios_Formed_on_BETA,Average Firm Size,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_BETA,Equal Weighted Returns -- Monthly,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_BETA,Number of Firms in Portfolios,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_BETA,Value Weighted Returns -- Monthly,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_INV,Average Equal Weighted Returns -- Monthly,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_INV,Average Firm Size,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_INV,Average Value Weight Returns -- Monthly,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_INV,Number of Firms in Portfolios,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_INV_Daily,Average Equal Weighted Returns -- Daily,18,15940,19630701,20261030,286920,0.0,,,0
+Portfolios_Formed_on_INV_Daily,Average Value Weighted Returns -- Daily,18,15940,19630701,20261030,286920,0.0,,,0
+Portfolios_Formed_on_ME,Average Equal Weighted Returns -- Monthly,18,1204,192607,202610,21672,1204.0,192607,202610,0
+Portfolios_Formed_on_ME,Average Firm Size,18,1204,192607,202610,21672,1204.0,192607,202610,0
+Portfolios_Formed_on_ME,Average Value Weight Returns -- Monthly,18,1204,192607,202610,21672,1204.0,192607,202610,0
+Portfolios_Formed_on_ME,Number of Firms in Portfolios,19,1204,192607,202610,22876,0.0,,,0
+Portfolios_Formed_on_ME_Daily,Average Equal Weighted Returns -- Daily,18,26360,19260701,20261030,474480,26360.0,19260701,20261030,0
+Portfolios_Formed_on_ME_Daily,Average Value Weighted Returns -- Daily,18,26360,19260701,20261030,474480,26360.0,19260701,20261030,0
+Portfolios_Formed_on_OP,Average Equal Weighted Returns -- Monthly,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_OP,Average Firm Size,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_OP,Average Value Weight Returns -- Monthly,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_OP,Number of Firms in Portfolios,18,760,196307,202610,13680,0.0,,,0
+Portfolios_Formed_on_OP_Daily,Average Equal Weighted Returns -- Daily,18,15940,19630701,20261030,286920,0.0,,,0
+Portfolios_Formed_on_OP_Daily,Average Value Weighted Returns -- Daily,18,15940,19630701,20261030,286920,0.0,,,0
+Portfolios_Formed_on_RESVAR,Average Firm Size,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_RESVAR,Equal Weighted Returns -- Monthly,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_RESVAR,Number of Firms in Portfolios,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_RESVAR,Value Weighted Returns -- Monthly,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_RESVAR,Value-Weighted Average of Past Return Variance,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_VAR,Average Firm Size,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_VAR,Equal Weighted Returns -- Monthly,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_VAR,Number of Firms in Portfolios,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_VAR,Value Weighted Returns -- Monthly,15,760,196307,202610,11400,0.0,,,0
+Portfolios_Formed_on_VAR,Value-Weighted Average of Past Return Variance,15,760,196307,202610,11400,0.0,,,0

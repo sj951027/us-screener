@@ -1,0 +1,23 @@
+core_list_only.db: 원장만 64.7MB · 상세 포함 64.7MB · gzip -6 16.0MB · {'event_ledger': 242925, 'form4_filing': 0, 'form4_owner': 0, 'form4_tx': 0}
+core.db: 원장만 64.7MB · 상세 포함 101.0MB · gzip -6 24.5MB · {'event_ledger': 242925, 'form4_filing': 176689, 'form4_owner': 176689, 'form4_tx': 120245}
+wide.db: 원장만 90.1MB · 상세 포함 126.4MB · gzip -6 32.5MB · {'event_ledger': 337792, 'form4_filing': 176689, 'form4_owner': 176689, 'form4_tx': 120245}
+sqlite 3.42.0
+수정 · 삭제 잠금만 있을 때 INSERT OR REPLACE 뒤: 2027-01-05T08:47:00Z ← 처음 본 시각이 덮였다
+잠금 셋을 다 걸었을 때: 같은 키 INSERT 로 는 행 0 · INSERT OR REPLACE 뒤 [('2026-12-29T08:47:00Z', 'https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/xslF345X06/form4.xml')]
+  수정: 막힘 → append-only: event_ledger
+  삭제: 막힘 → append-only: event_ledger
+  접수일이 비었을 때 INSERT: 막힘 → NOT NULL constraint failed: event_ledger.filing_date
+    같은 것을 INSERT OR IGNORE: 오류 없음, 0행
+  접수일이 20261223 꼴: 막힘 → CHECK constraint failed: filing_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+  CIK 가 글자: 막힘 → CHECK constraint failed: typeof(cik)='integer'
+  모르는 seen_mode: 막힘 → CHECK constraint failed: seen_mode IN ('baseline','live','lagged','backfill')
+  같은 접수번호 · 다른 CIK(공동 제출): 오류 없음, 1행
+  한 공시의 발췌 2.02: 오류 없음, 1행
+  한 공시의 발췌 5.02: 오류 없음, 1행
+  확정일이 20261228 꼴: 막힘 → CHECK constraint failed: settled_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+  확정일이 바른 꼴: 오류 없음, 1행
+  원문 시각에 Z 가 없음: 막힘 → CHECK constraint failed: fetched_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z'
+  한 공시가 두 상장사에 실림 → 대기열에 그대로 두 번: 막힘 → UNIQUE constraint failed: fetch_queue.accession_no, fetch_queue.kind
+    접수번호로 묶고 이미 있는 것은 빼고: 오류 없음, 1행
+  잠금 수: 27
+66초

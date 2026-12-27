@@ -1,0 +1,7 @@
+NT 10-Q 11-16 {'value': 125, 'relation': 'eq'} {'NT 10-Q'}
+[('NT 10-Q', '2026-11-16', '2026-11-16T12:10:04.000Z', 'nt_10q.htm')]
+BERKSHIRE HATHAWAY INC [('4', 287), ('11-K', 119), ('SC 13G/A', 112), ('8-K', 74), ('424B5', 40), ('13F-HR', 39), ('10-Q', 30), ('SC 13D/A', 28)]
+0001193125-26-503585 2026-12-18 xslF345X06/ownership.xml
+424B5 11월 "common stock" {'value': 254, 'relation': 'eq'}
+424B5 11월 "senior notes" {'value': 109, 'relation': 'eq'}
+424B5 11월 "at-the-market" {'value': 167, 'relation': 'eq'}

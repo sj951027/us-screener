@@ -1,0 +1,214 @@
+{
+ "2025-12-01": {
+  "value": 3499,
+  "relation": "eq"
+ },
+ "2025-12-08": {
+  "value": 3402,
+  "relation": "eq"
+ },
+ "2025-12-15": {
+  "value": 3815,
+  "relation": "eq"
+ },
+ "2025-12-22": {
+  "value": 1235,
+  "relation": "eq"
+ },
+ "2025-12-29": {
+  "value": 2146,
+  "relation": "eq"
+ },
+ "2026-01-05": {
+  "value": 6214,
+  "relation": "eq"
+ },
+ "2026-01-12": {
+  "value": 2236,
+  "relation": "eq"
+ },
+ "2026-01-19": {
+  "value": 2295,
+  "relation": "eq"
+ },
+ "2026-01-26": {
+  "value": 2456,
+  "relation": "eq"
+ },
+ "2026-02-02": {
+  "value": 4885,
+  "relation": "eq"
+ },
+ "2026-02-09": {
+  "value": 4669,
+  "relation": "eq"
+ },
+ "2026-02-16": {
+  "value": 5542,
+  "relation": "eq"
+ },
+ "2026-02-23": {
+  "value": 6234,
+  "relation": "eq"
+ },
+ "2026-03-02": {
+  "value": 8709,
+  "relation": "eq"
+ },
+ "2026-03-09": {
+  "value": 5239,
+  "relation": "eq"
+ },
+ "2026-03-16": {
+  "value": 4610,
+  "relation": "eq"
+ },
+ "2026-03-23": {
+  "value": 2805,
+  "relation": "eq"
+ },
+ "2026-03-30": {
+  "value": 5510,
+  "relation": "eq"
+ },
+ "2026-04-06": {
+  "value": 2263,
+  "relation": "eq"
+ },
+ "2026-04-13": {
+  "value": 2476,
+  "relation": "eq"
+ },
+ "2026-04-20": {
+  "value": 1964,
+  "relation": "eq"
+ },
+ "2026-04-27": {
+  "value": 2650,
+  "relation": "eq"
+ },
+ "2026-05-04": {
+  "value": 4501,
+  "relation": "eq"
+ },
+ "2026-05-11": {
+  "value": 4586,
+  "relation": "eq"
+ },
+ "2026-05-18": {
+  "value": 5978,
+  "relation": "eq"
+ },
+ "2026-05-25": {
+  "value": 3715,
+  "relation": "eq"
+ },
+ "2026-06-01": {
+  "value": 5702,
+  "relation": "eq"
+ },
+ "2026-06-08": {
+  "value": 4538,
+  "relation": "eq"
+ },
+ "2026-06-15": {
+  "value": 3676,
+  "relation": "eq"
+ },
+ "2026-06-22": {
+  "value": 2914,
+  "relation": "eq"
+ },
+ "2026-06-29": {
+  "value": 4337,
+  "relation": "eq"
+ },
+ "2026-07-06": {
+  "value": 2698,
+  "relation": "eq"
+ },
+ "2026-07-13": {
+  "value": 2134,
+  "relation": "eq"
+ },
+ "2026-07-20": {
+  "value": 1414,
+  "relation": "eq"
+ },
+ "2026-07-27": {
+  "value": 1769,
+  "relation": "eq"
+ },
+ "2026-08-03": {
+  "value": 3370,
+  "relation": "eq"
+ },
+ "2026-08-10": {
+  "value": 2769,
+  "relation": "eq"
+ },
+ "2026-08-17": {
+  "value": 3427,
+  "relation": "eq"
+ },
+ "2026-08-24": {
+  "value": 2506,
+  "relation": "eq"
+ },
+ "2026-08-31": {
+  "value": 3164,
+  "relation": "eq"
+ },
+ "2026-09-07": {
+  "value": 1948,
+  "relation": "eq"
+ },
+ "2026-09-14": {
+  "value": 2877,
+  "relation": "eq"
+ },
+ "2026-09-21": {
+  "value": 1765,
+  "relation": "eq"
+ },
+ "2026-09-28": {
+  "value": 3339,
+  "relation": "eq"
+ },
+ "2026-10-05": {
+  "value": 2554,
+  "relation": "eq"
+ },
+ "2026-10-12": {
+  "value": 1578,
+  "relation": "eq"
+ },
+ "2026-10-19": {
+  "value": 1466,
+  "relation": "eq"
+ },
+ "2026-10-26": {
+  "value": 1456,
+  "relation": "eq"
+ },
+ "2026-11-02": {
+  "value": 2841,
+  "relation": "eq"
+ },
+ "2026-11-09": {
+  "value": 2556,
+  "relation": "eq"
+ },
+ "2026-11-16": {
+  "value": 3604,
+  "relation": "eq"
+ },
+ "2026-11-23": {
+  "value": 2089,
+  "relation": "eq"
+ },
+ "2026-11-30": {
+  "value": 564,
+  "relation": "eq"
+ }
+}

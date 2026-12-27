@@ -1,0 +1,756 @@
+{
+ "sonnet_8k": [
+  {
+   "id": "T052",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "within the Company's expected range of 11.8% to 12.0%",
+   "note": "guidance_basis=none, buyback_basis=none. 인용한 Core Yield 예상 범위는 이미 끝난 3분기 것. 금리 민감도 표는 가정 시나리오라 가이던스로 보지 않음. 자사주 매입 언급 없음(ATM 발행만 있음)."
+  },
+  {
+   "id": "T023",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "We reiterate our financial outlook for 2025",
+   "note": "guidance_basis=verb. 연간 매출 2.60~2.85억 달러, 조정 EBITDA 마진 약 50% 재확인. 자사주 언급 없음."
+  },
+  {
+   "id": "T012",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "Affirms full-year 2025 Core Earnings guidance of $2.40 to $2.60",
+   "note": "guidance_basis=verb. 범위 상단을 목표로 한다는 말이 있으나 범위는 그대로. 5년 성장률 목표도 재확인. 자사주 언급 없음."
+  },
+  {
+   "id": "T088",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "from the low-20% range to the mid-20% range",
+   "note": "guidance_basis=no_comparison. 경계 사례: 정식 전망 절은 없고, 경영진 발언 속 향후 1년 총마진 '20%대 중반' 기대만 있음. 말로 된 크기도 숫자로 본다는 기준에 따라 new_only. 엄격히 정식 가이던스만 보면 none. 자사주 언급 없음(대차대조표의 자기주식 항목만)."
+  },
+  {
+   "id": "T063",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "Adjusting full-year guidance for reported EPS",
+   "note": "guidance_basis=no_comparison. 'Adjusting', 'Updated', 'now expects'로 바뀐 것은 드러나지만 이전 값이나 올림·내림 표현이 문서에 없어 방향을 정할 수 없음(All Other의 개선 500만~1000만 달러만 'still'). 이전 값을 아는 판독이라면 달라질 수 있는 경계 사례. 자사주는 분기 매입 실적 1400만 달러만 있음(언급 있음, buyback_basis=none)."
+  },
+  {
+   "id": "T076",
+   "guidance": "none",
+   "buyback": "new",
+   "buyback_amount_musd": null,
+   "quote": "during the fourth quarter, the Company announced another stock repurchase program",
+   "note": "guidance_basis=none(순이자이익 증가 지속 기대는 숫자 없음). buyback_basis=verb. 보고 분기(2025년 4분기) 중 새 프로그램, 최대 200만 주(발행주식의 11.1%), buyback_shares_m=2.0, 금액 표시 없음."
+  },
+  {
+   "id": "T081",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "full-year adjusted EBITDA for 2026 to be between $100 to $105 million",
+   "note": "guidance_basis=no_comparison. 이익 지표(연간 조정 EBITDA, 4분기 전망)에는 이전 가이던스 비교가 없음. 설비투자만 '약 7000만 달러 유지(remain)'라 maintained로 볼 여지가 있는 경계 사례. 자사주는 분기 매입 360만 달러와 남은 한도 7820만 달러만(언급 있음, buyback_basis=none)."
+  },
+  {
+   "id": "T044",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "expected to generate annual run-rate cost savings of approximately $40 million",
+   "note": "guidance_basis=none. 경계 사례: 8-K 본문(Item 2.05)의 구조조정 비용 약 6300만 달러와 연 절감 약 4000만 달러 추정은 계획의 효과·비용이지 기간 실적 전망이 아니라고 판단. 비용 전망까지 가이던스로 치면 new_only. 자사주 언급 없음."
+  },
+  {
+   "id": "T061",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "remain focused on expanding Sphere's global footprint",
+   "note": "guidance_basis=none, 숫자 전망 없음. 자사주 매입에 대한 서술 없음(대차대조표에 자기주식 5002만 달러 항목만 있고 신규·증액 승인 없음)."
+  },
+  {
+   "id": "T035",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "We reiterate our prior full-year 2025 guidance of EBITDA",
+   "note": "guidance_basis=verb. 연간 EBITDA 3.8억~4.3억 달러 유지. 하단 하향은 지난 분기 발표 때의 일. 2분기 전망과 book-to-bill 0.9~1.0은 새로 제시. 자사주는 분기 매입 실적 약 1000만 달러만(언급 있음, buyback_basis=none)."
+  },
+  {
+   "id": "T049",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L61, L63: 분기 중 395,500주, 약 89백만 달러 매입 실적. 숫자 전망은 없음",
+   "note": "guidance_basis=none. buyback_mention=true, buyback_basis=none. 매입 실적만 있고 새 승인이나 증액은 없음. quote 칸은 원문 인용 대신 줄 번호와 요지를 적음(이하 같음)."
+  },
+  {
+   "id": "T030",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L170-176: FY2027 유기 매출 -1.5%~+0.5%, 조정 EPS 3.00~3.20달러 첫 제시",
+   "note": "guidance_basis=no_comparison. buyback_mention=true, buyback_basis=none. FY2026 매입 실적 500백만 달러만 있음(L161)."
+  },
+  {
+   "id": "T033",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L95-101: FY25 4분기 매출 17.5~18.5억 달러 전망, 이전 값 없음",
+   "note": "guidance_basis=no_comparison. buyback_mention=false, buyback_basis=none."
+  },
+  {
+   "id": "T069",
+   "guidance": "raised",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L128: 연간 매출 전망 13.40~13.65억 달러, 이전 13.15~13.65억 달러",
+   "note": "guidance_basis=prior_new_numbers. 매출 하단 상향으로 가운데 값이 올라감. 세율은 28%에서 27%로 바뀌었고 나머지는 같음. buyback_mention=false, buyback_basis=none(세금용 원천 매입은 제외)."
+  },
+  {
+   "id": "T098",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L79-87: FY2026 주요 가이던스를 재확인한다고 밝힘",
+   "note": "guidance_basis=verb. buyback_mention=false, buyback_basis=none."
+  },
+  {
+   "id": "T028",
+   "guidance": "lowered",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L97: Closed sales 240~300백만 달러, 이전 290~330백만 달러",
+   "note": "guidance_basis=multi_metric. 제목과 표는 반복 매출·마진·EPS 유지(EPS는 범위의 가운데)이나 Closed sales만 하향이라 기준대로 lowered. Closed sales를 매출 계열로 보지 않으면 maintained가 되는 경계 사례. buyback_mention=true(FCF 용도 설명 L185), buyback_basis=none."
+  },
+  {
+   "id": "T020",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L103-106: 8월 4일 가이던스를 수정. 이전 값은 없고 조정 EBITDA 마진 중간값만 유지",
+   "note": "guidance_basis=no_comparison. 매출·이익 금액의 수정 방향은 문서만으로 알 수 없음. 마진 중간값 유지 문장을 따르면 maintained로도 읽히는 애매한 사례. buyback_mention=true(분기 중 27백만 달러 매입, L68), buyback_basis=none."
+  },
+  {
+   "id": "T011",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L123-125: 3분기 매출 1,740~1,795억 달러, 영업이익 155~205억 달러 전망",
+   "note": "guidance_basis=no_comparison. 전년 실적과의 비교만 있음. buyback_mention=false(대차대조표의 자기주식 항목만 있음), buyback_basis=none."
+  },
+  {
+   "id": "T041",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L94-102: FY2027 1분기 전망과 연간 일부 항목 전망, 이전 값 없음",
+   "note": "guidance_basis=no_comparison. buyback_mention=true(현금흐름표 매입 실적 L243), buyback_basis=none."
+  },
+  {
+   "id": "T036",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "L49, L81: 2025 가이던스를 확인, 이전 전망에서 변동 없음",
+   "note": "guidance_basis=verb. buyback_mention=true(L62 매입 여력 언급, L237 매입 실적), buyback_basis=none."
+  },
+  {
+   "id": "T026",
+   "guidance": "raised",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "raising its 2025 full-year revenue growth outlook",
+   "note": "guidance_basis=verb. 연간 매출 성장률과 EPS 전망을 모두 올림. 자사주는 분기 매입 실적(약 4천만 달러)만 있음. buyback_mention=true, buyback_basis=none."
+  },
+  {
+   "id": "T032",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "reiterates its target of up to 10% revenue growth",
+   "note": "guidance_basis=verb. 2026년 매출 성장 목표 재확인. 2026·2027 영업비용은 이전 값 비교 없음. 2025 수치는 끝난 기간의 잠정 실적이라 제외(2025 영업비용 개선 표현도 방향 판단에서 뺌). buyback_mention=false."
+  },
+  {
+   "id": "T050",
+   "guidance": "raised",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "raises its 2026 full year outlook",
+   "note": "guidance_basis=verb. 2026 매출·조정 EBITDA 상향, 잉여현금흐름 비율은 재확인. buyback_mention=true(현금흐름표의 전년 매입, 위험 문구), buyback_basis=none."
+  },
+  {
+   "id": "T092",
+   "guidance": "maintained",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "continues to expect a strong finish to 2025",
+   "note": "guidance_basis=verb. 연간 조정 EBITDA 1.35~1.40억 달러를 계속 예상한다는 표현. 4분기 현금흐름과 사업부별 전망은 이전 값 비교 없음. buyback_mention=true이나 세금 원천용 매입과 비GAAP 정의 속 일반 언급뿐(경계 사례), buyback_basis=none."
+  },
+  {
+   "id": "T054",
+   "guidance": "new_only",
+   "buyback": "new",
+   "buyback_amount_musd": 150,
+   "quote": "authorized a share repurchase program for up to $150 million",
+   "note": "guidance_basis=no_comparison. 2025 연간·4분기 전망에 이전 값이나 비교 표현 없음. 자사주 한도 1.5억 달러는 가속 매입 5천만 달러 포함. buyback_mention=true, buyback_basis=verb."
+  },
+  {
+   "id": "T048",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "under its current $500 million share repurchase authorization",
+   "note": "guidance_basis=none. 수주 잔고와 2025 계약 확보율(약 75%)은 전망치로 보지 않음. 자사주는 기존 한도의 매입 실적만 있음. buyback_mention=true, buyback_basis=none."
+  },
+  {
+   "id": "T060",
+   "guidance": "raised",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "increased revenue and profitability guidance for fiscal 25",
+   "note": "guidance_basis=verb. 상향 표현은 CEO 인용문에만 있고, Business Outlook 절은 'issuing guidance'로 이전 값이 없음. buyback_mention=true(현금흐름표 매입 8,395천 달러), buyback_basis=none."
+  },
+  {
+   "id": "T089",
+   "guidance": "none",
+   "buyback": "new",
+   "buyback_amount_musd": 50,
+   "quote": "Board of Directors reauthorized the Company's share repurchase program",
+   "note": "guidance_basis=none(분기 배당 재설정은 가이던스 아님). 경계 사례: 분기 종료 뒤 재승인이며 5천만 달러, 기한 2026-12-31. 이전 잔여 한도가 문서에 없어 기한 연장만일 가능성도 있으나, 금액을 명시한 이사회 승인이라 new로 둠. buyback_mention=true, buyback_basis=verb."
+  },
+  {
+   "id": "T100",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "Adjusted EBITDA of $85 million to $105 million",
+   "note": "guidance_basis=no_comparison. 다음 분기(1Q25) 전망만 있음. 자사주는 2023년 9월 승인의 남은 한도(8,200만 달러)와 매입 실적만 있음. buyback_mention=true, buyback_basis=none."
+  },
+  {
+   "id": "T001",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "expects total sales volume of 570 - 620 Bcfe",
+   "note": "guidance_basis=no_comparison. 2분기·2026 연간 전망표에 이전 값이나 상향·유지 표현 없음. buyback_mention=true(면책 문구의 일반 언급뿐), buyback_basis=none."
+  },
+  {
+   "id": "T077",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "had 110,000 shares remaining under the current share repurchase program",
+   "note": "guidance_basis=none; buyback_mention=true (남은 한도만, 4분기 매입 없음). 원유 생산 전망은 알래스카 주정부 자료라 회사 가이던스가 아님."
+  },
+  {
+   "id": "T018",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "We expect fundraising momentum to continue in the coming quarters",
+   "note": "guidance_basis=none; buyback_mention=false. 모집 전망에 숫자 없음. 애매점: 미집행 약정 550억 달러가 집행되면 연 약 5.5억 달러를 번다는 문장은 기간이 정해지지 않은 잠재치라 가이던스로 보지 않음."
+  },
+  {
+   "id": "T068",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "we anticipate that future revenue growth will outpace expense growth",
+   "note": "guidance_basis=none; buyback_mention=true (분기 447,211주 매입 실적만). 'Consistent with previous guidance'라는 말이 있으나 숫자 전망이 없어 none."
+  },
+  {
+   "id": "T080",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "Revenue growth of 20% to 25%",
+   "note": "guidance_basis=no_comparison; buyback_mention=false. 2026 연간 전망(매출 성장, 매출총이익률 약 40%, EBITDA 흑자), 이전 값이나 비교 표현 없음."
+  },
+  {
+   "id": "T079",
+   "guidance": "new_only",
+   "buyback": "new",
+   "buyback_amount_musd": 15,
+   "quote": "approved the repurchase of up to an aggregate of $15 million",
+   "note": "guidance_basis=no_comparison (2분기 매출 207~214백만 달러, 주당손실 전망); buyback_mention=true, buyback_basis=verb, 2025-06-04 승인. 1분기가 이전 가이던스 상단을 넘었다는 말은 끝난 기간이라 방향 근거 아님."
+  },
+  {
+   "id": "T090",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "introducing its 2025 full-year Normalized FFO guidance",
+   "note": "guidance_basis=no_comparison (FFO 주당 1.00~1.10달러); buyback_mention=false. ATM 주식 발행 언급은 자사주와 무관."
+  },
+  {
+   "id": "T096",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "gross sales of $4,543,297 compared to $3,880,625 during the same period",
+   "note": "guidance_basis=none; buyback_mention=false. 실적과 Danone 분쟁 성명이며 전망 숫자 없음. Danone의 주당 10달러 추가 취득권은 자사주가 아님."
+  },
+  {
+   "id": "T086",
+   "guidance": "none",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "Despite expectations for softer near-term demand in the Lighting segment",
+   "note": "guidance_basis=none; buyback_mention=true (배당 정책의 고려 요소로 'stock repurchases'를 나열한 상투 문구뿐, 실질 언급 아님). 연 환산 배당 0.20달러는 배당이라 제외."
+  },
+  {
+   "id": "T006",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "We are introducing guidance for 2025",
+   "note": "guidance_basis=no_comparison (2025 Normalized FFO 주당 3.35~3.46달러 등); buyback_mention=false. 2024 실적 대비 증가는 이전 가이던스 비교가 아님. 배당 7% 인상은 제외."
+  },
+  {
+   "id": "T085",
+   "guidance": "new_only",
+   "buyback": "none",
+   "buyback_amount_musd": null,
+   "quote": "projecting consolidated Adjusted EBITDA of $40 to $50 million",
+   "note": "guidance_basis=no_comparison; buyback_mention=true (자사주 매입으로 주주 환원했다는 서술만). 함정: 'we maintain a positive outlook and solid 2026 guidance'는 이번에 처음 낸 2026 전망을 가리키며 이전 값이 문서에 없어 maintained 아님. 재무제표 재작성 공지 포함."
+  }
+ ],
+ "nt_b1": [
+  {
+   "id": "K000",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K006",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K012",
+   "value": "material_weakness_or_controls"
+  },
+  {
+   "id": "K018",
+   "value": "material_weakness_or_controls"
+  },
+  {
+   "id": "K024",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K030",
+   "value": "other"
+  },
+  {
+   "id": "K036",
+   "value": "material_weakness_or_controls"
+  },
+  {
+   "id": "K042",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K048",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K054",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K060",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K066",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K072",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K078",
+   "value": "other"
+  },
+  {
+   "id": "K084",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K090",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K096",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K102",
+   "value": "other"
+  },
+  {
+   "id": "K108",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K114",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K120",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K126",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K132",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K138",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K144",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K150",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K156",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K162",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K168",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K174",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K180",
+   "value": "other"
+  },
+  {
+   "id": "K186",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K192",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K198",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K204",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K210",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K216",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K222",
+   "value": "restatement_or_error"
+  },
+  {
+   "id": "K228",
+   "value": "material_weakness_or_controls"
+  },
+  {
+   "id": "K234",
+   "value": "other"
+  },
+  {
+   "id": "K240",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K246",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K252",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K258",
+   "value": "going_concern_or_financing"
+  },
+  {
+   "id": "K264",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K270",
+   "value": "other"
+  },
+  {
+   "id": "K276",
+   "value": "other"
+  },
+  {
+   "id": "K282",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K288",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K294",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K300",
+   "value": "going_concern_or_financing"
+  },
+  {
+   "id": "K306",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K312",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K318",
+   "value": "auditor_change_or_audit_incomplete"
+  },
+  {
+   "id": "K324",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K330",
+   "value": "transaction_or_new_registrant"
+  },
+  {
+   "id": "K336",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K342",
+   "value": "boilerplate_more_time"
+  },
+  {
+   "id": "K348",
+   "value": "investigation"
+  }
+ ],
+ "r402_b1": [
+  {
+   "id": "N000",
+   "value": "real"
+  },
+  {
+   "id": "N005",
+   "value": "real"
+  },
+  {
+   "id": "N010",
+   "value": "real"
+  },
+  {
+   "id": "N015",
+   "value": "real"
+  },
+  {
+   "id": "N020",
+   "value": "amendment_or_update"
+  },
+  {
+   "id": "N025",
+   "value": "real"
+  },
+  {
+   "id": "N030",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N035",
+   "value": "real"
+  },
+  {
+   "id": "N040",
+   "value": "real"
+  },
+  {
+   "id": "N045",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N050",
+   "value": "real"
+  },
+  {
+   "id": "N055",
+   "value": "real"
+  },
+  {
+   "id": "N060",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N065",
+   "value": "real"
+  },
+  {
+   "id": "N070",
+   "value": "immaterial_or_classification_only"
+  },
+  {
+   "id": "N075",
+   "value": "real"
+  },
+  {
+   "id": "N080",
+   "value": "amendment_or_update"
+  },
+  {
+   "id": "N085",
+   "value": "immaterial_or_classification_only"
+  },
+  {
+   "id": "N090",
+   "value": "real"
+  },
+  {
+   "id": "N095",
+   "value": "real"
+  },
+  {
+   "id": "N100",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N105",
+   "value": "real"
+  },
+  {
+   "id": "N110",
+   "value": "immaterial_or_classification_only"
+  },
+  {
+   "id": "N115",
+   "value": "immaterial_or_classification_only"
+  },
+  {
+   "id": "N120",
+   "value": "real"
+  },
+  {
+   "id": "N125",
+   "value": "real"
+  },
+  {
+   "id": "N130",
+   "value": "real"
+  },
+  {
+   "id": "N135",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N140",
+   "value": "real"
+  },
+  {
+   "id": "N145",
+   "value": "real"
+  },
+  {
+   "id": "N150",
+   "value": "real"
+  },
+  {
+   "id": "N155",
+   "value": "immaterial_or_classification_only"
+  },
+  {
+   "id": "N160",
+   "value": "real"
+  },
+  {
+   "id": "N165",
+   "value": "real"
+  },
+  {
+   "id": "N170",
+   "value": "immaterial_or_classification_only"
+  },
+  {
+   "id": "N175",
+   "value": "real"
+  },
+  {
+   "id": "N180",
+   "value": "real"
+  },
+  {
+   "id": "N185",
+   "value": "real"
+  },
+  {
+   "id": "N190",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N195",
+   "value": "real"
+  },
+  {
+   "id": "N200",
+   "value": "real"
+  },
+  {
+   "id": "N205",
+   "value": "real"
+  },
+  {
+   "id": "N210",
+   "value": "real"
+  },
+  {
+   "id": "N215",
+   "value": "real"
+  },
+  {
+   "id": "N220",
+   "value": "amendment_or_update"
+  },
+  {
+   "id": "N225",
+   "value": "amendment_or_update"
+  },
+  {
+   "id": "N230",
+   "value": "already_restated_same_day_or_before"
+  },
+  {
+   "id": "N235",
+   "value": "real"
+  }
+ ]
+}

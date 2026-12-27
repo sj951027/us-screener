@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "T001",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$1,000,000,000 4.150% Senior Non-Preferred Fixed Rate Notes due 2029",
+  "note": "BBVA 선순위 비우선(senior non-preferred) 고정·변동금리 노트 3종. 'Non-Preferred'는 우선주가 아니라 채권 순위 이름",
+  "certainty": "high"
+ },
+ {
+  "id": "T005",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$800,000,000 5.000% senior notes due 2028",
+  "note": "Skyworks 선순위 노트 3종(2028·2032·2036), 총 20억 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T010",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "$50.0 million from time to time through or to TD Cowen acting as our agent or principal.",
+  "note": "Exagen 보통주 5천만 달러 신규 ATM(TD Cowen 판매계약)",
+  "certainty": "high"
+ },
+ {
+  "id": "T089",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "of our common shares, without par value (\"Common Shares\"), pursuant to this prospectus supplement",
+  "note": "Celestica 보통주 30억 달러 인수 공모, 예비 투자설명서(수량·가격 빈칸). 인수단 추가 매수 옵션 있음",
+  "certainty": "high"
+ },
+ {
+  "id": "T052",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due July 8, 2032",
+  "note": "Jefferies 구조화 노트(나스닥100·러셀2000·SMH 연계), 293.2만 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T019",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our common stock, par value $0.0001 per share, having an aggregate offering price of up to $250,000,000",
+  "note": "BlackSky Class A 보통주 ATM 2.5억 달러. 2025-12-12 이전 판매계약을 대체",
+  "certainty": "high"
+ },
+ {
+  "id": "T073",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "if any, under this prospectus supplement and the accompanying prospectus may be made by any method permitted by law deemed to be an \"at-the-market\"",
+  "note": "IIPR 5억 달러 ATM 갱신(잔여 약 3.369억 달러). 보통주와 함께 Series A·B 누적 상환 우선주도 같은 프로그램으로 판매, 보통주 선도매도(forward) 포함. 종류별 배분은 표지에 없음",
+  "certainty": "medium"
+ },
+ {
+  "id": "T064",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "supplement and the accompanying prospectus. In accordance with the terms of the sales agreement, we may offer and sell shares of our common stock",
+  "note": "Revolution Medicines 보통주 ATM 10억 달러(TD Cowen). 2024년 판매계약 대체",
+  "certainty": "high"
+ },
+ {
+  "id": "T021",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "offering price of our common stock that may be offered, issued and sold under the ATM Prospectus from and after the date hereof to $207,589,142.16",
+  "note": "Oruka ATM 한도 축소(5억 → 2.0759억 달러) 보충서. 이미 전량 판매돼 이 접수로 새로 팔 주식은 없음. dilutive 는 기준표의 atm=true 를 따른 것이며 이 접수 자체의 추가 희석은 0",
+  "certainty": "medium"
+ },
+ {
+  "id": "T097",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "supplement, we may offer and sell shares of our Class A common stock having an aggregate offering price of up to $125,000,000 from",
+  "note": "Navitas Class A 보통주 ATM 1.25억 달러(Craig-Hallum·UBS)",
+  "certainty": "high"
+ },
+ {
+  "id": "T037",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "U.S.$ % Fixed Rate Resetting Perpetual Subordinated Notes",
+  "note": "미즈호 영구 후순위 노트(AT1). 주식 전환이 아니라 원금 상각 방식이라 debt. 예비 투자설명서",
+  "certainty": "high"
+ },
+ {
+  "id": "T025",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "share (\"Class A Common Stock\"), in a registered direct offering to a limited number of purchasers pursuant to this",
+  "note": "AST SpaceMobile Class A 보통주 직접 공모(예비). 동시에 전환사채 10억 달러 사모(144A)와 별도 직접 공모가 언급되나 이 접수물의 판매 대상은 아님",
+  "certainty": "high"
+ },
+ {
+  "id": "T055",
+  "kind": "preferred",
+  "dilutive": false,
+  "quote": "This prospectus supplement (\"Supplement No. 1 to the STRD Stock Annex\") relates to the offer and sale of shares of our 10.00% Series A",
+  "note": "STRD 영구 우선주의 배당 지급 주기 변경을 반영한 보충서. 판매 방식은 최대 41.3억 달러 ATM 이지만 파는 증권이 우선주라 preferred. 보통주 ATM 아님",
+  "certainty": "medium"
+ },
+ {
+  "id": "T047",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 1,000,000 shares of our Class A common stock, $0.0001 par value per share (\"Common Stock\") at a price of $10.00 per share",
+  "note": "Sky Harbour Class A 보통주 100만 주 직접 공모(투자자 1곳, 1천만 달러)",
+  "certainty": "high"
+ },
+ {
+  "id": "T033",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 9,000,000 Class A Ordinary Shares, par value $0.0001",
+  "note": "MoonLake Class A 보통주 900만 주 + 선납 워런트 최대 100만 주, 인수 공모",
+  "certainty": "high"
+ },
+ {
+  "id": "T063",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering $500,000,000 of shares of our common stock, par value $0.001 per share, or the common stock, pursuant to this",
+  "note": "Tango Therapeutics 보통주 5억 달러 인수 공모(예비). 추가 7,500만 달러 옵션",
+  "certainty": "high"
+ },
+ {
+  "id": "T060",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes will be our general senior unsecured obligations and will be equal in right of payment with our existing and future senior unsecured indebtedness.",
+  "note": "Las Vegas Sands 선순위 노트 2종(예비, 금액·금리 빈칸)",
+  "certainty": "high"
+ },
+ {
+  "id": "X026",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "the aggregate amount we intend to sell pursuant to the Sales Agreement. Pursuant to this Supplement, we are offering up to $100,000,000",
+  "note": "Relmada 보통주 ATM 한도를 1억 달러로 증액하는 보충서(Jefferies)",
+  "certainty": "high"
+ },
+ {
+  "id": "T003",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "This is an offering by American Water Capital Corp., which is referred to as AWCC or the issuer, of its % Senior Notes due 20 ,",
+  "note": "American Water 금융 자회사의 선순위 노트(예비)",
+  "certainty": "high"
+ },
+ {
+  "id": "T044",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "€500,000,000 3.250% Senior Notes due 2031",
+  "note": "W. P. Carey 유로화 선순위 노트 2종, 총 10억 유로",
+  "certainty": "high"
+ },
+ {
+  "id": "X007",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell common stock having an aggregate offering price of up to $1,764,443 from time to time through or to the Agent pursuant",
+  "note": "Reliance Global Group ATM 판매 가능액 갱신·증액(수정 3호, S-3 I.B.6 한도, H.C. Wainwright)",
+  "certainty": "high"
+ },
+ {
+  "id": "T082",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "offering price of up to $100,000,000 from time to time on or after the date of this prospectus supplement through Jefferies, acting as sales agent.",
+  "note": "Climb Bio 보통주 ATM 1억 달러(Jefferies Open Market Sale Agreement)",
+  "certainty": "high"
+ },
+ {
+  "id": "T080",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "C$1,250,000,000 3.400% NOTES DUE 2029",
+  "note": "아마존 캐나다달러 노트 5종, 총 140억 캐나다달러",
+  "certainty": "high"
+ },
+ {
+  "id": "X024",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "are offering to certain institutional investors 311,876 shares of common stock at an offering price of $4.008 per share,",
+  "note": "Nexentis 보통주 직접 공모(약 125만 달러). 같은 투자자에게 미등록 워런트를 동시 사모로 발행하나 이 접수물의 판매 대상은 아님",
+  "certainty": "high"
+ },
+ {
+  "id": "T059",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$500,000,000 4.200% Senior Notes due 2029",
+  "note": "Jabil 선순위 노트 2종(2029·2033), 총 10억 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T018",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 4,117,648 shares of our common stock, par value $0.0001 per share (\"common stock\").",
+  "note": "Spyre 보통주 인수 공모, 주당 85달러(약 3.5억 달러). 추가 617,647주 옵션",
+  "certainty": "high"
+ },
+ {
+  "id": "X020",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "shares of its common stock, par value $0.001 (\"Common Stock\"), and warrants to purchase up to 18,750,000 shares",
+  "note": "보통주 14,340,000주 + 선납 워런트 4,410,000 + 보통 워런트 18,750,000 확정 공모(주관 ThinkEquity)",
+  "certainty": "high"
+ },
+ {
+  "id": "T094",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "supplement may be made in sales deemed to be \"at the market offerings\" as defined in Rule 415 promulgated under the Securities Act of 1933",
+  "note": "Jaguar Health, Ladenburg 를 통한 ATM 최대 7,500만 달러. 새 등록서로 갱신",
+  "certainty": "high"
+ },
+ {
+  "id": "X017",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 61,540,000 shares of our Class A Common Stock, $0.00001 par value per share, or Class A Common Stock.",
+  "note": "Recursion 클래스 A 보통주 인수 공모, 주당 3.25달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T006",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 24,000,000 shares of our common stock, $0.01 par value per share (\"Common Stock\").",
+  "note": "Summit Hotel Properties(리츠) 보통주 인수 공모, 추가 매수 선택권 360만 주",
+  "certainty": "high"
+ },
+ {
+  "id": "T004",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due June 30, 2032",
+  "note": "Jefferies 구조화 노트(SMH·S&P 500 연계), 42.2만 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T057",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we are increasing the aggregate amount of common stock that we are offering pursuant to the Sales Agreement",
+  "note": "기존 ATM(H.C. Wainwright) 한도를 1억 달러로 늘리는 보충서. 기매도분 포함 한도",
+  "certainty": "high"
+ },
+ {
+  "id": "T011",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$1,250,000,000 4.750% Senior Notes due 2033",
+  "note": "Royal Caribbean 선순위 노트 2종(2033·2038) 합계 25억 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T038",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "principal amount of our % notes due 2036 (the \"Notes\"). The Notes will bear interest",
+  "note": "Franklin Resources 2036년 만기 노트, 예비 보충서(금액·금리 공란)",
+  "certainty": "high"
+ },
+ {
+  "id": "T016",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 15,000,000 of shares of our common stock, par value $0.10 per share (our \"common stock\").",
+  "note": "Vishay 보통주 인수 공모, 주당 50달러, 추가 매수 선택권 225만 주",
+  "certainty": "high"
+ },
+ {
+  "id": "T058",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering shares of our common stock and, in lieu of offering shares of our common stock to certain investors, pre-funded warrants to purchase shares of our common stock.",
+  "note": "PCVX 보통주 + 선납 워런트, 예비 보충서. 동시 전환사채 공모는 별도 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T095",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due July 15, 2032",
+  "note": "Jefferies 구조화 노트(NDX·RTY·SPX 연계), 예비 가격 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T051",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering $225,000,000 of shares of our Class A common stock.",
+  "note": "Xometry 클래스 A 보통주 인수 공모, 예비 보충서(금액 기준, 주식 수 미정)",
+  "certainty": "high"
+ },
+ {
+  "id": "X009",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "to this prospectus supplement and the accompanying prospectus, we are offering 2,298,000 class B ordinary shares, $0.50 nominal value",
+  "note": "Brera Holdings 클래스 B 보통주 직접 공모(인수인·주선인 없음), 주당 4.97달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T023",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "are unsecured senior notes issued by Canadian Imperial Bank of Commerce.",
+  "note": "CIBC 지수·ETF 연계 자동상환 구조화 노트의 상품 보충서(일반 조건, 개별 발행 금액 없음)",
+  "certainty": "high"
+ },
+ {
+  "id": "T048",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "We expect to issue one or more series of the above-listed senior notes in aggregate principal amounts to be determined.",
+  "note": "Sumitomo Mitsui Financial Group 선순위 고정·변동금리 노트 4종, 예비 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T036",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Fixed Rate 20 Year Callable Notes due March 31, 2046",
+  "note": "Jefferies 고정금리 7.00% 조기상환 가능 노트, 2,581.8만 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T043",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$ % Senior Notes due 2035",
+  "note": "Public Storage Operating Company 발행, Public Storage 보증. 예비 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "X029",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 1,599,400 shares of our common stock, par value $0.0001 per share, which we refer to as our Common Stock, in a registered direct offering",
+  "note": "Hydrofarm 등록 직접 공모, 주당 0.905달러. 동시 사모(보통주·워런트·선납 워런트)는 이 보충서 대상 아님",
+  "certainty": "high"
+ },
+ {
+  "id": "T041",
+  "kind": "preferred",
+  "dilutive": false,
+  "quote": "relating to the offer and sale of shares of our 6.375% Series A Cumulative Redeemable Preferred Stock, par value $0.01 per share, with",
+  "note": "CTO Realty Growth 우선주를 판매 대리인을 통해 수시 매도하는 프로그램(최대 2,500만 달러)의 대리인 추가 보충서. 방식은 ATM 형이나 파는 증권이 보통주가 아니라 우선주",
+  "certainty": "high"
+ },
+ {
+  "id": "T071",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering shares of our common stock, par value $0.0001 per share.",
+  "note": "Amylyx 보통주 3.5억 달러 인수 공모, 예비 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T039",
+  "kind": "preferred",
+  "dilutive": false,
+  "quote": "We are offering shares of our % Series D Fixed-Rate Cumulative Redeemable Preferred Stock, par value $0.01 per share",
+  "note": "Dynex Capital 시리즈 D 누적 우선주, 예비 보충서. 지배권 변동 때만 보통주 전환권",
+  "certainty": "high"
+ },
+ {
+  "id": "T056",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "to $20,000,000,000. The sales agents may act as agents on our behalf or purchase shares of our common stock as principal.",
+  "note": "Oracle 보통주 최대 200억 달러 수시 매도(equity distribution agreement, at the market offerings 명시). 선도 매도 가능",
+  "certainty": "high"
+ },
+ {
+  "id": "T014",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "€1,100,000,000 4.000% Notes due 2030",
+  "note": "FedEx 유로화 노트 2종(2030·2034) 합계 20억 유로. 달러 노트는 별도 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T083",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Essential Properties, L.P., a Delaware limited partnership, is offering $ aggregate principal amount of % Senior Notes due 20 (the \" notes\").",
+  "note": "Essential Properties Realty Trust 보증 선순위 노트, 예비 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "X027",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "We are offering $ aggregate principal amount of our % Senior Notes due 2031 (or the \"notes\") under this prospectus supplement.",
+  "note": "Adamas Trust 선순위 노트(액면 25달러, 나스닥 상장 신청), 예비 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "X023",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "This prospectus supplement relates to the issuance of 4,644,922 shares of our common stock, par value $0.0001 per share, as consideration for license fees",
+  "note": "Surf Air Mobility 가 Palantir 에 라이선스·용역 대가로 신주 발행. 현금 유입 없음, 일반 공모 아님. 보통주 확정 물량이 새로 늘어 common 으로 둠(other 여지 있음)",
+  "certainty": "medium"
+ },
+ {
+  "id": "T040",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due September 30, 2032",
+  "note": "Jefferies 구조화 노트(SMH·S&P 500 연계), 선순위 무담보",
+  "certainty": "high"
+ },
+ {
+  "id": "T026",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "aggregate principal amount of its 4.250% notes due 2033",
+  "note": "Rockwell Automation Holdings B.V. 유로화 표시로 보이는 선순위 노트(모회사 보증). 문서에 전환·교환 불가 명시",
+  "certainty": "high"
+ },
+ {
+  "id": "T084",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may, through our sales agents, offer and sell from time to time our common units having an aggregate sales price of up to $300,000,000.",
+  "note": "XPLR 보통 지분 단위(common units), distribution agency agreement 로 시장가 수시 매도",
+  "certainty": "high"
+ },
+ {
+  "id": "T030",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The securities are senior unsecured obligations of Jefferies Financial Group Inc.",
+  "note": "Jefferies 중기채 프로그램의 Nasdaq-100 연계 구조화 증권. 표지는 notes 대신 securities 라고 부른다",
+  "certainty": "high"
+ },
+ {
+  "id": "T074",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "aggregate offering price of up to $150 million from time to time through Leerink Partners LLC, acting as our agent",
+  "note": "REGENXBIO 보통주 sales agreement, at the market offerings 명시",
+  "certainty": "high"
+ },
+ {
+  "id": "X025",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes are asset-backed securities and represent obligations solely of the issuing entity",
+  "note": "Hyundai Auto Receivables Trust 2026-C 자동차 할부채권 유동화 노트",
+  "certainty": "high"
+ },
+ {
+  "id": "T029",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our common stock having an aggregate offering price of up to $85,000,000 from time to time through Mizuho acting as our agent.",
+  "note": "Pulse Biosciences 새 sales agreement. 2026년 8월 ATM 이 남아 있어 그 소진 뒤 판매 예정",
+  "certainty": "high"
+ },
+ {
+  "id": "T061",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes will be our senior unsecured obligations and will rank equally with all of our other existing and future senior unsecured indebtedness",
+  "note": "Tyson Foods 선순위 노트 2종, 예비 투자설명서(금액·금리 공란)",
+  "certainty": "high"
+ },
+ {
+  "id": "T086",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "to the offer and sale of shares of our common stock, par value $0.01 per share, having an aggregate offering price of up to $150,000,000",
+  "note": "Alpine Income Property Trust equity distribution agreement, at the market 명시. 선도 매도(forward sale) 계약 포함",
+  "certainty": "high"
+ },
+ {
+  "id": "T009",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due February 4, 2031",
+  "note": "Jefferies 구조화 노트(다우·러셀 2000·S&P 500 연계), 예비 가격 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T053",
+  "kind": "other",
+  "dilutive": false,
+  "quote": "We may offer and sell, from time to time, one or more series or classes of common stock, preferred stock, warrants, debt securities, depositary",
+  "note": "Gladstone Land 10억 달러 일괄등록 기본 투자설명서. 보통주·우선주·워런트·채권·예탁증서·청약권·단위를 한꺼번에 나열하고 이번에 파는 특정 증권·물량은 없다(보통주도 대상에 들어 있음)",
+  "certainty": "high"
+ },
+ {
+  "id": "T020",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Leveraged Barrier Notes due January 28, 2031",
+  "note": "Jefferies 구조화 노트(EEM·러셀 2000 연계), 예비 가격 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T090",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering $75,000,000 of shares of our common stock.",
+  "note": "BioAge Labs 인수단 공모 예비 투자설명서, 추가 매수 옵션 1,125만 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "X010",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The Class A(2026-1) notes are a tranche of Class A Card series notes.",
+  "note": "Capital One 신용카드 채권 유동화 노트 22.5억 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "X005",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our common stock from time to time through Jefferies, acting as our sales agent",
+  "note": "ImmunityBio Open Market Sale Agreement, 최대 459,972,480달러. 표지에 at the market 문구 없이 '법이 허용하는 방법'으로만 적음",
+  "certainty": "high"
+ },
+ {
+  "id": "T078",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our Common Stock having an aggregate offering price of up to $250,000,000 from time to time through or to TD Cowen",
+  "note": "Anteris Technologies sales agreement, at the market offering 명시",
+  "certainty": "high"
+ },
+ {
+  "id": "X030",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "par value $0.001 per share (\"Common Stock\"), from time to time that may be issued and sold under the At The Market Offering",
+  "note": "USGO 기존 ATM 의 판매 한도를 늘리는 보충서(최대 4,251,456달러, Form S-3 I.B.6 한도)",
+  "certainty": "high"
+ },
+ {
+  "id": "T076",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may, from time to time, issue and sell up to 23,244,198 shares of our common stock through or to the Agents",
+  "note": "ARMOUR(ARR) 기존 sales agreement 7차 개정, 1,500만 주 증액. 한도가 금액이 아니라 주식 수",
+  "certainty": "high"
+ },
+ {
+  "id": "T075",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "may offer and sell up to $200,000,000 of shares of our common stock pursuant to the sales agreement prospectus and this prospectus supplement",
+  "note": "DSGN Open Market Sale Agreement 한도를 1억에서 2억 달러로 증액(이미 판 66,330,496.30달러 포함). at the market 문구는 이 문서에 없음",
+  "certainty": "high"
+ },
+ {
+  "id": "X002",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 3,700,000 common shares, no par value per share at a price of $2.50 per common share",
+  "note": "Brazil Potash 인수단 공모. 선납 워런트 18,300,000주분이 함께이며 물량은 이쪽이 더 많다",
+  "certainty": "high"
+ },
+ {
+  "id": "T031",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering shares of our common stock, par value $0.00001 per share.",
+  "note": "Alpha Teknova 인수단 공모 예비 투자설명서(주식 수 공란), 30일 추가 매수 옵션",
+  "certainty": "high"
+ },
+ {
+  "id": "T035",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes will be our unsecured and unsubordinated obligations",
+  "note": "Sempra 2036년 만기 노트, 예비 투자설명서(금액·금리 공란)",
+  "certainty": "high"
+ },
+ {
+  "id": "T072",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 10,235,077 shares of our common stock, and, in lieu of common stock to certain investors, pre-funded warrants to purchase 5,893,964 shares of our common stock.",
+  "note": "Precision BioSciences 인수단 공모, 선납 워런트 포함 총 약 1.25억 달러",
+  "certainty": "high"
+ },
+ {
+  "id": "T050",
+  "kind": "preferred",
+  "dilutive": false,
+  "quote": "at-the-market offering of up to $2,100,000,000 of shares of our STRK Stock",
+  "note": "Strategy 8.00% Series A 우선주(STRK) 수시 매도 프로그램의 보충서. 파는 방식은 ATM 이지만 증권이 우선주라 preferred. 이번 보충서는 배당 지급 주기 변경 반영이 목적이고 한도 증액은 아니다. 배당을 class A 보통주로 줄 수 있다",
+  "certainty": "high"
+ },
+ {
+  "id": "T049",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "This prospectus supplement relates to our offering of two series of senior notes.",
+  "note": "Enterprise Products Operating 선순위 노트 2032·2037년 만기 각 7.5억 달러, 모회사 보증",
+  "certainty": "high"
+ },
+ {
+  "id": "T093",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "€750,000,000 3.750% Notes due 2030",
+  "note": "P&G 유로화 노트 4종 합계 32.5억 유로",
+  "certainty": "high"
+ },
+ {
+  "id": "X008",
+  "kind": "convertible",
+  "dilutive": false,
+  "quote": "US$3,000,000 Senior 9% Original Issue Discount",
+  "note": "Youlife. 전환 약속어음(Convertible Promissory Note) 직접 공모가 주. 추가 할인분으로 ADS 262,009주 발행, 전환 시 최대 65,502,184주(ADS)도 함께 등록. 기준에 따라 dilutive=false 로 두지만 실제로는 보통주가 늘어난다.",
+  "certainty": "high"
+ },
+ {
+  "id": "X003",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our common stock having an aggregate offering price of up to $300,000,000 from time to time through the",
+  "note": "GD Culture. at-the-market 판매 계약(Univest), 새 프로그램.",
+  "certainty": "high"
+ },
+ {
+  "id": "T013",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "of sale, at prices related to prevailing market prices, including in transactions deemed to be \"at the market offerings\"",
+  "note": "Postal Realty. Class A 보통주 최대 3억 달러, 이전 ATM 을 대체. 선도 매도(forward sale) 계약 포함.",
+  "certainty": "high"
+ },
+ {
+  "id": "T027",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 1,300,000 shares of our Class B common stock.",
+  "note": "Bel Fuse. 인수 공모(예비), 추가 매수 옵션 195,000주.",
+  "certainty": "high"
+ },
+ {
+  "id": "X014",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "Class A ordinary shares, par value $0.015 per share (the \"Class A Ordinary Shares\"), consisting of (i) 170,000 Class",
+  "note": "Hitek Global. 직접 공모. 선납 워런트 3,830,000주분과 일반 워런트 기초주식 최대 15,150,000주(무상 행사 조항) 포함.",
+  "certainty": "high"
+ },
+ {
+  "id": "T062",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The Debentures will be Absolutely, Irrevocably and",
+  "note": "NextEra Energy Capital. 2030·2034 만기 사채(모회사 보증), 전환 조항 없음.",
+  "certainty": "high"
+ },
+ {
+  "id": "T045",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "offering price of up to $250,000,000 from time to time, pursuant to separate equity distribution agreements, each dated November 12, 2024,",
+  "note": "CTO Realty. 기존 프로그램에 판매 대리인(BofA)을 추가하는 갱신 보충서. 한도 증액은 없고 잔여 8,950만 달러. 본문에 at-the-market 이라는 말은 없다.",
+  "certainty": "high"
+ },
+ {
+  "id": "T028",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "that are deemed to be an \"at the market offering\" as defined in Rule 415 under the Securities Act of 1933",
+  "note": "GrafTech. 보통주 최대 5,000만 달러, equity distribution agreement(Evercore).",
+  "certainty": "high"
+ },
+ {
+  "id": "T042",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Jefferies Financial Group Inc. Medium-Term Notes, Series A Equity Index Linked Securities",
+  "note": "주가지수 연계 자동상환 구조화 노트(예비 가격 보충서).",
+  "certainty": "high"
+ },
+ {
+  "id": "X013",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are selling an aggregate of shares of our common stock, par value $0.001 per share.",
+  "note": "Lexicon. 인수 공모(예비). 최대주주 계열의 동시 사모와 전환 우선주 가능성은 이 접수물이 파는 증권이 아니다.",
+  "certainty": "high"
+ },
+ {
+  "id": "X018",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "following asset-backed notes:",
+  "note": "Bridgecrest 2026-4. 자동차 할부채권 담보 자산유동화 노트(Class A~D). Class E 는 이번 공모 제외.",
+  "certainty": "high"
+ },
+ {
+  "id": "T017",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering $200,000,000 of shares of our common stock.",
+  "note": "Vir Biotechnology. 인수 공모(예비), 추가 매수 옵션 3,000만 달러.",
+  "certainty": "high"
+ },
+ {
+  "id": "T068",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "UFJ Financial Group, Inc., or MUFG, expects to issue the above-listed senior notes, or, collectively, the Notes, pursuant to a senior indenture",
+  "note": "MUFG. 변동·고정 재설정 금리 선순위 노트 6종(TLAC).",
+  "certainty": "high"
+ },
+ {
+  "id": "T098",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "We are offering $ aggregate principal amount of % Notes due 20 (the \"Notes\").",
+  "note": "Evergy. 선순위 무담보 노트(예비).",
+  "certainty": "high"
+ },
+ {
+  "id": "T085",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due April 2, 2032",
+  "note": "Jefferies. 주가지수 연계 구조화 노트 453.3만 달러.",
+  "certainty": "high"
+ },
+ {
+  "id": "X016",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we are filing this prospectus supplement to recommence our \"at the market\" offering, as defined in Rule 415 under the",
+  "note": "티커 CLIR. 이전 보충서를 끝내고 최대 687.5만 달러로 ATM 재개(Wainwright).",
+  "certainty": "high"
+ },
+ {
+  "id": "X006",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$ 2026 Series A % Senior Notes Due 2036",
+  "note": "Virginia Electric and Power. 2036·2056 만기 선순위 노트 2종(예비).",
+  "certainty": "high"
+ },
+ {
+  "id": "T079",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "% Fixed-to-Floating Rate Subordinated Notes due 2036",
+  "note": "Old National Bancorp. 후순위 노트(예비), 전환 조항 없음.",
+  "certainty": "high"
+ },
+ {
+  "id": "T054",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "On July 29, 2021, we entered into an ATM sales agreement, as amended on February 14, 2023 and February 20, 2026",
+  "note": "UDR. 기존 ATM 의 갱신 보충서, 잔여 14,016,954주. 선도 매도 계약 포함.",
+  "certainty": "high"
+ },
+ {
+  "id": "X019",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "accompanying prospectus, we are offering pre-funded warrants to purchase up to 7,130,125 shares of common stock, $0.0001 par value per",
+  "note": "티커 CTOR(파일명 citius). 보통주 자체 없이 선납 워런트와 그 기초주식 7,130,125주만 파는 직접 공모. 행사가 0.0001달러라 사실상 보통주 발행으로 보아 common. 동시 사모 워런트는 이 접수물 대상이 아니다.",
+  "certainty": "medium"
+ },
+ {
+  "id": "T092",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "will be made in sales deemed to be \"at the market offerings\" as defined in Rule 415(a)(4) under the Securities Act of 1933",
+  "note": "Dynex Capital. 분배 계약 10차 개정에 따른 갱신, 99,326,438주.",
+  "certainty": "high"
+ },
+ {
+  "id": "T065",
+  "kind": "preferred",
+  "dilutive": false,
+  "quote": "% Fixed-Rate Reset Non-Cumulative Perpetual Preferred Stock, Series D",
+  "note": "Ally Financial. 비누적 영구 우선주(예비), 표지에 전환 조항 없음.",
+  "certainty": "high"
+ },
+ {
+  "id": "T088",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 30,937,500 shares of our common stock, par value $0.0001 per share.",
+  "note": "Verastem. 인수 공모. 보통주 대신 선납 워런트 312,503주분 포함.",
+  "certainty": "high"
+ },
+ {
+  "id": "T067",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes will be unsecured and will rank equal in right of payment with all of our other existing and future unsecured and unsubordinated indebtedness",
+  "note": "Cencora. 선순위 노트 5종(예비).",
+  "certainty": "high"
+ },
+ {
+  "id": "X011",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "Holdings Inc. (the \"Company\" or \"we\" or \"our\" or \"us\") is offering 1,332,000 shares (\"Shares\")",
+  "note": "INNO Holdings. 투자자와의 증권 매매 계약에 따른 직접 공모, 주당 0.55달러.",
+  "certainty": "high"
+ },
+ {
+  "id": "T081",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "We are offering $ of our % Fixed-to-Fixed Reset Rate Junior Subordinated Notes due 2057 (the \"Notes\").",
+  "note": "NiSource. 후후순위 노트(예비), 이자 이연 가능, 전환 조항 없음.",
+  "certainty": "high"
+ },
+ {
+  "id": "T099",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "are offering shares of our common stock by this prospectus supplement and the accompanying prospectus, at a public offering price of",
+  "note": "Perma-Fix 보통주 인수 공모 예비본(물량·가격 공란), 인수인 추가 매수 옵션 30일",
+  "certainty": "high"
+ },
+ {
+  "id": "X001",
+  "kind": "other",
+  "dilutive": true,
+  "quote": "Warrants to Purchase up to 500,000 Shares of Common Stock and Shares of Common Stock Issuable Upon Exercise of the Warrants",
+  "note": "GCT Semiconductor 가 Gogo 에 발행한 워런트와 그 행사 주식 등록. 전환 약속어음 수정의 대가라 현금 공모가 아니고 보통주를 직접 파는 것도 아니어서 other. 회사 발행이며 행사 때 보통주가 최대 50만 주 늘어나므로 dilutive=true 로 두었다(행사가 $2.50, 당시 주가 $1.14)",
+  "certainty": "medium"
+ },
+ {
+  "id": "T066",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell Common Shares having an aggregate offering price of up to $500,000,000",
+  "note": "Energy Fuels, 2025-06-13 매도 계약(Controlled Equity Offering)에 따른 시장가 수시 매도 $500M",
+  "certainty": "high"
+ },
+ {
+  "id": "T070",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes are unsecured senior notes issued by Canadian Imperial Bank of Commerce",
+  "note": "CIBC 지수·ETF·주식 연계 구조화 노트의 일반 조건을 적은 상품 보충서(개별 발행 금액 없음)",
+  "certainty": "high"
+ },
+ {
+  "id": "T100",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "is offering 1,740,000 shares of our common stock, $0.0001 par",
+  "note": "Energy Services of America 보통주 인수 공모, 주당 $11.50, 추가 매수 옵션 261,000주",
+  "certainty": "high"
+ },
+ {
+  "id": "T032",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "are offering 16,778,524 shares of our common stock in this offering.",
+  "note": "Immix Biopharma 보통주 인수 공모, 주당 $8.94, 약 $150M",
+  "certainty": "high"
+ },
+ {
+  "id": "T022",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "We are offering 10,003,889 shares of our common stock and, in lieu of common stock to certain investors, 1,111,111 pre-funded warrants to",
+  "note": "REGENXBIO 보통주 + 선납 워런트 인수 공모, 약 $100M",
+  "certainty": "high"
+ },
+ {
+  "id": "T012",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Barrier Notes due January 28, 2030",
+  "note": "Jefferies 구조화 노트(Russell 2000·S&P 500 중 나쁜 쪽 연계), 예비 가격 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T015",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "% Fixed-Rate Reset Subordinated Notes Due January , 2041",
+  "note": "PNC 후순위채 예비본",
+  "certainty": "high"
+ },
+ {
+  "id": "T096",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "relating to the offer and sale of shares of common stock, par value $0.00l per share, of Middlesex Water Company",
+  "note": "Middlesex Water 기존 $110M 시장가 매도 프로그램의 갱신 보충서(판매 대리인 교체·10-K 반영). 한도 증액 없음, 약 $30M 이미 매도·약 $80M 남음",
+  "certainty": "high"
+ },
+ {
+  "id": "T007",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "We are offering $ in aggregate principal amount of our % senior notes due",
+  "note": "Mosaic 선순위채 3종 예비본",
+  "certainty": "high"
+ },
+ {
+  "id": "T069",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due April 30, 2032",
+  "note": "Jefferies 구조화 노트(지역은행 ETF·S&P 500 중 나쁜 쪽 연계), 예비 가격 보충서",
+  "certainty": "high"
+ },
+ {
+  "id": "T024",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell our Common Shares from time to time through Deutsche Bank, as agent or principal.",
+  "note": "Star Bulk 시장가 매도 계약 재체결, 한도 $41,371,110(이전 프로그램 종료 후 남은 금액). Jefferies 를 통한 별도 $75M 프로그램이 동시에 있음",
+  "certainty": "high"
+ },
+ {
+  "id": "X021",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "is offering U.S.$1,000,000,000 of its 6.250% Notes due 2037",
+  "note": "자메이카 정부 국채(발행자가 회사가 아님)",
+  "certainty": "high"
+ },
+ {
+  "id": "T091",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "is offering $600,000,000 aggregate principal amount of 8.363% Fixed to Floating Rate Subordinated Notes due 2036",
+  "note": "Butterfield 은행 후순위채. 표지에 인수 대가로 줄 보통주 11,577,367주 언급이 있으나 이번 접수물이 파는 증권은 아님",
+  "certainty": "high"
+ },
+ {
+  "id": "T046",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The Notes of each series will be our senior unsecured obligations and will rank equally with all of our other existing and future unsecured and unsubordinated indebtedness.",
+  "note": "Howmet 선순위 무담보채 3종 예비본(CAM 인수 자금)",
+  "certainty": "high"
+ },
+ {
+  "id": "T008",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "$ % Green Junior Subordinated Notes due 20",
+  "note": "HA Sustainable Infrastructure 녹색 후순위채(이자 유예 가능, 자회사 보증) 예비본. 전환 조항 언급 없음",
+  "certainty": "high"
+ },
+ {
+  "id": "X022",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our Common Stock having an aggregate offering price of up to $300,000,000 from time to time.",
+  "note": "Bakkt Class A 보통주 시장가 매도 프로그램 신규 $300M(2026-01-16 계약)",
+  "certainty": "high"
+ },
+ {
+  "id": "T002",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "Senior Autocallable Contingent Coupon Barrier Notes due April 10, 2031",
+  "note": "Jefferies 구조화 노트(Nasdaq-100·Russell 2000·S&P 500 중 나쁜 쪽 연계), 확정본 $6,335,000",
+  "certainty": "high"
+ },
+ {
+  "id": "T034",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell shares of our common stock having an aggregate gross sales price of up to",
+  "note": "Disc Medicine, TD Cowen 매도 계약에 따른 시장가 수시 매도 한도 $189,925,765",
+  "certainty": "high"
+ },
+ {
+  "id": "X028",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "This is a self-underwritten offering of up to 250,000,000 Class A ordinary shares with no par value",
+  "note": "PTL Ltd 직접 공모, 고정가 주당 $0.025. 'up to' 표현이 있으나 시장가 수시 매도 프로그램이 아님",
+  "certainty": "high"
+ },
+ {
+  "id": "X004",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "is offering 6,976,744 shares of its Class A common stock, $0.0001 par value",
+  "note": "Cibus Class A 보통주 확정 인수 공모, 주당 $2.15, 추가 매수 옵션 1,046,511주",
+  "certainty": "high"
+ },
+ {
+  "id": "T077",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes will be our general unsecured obligations and will rank equally in right of payment with any of our existing and future unsecured senior indebtedness.",
+  "note": "Aflac 엔화 선순위채 3종 예비본",
+  "certainty": "high"
+ },
+ {
+  "id": "X012",
+  "kind": "common",
+  "dilutive": true,
+  "quote": "82,809 American Depositary Shares",
+  "note": "Biodexa ADS 82,809 + 선납 워런트 200,143(최선 노력 방식 판매). 동시 사모의 Series M 워런트는 이 접수물로 등록하지 않음",
+  "certainty": "high"
+ },
+ {
+  "id": "X015",
+  "kind": "atm",
+  "dilutive": true,
+  "quote": "we may offer and sell Ordinary Shares having an aggregate offering price of up to $5,058,329 from time to time through D. Boral, acting as our sales agent.",
+  "note": "K Wave Media 보통주 시장가 매도 프로그램(Equity Distribution Agreement)",
+  "certainty": "high"
+ },
+ {
+  "id": "T087",
+  "kind": "debt",
+  "dilutive": false,
+  "quote": "The notes will be our senior unsecured obligations and will rank equally with all of our other existing and future senior unsecured indebtedness",
+  "note": "Tyson Foods 선순위채 예비본",
+  "certainty": "high"
+ }
+]

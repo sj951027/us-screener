@@ -1,0 +1,2794 @@
+[
+ {
+  "id": "K000",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "necessary for an accurate and complete report could not be provided within the prescribed time period without unreasonable effort or expense"
+ },
+ {
+  "id": "K006",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "for its independent public accounting firm to complete its review of, the Company's quarterly financial statements"
+ },
+ {
+  "id": "K012",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company has determined that a material weakness existed in its internal control over financial reporting as of December 28, 2024, due to the above described failure."
+ },
+ {
+  "id": "K018",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "has determined that material weaknesses exist with regard to risk assessment, control activities, information technology general controls (ITGCs), and monitoring of its financial reporting"
+ },
+ {
+  "id": "K024",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the dismissal of the Company's prior independent registered public accounting firm and the engagement of Ernst & Young LLP"
+ },
+ {
+  "id": "K030",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the demands related to the contract termination and its impact on the Registrant's business that have diverted time and resources"
+ },
+ {
+  "id": "K036",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to perform certain accounting analyses, complete management's evaluation of internal controls over financial reporting, and prepare certain disclosures"
+ },
+ {
+  "id": "K042",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to additional audit procedures required as a result of the FNCB merger"
+ },
+ {
+  "id": "K048",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "should no longer be relied upon because of misstatements related to accounting for certain sales transactions"
+ },
+ {
+  "id": "K054",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires more time to complete the procedures relating to its year-end reporting process."
+ },
+ {
+  "id": "K060",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is required to complete the Company's financial reporting and close process and related audit procedures"
+ },
+ {
+  "id": "K066",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "prior to the completion of the audit by its independent registered public accounting firm, PricewaterhouseCoopers LLP"
+ },
+ {
+  "id": "K072",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because certain data was not yet available to complete the filing"
+ },
+ {
+  "id": "K078",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "unclear",
+  "quote": "the filing was late due to unexpected difficulties that arose in the process of submitting the Proxy Statement for filing"
+ },
+ {
+  "id": "K084",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company needs additional time to prepare the Restatements and file the Q1 Form 10-Q"
+ },
+ {
+  "id": "K090",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it required additional time to complete the procedures relating to its year-end reporting process"
+ },
+ {
+  "id": "K096",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "spac_or_shell",
+  "quote": "additional time is needed to finalize the financial statements to be included in such report"
+ },
+ {
+  "id": "K102",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the auditors have not had a chance to complete their review of the financial statements for such fiscal quarter"
+ },
+ {
+  "id": "K108",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "within the prescribed time period without unreasonable effort and expense"
+ },
+ {
+  "id": "K114",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the Company's limited accounting and administrative staff and resources"
+ },
+ {
+  "id": "K120",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "as a result of delays in compiling the requisite financial statement information"
+ },
+ {
+  "id": "K126",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because it requires additional time to complete its financial statements"
+ },
+ {
+  "id": "K132",
+  "reason": "investigation",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to commence an internal investigation with the assistance of outside counsel and advisors"
+ },
+ {
+  "id": "K138",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time required for the Company to complete the documentation in the financial statement close process"
+ },
+ {
+  "id": "K144",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it required additional time to complete the procedures relating to its year-end reporting process"
+ },
+ {
+  "id": "K150",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company requires additional time to compile the necessary disclosure and financial information to complete the Form 10-Q filing"
+ },
+ {
+  "id": "K156",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "as well as to allow for the review by its independent registered public accounting firm"
+ },
+ {
+  "id": "K162",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because certain data was not yet available to complete the filing"
+ },
+ {
+  "id": "K168",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "As a result of the ongoing Audit Committee investigation and the Company's work to restate the Prior Financial Statements"
+ },
+ {
+  "id": "K174",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "In connection with this transition, Ultralife requires additional time to finalize its third quarter results"
+ },
+ {
+  "id": "K180",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "was not filed timely due to a technical transmission error at the time of filing"
+ },
+ {
+  "id": "K186",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time was necessary to complete the review of the Company's financial statements"
+ },
+ {
+  "id": "K192",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "which delayed the engagement of KPMG until November 3, 2025, the Company will be unable to file the Quarterly Report within the prescribed time period"
+ },
+ {
+  "id": "K198",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in its Form 10-Q"
+ },
+ {
+  "id": "K204",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time to complete certain processes and procedures related to the spin-off of the Company from DuPont de Nemours, Inc."
+ },
+ {
+  "id": "K210",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the previously disclosed Audit Committee investigation and restatement of its condensed combined/consolidated financial statements"
+ },
+ {
+  "id": "K216",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "As a result of the Company's work with respect to the Restatement, the Company has determined that it will not be able"
+ },
+ {
+  "id": "K222",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "associated restatement of, its historical financial statements related to the incorrect recording of certain overstated inventory amounts"
+ },
+ {
+  "id": "K228",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "the Company's management may conclude that there was a significant deficiency or material weakness in the Company's internal control over financial reporting"
+ },
+ {
+  "id": "K234",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "unforeseen technical issues prevented its EDGAR filing service provider from completing the filing as instructed by the Registrant before the deadline"
+ },
+ {
+  "id": "K240",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is necessary to complete the accounting and disclosures relating to the Company's transaction with Intralot S.A."
+ },
+ {
+  "id": "K246",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the auditor requires additional time to complete the audit of the Company's consolidated financial statements"
+ },
+ {
+  "id": "K252",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company has recently completed several corporate actions, including a reverse split, resulting in the need for additional time"
+ },
+ {
+  "id": "K258",
+  "reason": "going_concern_or_financing",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "extra time required in order to resolve accounting issues relating to the default by the Company of certain convertible notes"
+ },
+ {
+  "id": "K264",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company has new auditors for its fiscal year ended December 31, 2025"
+ },
+ {
+  "id": "K270",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Series C Convertible Preferred Stock as equity, rather than debt, on the balance sheet of the Company"
+ },
+ {
+  "id": "K276",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to technical delays encountered while submitting its Quarterly Report on Form 10-Q"
+ },
+ {
+  "id": "K282",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete its financial statement close and review process"
+ },
+ {
+  "id": "K288",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "additional time is needed to finalize the financial statements to be included in such report"
+ },
+ {
+  "id": "K294",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "as well as to allow for the review by its independent registered public accounting firm"
+ },
+ {
+  "id": "K300",
+  "reason": "going_concern_or_financing",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The extension of time is due to a lender discussion on a subsequent event and associated financial statement reclassification."
+ },
+ {
+  "id": "K306",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time, resources and effort are required to complete work related to the Company's reporting and close procedures"
+ },
+ {
+  "id": "K312",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "delay in obtaining and compiling information required to be included in the Form 10-Q including significant and material subsequent event transactions"
+ },
+ {
+  "id": "K318",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company and its auditors need additional time to complete the review of the Company's unaudited financial statements"
+ },
+ {
+  "id": "K324",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Registrant requires additional time to complete and finalize its consolidated financial statements and related disclosures"
+ },
+ {
+  "id": "K330",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Given the complexity of the accounting and valuation analyses associated with these transactions, the Company requires additional time to finalize its financial statements"
+ },
+ {
+  "id": "K336",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to delays experienced in completing the Company's financial statements and certain disclosures required in the Form 10-Q"
+ },
+ {
+  "id": "K342",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company requires additional time to compile the necessary disclosure and financial information to complete the Form 10-Q filing"
+ },
+ {
+  "id": "K348",
+  "reason": "investigation",
+  "results_change": "not_stated",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The independent members of the Board have retained outside counsel to conduct the investigation under their oversight."
+ },
+ {
+  "id": "K001",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company will need to restate the Prior Quarterly Filings to correct these"
+ },
+ {
+  "id": "K007",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to finalize its financial statements for such quarterly period."
+ },
+ {
+  "id": "K013",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "medical issue relating to a key audit partner of the engagement team, EY required additional time to complete the audit of the Company's"
+ },
+ {
+  "id": "K019",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to the timing of the acquisition in the fourth quarter and the complex reporting and accounting associated with the acquisition, the completion of the Form 10-K has been delayed."
+ },
+ {
+  "id": "K025",
+  "reason": "going_concern_or_financing",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "the Company requires additional time in order to reflect certain financing transactions which will support the Company's obligations and debt service"
+ },
+ {
+  "id": "K031",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Additionally, the Company is evaluating the impact related to its"
+ },
+ {
+  "id": "K037",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to delays in concluding on certain reporting matters in the Form 10-K, including items related"
+ },
+ {
+  "id": "K043",
+  "reason": "other",
+  "results_change": "not_stated",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "for reasons outside of the Company's control that could not be resolved in time to meet the filing deadline"
+ },
+ {
+  "id": "K049",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "that certain information required to prepare a complete filing of its Form 10-K for the fiscal year ended December 31, 2024 was not available"
+ },
+ {
+  "id": "K055",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Company auditors are in the process of auditing the financial information of the Company."
+ },
+ {
+  "id": "K061",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "including management's assessment of the Company's internal control over financial reporting, as to which material weakness existence will be made"
+ },
+ {
+  "id": "K067",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "time to complete the compilation of information for its financial statements and related disclosures."
+ },
+ {
+  "id": "K073",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The process and structure of these potential transactions will impact the Company's disclosures in its Form 10-K."
+ },
+ {
+  "id": "K079",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "related to the contract termination and its impact on the Registrant's business that have diverted time and resources"
+ },
+ {
+  "id": "K085",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to complete certain documentation, disclosures and analyses to be included either in, or in support of, the First Quarter Form 10-Q."
+ },
+ {
+  "id": "K091",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to finalize its financial statements for such quarterly period."
+ },
+ {
+  "id": "K097",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "(the \"Investigation\"), which resulted in the restatement of the Company's"
+ },
+ {
+  "id": "K103",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in its Form 10-Q"
+ },
+ {
+  "id": "K109",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "needed additional time to prepare its financial statements for the three months ended March 31, 2025."
+ },
+ {
+  "id": "K115",
+  "reason": "restatement_or_error",
+  "results_change": "yes_worse",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "Due to the delay in the filing of the Form 10-K and the completion of the restatement process, the Company is unable to prepare, review and complete the financial statements for the Form 10-Q."
+ },
+ {
+  "id": "K121",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Registrant requires additional time to compile and verify the data required to"
+ },
+ {
+  "id": "K127",
+  "reason": "investigation",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "As a result of the ongoing Audit Committee investigation, the Company has determined that it will not be able, without unreasonable effort or expense, to file its Quarterly Report"
+ },
+ {
+  "id": "K133",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to complete the Company's audit for the year ended April 30, 2025."
+ },
+ {
+  "id": "K139",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "finalize the adjustments necessary to reflect the disposal group as discontinued operations, relating to the Company entering into a stock purchase agreement at the end of the reporting period"
+ },
+ {
+  "id": "K145",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "including as a result of the closing of the sale of the Company's maritime business to Kpler Holding SA"
+ },
+ {
+  "id": "K151",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company is unable to timely incorporate information about certain recent events in the Form"
+ },
+ {
+  "id": "K157",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "charges to be recorded with respect to previously granted restricted stock units."
+ },
+ {
+  "id": "K163",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "As a result of its resource constraints, the Company needs additional time to finalize certain disclosures and to complete the work related to the Company's financial reporting."
+ },
+ {
+  "id": "K169",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "As a result of the ongoing Audit Committee investigation and the Company's work with respect to the Restatement, the Company has determined that it will not be able"
+ },
+ {
+  "id": "K175",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company expects to report that a material weakness in the Company's internal control over financial reporting existed as of September 27, 2025"
+ },
+ {
+  "id": "K181",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because of a delay in compiling and processing certain information"
+ },
+ {
+  "id": "K187",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because it required additional time to complete the procedures relating to its quarterly reporting process"
+ },
+ {
+  "id": "K193",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the review of its financial statements has not yet been completed."
+ },
+ {
+  "id": "K199",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Registrant needs additional time to complete its financial"
+ },
+ {
+  "id": "K205",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "because the financial statements could not be completed in sufficient"
+ },
+ {
+  "id": "K211",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to additional accounting activities that became necessary to complete in connection with the Company's revision of previously issued financial statements"
+ },
+ {
+  "id": "K217",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Additional time is required for the Registrant to compile and analyze certain information and documentation"
+ },
+ {
+  "id": "K223",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "as a result of its determination, on February 23, 2026, that it must restate its previously issued consolidated financial statements"
+ },
+ {
+  "id": "K229",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company's restated historical financial statements to be included in the 2025 Form 10-K will presented in a manner consistent with the financial statement presentation set forth in the Q4 2025 Earnings Release."
+ },
+ {
+  "id": "K235",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to technical difficulties experienced by the Company's SEC filing agent when attempting to file the Form 10-K."
+ },
+ {
+  "id": "K241",
+  "reason": "restatement_or_error",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete a restatement of its historical financial statements related to the incorrect presentation of certain capital expenditures on its statements of cash flows"
+ },
+ {
+  "id": "K247",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "compiling information required to be included in the Form 10-K, which delay could not be eliminated by the Registrant without unreasonable"
+ },
+ {
+  "id": "K253",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because the Registrant is in the process of reviewing and finalizing the financial and other information for its Annual Report"
+ },
+ {
+  "id": "K259",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "including management's assessment of the Company's internal control over financial reporting, as to which material weakness existence will be made"
+ },
+ {
+  "id": "K265",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the time required to complete final revisions to the Report"
+ },
+ {
+  "id": "K271",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is required to complete certain procedures in connection with the preparation and audit of its consolidated financial statements"
+ },
+ {
+  "id": "K277",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "consolidation system was complex and time consuming and resulted in additional reconciliation and tie out procedures being performed to"
+ },
+ {
+  "id": "K283",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because of a delay in compiling and processing certain information"
+ },
+ {
+  "id": "K289",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "documentation in order to complete its financial statement preparation and review process to finalize the Form 10-Q."
+ },
+ {
+  "id": "K295",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "process of compiling required information to complete the Quarterly Report and requires additional time to complete its review of the"
+ },
+ {
+  "id": "K301",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to additional time needed to compile information required to be included in the Q1 2026 Form 10-Q."
+ },
+ {
+  "id": "K307",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company is working diligently to complete the restatement of its consolidated financial"
+ },
+ {
+  "id": "K313",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the time required to complete final revisions to the Report"
+ },
+ {
+  "id": "K319",
+  "reason": "going_concern_or_financing",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "needs additional time, in part due to certain financing transactions executed late in the quarter and to turnover within the Company's"
+ },
+ {
+  "id": "K325",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "in order to resolve an ASC 606, which is titled \"Revenue from Contracts with Customers.\""
+ },
+ {
+  "id": "K331",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "documentation of certain non-routine transactions, including an impairment of its long-lived assets and certain lease modifications"
+ },
+ {
+  "id": "K337",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company is working diligently to complete the restatement of its consolidated financial statements for the years ended December 31, 2024 and 2023"
+ },
+ {
+  "id": "K343",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing its financial statements and other disclosures in the Quarterly Report"
+ },
+ {
+  "id": "K002",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete its analysis relating to the interim goodwill impairment and update its financial statements and disclosures accordingly."
+ },
+ {
+  "id": "K008",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company is still compiling information for the Form 10-Q and the auditors have not had a chance to complete their review of the financial statements for such fiscal quarter"
+ },
+ {
+  "id": "K014",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The 2024 10-K represents the Company's first annual report on such form, and additional time is needed for the Company to compile and analyze supporting documentation"
+ },
+ {
+  "id": "K020",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the report was not accepted by the SEC until 5:33 p.m. Eastern time on March 3, 2025, which resulted in a March 4, 2025 filing date"
+ },
+ {
+  "id": "K026",
+  "reason": "restatement_or_error",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company identified an error during the year-end financial close process with respect to revenue recognition associated with a single shipment"
+ },
+ {
+  "id": "K032",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time and effort to complete certain documentation, disclosures and analyses to be included either in, or in support of, the Form 10-K"
+ },
+ {
+  "id": "K038",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to finalize all remaining supporting documentation requests so that the independent audit can be completed"
+ },
+ {
+  "id": "K044",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time to complete certain procedures and provide information necessary for the Company's independent auditors to finalize their audit of the Company's financial statements"
+ },
+ {
+  "id": "K050",
+  "reason": "going_concern_or_financing",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete the procedures relating to its year-end reporting process, including disclosures related to the recent Registered Direct Offering"
+ },
+ {
+  "id": "K056",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company's independent registered public accounting firm is in the process of finalizing the audit of the Company's financial statements for the year ended December 31, 2024, and requires additional time"
+ },
+ {
+  "id": "K062",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company expects to conclude that it did not maintain effective disclosure controls and procedures and internal control over financial reporting for the fiscal year ended December 31, 2024."
+ },
+ {
+  "id": "K068",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to compile and verify the data required to be included in the Form 10-K and solicit and obtain the necessary reviews of the report."
+ },
+ {
+  "id": "K074",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to (i) the closing of the Registrant's de-SPAC transaction on February 14, 2025, and (ii) the closing of a material transaction"
+ },
+ {
+  "id": "K080",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "should no longer be relied upon because of errors identified in such financial statements"
+ },
+ {
+  "id": "K086",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "requires additional time to complete its financial statements preparation and review process"
+ },
+ {
+  "id": "K092",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in the Form 10-Q"
+ },
+ {
+  "id": "K098",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time for compilation and review to insure adequate disclosure of certain information required to be included in the Form 10-Q"
+ },
+ {
+  "id": "K104",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "is unable to file its Quarterly Report on Form 10-Q for its quarter ended March 31, 2025 by the prescribed date without unreasonable effort or expense"
+ },
+ {
+  "id": "K110",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to prepare and review its financial statements to ensure adequate disclosure of the financial information required to be included in the Form 10-Q"
+ },
+ {
+  "id": "K116",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "were not available in a timely manner without unreasonable expense and effort"
+ },
+ {
+  "id": "K122",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to extra lead time from the Company's transition in its independent registered public accounting firm from Marcum LLP (\"Marcum\") to CBIZ CPAs P.C. (\"CBIZ\")"
+ },
+ {
+  "id": "K128",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "including completion of the audit of the Registrant's financial statements by the Company's independent auditors for inclusion in the Form 10-K"
+ },
+ {
+  "id": "K134",
+  "reason": "investigation",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "caused the BNED Audit Committee to commence an internal investigation with the assistance of outside counsel and advisors"
+ },
+ {
+  "id": "K140",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "in each case related to the Company's previously disclosed restatement of its financial statements as of December 31, 2023 and for the years ended December 31, 2023 and 2022"
+ },
+ {
+  "id": "K146",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time to finalize the accounting treatment of shares of Class A common stock and convertible preferred stock issued in connection with the previously reported Master Services Agreement"
+ },
+ {
+  "id": "K152",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company appointed a new Chief Financial Officer during the quarter ended June 30, 2025. The related transition of financial reporting responsibilities has required additional time"
+ },
+ {
+  "id": "K158",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time required by the Company to finalize, and for its independent registered public accounting firm to complete their review of, the Company's financial statements"
+ },
+ {
+  "id": "K164",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "requires additional time to complete certain items with respect to the financial statements to be included in the Form 10-Q"
+ },
+ {
+  "id": "K170",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to additional time needed to compile information required to be included in the Q1 Form 10-Q"
+ },
+ {
+  "id": "K176",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company is in the process of finalizing its review of the preliminary purchase accounting adjustments to be recorded in connection with the Merger"
+ },
+ {
+  "id": "K182",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company is also working expeditiously to finalize the Quarterly Reports on Form 10-Q for the quarterly periods ended March 31, 2025 and June 30, 2025"
+ },
+ {
+  "id": "K188",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company requires additional time to compile the necessary disclosure and financial information to complete the Form 10-Q filing"
+ },
+ {
+  "id": "K194",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is needed to finalize the disclosures to be included in such report"
+ },
+ {
+  "id": "K200",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "will be delayed due to the additional time that is required to obtain and compile certain information required to be included in the Quarterly Report"
+ },
+ {
+  "id": "K206",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing its financial statements and other disclosures in the Quarterly Report"
+ },
+ {
+  "id": "K212",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "As a result of the Company's work with respect to the Restatement, the Company has determined that it will not be able, without unreasonable effort or expense, to file its Quarterly Report"
+ },
+ {
+  "id": "K218",
+  "reason": "investigation",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "following the Company's receipt of voluntary document requests from the Division of Enforcement of the Securities and Exchange Commission"
+ },
+ {
+  "id": "K224",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Company anticipates reporting a material weakness in the Company's internal control over financial reporting, which is expected to relate to, but may not be limited to, the Company's acquisition and purchase accounting processes"
+ },
+ {
+  "id": "K230",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "management requires additional time to complete its final evaluation of internal control over financial reporting"
+ },
+ {
+  "id": "K236",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to onboarding our new auditor late in September 2025"
+ },
+ {
+  "id": "K242",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The delay is due to additional time needed for the Registrant to finalize its consolidated financial statements for such fiscal year."
+ },
+ {
+  "id": "K248",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "in order to permit the Company's independent registered public accounting firm to complete its review of the financial statements included in the Form 10-K"
+ },
+ {
+  "id": "K254",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "will be delayed due to the additional time that was required to obtain and compile certain information required to be included in the Annual Report"
+ },
+ {
+  "id": "K260",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "including significant director and officer turnover and a strategic transition in its business strategy"
+ },
+ {
+  "id": "K266",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "to timely compile all information for the financial statements and related disclosures required to be included in its Annual Report on Form 10-K"
+ },
+ {
+  "id": "K272",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "will need additional time to complete and finalize such financial statements"
+ },
+ {
+  "id": "K278",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The complexity of this discontinued operations accounting, combined with the need to ensure the accuracy and completeness of the retrospective recasting of prior periods, has required additional time"
+ },
+ {
+  "id": "K284",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the reaudit required by virtue of the previously announced mid-year change in the Company's PCAOB-registered public accounting firm and that firm's subsequent unavailability"
+ },
+ {
+  "id": "K290",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in its Form 10-Q"
+ },
+ {
+  "id": "K296",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in the Form 10-Q including significant and material subsequent event transactions"
+ },
+ {
+  "id": "K302",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company is working with its independent registered public accounting firm to complete the audit of the Company's financial statements and related disclosures and requires additional time to do so"
+ },
+ {
+  "id": "K308",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to the additional time required to complete the Company's quarter-end closing procedures"
+ },
+ {
+  "id": "K314",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in the Form 10-Q"
+ },
+ {
+  "id": "K320",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "finalize certain disclosures required to be included in the Form 10-Q, as well as to allow for the review by its independent registered public accounting firm"
+ },
+ {
+  "id": "K326",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "has imposed time constraints that have rendered timely filing of the Form 10-Q impracticable without undue hardship and expense to the Registrant"
+ },
+ {
+  "id": "K332",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "it must restate its previously issued consolidated financial statements for the fiscal years ended December 27, 2025"
+ },
+ {
+  "id": "K338",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "complete certain processes and procedures related to the required reporting resulting from the spin-off of the Company from Corteva, Inc."
+ },
+ {
+  "id": "K344",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company encountered an administrative delay in finalizing the Form 10-Q for filing and will need additional time to complete the filing process"
+ },
+ {
+  "id": "K003",
+  "reason": "investigation",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "As a result of the ongoing investigation, the process of finalizing financial statements for the second and third quarters of fiscal year 2025 could not be completed on a timely basis."
+ },
+ {
+  "id": "K009",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "significant demands related to the strategic review that have diverted time and resources from the Registrant's normal process of preparing and reviewing"
+ },
+ {
+  "id": "K015",
+  "reason": "material_weakness_or_controls",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company expects to report one or more material weaknesses in its internal controls and expects its internal control over financial reporting will be ineffective"
+ },
+ {
+  "id": "K021",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete its financial statements preparation and review process"
+ },
+ {
+  "id": "K027",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Crowe LLP, did not provide final approval to include the audit opinion with respect to the fiscal year ended December 31, 2024"
+ },
+ {
+  "id": "K033",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "RSM US LLP, the Company's independent registered public accounting firm, has not yet completed its audit procedures."
+ },
+ {
+  "id": "K039",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires more time to complete the procedures relating to its year-end reporting process."
+ },
+ {
+  "id": "K045",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "is needed in part because of the significant increase and growth of operations in 2024 as compared to 2023"
+ },
+ {
+  "id": "K051",
+  "reason": "going_concern_or_financing",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Registrant has spent a considerable amount of time and effort on discussions and negotiations with respect to the Financing."
+ },
+ {
+  "id": "K057",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company is working with its new independent registered public accounting firm for its 2024 fiscal year, and additional time is needed to complete all necessary audit procedures and reviews."
+ },
+ {
+  "id": "K063",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to allow more time for our independent registered public accounting firm to review our financial statements"
+ },
+ {
+  "id": "K069",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to prepare and finalize its financial statements for the year ended December 31, 2024"
+ },
+ {
+  "id": "K075",
+  "reason": "investigation",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "As a result of the ongoing Audit Committee investigation, the Company has determined that it will not be able, without unreasonable effort or expense, to file its Annual Report on Form 10-K"
+ },
+ {
+  "id": "K081",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "The engagement of BPB has similarly resulted in the need for additional time for the Company to coordinate the completion of the 2024 Audit"
+ },
+ {
+  "id": "K087",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "for CODI to restate its financial statements for the year ended December 31, 2024 and complete its financial statements for the quarter ended March 31, 2025"
+ },
+ {
+  "id": "K093",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because of a delay in compiling and processing certain information for inclusion in such Quarterly Report on Form 10-Q"
+ },
+ {
+  "id": "K099",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company requires additional time to compile the necessary disclosure and financial information to complete the Form 10-Q filing"
+ },
+ {
+  "id": "K105",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Additional time is needed for the Company to compile and analyze supporting documentation in order to complete its financial statement preparation and review process"
+ },
+ {
+  "id": "K111",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete its financial reporting close process as a result of delays in filing the Company's Annual Report on Form 10-K"
+ },
+ {
+  "id": "K117",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Registrant requires additional time to allow its auditor to complete the review of its condensed consolidated financial statements"
+ },
+ {
+  "id": "K123",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it requires additional time to gather necessary information for the preparation of such Quarterly Report"
+ },
+ {
+  "id": "K129",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to scheduling constraints, GitLab Inc. (the \"Company\") was unable to file the Form 10-Q for the period ended April 30, 2025 on June 9, 2025."
+ },
+ {
+  "id": "K135",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete and finalize the financial statements to be included in the Form 10-Q"
+ },
+ {
+  "id": "K141",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company is also working expeditiously to complete the audit and finalize the Annual Report on Form 10-K for the year ended December 31, 2024"
+ },
+ {
+  "id": "K147",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the financial statements could not be completed in sufficient time to solicit and obtain the necessary review of the subject report and signatures thereto"
+ },
+ {
+  "id": "K153",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to additional time needed to analyze classification of certain equity instruments and finalize its financial statements"
+ },
+ {
+  "id": "K159",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the financial statements could not be completed in sufficient time to solicit and obtain the necessary review of the subject report and signatures thereto"
+ },
+ {
+  "id": "K165",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company was unable to complete certain financial information in the Quarterly Report in interactive data format in eXtensible Business Reporting Language"
+ },
+ {
+  "id": "K171",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "the Company expects to restate the financial statements for the Non-Reliance Periods"
+ },
+ {
+  "id": "K177",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "for CODI to restate its financial statements for the fiscal years ended December 31, 2022, 2023, and 2024"
+ },
+ {
+  "id": "K183",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it requires additional time to amend the Prior Filings and complete the presentation of its consolidated financial statements"
+ },
+ {
+  "id": "K189",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company requires additional time to finalize its disclosure regarding the Purchase in the financial statements of its 10-Q"
+ },
+ {
+  "id": "K195",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company and its auditor require additional time to complete the final review of the Company's financial statements and other disclosures in the Form 10-Q"
+ },
+ {
+  "id": "K201",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "the Company is in the process of preparing the financial statements for the quarter ended September 30, 2025 and will need additional time to complete such financial statements"
+ },
+ {
+  "id": "K207",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "concluded that the Company's previously issued interim financial statements as of and for the period ended June 30, 2025"
+ },
+ {
+  "id": "K213",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing its financial statements and other disclosures in the Quarterly Report"
+ },
+ {
+  "id": "K219",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing required disclosures in its financial statements"
+ },
+ {
+  "id": "K225",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete its financial statements preparation and review process"
+ },
+ {
+  "id": "K231",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "should not be relied upon and require restatement (\"Restatement\") because of errors related to its accounting for the liability associated with its captive insurance subsidiary"
+ },
+ {
+  "id": "K237",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company's independent auditors require additional time for the completion of their internal documentation and review process to finalize the audit"
+ },
+ {
+  "id": "K243",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "As a result of the Company's diligent work with respect to the Restatement, the Company has determined that it will not be able"
+ },
+ {
+  "id": "K249",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to ensure adequate disclosure of the financial information required to be included in the Form 10-K as it related to the recently completed acquisitions"
+ },
+ {
+  "id": "K255",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to review the information required to be included in the Form 10-K, including the financial statements"
+ },
+ {
+  "id": "K261",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Management was unable to obtain certain bank information necessary to complete audit procedures for the period ended December 31, 2025 in time for filing."
+ },
+ {
+  "id": "K267",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because certain data was not yet available to complete the filing"
+ },
+ {
+  "id": "K273",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "as a result of the restatement (the \"Restatement\") of previously issued financial statements and the related delay in filing its Form 10-K"
+ },
+ {
+  "id": "K279",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company is working diligently to complete the restatement of its consolidated financial statements for the years ended December 31, 2024 and 2023"
+ },
+ {
+  "id": "K285",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because certain data was not yet available to complete the filing"
+ },
+ {
+  "id": "K291",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the time required to complete final revisions to the Report and coordinate the preparation and inclusion of exhibits for filing"
+ },
+ {
+  "id": "K297",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company is filing for the five calendar day extension period available under Rule 12b-25"
+ },
+ {
+  "id": "K303",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "there was a delay in completing the calculations necessary to close the books for the quarter"
+ },
+ {
+  "id": "K309",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete its consolidated financial statements due to the recently completed sale of its Video Business"
+ },
+ {
+  "id": "K315",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "to prepare its accounting records and schedules in sufficient time to enable its independent registered public accounting firm to complete its review"
+ },
+ {
+  "id": "K321",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing its financial statements and other disclosures in the Quarterly Report"
+ },
+ {
+  "id": "K327",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it requires additional time to complete the procedures relating to its quarterly reporting process"
+ },
+ {
+  "id": "K333",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company management requires additional time to compile and verify the data required to be included in the report."
+ },
+ {
+  "id": "K339",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "complete certain processes and procedures related to the required reporting resulting from the spin-off of the Companies' seed operating segment completed on October 1, 2026"
+ },
+ {
+  "id": "K345",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "by the prescribed due date due to an unexpected iXBRL coding error"
+ },
+ {
+  "id": "K004",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "The change in the Companys independent registered public accounting firm subsequent to the Companys year-end resulted in the need for additional time"
+ },
+ {
+  "id": "K010",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the timing of the Company's recently completed acquisition of Satcom Direct on December 3, 2024"
+ },
+ {
+  "id": "K016",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to test and document the Company's controls associated with its use of and reliance upon certain third-party service providers"
+ },
+ {
+  "id": "K022",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "These material weaknesses continue to exist as of December 31, 2024."
+ },
+ {
+  "id": "K028",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the time required to prepare and file the Delayed Quarterly Reports and the 2023 Form 10-K Amendment has delayed the Company's fiscal 2024 audit process"
+ },
+ {
+  "id": "K034",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "caused by the complexity of the accounting treatment of the Transaction and Separation"
+ },
+ {
+  "id": "K040",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Registrant's core operating system conversion relating to its merger with Codorus Valley Bancorp, Inc. was completed in the fourth quarter of 2024"
+ },
+ {
+  "id": "K046",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company is also working to finalize its evaluation of certain internal controls over financial reporting including the technical accounting matters"
+ },
+ {
+  "id": "K052",
+  "reason": "going_concern_or_financing",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "including meeting certain Nasdaq compliance matters and the consummation of its most recent financing transactions"
+ },
+ {
+  "id": "K058",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "within the prescribed time period without unreasonable effort and expense"
+ },
+ {
+  "id": "K064",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The delay is due to Company's ongoing review and restatement of certain previously issued interim financial statements"
+ },
+ {
+  "id": "K070",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "time is needed to finalize the financial statements to be included in such report"
+ },
+ {
+  "id": "K076",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company encountered delays in compiling and reviewing certain information included in the Form 10-K."
+ },
+ {
+  "id": "K082",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete the final review of its financial statements and other disclosures"
+ },
+ {
+  "id": "K088",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it requires additional time to determine the value of a recently executed Securities Purchase Option Agreement"
+ },
+ {
+  "id": "K094",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing its financial statements and other disclosures in the Quarterly Report"
+ },
+ {
+  "id": "K100",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "because the financial statements could not be completed in sufficient time"
+ },
+ {
+  "id": "K106",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is required to finalize its financial statements to be filed as part of the Form 10-Q"
+ },
+ {
+  "id": "K112",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to reflect the correction of classification and presentation errors in the Company's consolidated statements of cash flow and related disclosures"
+ },
+ {
+  "id": "K118",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "because the Registrant requires additional time to complete its financial statements and related disclosures in the Q1 10-Q"
+ },
+ {
+  "id": "K124",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to the recent change in auditors, the registrant's financial reporting processes have been delayed"
+ },
+ {
+  "id": "K130",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Company is reviewing its accounting related to certain revenue contracts as well as the application of standalone selling price"
+ },
+ {
+  "id": "K136",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The restatements are due to errors related to the Company's gross vs. net basis presentation and derivative accounting"
+ },
+ {
+  "id": "K142",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in the Form 10-Q"
+ },
+ {
+  "id": "K148",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete procedures relating to the Company's financial reporting process"
+ },
+ {
+  "id": "K154",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it is awaiting materials being provided by a third party that are required for the Registrant to confirm certain required disclosures"
+ },
+ {
+  "id": "K160",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "spac_or_shell",
+  "quote": "additional time is needed to finalize the financial statements to be included in such report"
+ },
+ {
+  "id": "K166",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to recent changes in the Company's management"
+ },
+ {
+  "id": "K172",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "changed auditing firms and, as a result, is experiencing delays in completing the audit review and confirmation process"
+ },
+ {
+  "id": "K178",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "received the resignation of Baker Tilly US, LLP as the Company's independent registered public accounting firm, effective October 15, 2025"
+ },
+ {
+  "id": "K184",
+  "reason": "investigation",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because of the ongoing review of the matters disclosed in the Company's August 29, 2025 Form 8-K"
+ },
+ {
+  "id": "K190",
+  "reason": "going_concern_or_financing",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time to finalize the accounting treatment of certain warrants to purchase convertible notes and common stock purchase warrants pursuant to an equity purchase agreement"
+ },
+ {
+  "id": "K196",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company's delay was due in part to a recent information technology disruption"
+ },
+ {
+  "id": "K202",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The complexity of accounting related to the Merger, including the application of relevant accounting standards under U.S. GAAP"
+ },
+ {
+  "id": "K208",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is required to finalize its financial statements to be filed as part of the Form 10-Q"
+ },
+ {
+  "id": "K214",
+  "reason": "investigation",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "additional procedures that are being performed to complete the audit in connection with the state indictment in New York on September 16, 2025"
+ },
+ {
+  "id": "K220",
+  "reason": "investigation",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "additional procedures that need to be performed to complete the audit, in connection with the state indictment in New York on September 16, 2025"
+ },
+ {
+  "id": "K226",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "were in each case materially misstated and should no longer be relied upon"
+ },
+ {
+  "id": "K232",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time required for the Company to complete the documentation in the financial statement close process"
+ },
+ {
+  "id": "K238",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it required additional time to provide certain documentation needed to complete the audit for the period ended December 31, 2025"
+ },
+ {
+  "id": "K244",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to complete the audit process thereof (also due to the previously announced change in the Company's PCAOB-registered public accounting firm)"
+ },
+ {
+  "id": "K250",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the outbreak of direct military conflict with Iran, the available working days of the Registrant's Israel-based staff"
+ },
+ {
+  "id": "K256",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is required to complete the preparation of the Company's financial statements in time for filing"
+ },
+ {
+  "id": "K262",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "to be included in the Form 10-K including significant and material subsequent event transactions"
+ },
+ {
+  "id": "K268",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "is unable to file within the prescribed time period, without unreasonable effort or expense"
+ },
+ {
+  "id": "K274",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company identified unauthorized access to the Company's network on March 28, 2026"
+ },
+ {
+  "id": "K280",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is necessary for the Registrant to complete the review of its financial statements"
+ },
+ {
+  "id": "K286",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "the unanticipated resignation of a key accounting staff member, which disrupted the Company's quarter-end close and review process"
+ },
+ {
+  "id": "K292",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the additional time that is required to obtain and compile certain information required to be included in the Quarterly Report"
+ },
+ {
+  "id": "K298",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "within the prescribed time period without unreasonable effort and expense"
+ },
+ {
+  "id": "K304",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Registrant requires additional time to complete and finalize its consolidated financial statements and related disclosures"
+ },
+ {
+  "id": "K310",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because of a delay in compiling and processing certain information for inclusion in such Quarterly Report on Form 10-Q"
+ },
+ {
+  "id": "K316",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to additional time needed to compile information required to be included in the Quarterly Report"
+ },
+ {
+  "id": "K322",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "its independent registered public accounting firm requires additional time to complete its review of the financial statements"
+ },
+ {
+  "id": "K328",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time to complete the audit review and confirmation process necessary for completion of its audit"
+ },
+ {
+  "id": "K334",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due primarily to additional time needed by the Registrant to allow it to complete pre-filing procedures"
+ },
+ {
+  "id": "K340",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete its analysis and review of the accounting for the Restructuring Transaction"
+ },
+ {
+  "id": "K346",
+  "reason": "material_weakness_or_controls",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "internal control over financial reporting was not effective as of December 31, 2025 due to a material weakness"
+ },
+ {
+  "id": "K005",
+  "reason": "investigation",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "the Board of Directors formed a committee (the \"Special Committee\") to review certain of the Company's internal controls and other matters"
+ },
+ {
+  "id": "K011",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "specifically as it relates to the Company's acquisition of certain entities in the fourth quarter of 2024"
+ },
+ {
+  "id": "K017",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time to complete the procedures relating to its year-end reporting process, including the completion of the audit"
+ },
+ {
+  "id": "K023",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "KPMG LLP, the Company's independent registered public accounting firm appointed by the Audit Committee on August 6, 2024, needs to complete its audit procedures"
+ },
+ {
+  "id": "K029",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "delays resulting from our reliance on the former parent company of Electrochem to provide their financial results and supporting information"
+ },
+ {
+  "id": "K035",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company identified certain revisions to historical quarterly results related to revenue timing from lease classifications"
+ },
+ {
+  "id": "K041",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "complete the filing of the quarterly reports for the second and third quarters of 2024 with the most recent quarterly report filed on February 21, 2025"
+ },
+ {
+  "id": "K047",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Company in completing certain required disclosures in the 2024 Annual Report"
+ },
+ {
+  "id": "K053",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time for compilation and review to insure adequate disclosure of certain information required to be included in the Form 10-K"
+ },
+ {
+  "id": "K059",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company is still in the process of completing its audit for the fiscal year ended December 31, 2024"
+ },
+ {
+  "id": "K065",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it is still completing audit procedures with its independent registered accounting firm"
+ },
+ {
+  "id": "K071",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time was required for the Company to complete and finalize the 2024 Form 10-K and the Company's financial statements"
+ },
+ {
+  "id": "K077",
+  "reason": "investigation",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "relates to the ongoing evaluation of certain accounting and internal control matters in connection with this previously referenced fraud matter"
+ },
+ {
+  "id": "K083",
+  "reason": "restatement_or_error",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company is still in the process of completing the evaluation of current and historical period accounting"
+ },
+ {
+  "id": "K089",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in completing the previously announced disposition of the Company's business in Jamaica"
+ },
+ {
+  "id": "K095",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "it requires additional time to complete the compilation of information for its financial statements and related disclosures, including to reflect the reverse stock split"
+ },
+ {
+  "id": "K101",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "has imposed requirements that have rendered timely filing of the Form 10-Q impracticable without undue hardship and expense to the registrant"
+ },
+ {
+  "id": "K107",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete their review of the financial statements for the fiscal quarter ended March 31, 2025"
+ },
+ {
+  "id": "K113",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Registrant is in the process of reviewing and finalizing the financial and other information for its Quarterly Report"
+ },
+ {
+  "id": "K119",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because certain data was not yet available to complete the filing"
+ },
+ {
+  "id": "K125",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time to complete certain procedures and provide information necessary for the Company's independent auditors to finalize the Company's financial statements"
+ },
+ {
+  "id": "K131",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "management identified the need to enhance disclosures related to loan modifications for borrowers experiencing financial difficulty"
+ },
+ {
+  "id": "K137",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "for CODI to restate its financial statements for the fiscal years ended December 31, 2022, 2023, and 2024"
+ },
+ {
+  "id": "K143",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Registrant was not able to timely compile the subject report without unreasonable effort or expense"
+ },
+ {
+  "id": "K149",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time is needed to prepare the financial statements for the quarterly period ended June 30, 2025"
+ },
+ {
+  "id": "K155",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company requires additional time to complete and finalize its financial statements required to be included in the Form 10-Q"
+ },
+ {
+  "id": "K161",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to finalize its financial statements for such quarterly period"
+ },
+ {
+  "id": "K167",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "The Registrant needs additional time to complete its financial statements, as well as to have the Quarterly Report reviewed by its accountants and attorneys"
+ },
+ {
+  "id": "K173",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the auditor of the Company requires additional time to prepare and complete the audit of the annual financial statements"
+ },
+ {
+  "id": "K179",
+  "reason": "other",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The delay was due to technical issues encountered in connection with the EDGAR submission process immediately prior to the filing deadline"
+ },
+ {
+  "id": "K185",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "requires additional time to finalize adjustments necessary to correct errors related to the over-recognition of revenue"
+ },
+ {
+  "id": "K191",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to finalize its financial statements for such quarterly period"
+ },
+ {
+  "id": "K197",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because certain data was not yet available to complete the filing"
+ },
+ {
+  "id": "K203",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay experienced by the Registrant in completing its financial statements and other disclosures in the Quarterly Report"
+ },
+ {
+  "id": "K209",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company determined that it is necessary to restate certain previously issued financial statements"
+ },
+ {
+  "id": "K215",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Registrant requires additional time to prepare and review its financial statements to ensure adequate disclosure of the financial information"
+ },
+ {
+  "id": "K221",
+  "reason": "going_concern_or_financing",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to the complex nature of the financial accounting treatment required in relation to the financing"
+ },
+ {
+  "id": "K227",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires additional time to complete the review of its annual processes and procedures"
+ },
+ {
+  "id": "K233",
+  "reason": "material_weakness_or_controls",
+  "results_change": "not_stated",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company expects to report that a material weakness in the Company's internal control over financial reporting existed as of December 31, 2025"
+ },
+ {
+  "id": "K239",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "its independent registered public accounting firm to complete its first-year independent audit of the Company's consolidated financial statements"
+ },
+ {
+  "id": "K245",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "The Company requires more time to complete the procedures relating to its year-end reporting process"
+ },
+ {
+  "id": "K251",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to a delay in obtaining and compiling information required to be included in the Form 10-K"
+ },
+ {
+  "id": "K257",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "is unable to file its Annual Report on Form 10-K for the fiscal year ended December 31, 2025 (the \"Annual Report\") within the prescribed time period without unreasonable effort and expense"
+ },
+ {
+  "id": "K263",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "due to recent reductions in headcount and the impacts of the recently announced negative results of the Company's Phase 3 clinical trial"
+ },
+ {
+  "id": "K269",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "within the prescribed time period without unreasonable effort and expense"
+ },
+ {
+  "id": "K275",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "no",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "the registrant experienced delays in completing the audit for the year ended September 30, 2025"
+ },
+ {
+  "id": "K281",
+  "reason": "other",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to the Company's efforts towards completing its Comprehensive 10-K filed with the Securities and Exchange Commission on May 1, 2026 there was not sufficient resources"
+ },
+ {
+  "id": "K287",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Management was unable to obtain certain bank information necessary to complete review procedures for the period ended March 31, 2026"
+ },
+ {
+  "id": "K293",
+  "reason": "auditor_change_or_audit_incomplete",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "including information relating to the preparation and audit of its financial statements"
+ },
+ {
+  "id": "K299",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "needs additional time, in part due to turnover within the Company's accounting department, to finalize review of the Company's financial statements"
+ },
+ {
+  "id": "K305",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "will need additional time to complete and finalize such financial statements"
+ },
+ {
+  "id": "K311",
+  "reason": "other",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "Due to the geopolitical and security situation in Israel, the Registrant needs additional time to complete certain disclosures and analyses"
+ },
+ {
+  "id": "K317",
+  "reason": "boilerplate_more_time",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "additional time that was required to obtain and compile certain information required to be included in the Quarterly Report"
+ },
+ {
+  "id": "K323",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "the Company identified an error related to revenue recognition and GAAP accounting methodology for the provision of expected losses for certain projects"
+ },
+ {
+  "id": "K329",
+  "reason": "transaction_or_new_registrant",
+  "results_change": "no",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "in its inaugural period filing following the redomicile of the Company to the U.S. in June 2026"
+ },
+ {
+  "id": "K335",
+  "reason": "restatement_or_error",
+  "results_change": "not_stated",
+  "expects_in_extension": "not_stated",
+  "entity": "operating",
+  "quote": "the following previously issued financial statements should no longer be relied upon and should be restated"
+ },
+ {
+  "id": "K341",
+  "reason": "boilerplate_more_time",
+  "results_change": "yes_worse",
+  "expects_in_extension": "yes",
+  "entity": "operating",
+  "quote": "because of a delay in compiling and processing certain information for inclusion in such Quarterly Report on Form 10-Q"
+ },
+ {
+  "id": "K347",
+  "reason": "restatement_or_error",
+  "results_change": "yes_better_or_mixed",
+  "expects_in_extension": "no",
+  "entity": "operating",
+  "quote": "will evaluate the materiality of any identified issues in the Company's previously filed periodic reports, potentially dating back to June 30, 2025, to determine whether corrections are required"
+ }
+]

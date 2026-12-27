@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "doc_id", "guidance", "buyback"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["m4_guidance_buyback_v1"]},
+    "doc_id": {"type": "string", "description": "Copy DOC_ID exactly."},
+    "guidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "changed_but_direction_unstated", "basis", "items"],
+      "properties": {
+        "direction": {"type": "string", "enum": ["raised", "maintained", "lowered", "mixed", "withdrawn", "new_only", "none"]},
+        "changed_but_direction_unstated": {"type": "boolean"},
+        "basis": {"type": "string", "enum": ["verb", "prior_new_numbers", "cross_sentence", "multi_metric", "no_comparison", "none"]},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["metric", "period", "prior_low", "prior_high", "new_low", "new_high", "unit", "direction", "quote"],
+            "properties": {
+              "metric": {"type": "string"},
+              "period": {"type": "string"},
+              "prior_low": {"type": ["string", "null"]},
+              "prior_high": {"type": ["string", "null"]},
+              "new_low": {"type": ["string", "null"]},
+              "new_high": {"type": ["string", "null"]},
+              "unit": {"type": ["string", "null"]},
+              "direction": {"type": "string", "enum": ["up", "down", "same", "withdrawn", "no_comparison"]},
+              "quote": {"type": "string", "description": "Verbatim span, at most 40 words."}
+            }
+          }
+        }
+      }
+    },
+    "buyback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "amount", "total_after", "shares", "approved_date_text", "quote"],
+      "properties": {
+        "action": {"type": "string", "enum": ["new", "increase", "none"]},
+        "amount": {"type": ["string", "null"], "description": "New or added authorization as written, e.g. '$500 million'."},
+        "total_after": {"type": ["string", "null"]},
+        "shares": {"type": ["string", "null"], "description": "If the authorization is stated in shares."},
+        "approved_date_text": {"type": ["string", "null"]},
+        "quote": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

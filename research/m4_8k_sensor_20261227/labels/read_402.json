@@ -1,0 +1,2392 @@
+[
+ {
+  "id": "N000",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "should no longer be relied upon due to a revenue overstatement error in the amount of $2,318,329",
+  "note": "2024년 3월 분기 매출 과대. 매출 발생 인식 통제 결함. 10-Q/A 예정."
+ },
+ {
+  "id": "N005",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "This misclassification of costs paid or payable to SPAC-related advisors has led to an overstatement of the Company's net loss for the Prior Quarterly Filings",
+  "note": "SPAC 합병 자문비를 자본 차감 대신 비용 처리(손실 과대), 이자율 적용 오류는 손실 과소라 방향이 섞임. 이자 오류도 있어 accounting_error 로도 볼 수 있는 경계."
+ },
+ {
+  "id": "N010",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company's financial statements for the years ended December 31, 2023 and December 31, 2022 would be restated",
+  "note": "계기는 감사인 BF Borgers 자격 박탈에 따른 재감사지만, 신뢰 불가 사유는 재고·매출원가·비용·우선주·손상 등 회계 오류. 분기 재무제표는 재작성하지 않고 신뢰 불가만. 방향 언급 없음."
+ },
+ {
+  "id": "N015",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "warrants to purchase shares of common stock that were issued during the three months ended March 31, 2024, which should have been accounted for as liabilities",
+  "note": "워런트를 부채로 처리하지 않은 오류. 1분기 발행 손실 7,432 과소·평가이익 9,407 과소(천 달러)로 순효과는 이익 과소(계산). 'restate' 대신 10-Q 정정 보고서로 오류를 고친다고 적음."
+ },
+ {
+  "id": "N020",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "no_earnings_effect",
+  "quote": "the change in the financial statements is not material and the Company will not be restating the Previously Issued Financial Statements",
+  "note": "2025-01-07 원공시를 되돌리는 8-K/A. 사모 재가격 책정 관련 순손실 8만 달러 증가가 필요 없다고 결론, 재작성 안 함."
+ },
+ {
+  "id": "N025",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "The reversal is expected to have a positive impact on various financial statement items, including current liabilities, stockholders' equity (deficit) and net income.",
+  "note": "불필요했던 로열티 비용 발생액을 되돌림. 2023년 연간·2023~2024 분기."
+ },
+ {
+  "id": "N030",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "The impairment expense was overstated by approximately $192 million for the three months ended June 30, 2024",
+  "note": "재작성 수치는 전날(2025-03-10) 낸 10-K 에 이미 포함. 손상차손 과대. 연간 순이익에는 영향 없다고 밝힘."
+ },
+ {
+  "id": "N035",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "concluded that the Company will need to restate its audited consolidated financial statements for the fiscal years ended December 31, 2022 and 2023",
+  "note": "2026년 전환사채의 내재 전환권 파생상품 분리 오류. 추정치 기준 2022년은 손실 과대, 2023·2024년은 손실 과소라 연도별로 방향이 다름."
+ },
+ {
+  "id": "N040",
+  "who": "auditor_4_02b",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "advised the Company in writing of the need to restate the consolidated financial statements of the Company for the year ended December 31, 2021",
+  "note": "감사인 KCCW 가 사임 전 서면 통지. 공통지배 인수를 기초 시점부터 소급 결합하지 않은 오류. 2021년 재무제표를 2025년에 다룬 늦은 공시. 이익 방향 언급 없음."
+ },
+ {
+  "id": "N045",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "certain revenue during the year ended December 31, 2022 was under-recognized in the previously reported financial statements",
+  "note": "같은 날(2025-03-31) 낸 10-K 에 이미 반영. 라이선스 매출이 2022년은 과소, 2023·2024년은 과대."
+ },
+ {
+  "id": "N050",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The technical accounting deficiencies relate to the (i) accrual of legal expenses and (ii) identification of embedded derivatives in a convertible debt instrument.",
+  "note": "법률비 발생액 과소(이익 과대 쪽) + 전환사채 내재파생 미인식(방향 미기재). 10-K 에 반영 예정이라고 적음."
+ },
+ {
+  "id": "N055",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "This has led to the overstatement of net loss, understatement of common stock, understatement of additional paid-in capital, overstatement of debt, and understatement of derivative liabilities",
+  "note": "사채 전환 약정을 소멸로 처리하지 않은 오류 + 매출·비용 분류 오류(매출 과대, 영업손실 과소). 순손실 기준으로는 손실 과대."
+ },
+ {
+  "id": "N060",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "should no longer be relied upon due to material misstatements, and that the Company would restate such financial statements",
+  "note": "2024년 10-K 에 재작성치를 담는다고 현재형으로 적었으나 10-K 제출일은 본문에 없음(동시 제출은 추정, real 과 경계). 순손실 영향은 2023년 4,062달러 과소, 2024년 2분기 48,505달러 과대로 작음. 나머지는 비용 분류."
+ },
+ {
+  "id": "N065",
+  "who": "unclear",
+  "cause": "unclear",
+  "noise": "mis_tagged_or_no_402_content",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The information set forth in the third, fourth, fifth and sixth paragraphs of Item 4.01 is incorporated by reference.",
+  "note": "4.02 내용이 Item 4.01 참조로만 있어 이 구획만으로 판독 불가. 잘못 붙은 항목이라는 뜻이 아니라 추출분에 내용이 없다는 뜻이므로 4.01 구획 재확인 필요. 감사인 MG&A 해임, RBSM 검토가 언급됨."
+ },
+ {
+  "id": "N070",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The Affected Items have no impact on the Company's cash balances, operating expenses, revenues or net income.",
+  "note": "현금흐름표의 투자·재무 활동 구분 오류(2024년 약 2.25~2.5억 달러). 10-K/A·10-Q/A 예정, 분기보고서 지연."
+ },
+ {
+  "id": "N075",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "This resulted in an overstatement of total revenue in the condensed combined/consolidated statements of (loss) income and comprehensive (loss) income for the Impacted Periods.",
+  "note": "외부 의혹에 대한 감사위원회 독립 조사와 메디케어 Part B 청구 불확실성에서 나온 매출 인식 오류. 1분기 1,500~1,700만, 2분기 4,600~4,800만 달러 매출 과대. 정기보고서 다수 미제출."
+ },
+ {
+  "id": "N080",
+  "who": "company_4_02a",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the financial statements for the fiscal quarters ended March 31, 2024, June 30, 2024, and September 30, 2024 required adjustments and should no longer be relied upon",
+  "note": "BF Borgers 자격 박탈 뒤 재감사. 8-K/A 로 2024년 분기 3개를 추가. 2023년 재작성본은 2025-06-02 에, 분기 조정은 2024년 10-K 에 이미 반영. 방향 언급 없음."
+ },
+ {
+  "id": "N085",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": false,
+  "income_effect": "no_earnings_effect",
+  "quote": "certain previously issued financial statements should no longer be relied upon because of omissions in footnote disclosure related to loan modifications",
+  "note": "주석 공시 누락만. 주요 재무제표에 중요한 영향은 예상하지 않음. 누락 공시는 다음 10-K 에 싣고 기존 보고서는 정정하지 않음."
+ },
+ {
+  "id": "N090",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "should no longer be relied upon due to errors related to the timing of revenue recognition on certain service contracts",
+  "note": "합병 전 Kestrel Group, LLC 재무제표가 대상. 매출이 2023년 약 240만 달러 과소, 2024년 약 160만 달러 과대. 합산 회사 기준으로는 중요하지 않다고 봄."
+ },
+ {
+  "id": "N095",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "This restatement is expected to result in an increase of approximately $500,000 to previously reported operating expenses and net loss for the Non-Reliance Period.",
+  "note": "스톡옵션 공정가치(블랙숄즈 입력값) 계산 오류. 2025년 1분기."
+ },
+ {
+  "id": "N100",
+  "who": "company_4_02a",
+  "cause": "other",
+  "noise": "already_restated_same_day_or_before",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "We filed the Original Report without the written consent of our auditors and therefore the Original Report should not be relied upon.",
+  "note": "감사인 서면 동의 없이 10-K 를 낸 절차 문제. 8-K 이전인 2025-08-15 에 10-K/A 제출 완료. 숫자 오류나 재작성 언급은 없음."
+ },
+ {
+  "id": "N105",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company believes that these potential impacts resulted from the actions of a payment processing employee, who has been suspended pending final results of the Committee's investigation",
+  "note": "디지털 매출원가 기록 관련 내부 조사. 연간·누적 기준 매출원가 과소(2024 회계연도 570만, 2025 9개월 1,050만 달러)와 매출 350만 달러 과대. 일부 분기는 반대 방향. 2025-07-18 8-K 에서 조사는 먼저 알림."
+ },
+ {
+  "id": "N110",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The correction of the Errors does not have any impact on the Company's net (loss) income in the Affected Financials.",
+  "note": "공급업체 판촉 보전금을 매출로 잡은 손익계산서 분류 오류. 매출과 원가·광고비가 같은 금액 감소. 2.06 도 함께 공시."
+ },
+ {
+  "id": "N115",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "This error had no impact on revenue, net income (loss) or cash and cash equivalents.",
+  "note": "부채 상환 비용의 영업·재무 현금흐름 분류 오류(약 8,130만·7,690만 달러). 10-Q/A 예정."
+ },
+ {
+  "id": "N120",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the corresponding fair value as of June 30, 2025 was understated by $2,260,650",
+  "note": "Series A 워런트 수량·공정가치 오류와 희석 주당이익 주식수 누락. 워런트 가치 과소는 손실 과소를 시사하나 본문이 손익 방향을 직접 밝히지는 않음. 최고재무책임자가 결론."
+ },
+ {
+  "id": "N125",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "This non-cash adjustment also resulted in a corresponding decrease to net loss for the quarter.",
+  "note": "옵션 무현금 행사 순발행 주식 가치를 보상비용으로 잘못 처리(705,499달러 과대). 'restate' 단어 없이 10-Q 정정 보고서로 오류를 고친다고 적음."
+ },
+ {
+  "id": "N130",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "certain inventory amounts related to a single meat product manufacturing plant may have been overstated in the Affected Financials",
+  "note": "내부 제보 뒤 내부·외부 조사. 재고 누적 과대 최대 2,200만 달러. 이익 과대는 재고 과대에서 끌어낸 추정이고 본문은 순매출 영향 없음만 명시. 재작성은 'any restatement' 로 시기 미정."
+ },
+ {
+  "id": "N135",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The restatement results in a decrease to income tax benefit, net and deferred income taxes by $195 million",
+  "note": "해외 세제 혜택 관련 이연법인세 오류. 2024년 순이익 1억 9,500만 달러 과대, 2025년은 약 550만 달러 과소. 재작성본은 8-K 직후 내는 10-K 에 포함(처음 알리는 내용이라 real 과 경계)."
+ },
+ {
+  "id": "N140",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "specifically inappropriate revenue recognition and the inconsistent application of fair value measurement of certain acquired land",
+  "note": "특수관계자 자금이 돌아 들어온 라이선스 매출 795,950달러 취소. 토지 취득가는 798,486달러 증액(이익과 무관)."
+ },
+ {
+  "id": "N145",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company understated the non-cash, non-operating loss related to change in fair value of derivative liabilities",
+  "note": "워런트 행사 직전 재평가 누락. 2024년 손실 약 570만 달러 과소, 비현금."
+ },
+ {
+  "id": "N150",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "the error only affected the balance sheets and had no impact on the statements of operations, stockholders' deficit, or cash flows",
+  "note": "보험료 금융 약정을 부채로 잡지 않아 자산·부채가 같은 금액 과소(380,800·217,600달러). 10-Q 는 정정하지 않고 10-K 에서 재작성."
+ },
+ {
+  "id": "N155",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The reclassification of closing cost incentives will have no impact on gross profit, net income, earnings per share, cash flow, balance sheet, or stockholders' equity.",
+  "note": "주택 구매자 클로징 비용 지원을 매출 차감이 아닌 원가로 처리한 분류 오류. 매출과 원가가 같은 금액 감소. 10-K/A 예정."
+ },
+ {
+  "id": "N160",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "identified certain transactions that were prematurely or incorrectly recognized or not adequately supported",
+  "note": "감사위원회 지휘 아래 이뤄진 검토 결과. 부정행위라는 말은 없어 accounting_error 와 경계. 금액·이익 방향 미기재. 재작성은 전망 문구의 'complete the restatement' 로만 언급."
+ },
+ {
+  "id": "N165",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "there is an approximate understatement of expenses of $83,422, an understatement of revenues of $2,500",
+  "note": "2025년 12월 개설 계좌 명세서를 확인하지 않은 오류. 금액은 작음. 10-K/A 준비 중, 분기보고서 지연."
+ },
+ {
+  "id": "N170",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "to reclassify such buildings as right-of-use (ROU) assets based on lease agreements and ASC 842 Leases",
+  "note": "SEC 직원과의 협의에서 비롯. 소유권 증서 없는 건물을 유형자산에서 사용권자산으로 재분류. 손익 영향은 본문에 없음. 정기보고서 지연 동반."
+ },
+ {
+  "id": "N175",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "intangible asset recorded in connection with a September 4, 2023 transaction was improperly recognized and should be removed from the Company's balance sheet",
+  "note": "4억 9,940만 달러 무형자산 제거 예정, SEC 심사 중 드러남. 과거 감사인 Olayinka 의 규제 제한도 별도 사유로 적음. 이익 영향은 미정량."
+ },
+ {
+  "id": "N180",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "resulted in a material understatement of provision expense and overstatement of net interest income",
+  "note": "부실 대출 관련 이연비용·미수이자 미정리. 2024년 순이익 1,260만→1,140만, 2025년 순손실 2,290만→2,420만 달러. 정정 보고서는 2026-08-12 까지 예정."
+ },
+ {
+  "id": "N185",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company is unable at this time to quantify the effect of the Stock-Based Compensation Errors on the Affected Period",
+  "note": "거래비용 약 140만 달러를 비용 처리(손실 과대 쪽), 성과주식 공정가치 과소(손실 과소 쪽)로 방향이 엇갈림. 합산 영향 미정량."
+ },
+ {
+  "id": "N190",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "should no longer be relied upon with respect to the weighted average number of common shares outstanding and the related basic and diluted net loss per share",
+  "note": "가중평균 주식수와 주당손실만 오류, 순손실은 불변. 10-Q/A 를 8-K 와 동시 제출. 주당손실은 2025년 1분기 -0.47→-1.56 으로 변화가 큼."
+ },
+ {
+  "id": "N195",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "inventories were overstated and cost of revenue were misstated",
+  "note": "재고에 배분한 노무비·간접비 오류(2023~2026년 1분기). 재고 과대는 누적 이익 과대를 시사하나 기간별 방향은 본문에 없음. 오류 자체는 이틀 전(8-19) 10-Q 에서 먼저 공개."
+ },
+ {
+  "id": "N200",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "The change in fair value of convertible notes receivable for the three and six months ended June 30, 2026 increases by the same amount.",
+  "note": "전환사채 채권 평가에 잘못된 지분가치를 입력. 자산과 평가이익 761,001달러 과소."
+ },
+ {
+  "id": "N205",
+  "who": "auditor_4_02b",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "it had recalled Bansal's previously issued audit reports on the Company's consolidated financial statements",
+  "note": "감사인 Bansal 이 2019~2025년 감사보고서를 회수하고 사임. 계기는 관리인 선임을 무효로 본 네바다 법원 명령. 재작성 언급 없음."
+ },
+ {
+  "id": "N210",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "it did not record or disclose its obligations under an employment agreement dated February 18, 2022",
+  "note": "미기록 고용계약과 미공시 소송. 영업비용이 2022~2025 회계연도에 약 11.2만·25만·14.4만·0.3만 달러 늘 예정."
+ },
+ {
+  "id": "N220",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company is in the process of restating the Non-Reliance Periods in an amendment to its previously filed periodic report",
+  "note": "2026-10-26 8-K 의 후속 진행 안내로 양식은 8-K 지만 새 내용 없음. 미보고 고용계약·소송 건. 이 문서에는 이익 방향이 없음."
+ },
+ {
+  "id": "N225",
+  "who": "auditor_4_02b",
+  "cause": "unclear",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The Company provided the Auditor with a copy of the disclosures made in response to Item 4.02 in Amendment No. 1",
+  "note": "2차 정정. 'Notice from the Auditor' 라는 4.02(b) 구획의 소통 문장 교체와 감사인 서한 첨부만. 원인·재작성 여부는 이 문서에 없음."
+ },
+ {
+  "id": "N230",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The errors principally relate to the accounting for the deconsolidation of American Infrastructure Corporation (\"AIC\") and ReElement Technologies Corporation (\"RLMT\")",
+  "note": "10-K/A 를 8-K 직후 제출한다고 적고 재작성 수치도 실음(real 과 경계). 이익 과대는 2025년 말 누적결손이 약 3,740만 달러 늘어난 표에서 판단. 주식보상 중복 490만 달러 등 반대 방향 항목도 있음."
+ },
+ {
+  "id": "N235",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "certain entities that the Company had presented as third parties, including two of its suppliers, were related parties of the Company during the Affected Periods",
+  "note": "특수관계자 거래 미식별·미공시(2022~2026 회계연도). 금액 조정은 재작성 과정에서 확인될 것이라고만 적어 이익 방향 불명."
+ },
+ {
+  "id": "N001",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "to reflect the reclassification of the Revolver balance from a noncurrent liability to a current liability",
+  "note": "회전신용 차입금의 비유동→유동 재분류만. 손익·자본·현금흐름 영향 없다고 명시."
+ },
+ {
+  "id": "N006",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "should have been reported as a gain on the derecognition of a land asset",
+  "note": "토지 출자 160만 달러를 영업수익에서 영업외 이익으로 재분류. 회사는 중요하지 않다고 봤으나 SEC 의견서로 결론이 바뀜. 순손실·EPS 영향 없음."
+ },
+ {
+  "id": "N011",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company filed a revised Form 10-Q/A for the quarter ended March 31, 2024",
+  "note": "8-K/A. 결론과 10-Q/A 제출은 2024-09-12 로 이미 끝난 일. 법인세 414만 달러 과소 계상, 기타수익 과대."
+ },
+ {
+  "id": "N016",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "Royalty Transaction should be accounted for as debt in the Affected Financial Statements",
+  "note": "(a) 회사 결론과 (b) 감사인 보고서 회수 통지가 함께 있음. 로열티 거래는 자본 +0.8백만, 세금은 −7.8백만 달러라 합치면 이익 과대(합산은 판독자 계산)."
+ },
+ {
+  "id": "N021",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "convertible notes payable and related derivative liabilities",
+  "note": "경영진 결론. 전환사채·파생부채 오류, 금액과 방향은 밝히지 않음."
+ },
+ {
+  "id": "N026",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "an increase in net loss of approximately $467,775",
+  "note": "주식보상 공정가치 오류. 이전 감사인(BF Borgers) 자격 정지 뒤 새 감사인의 재감사에서 발견. 10-K 에 수정된 전년도 수치를 싣는다고 함."
+ },
+ {
+  "id": "N031",
+  "who": "company_4_02a",
+  "cause": "unclear",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "financial statements for its fiscal year ended December 31, 2023 should be restated",
+  "note": "원인·금액은 Item 2.02 를 참조하라고만 해서 이 구획에는 없음. 수정 수치는 다음 날(3/14) 10-K 에 실을 예정."
+ },
+ {
+  "id": "N036",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "recorded in the first week of the third quarter of 2024 upon receipt by the customer",
+  "note": "매출 390만 달러의 인식 시점 오류(2분기 과대, 3분기 과소). 재작성 수치를 담은 10-K 를 같은 때 제출한다고 함."
+ },
+ {
+  "id": "N041",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "understatement of research and development expenses, operating expenses and net loss of $260,732",
+  "note": "선급 연구개발비 인식 시점 오류. 대상 기간 순손실은 과소(이익 과대)였으나 기초 누적결손은 반대로 줄어듦."
+ },
+ {
+  "id": "N046",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "These Errors led to an overstatement of depletion expense during the impacted periods.",
+  "note": "감모상각비 과대. 수정하면 2023년 약 140만, 2022년 약 125만 달러 순이익 증가."
+ },
+ {
+  "id": "N051",
+  "who": "auditor_4_02b",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "advised the Company in writing of the need to restate the consolidated financial statements",
+  "note": "8-K/A. 2025-03-25 공시의 후속으로 재작성본을 첨부. 동일 지배 기업 인수를 기초부터 소급 반영, 2021년 순손실 26.7만→117.7만 달러. 사임 전 감사인이 통지."
+ },
+ {
+  "id": "N056",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company had erroneously capitalized software development costs during 2023 and 2024 Quarterly filings",
+  "note": "BF Borgers 자격 정지로 재감사한 것이 계기지만 실제 오류는 개발비 자산화 등 회계 오류. 같은 날 10-K 에 재작성 수치 수록."
+ },
+ {
+  "id": "N061",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "was inadvertently omitted from the financial results for the quarter ended March 31, 2024",
+  "note": "전환사채 발행비용(보너스 주식) 약 280만 달러 누락, 순손실 증가. 10-Q 정정본은 내지 않고 10-K 주석에 반영."
+ },
+ {
+  "id": "N066",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "certain unrecorded financing arrangements and irregularities identified in sales, cost of sales, inventory",
+  "note": "자회사 Lugano 내부 조사. FY2024 신뢰 불가, 재작성 예상. 금액·방향은 추정 불가라고 함."
+ },
+ {
+  "id": "N071",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "qualified as a capital distribution (instead of consideration for sale)",
+  "note": "브라질 합작사 매각 대금 중 약 750만 달러의 처리 오류. 매각손익에 반영된다고만 하고 방향은 적지 않음."
+ },
+ {
+  "id": "N076",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the identified irregularities also existed during fiscal years 2022 and 2023",
+  "note": "N066 의 후속이지만 FY2022·2023 을 새로 신뢰 불가로 넓혀 real 로 봄(갱신으로 볼 여지 있음). 재작성은 확정 문구 없이 '있을 경우의 시점은 추정 불가'라고만 함."
+ },
+ {
+  "id": "N081",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "errors in the treatment of non-cash interest, changes in derivative liabilities and valuation of stock issuances",
+  "note": "FY2023(8월 결산) 과 일부 분기. 금액·방향 없음."
+ },
+ {
+  "id": "N086",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "estimated $2.2 million decrease in net loss for the year ended December 31, 2024",
+  "note": "CFO 가 결론내고 감사위원회·이사회가 추인. 매각예정자산 손상 과대 계상. 2025년 1분기 순이익도 약 50만 달러 증가."
+ },
+ {
+  "id": "N091",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The Company has restated the impacted financial statements for the period",
+  "note": "인수한 현금 207만 달러 누락과 영업권 과대. 재무상태표·현금흐름표만 해당. 재작성은 2025 10-K 에 반영했다고 적음(제출일은 구획에 없음). 분류성 오류로 볼 여지도 있음."
+ },
+ {
+  "id": "N096",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "errors identified in the accounting related to the fair value of the RIFA and the Notes",
+  "note": "수익연동 금융·전환사채 공정가치 오류. 순손익에 영향이 있다고 하나 방향·금액은 없음."
+ },
+ {
+  "id": "N101",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "it had inadvertently overstated non-cash share-based compensation expense",
+  "note": "전날 낸 8-K 의 정정본(8-K/A). 2025년 1분기 주식보상비용 과대. 재작성 수치는 2분기 10-Q 에 이미 실었다고 함."
+ },
+ {
+  "id": "N106",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "these potential impacts resulted from the actions of a payment processing employee",
+  "note": "연결 자회사 BNED 내부 조사. 매출원가 과소(6개월 1,310만 달러)와 매출 350만 달러 과대. 사안은 7/30 8-K 에서 예고, 신뢰 불가 결론은 이번. 3분기 매출원가만 보면 190만 달러 감소."
+ },
+ {
+  "id": "N111",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "because of an error related to certain loan participation agreements",
+  "note": "대출 참여 계약(ASC 860) 처리 오류. 이자수익·이자비용·대손충당금에 영향, 순이익 방향은 없음."
+ },
+ {
+  "id": "N116",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "an error in the Company's accounting for the Series A Warrants",
+  "note": "워런트 부채 1,270만 달러 증가. 2024년은 발행손실·비용 추가로 이익 과대, 2025년 분기는 순손실 370만 달러 감소라 방향이 갈림."
+ },
+ {
+  "id": "N121",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "each in error and not in accordance with Accounting Standards Codification Topic 842, Leases",
+  "note": "이전 공시(매출원가 조사)의 후속이면서 리스 오류라는 새 원인과 FY2024 1·2분기를 새로 추가. 매출총이익은 FY2024 −310만, FY2025 −480만 달러지만 분기별 방향이 다르고 이전 연도는 이익잉여금 증가."
+ },
+ {
+  "id": "N126",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "earnings_overstated",
+  "quote": "understatement of purchased transportation costs and accounts payable in the first nine months of 2025",
+  "note": "운송 매입원가 과소. '중대하게 잘못 표시'라고 했으나 재작성한다는 문구는 이 구획에 없음. 2023·2024년 영향은 검토 중."
+ },
+ {
+  "id": "N131",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "did not impact the Company's net income or earnings per share",
+  "note": "상호 예금망 예금을 무이자에서 이자부로 재분류. 순이익·EPS 는 그대로지만 순이자마진 등 지표는 낮아짐. 회사는 중요하다고 판단."
+ },
+ {
+  "id": "N136",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "modify the accounting methodology and allocate net income or loss to the NCI",
+  "note": "SEC 의견서가 계기. 총손익은 변화 없고 비지배지분 배분만 바뀜. 주주 귀속 손실은 줄어듦(2023년 900만→약 670만 달러). 총손익 기준이면 no_earnings_effect."
+ },
+ {
+  "id": "N141",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "record an additional goodwill impairment charge of approximately $43.2 million",
+  "note": "영업권 손상검사의 장부금액에 이연법인세부채를 잘못 포함. 2025년 3분기 한 분기만 해당."
+ },
+ {
+  "id": "N146",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "a decrease in other general and administrative expenses of $8,250",
+  "note": "오류 금액이 8,250달러뿐이라 소액으로 분류(문서가 중요하지 않다고 적은 것은 아님). 10-Q/A 는 제출 전."
+ },
+ {
+  "id": "N151",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the conversion feature of the Note contains an embedded derivative",
+  "note": "전환사채 내재파생상품 미인식. 순이익에 영향이 있다고 하나 방향은 없음. 감사인 자문을 받아 회사가 결론."
+ },
+ {
+  "id": "N156",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "net loss for the year ended December 31, 2025, from $22.1 million to $630.8 million",
+  "note": "선납 워런트의 희석방지 조정 주식수를 빠뜨림. 워런트 부채 3,040만→6억 3,910만 달러. 비현금."
+ },
+ {
+  "id": "N161",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "Warrants should have been classified as liabilities rather than equity instruments",
+  "note": "달러 표시 워런트의 자본→부채 재분류와 공정가치 변동의 손익 반영. 방향·금액 없음. 회사는 비현금 기술적 오류라고 설명."
+ },
+ {
+  "id": "N166",
+  "who": "auditor_4_02b",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "should have been recorded in the fiscal quarters when services were performed",
+  "note": "감사인 통지로 시작. 제목은 4.02(a), 끝 문장은 4.02(b)로 섞임. 법률비 9,840달러의 분기 귀속 오류라 소액으로 분류. 매출 인식 시점 오류도 있으나 금액 없음."
+ },
+ {
+  "id": "N171",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "$247,544, compared to $80,027 as originally reported",
+  "note": "재감사에서 고객자금·청약미수금 분류 등 여러 오류 발견. 총자산은 줄고 순이익은 늘어남. 정정본에 재작성 수치 수록(N176 본문에 10-K 정정본이 같은 날인 6/8 제출로 적힘). 구획 끝이 잘려 2025년 2분기 이후는 미확인."
+ },
+ {
+  "id": "N176",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "does not intend to file separate amendments to its Quarterly Reports on Form 10-Q",
+  "note": "N171 의 후속으로 2024년 1~3분기를 새로 추가. 재작성 수치는 2025년 10-Q 정정본의 비교 수치로 이미 제시했다고 함. 갱신으로 볼 여지도 있음. 해당 분기 금액 없음."
+ },
+ {
+  "id": "N181",
+  "who": "auditor_4_02b",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "advised management that the Company's previously issued financial statements identified below should no longer be relied upon",
+  "note": "첫 문단은 감사인 통지, 뒤 문단은 경영진이 감사인과 협의해 결론냈다고 적어 섞임. 유동부채 분류 오류에 농장 자산 제거·재고 감액 등 추가 조정. 순손익 방향 없음."
+ },
+ {
+  "id": "N186",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "reclassify (i) the above-referenced instruments from permanent equity to mezzanine equity",
+  "note": "비지배지분의 자본→중간자본 재분류와 매출채권의 비유동 재분류. 증가액 조정이 따르지만 손익 영향은 적지 않음. 감사인 교체(4.01)와 같은 공시."
+ },
+ {
+  "id": "N191",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "a $14.8 million increase in non-cash expense related to the change in fair value",
+  "note": "전환사채 공정가치(레벨 3) 평가 오류. 2026년 1분기 한 분기, 순손실 증가."
+ },
+ {
+  "id": "N196",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "Correction of reported net income from $580,542 to $218,658",
+  "note": "다른 연도 자료를 써서 2분기 수치가 틀림. 순이익은 과대였으나 영업손익은 손실 15.1만→이익 2.3만 달러로 반대 방향."
+ },
+ {
+  "id": "N201",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "inadvertently failed to recognize non-cash deferred tax benefits",
+  "note": "프랜차이즈권 손상에 따른 이연법인세 혜택 누락. 순손실이 약 4.3억·7.2억 달러 줄어듦. 세전손실·현금은 그대로. 내부통제 감사의견도 신뢰 불가."
+ },
+ {
+  "id": "N206",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "it should have been recorded as a reduction of additional paid-in capital",
+  "note": "주선인 워런트 약 100만 달러를 비용으로 잘못 처리, 순손실 과대. 10-Q 정정본을 10/16 에 낸다고 적었고 접수일은 10/17 이라 이렇게 분류(실제 제출 여부는 미확인, 아니면 real)."
+ },
+ {
+  "id": "N211",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "This error resulted in an understatement of Pharma Direct revenue and total revenue",
+  "note": "매출 과소 인식. 상반기 매출 +2,977만, 순이익 +1,485만 달러. 감사위원회의 매출 인식 검토가 진행 중."
+ },
+ {
+  "id": "N216",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "errors in the Company's calculation of revenue under the percent of completion method",
+  "note": "소프트웨어 구독 처리 오류도 포함. 1분기 순이익 −340만, 상반기 +710만 달러로 방향이 갈림. 10-Q/A 를 동시에 제출."
+ },
+ {
+  "id": "N221",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "no amount should have been recognized for either intangible asset",
+  "note": "(a) 이사회 결론과 (b) 감사인 서면 통지가 함께 있고 감사인 통지가 먼저. 이전 불가·무효로 확인된 면허 1,257만 달러를 자산에서 제거, 자본이 결손으로 바뀜. 순손실 영향은 정정본에서 밝힌다고 함."
+ },
+ {
+  "id": "N226",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "should have been bifurcated and accounted for as derivative assets",
+  "note": "전환사채 내재파생상품 미분리. 금액·방향 미정. 등록신고서(S-1) 사용도 중단."
+ },
+ {
+  "id": "N231",
+  "who": "unclear",
+  "cause": "unclear",
+  "noise": "mis_tagged_or_no_402_content",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "(4.02 구획을 찾지 못함)",
+  "note": "파일에 본문이 없음. 추출 실패일 수 있어 항목 오기재라고 단정할 수 없음. 원문 확인 필요."
+ },
+ {
+  "id": "N236",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "earnings_overstated",
+  "quote": "omitted certain year-end expense accruals and treated as offering costs certain professional fees",
+  "note": "재감사에서 발견. 리스 자산·부채 누락, 무형자산 손상 누락, 비용 누락. 이익 과대는 오류 성격에서 읽은 것으로 금액·방향 문구는 없음. 재작성한다는 문구도 구획에 없음."
+ },
+ {
+  "id": "N002",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The 10-K has been restated for an omitted accrual of approximately $15,000 for the Company's obligation to settle Note Payable Incentives",
+  "note": "누락된 대출비용 약 1.5만 달러. 금액은 작지만 감사인 중요성 기준으로 중요하다고 봄. 정정 10-K는 12/30까지 제출 예정."
+ },
+ {
+  "id": "N007",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "should be restated because of a misapplication in the guidance around the valuation for certain of our outstanding shares of Common Stock",
+  "note": "BF Borgers 자격 박탈로 재감사하다가 주식 발행 공정가치 오류가 드러남(계기는 감사인 문제, 직접 원인은 회계 오류). 같은 날 10-K/A로 재작성본 제출. 순손실이 늘어남."
+ },
+ {
+  "id": "N012",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "$10,530 in tax expenses, deferred tax liabilities and accumulated retained profit due to under-provision for tax expenses and deferred tax liabilities",
+  "note": "2024-09-20 결론을 다시 적은 8-K/A. 정정 10-Q/A도 그날 이미 제출. 이익 영향은 1만 달러 남짓."
+ },
+ {
+  "id": "N017",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "it was determined that a restatement is required to consolidate certain proprietary funds in the Company's financial statements",
+  "note": "자체 펀드 연결 누락(VIE). 총자산은 약 8.8억 달러 늘지만 회사 귀속 순이익·자본은 영향 없음. 연결 순이익과 영업이익 표시는 바뀜."
+ },
+ {
+  "id": "N022",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "inaccurate valuation of and accounting for share-based compensation awards granted to employees and nonemployee directors, and issued in exchange for goods and services",
+  "note": "2017~2020년 옛 기간 대상. 전환사채·워런트 회계 오류도 포함. 재작성한다는 문장과 금액은 구획 안에 없음."
+ },
+ {
+  "id": "N027",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "no_earnings_effect",
+  "quote": "As a result, the Company will not be restating the Previously Issued Financial Statements.",
+  "note": "2025-01-07 원 공시를 거둬들이는 8-K/A. 사모 재가격에 따른 손실 8만 달러는 불필요하고 자본 내 소액 재분류뿐이라고 결론."
+ },
+ {
+  "id": "N032",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The restatement was required to correct an error of not expensing stock awards and cash bonuses that were earned and not paid",
+  "note": "감사인이 오류를 찾았으나 결론은 이사회. 3분기 순이익 6.9만 달러가 순손실 42.8만 달러로 바뀜."
+ },
+ {
+  "id": "N037",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The Company previously used debt modification accounting for this transaction but it has since been determined that extinguishment accounting should have been used.",
+  "note": "전환사채 교환 회계 오류. 공정가치 금액이 미정이라 이익 방향은 밝히지 않음."
+ },
+ {
+  "id": "N042",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "is expected to result in a decrease to the income tax benefit and an increase in total comprehensive loss of approximately $12.5 million",
+  "note": "인수 전 회사(Predecessor) 기간의 이연법인세자산 평가충당금 누락. 7/30 이후 기간은 영향 없음."
+ },
+ {
+  "id": "N047",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "the Company failed to recognize a decrease in the fair value of its warrant liability in the amount of $552,173 in its statement of operations",
+  "note": "워런트 부채 공정가치 감소(이익)를 빠뜨려 손실이 과대 표시됨."
+ },
+ {
+  "id": "N052",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "due to certain errors in such financial statements relating to the recording and reporting of the total number of outstanding shares of common stock",
+  "note": "발행주식수 기록 오류. 이익 영향은 적지 않음. Item 3.01도 함께 제출."
+ },
+ {
+  "id": "N057",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "expected to increase accrued expenses, total liabilities and accumulated deficit by $3.3 million",
+  "note": "라이선스 계약 부채 과소 계상. 방향은 누적결손금 증가에서 읽음. 정정 보고서 없이 2024 10-K 안에서 재작성."
+ },
+ {
+  "id": "N062",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "certain technical accounting matters associated with goodwill impairment, changes in contingent consideration, and amortization of intangibles, including related tax impacts thereof",
+  "note": "합병 상대 사업부의 결합재무제표가 대상. 금액·방향 미정. 감사보고서도 신뢰 불가로 적음."
+ },
+ {
+  "id": "N067",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "the carrying value of the 2027 Notes should have been presented as current liabilities rather than long-term liabilities for the Affected Periods",
+  "note": "전환사채 6.9억 달러의 유동/비유동 분류 오류만. 손익·총부채·자본 영향 없음. 정식 재작성이며 금액 자체는 큼."
+ },
+ {
+  "id": "N072",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "expected to result in a reduction of approximately $1.9 million in sales and $1.4 million in net income",
+  "note": "주요 고객의 연말 판촉 할인 과소 추정."
+ },
+ {
+  "id": "N077",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "resulting in an understatement of the following non-cash accounts - additional paid-in capital and non-operating expenses, which were determined to be material",
+  "note": "전환사채 공정가치 가정·전환 시 평가 오류. 비현금 비용 과소."
+ },
+ {
+  "id": "N082",
+  "who": "company_4_02a",
+  "cause": "other",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "an error in the related party transaction disclosure in Footnote 5 incorrectly stating that the underwriter in the Company's initial public offering was a related party",
+  "note": "SPAC의 주석 서술 오류뿐이고 숫자 오류는 언급 없음(이익 영향 없음은 이 점에서 판단). 본문 결론일은 July 15, 2024로 적혀 있어 오기로 보임."
+ },
+ {
+  "id": "N087",
+  "who": "company_4_02a",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "Given the circumstances giving rise to Borgers' dismissal, the Company asked Bush to re-audit its financial statements",
+  "note": "2023년 분기를 추가한 8-K/A. BF Borgers 제재 뒤 재감사에서 정정 발생. 10-K/A는 2025-06-02에 이미 제출. 구체적 회계 오류와 방향은 적지 않음."
+ },
+ {
+  "id": "N092",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "which was previously classified as research and development expense, but should have been classified as an acquired diagnostic asset",
+  "note": "마일스톤 지급 40만 달러를 비용 대신 자산으로 바꿈. 비용이 줄어 손실 축소 방향(방향은 이 문장에서 읽음)."
+ },
+ {
+  "id": "N097",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "it had inadvertently overstated non-cash share-based compensation expense related to 1,486,667 restricted stock units",
+  "note": "재작성본이 2025년 2분기 10-Q에 이미 실렸다고 적음(그 제출일은 본문에 없음). 비용 과대 계상."
+ },
+ {
+  "id": "N102",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "treated non-cash obligations related to under-construction and ramping hospitals as equity rather than liabilities and should be restated",
+  "note": "자본을 부채로 바꾸는 분류가 중심. 2025년 1분기 세전이익은 200만~1,000만 달러 늘 것으로 추정, 2024년 손익 영향은 따로 적지 않음. 자본은 감소."
+ },
+ {
+  "id": "N107",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "the Company's re-evaluation of the classification of certain revenue that has been reported as an agent rather than as principal, and related cost of goods sold",
+  "note": "매출 순액/총액 표시 오류. 매출과 매출원가가 같이 늘고 영업이익·순손실은 그대로. 다른 계약은 검토 중."
+ },
+ {
+  "id": "N112",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The Error resulted in an overstatement of the Company's tax benefit and deferred income tax account of approximately $5.5 million",
+  "note": "이월결손금 세금 계산 오류. 2024년 주당순이익 0.20에서 0.14달러로 감소."
+ },
+ {
+  "id": "N117",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "an increase in net loss attributable to Century Casinos, Inc, shareholders of approximately $25.4 million",
+  "note": "영업권 손상 계산 오류로 손상차손 2,650만 달러 추가. 5일 안에 정정본 제출 예정."
+ },
+ {
+  "id": "N122",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "the debt should be reclassified as a current liability in its entirety on the Company's balance sheet as opposed to long-term debt",
+  "note": "차입금 863만 달러의 유동 재분류만. 다만 원인이 대출 약정 위반(부도 사유 통지)이라 내용은 가볍지 않음."
+ },
+ {
+  "id": "N127",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "was unintentionally omitted from the total general and administrative expense line item on the income statement",
+  "note": "인수 성공보수로 준 주식 약 1,239만 달러를 비용에서 누락."
+ },
+ {
+  "id": "N132",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "result in overstatements of cash and revenue and understatement of selling, general and administrative expense in the consolidated statement of operations",
+  "note": "현금 미대사·리스·매출 인식 등 여러 오류. 방향은 현금 오류 항목 기준이고 전체 순액은 밝히지 않음. 10-K 제출도 지연."
+ },
+ {
+  "id": "N137",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Greenshoe Rights required classification as a liability and marked to market at each reporting date",
+  "note": "우선주 매수권을 부채로 재분류. 2분기 순손실은 2,874만 달러 증가, 3분기는 1,141만 달러 이익 방향, 9개월 누적은 1,732만 달러 손실 증가. 10-K에 재작성 수치 포함, 10-Q/A는 예정."
+ },
+ {
+  "id": "N142",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "resulting in understatements of Income from Operations and Net Income",
+  "note": "자가보험 자회사 부채 회계 오류. 순이익이 2023년 3,270만, 2024년 2,290만 달러 늘어나는 방향. 계기는 이전 감사인의 PCAOB 등록 취소에 따른 재감사."
+ },
+ {
+  "id": "N147",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The accounting errors relate to certain inputs and assumptions used in the valuation models for SAFEs and SBC",
+  "note": "SAFE와 주식보상 평가 가정 오류. 금액·방향은 평가 중."
+ },
+ {
+  "id": "N152",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The error resulted in an approximate $2.2 million overstatement of revenue or approximately 8% and 3% of revenue (as previously reported)",
+  "note": "비화폐성 교환 매출 과대 등. 2025년 3분기 순손실 236만 달러, 9개월 205만 달러 증가."
+ },
+ {
+  "id": "N157",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "management concluded that the Company acted as an agent rather than as a principal for a significant portion of these arrangements",
+  "note": "원 8-K를 명확히 고친 8-K/A. 매출·매출원가가 같은 금액만큼 과대, 매출총이익 영향 없음(표시 문제)."
+ },
+ {
+  "id": "N162",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company's digital assets were overstated, while net loss and general and administrative expenses were understated",
+  "note": "도지코인 7,000만 개 이전이 장부에 누락. 원 10-Q 제출 일주일 뒤 공시."
+ },
+ {
+  "id": "N167",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the accounting treatment previously applied should be revised from a business combination framework to an asset acquisition framework",
+  "note": "SEC 직원과 협의 뒤 경영진이 결론. 인수 회계 변경이고 이익 방향은 없음. 정정본은 제출했거나 제출 예정이라고 적음."
+ },
+ {
+  "id": "N172",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company's failure to properly account for the liability associated with its warrants issued during the fiscal years ended September 2025 and 2024",
+  "note": "워런트 부채, 지분매입계약(SEPA), 제한주식 오류. 새 감사인 검토 중 발견. 금액·방향 미정이고 다른 영역도 검토 중."
+ },
+ {
+  "id": "N177",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company had inadvertently failed to record a derivative liability of $1,319,366 related to certain convertible debt",
+  "note": "감사인이 오류를 찾아 재감사를 권했지만 결론은 감사위원회. 전환사채 파생부채 누락이고 이익 영향은 적지 않음. 재작성은 정정본 제출 문장에서 읽음."
+ },
+ {
+  "id": "N182",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "Ballengee Group, although the legal acquiree, should have been identified as the accounting acquiror in the Transaction",
+  "note": "인수 주체를 거꾸로 봄(역취득 자본재구성). 재작성 의사는 전망 문구에만 나옴. 금액·방향 없음."
+ },
+ {
+  "id": "N187",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company expects to record a sales tax liability of approximately $1,767 thousand (sales tax plus interest) and income tax liability of approximately $210 thousand",
+  "note": "주·지방 판매세와 소득세 미납 의무 누락. 비용·세금이 늘어나는 방향(부채와 비용 항목에서 읽음)."
+ },
+ {
+  "id": "N192",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "the Company reported basic and diluted EPS of $2.19 per share, an overstatement of $0.80 per share",
+  "note": "참가적 워런트에 이익을 나누지 않은 주당순이익 계산 오류. 순이익 금액 변경은 언급 없고 주당순이익만 과대."
+ },
+ {
+  "id": "N197",
+  "who": "unclear",
+  "cause": "unclear",
+  "noise": "mis_tagged_or_no_402_content",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The information set forth in Item 4.01 is hereby incorporated by reference into this Item 4.02.",
+  "note": "4.02 구획에는 내용이 없고 4.01(감사인 변경) 참조뿐. 8-K/A이기도 함. 실제 내용은 4.01을 봐야 판단 가능."
+ },
+ {
+  "id": "N202",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The Error resulted in an additional valuation allowance of approximately $8.40 million being required as of December 31, 2025.",
+  "note": "이연법인세자산 평가충당금 부족. 2025년 순손실 315만에서 1,155만 달러로 증가."
+ },
+ {
+  "id": "N207",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "incorrect valuation inputs and methodology were used in the initial and subsequent measurement of the Warrants",
+  "note": "대출기관 워런트와 전환사채 내재파생 평가 오류. 이자비용 과소·과대와 평가손익이 기간별로 엇갈림. 매출·영업손실·현금 영향 없음."
+ },
+ {
+  "id": "N212",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "Failure to timely write-off fixed assets, primarily related to sale leaseback transactions",
+  "note": "2026-02 재작성 뒤 새로 드러난 고정자산 오류로 다시 재작성. 방향은 적지 않음. 10-Q도 제때 못 낸다고 밝힘."
+ },
+ {
+  "id": "N217",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The errors had no impact on the Company's balance sheets, net income/(loss), statements of changes in shareholders' deficit, statements of cash flows",
+  "note": "SPAC 상환대상 주식 증가액 배분 오류로 주당손실만 -0.65에서 -0.04로 정정. 같은 날 낸 10-Q에 반영, 별도 정정본 없음."
+ },
+ {
+  "id": "N222",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "errors identified in the accounting for Marnell Gaming LLC's 50% interest in Smooth Bourbon, LLC, a consolidated variable interest entity",
+  "note": "연결 자회사의 외부 지분 회계 오류. 금액·방향 없음."
+ },
+ {
+  "id": "N227",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "The fair value of the Company's Series A SPA asset was not recognized for the Non-Reliance Periods.",
+  "note": "SPAC의 우선주 매매계약 자산 698만 달러 누락. 순손실이 같은 금액만큼 줄어듦."
+ },
+ {
+  "id": "N232",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "impacts the reported basic and diluted earnings per share but has no impact on the Company's balance sheet, net income (loss)",
+  "note": "주당순이익 계산 오류만. 순이익 영향 없음, 주당순이익 방향은 적지 않음. 10-K 정정본 제출 예정."
+ },
+ {
+  "id": "N237",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "did not include an impairment charge on the Company's finite-lived license intangible assets",
+  "note": "8-K/A로 10-K/A 제출(12/16) 사실과 2026년 1분기 신뢰 불가를 새로 추가. 리스 미계상, 손상·비용 누락. 이익 방향은 누락 비용에서 읽음."
+ },
+ {
+  "id": "N003",
+  "who": "company_4_02a",
+  "cause": "other",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "was not fully reviewed by the auditor and should no longer be relied upon",
+  "note": "8-K/A. 직접 사유는 원 10-Q 를 감사인이 다 검토하지 않은 것. 법인세 10,530달러 과소 계상 등은 2024-09-20 10-Q/A 로 이미 고침."
+ },
+ {
+  "id": "N008",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "a discrepancy in the undistributed profits balances, from the ending balances at December 31, 2023",
+  "note": "자회사 시산표 불일치. 손익에 불리한 영향이라고만 적고 방향·금액은 없음."
+ },
+ {
+  "id": "N013",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "general and administrative expenses were understated and net income was overstated",
+  "note": "신탁계정이 있는 회사지만 원인은 약속어음 부채 20만 달러 과소 계상(워런트·지분 분류 아님)."
+ },
+ {
+  "id": "N018",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "will be reflected in an amendment to the Company's Amended Report on Form 10-K/A, to be filed later today",
+  "note": "재감사 중 발견. 무형자산 상각 추가, 영업권 손상 시점을 2023년에서 2022년으로 이동 등 연도별 방향이 섞임. 같은 날 10-K/A 제출 예정이라 당일 재작성으로 분류."
+ },
+ {
+  "id": "N023",
+  "who": "company_4_02a",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "Crowe LLP, did not provide final approval to include the audit opinion",
+  "note": "감사인 최종 승인 전에 10-K 를 제출. 의견 철회가 아니라 미승인이며 가장 가까운 분류로 넣음. 10-K/A 제출 예정이나 수치 재작성이라고는 적지 않음."
+ },
+ {
+  "id": "N028",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the Company identified an error which overstated revenue by $472,000 in the first quarter of 2024",
+  "note": "문서는 매출 과대만 명시, 이익 영향은 매출에서 추정. IFRS 에서 미국 회계기준으로 바꾸는 중 발견."
+ },
+ {
+  "id": "N033",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "there was no impact to the Net Cash Provided by Financing Activities line item",
+  "note": "현금흐름표 재무활동 안의 차입 순액·총액 표시 오류. 10-Q 는 정정하지 않고 2024 10-K 에 고친 값을 실음."
+ },
+ {
+  "id": "N038",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "These errors primarily relate to the previously recorded impairment associated with the Company's industrial facility located in Clarksville, Tennessee",
+  "note": "손상차손 재평가 진행 중. 재작성한다는 문장과 방향·금액이 없음."
+ },
+ {
+  "id": "N043",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The Restatement corrects a $3.6 million misstatement which relates to the incorrect measurement and removal from the financial statements",
+  "note": "부채를 잘못 없앤 오류. 이익 과대는 부채 제거에서 추정한 것이고 문서에 손익 방향이 직접 적혀 있지는 않음."
+ },
+ {
+  "id": "N048",
+  "who": "company_4_02a",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "inappropriately filed its Annual Report on Form 10-K for the year ended December 31, 2024 (the \"Annual Report\") prior to the completion of the audit",
+  "note": "감사 완료 전 10-K 제출, 감사보고서 미승인·계속기업 의문 문단 누락. 10-K/A 로 고칠 예정이나 수치 재작성 언급은 없음."
+ },
+ {
+  "id": "N053",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "incorrectly concluded that certain contract payment milestones represented performance obligations for which revenue could be recognized",
+  "note": "매출 조기 인식으로 읽혀 이익 과대가 추정되지만 문서는 '중요하게 잘못 표시'라고만 적음."
+ },
+ {
+  "id": "N058",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "Net income (loss) will increase by $5.2 million, for the three and nine months ended September 30, 2024",
+  "note": "선도매입계약 부채 공정가치 조정 때의 사무 착오. 비현금."
+ },
+ {
+  "id": "N063",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The errors relate to the Company's accounting for loans originated pursuant to third-party loan origination programs",
+  "note": "순액 처리를 총액 처리로 변경. 순이익이 영향받는다고 적었으나 방향은 없음. 영업권 손상 평가도 진행 중."
+ },
+ {
+  "id": "N068",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "$204,847 in Unrealized Losses on Investment Securities has been reclassified as Other Comprehensive Income",
+  "note": "순손실 809,255달러에서 668,255달러로 줄어듦. 대상은 이전 8-K 에 실은 미감사 연간 재무제표이고 재작성 값이 이 8-K 에 함께 실림. 표 합계가 서로 맞지 않는 곳이 있음."
+ },
+ {
+  "id": "N073",
+  "who": "unclear",
+  "cause": "unclear",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The revised disclosure now includes all required elements of Item 4.02(b) and supersedes the related disclosures in the Original Report in their entirety",
+  "note": "8-K/A 의 설명 문단만 있고 본문이 없음. '회사의 결론'이라면서 4.02(b) 를 인용해 주체가 엇갈림."
+ },
+ {
+  "id": "N078",
+  "who": "company_4_02a",
+  "cause": "other",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "no_earnings_effect",
+  "quote": "the Company hereby withdraws its prior conclusion that the financial statements for the Affected Periods should no longer be relied upon",
+  "note": "8-K/A. 앞서 낸 신뢰 불가 결론을 철회하고 중요한 오류가 없다고 밝힘(반대 방향 공시). 원 공시는 전 감사인과의 논의에 근거했다고 적음."
+ },
+ {
+  "id": "N083",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "restate the Financial Statements for the Non-Reliance Periods to reflect the Brazilian JV Sale as discontinued operations",
+  "note": "중단영업 표시와 부문 주석 오류. 표시 성격이 강하지만 회사가 유의적 영향이라 적음. 순이익 방향은 없음."
+ },
+ {
+  "id": "N088",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Restatement will result in a decrease of approximately $3.9 million in revenue and a similar decrease in net loss from operations",
+  "note": "매출은 과대였으나 원문은 영업손실도 '감소'한다고 적어 서로 어긋남. 문구 오류일 수 있어 방향 미정으로 둠."
+ },
+ {
+  "id": "N093",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The errors were presentation-only in nature and had no impact on total cash, cash equivalents, or restricted cash",
+  "note": "비현금 이자비용의 현금흐름표 분류 오류. '재작성' 단어 대신 10-Q/A·10-K/A 로 재분류해 고친다고 적음."
+ },
+ {
+  "id": "N098",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "should be presented as an offset to revenue rather than as a component of operating expense",
+  "note": "고객계약 무형자산 상각비의 표시 위치 변경(매출 감소, 비용 감소). 순손실 불변은 추정이며 문서에 직접 적혀 있지 않음."
+ },
+ {
+  "id": "N103",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "an increase of approximately $500,000 to previously reported operating expenses and net loss for the Non-Reliance Period",
+  "note": "8-K/A. 감사위원회가 감사인과 논의했음을 명확히 하는 정정. 재작성 10-Q/A 는 2025-08-14 에 이미 제출. 원인은 주식보상비용 계산 오류."
+ },
+ {
+  "id": "N108",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "incorrectly configured resulting in understatements of share-based compensation expense",
+  "note": "주식보상 시스템 이전 때의 설정 오류로 순손실 과소. 비현금."
+ },
+ {
+  "id": "N113",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "investigation into possible inaccurate disclosures, inconsistent record-keeping, and other actions (the \"Investigation\") of the Company's past executive management",
+  "note": "전 경영진 조사, 가공·부적절 부채 약 70만 달러, 이사회 승인 없는 증권 발행. 2021~2025년 광범위. 재무 영향 미확정."
+ },
+ {
+  "id": "N118",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "an error was identified in the classification of cash flows between operating and investing activities",
+  "note": "대출 참여분 매각대금의 현금흐름 분류 오류. 손익·재무상태 영향 없음. 회사는 금액 기준으로는 중요하다고 판단."
+ },
+ {
+  "id": "N123",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "There is no change to earnings per share as reported in the Original Comprehensive Form 10-K",
+  "note": "스폰서의 B주 430만 주를 A주로 바꾼 것을 반영하지 않은 오류. 재무상태표·자본변동표와 가중평균 주식수 표시만 조정."
+ },
+ {
+  "id": "N128",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The errors are expected to have no impact on the Balance Sheets, Income Statements and Statements of Cash Flows",
+  "note": "잔여 수행의무 주석 한 곳의 오류. '재작성' 단어 없이 10-K/A·10-Q/A 로 고친다고 적음. 감사보고서도 신뢰 불가로 포함."
+ },
+ {
+  "id": "N133",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "it had not appropriately classified purchases and originations of notes receivable, and proceeds from repayments thereof, as \"investing activities\"",
+  "note": "현금흐름표 분류만(영업현금흐름 4,090만 달러에서 1억 3,065만 달러로). 과거 보고서는 정정하지 않고 2025 10-K 에 반영."
+ },
+ {
+  "id": "N138",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "property, plant and equipment was overstated as a result of the improper continued capitalization of carrying values of assets committed to demolition",
+  "note": "손상차손을 제때 인식하지 않음(이익 과대는 이 서술에서 도출). 8-K 와 동시에 10-K/A·10-Q/A 제출."
+ },
+ {
+  "id": "N143",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "an aggregate increase in previously reported expense of between $1.6 million to $1.8 million",
+  "note": "과거 주 판매세·사용세 부채 누락. 2025 10-K 에서 재작성 예정."
+ },
+ {
+  "id": "N148",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "to correctly record an amount in short term loans erroneously omitted from the Original Filing",
+  "note": "단기차입금 누락. 금액·손익 영향 없음. 10-Q/A 는 제출 예정."
+ },
+ {
+  "id": "N153",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "relate to the Non-Reliance Period's stock award valuation and timing, and lack of option disclosures",
+  "note": "주식보상 평가·시점 오류. 방향·금액 없음."
+ },
+ {
+  "id": "N158",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "Net income (loss) was overstated by an estimated $9.8 million for the fiscal year ended December 31, 2024",
+  "note": "퇴직 자격자 주식보상비용 인식 시점 오류. 2025년도 340만 달러 과대. 의도적 부정은 없었다고 적고 보수 환수 예정. 감사보고서도 신뢰 불가."
+ },
+ {
+  "id": "N163",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "previously reported net loss for the three months ended February 28, 2026 has increased from $(7,001) to $(85,755)",
+  "note": "영업권 78,754달러 손상 누락. 10-Q/A 는 2026-05-08 에 이미 제출했고 이 8-K 는 기한을 넘긴 사후 공시."
+ },
+ {
+  "id": "N168",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The error did not impact the Company's revenues, expenses, net income (loss), cash flows, financial position, or shares outstanding at period end",
+  "note": "가중평균 주식수 계산식 누락. 순이익은 그대로이나 주당이익은 3개월 0.02달러, 9개월 0.01달러 과대."
+ },
+ {
+  "id": "N173",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "an error in the calculation of the weighted-average number of shares outstanding used in determining basic and diluted earnings per share",
+  "note": "순손익 영향 없음. 주당이익은 기간에 따라 과대(최대 4.26달러)·과소(0.08달러)가 섞임."
+ },
+ {
+  "id": "N178",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the warrants should have been classified as derivative liabilities and measured at fair value",
+  "note": "워런트를 자본으로 잘못 분류. 평가이익 81.3만 달러와 발행대금 초과분 289.6만 달러가 각각 과소, 합치면 이익 과대(계산해서 얻은 방향)."
+ },
+ {
+  "id": "N183",
+  "who": "auditor_4_02b",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "GreenGrowth was withdrawing their opinion on the December 31, 2025",
+  "note": "감사인이 의견을 철회. 철회 이유는 이 구획에 없음. 새 감사인이 2025년을 다시 감사."
+ },
+ {
+  "id": "N188",
+  "who": "auditor_4_02b",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The correction does not affect the Company's net loss, net loss per share, cash flows or working capital",
+  "note": "감사인이 먼저 통보(7/31)하고 회사 임원이 뒤따라 결론(8/3). 합병 대가 우선주 공정가치 오류로 영업권·자본 1,577만 달러 감소."
+ },
+ {
+  "id": "N193",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The restated financial statements are included in the Second Amendment, filed with the SEC concurrently herewith",
+  "note": "2024·2025년 순손실은 그대로라고 적음. 다만 누적손실은 약 210만 달러 늘고 2025년 매출은 약 260만 달러 줄어듦."
+ },
+ {
+  "id": "N198",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "inappropriately accounting for fees and obligations owed to legal advisors",
+  "note": "상장 직후 재무상태표 한 장만 대상. 없는 채무를 기록하고 현금을 지급함. 손익 영향 언급은 없고 상장비용·자본 항목이라 영향 없음으로 봄."
+ },
+ {
+  "id": "N203",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "resulted in an overstatement of revenue and cash in the fourth quarter of 2020",
+  "note": "2020·2021년 이익은 과대, 2022년 이후는 상각비 감소로 과소. '거래의 실제 성격'이라는 표현이 있어 부정 가능성이 비치나 문서는 회계 오류 두 건으로 적음. 구획 뒤가 잘림."
+ },
+ {
+  "id": "N208",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the number of private placement units, outstanding Class A ordinary shares subject to possible redemption and warrants previously reported in Notes 4, 7 and 8",
+  "note": "주석의 사모 유닛·상환 대상 주식·워런트 수량 오류. 10-Q/A 를 2026-10-16 동시 제출한다고 적음. 손익 영향 언급 없음."
+ },
+ {
+  "id": "N213",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "correcting these errors will increase its net loss by approximately $421,000 in the aggregate for the Non-Reliance Periods",
+  "note": "비용 누락, 재고로 잘못 올린 비용, 매출 기간 오류, 우선주 분류 오류."
+ },
+ {
+  "id": "N218",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "increase net loss by approximately $12.5 million for the year ended December 31, 2024",
+  "note": "8-K/A(원 공시 전체를 다시 실음). 워런트 분류, 위성 손상, 개발비 자산화, 매출 인식이 겹침. 2024년은 손실 증가, 2025년은 약 550만 달러 감소. 구획 뒤가 잘림."
+ },
+ {
+  "id": "N223",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "previously reported within operating activities in the Statement of Cash Flows rather than financing activities",
+  "note": "2026년 1월 차입금의 현금흐름표 분류 오류. 손익·재무상태 영향 없음. 회사는 중요한 오류라고 적음."
+ },
+ {
+  "id": "N228",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The correction of these errors increased the Company's previously reported net loss",
+  "note": "비용 기간 오류, 전 임원 부채 누락 등으로 순손실 약 25.3만 달러 증가. 10-Q/A 제출 예정."
+ },
+ {
+  "id": "N233",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The errors principally relate to the accounting for the deconsolidation of American Infrastructure Corporation",
+  "note": "8-K/A. 재감사 중 발견. 2025년 말 누적결손이 3,745만 달러 커져 이익 과대로 봄(손익계산서 표는 잘려서 직접 확인 못 함). 10-K/A 를 8-K 직후 제출한다고 적음."
+ },
+ {
+  "id": "N238",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The correction is expected to reduce revenue and goodwill and increase net loss",
+  "note": "보증금·수입관세 환급 약 147.5만 달러를 채굴 매출로 잘못 분류."
+ },
+ {
+  "id": "N004",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "resulted in the issuance of 320,000 additional shares of common stock and increased the net loss for the period by $80,000",
+  "note": "사모 발행가 재조정(주식수·비용) 누락. 2024년 6월 분기 10-Q."
+ },
+ {
+  "id": "N009",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The Errors did not affect the Company's financial statements, only the Company's presentation of information regarding Advantis included in Note 10.",
+  "note": "비연결 자회사 요약 재무정보(주석 10)만 틀림. 자회사 순이익은 310만 → 약 50만 달러로 줄지만 회사 본체 이익은 무관. 10-K/A 제출 예정."
+ },
+ {
+  "id": "N014",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "cash outflows covering loan activities with the Company's parent company were incorrectly reflected within \"Cash provided by (used for) operating activities - continuing operations\"",
+  "note": "현금흐름표 분류 오류만. 금액은 4억~11억 달러로 크고 회사는 중대하다고 적음. 손익·재무상태표 영향 없음."
+ },
+ {
+  "id": "N019",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "material misstatements related to certain warrants which were exercised during the three months ended March 31, 2024",
+  "note": "행사된 워런트를 조건부 대가 공정가치 변동에 반영하지 않음. 이익 방향은 적지 않음."
+ },
+ {
+  "id": "N024",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The reclassification from business combination to recapitalization does not affect the Company's net loss, stockholders' equity, basic or diluted earnings per share, cash flow",
+  "note": "SEC 의견서가 계기. 인수 회계를 사업결합에서 자본재구성으로 바꿈. 재무상태표·자본변동표에는 중대한 영향이라고 적어 real 과의 경계."
+ },
+ {
+  "id": "N029",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "no_earnings_effect",
+  "quote": "record a like amount, to the consumer fintech loan credit enhancement on the balance sheet and non-interest income, with no net income impact",
+  "note": "3월 4일 8-K 의 정정본(8-K/A). 대손충당금 마감 절차를 끝내지 않고 10-K 를 제출함. 조정한다고만 하고 재작성이라는 말은 없음."
+ },
+ {
+  "id": "N034",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "did not impact the Company's net income or earnings per share for any of the Affected Periods",
+  "note": "핀테크 제휴 대출의 총액/순액 표시 오류에 더해 자산이 130만~340만 달러 과대. 순이익 영향은 없음."
+ },
+ {
+  "id": "N039",
+  "who": "auditor_4_02b",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "advised the Company in writing of the need to restate the consolidated financial statements of the Company for the year ended December 31, 2021",
+  "note": "사임 전 감사인 KCCW 의 서면 통지. 공통지배 인수를 기초부터 소급 합산하지 않음. 2021년 재무제표를 2025년에 늦게 공시. 이익 방향은 적지 않음."
+ },
+ {
+  "id": "N044",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "Understatement of non-cash restricted stock expense and related corrections of accrued liabilities, additional paid in capital, and accumulated deficit",
+  "note": "재고 과대와 주식보상비용 과소. 이익 과대는 두 오류의 방향에서 읽은 것(순이익 금액은 없음). 재작성본은 2024 연차보고서에 포함 예정."
+ },
+ {
+  "id": "N049",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company restated the Prior Financial Statements by filing Amendment No. 1 on Form 10-K/A to its Annual Report",
+  "note": "2024년 12월에 이미 재작성 제출, 8-K 는 2025년 4월. 배경은 BF Borgers 정지에 따른 재감사이나 직접 원인은 매출채권·재고 오류. 이익 방향은 명시 없음."
+ },
+ {
+  "id": "N054",
+  "who": "company_4_02a",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "took actions that resulted in an overstatement of sales, premature recognition of sales, and underreporting of credit notes",
+  "note": "두바이 지점 부정 조사 결과. 같은 8-K 에 재작성 수치표 포함(순이익 540만·410만·140만 달러 감소). 감사의견도 신뢰 불가."
+ },
+ {
+  "id": "N059",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "incorrectly applied accounting guidance on the share-based payments, (ii) incorrectly recognized interest expenses upon the conversion of convertible debts",
+  "note": "주식보상·전환사채 이자·비지배지분 오류. 재작성이라는 말 대신 Restated Period 와 10-K 정정 제출 예정으로 표현. 이익 방향은 적지 않음."
+ },
+ {
+  "id": "N064",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company's management determined that the 2023 Amendment is not required, as the corrections were adequately addressed in the Form 10-K",
+  "note": "원 8-K 의 후속 정정. 2023 정정본은 내지 않고 2024 10-K 에 담긴 정정으로 갈음. 새 오류는 없음."
+ },
+ {
+  "id": "N069",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "identified an adjustment to inventory resulting in an increase to costs of goods sold, which resulted in a €5.7 million increase in the amount of Networks' 2024 loss",
+  "note": "자회사 재고 오류. 감사위원회 내부 조사 병행(오류가 감사위·감사인에게 전달되지 않음)이라 misconduct_or_investigation 과 경계. 감사의견도 신뢰 불가."
+ },
+ {
+  "id": "N074",
+  "who": "company_4_02a",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company filed an amendment to the 2023 Form 10-K in order to give effect to the restated financial statements",
+  "note": "BF Borgers 자격 정지로 재감사. 이사회 결론 2025-03-26, 정정본 제출 06-02, 8-K 접수 06-09. 오류 내용·방향은 적지 않음."
+ },
+ {
+  "id": "N079",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "does not impact net income over the life of the portfolio, but changes the timing of when elements of the programs are recognized for accounting purposes",
+  "note": "제3자 대출 프로그램의 순액→총액 표시와 파생 회계. 초기 연도 순이익은 낮아질 것으로 적었으나 시점 차이라 기간별 방향은 확정하지 않음."
+ },
+ {
+  "id": "N084",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "reflect a decrease of $35,778,000 in total assets and total shareholders' equity at March 31, 2025",
+  "note": "우선주 매입 옵션의 공정가치를 과대 계상. 손익 영향은 없으나 자산·자본 감소가 큼."
+ },
+ {
+  "id": "N089",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "material errors in the Non-Reliance Periods primarily related to variable consideration, including the estimates for sales returns and customer rebates",
+  "note": "반품·리베이트 추정 오류(ASC 606). 정기보고서 제출 지연 중. 금액·방향은 적지 않음."
+ },
+ {
+  "id": "N094",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The identified errors did not result in any impact on the Company's cash and short-term investment position, liquidity, or results of operations.",
+  "note": "전환우선주를 영구자본에서 임시자본으로 재분류하고 주당이익 계산 방식을 바꿈. 회사는 중대한 오류라고 적음."
+ },
+ {
+  "id": "N099",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The correction of the error did not impact the statement of operations, stockholders' equity, total cash flows, net loss or comprehensive loss.",
+  "note": "인수 추가 대가 510만 달러를 영업권·미지급금으로 기록하지 않음(부채 과소)."
+ },
+ {
+  "id": "N104",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the failure to identify and accrue for sales and use taxes in relation to VSee Lab's revenue-generating transactions to taxable customers",
+  "note": "판매세·매출 귀속시기·합병일 미지급비용 등 12가지 오류. 합산 효과는 10-K 에서 밝힌다고 적음. 결론은 7월 17일과 8월 22일, 접수는 8월 28일."
+ },
+ {
+  "id": "N109",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "the valuation methodology applied in the original filings understated stock-based compensation expense",
+  "note": "용역 대가 주식의 평가 오류. 비용 110만(FY24)·480만 달러(1월 분기) 증가. 재작성이라는 말 대신 정정 보고서로 고친다고 적음."
+ },
+ {
+  "id": "N114",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The compensation expense, in its entirety, for the Subject Shares was instead recorded in the quarter ended June 30, 2025.",
+  "note": "SPAC 합병의 비상환 약정 주식 보상비용을 1분기가 아닌 2분기에 기록. 1분기 이익 과대·2분기 과소. 비용 시점 오류라 accounting_error 와 경계."
+ },
+ {
+  "id": "N119",
+  "who": "unclear",
+  "cause": "unclear",
+  "noise": "mis_tagged_or_no_402_content",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "(4.02 구획을 찾지 못함)",
+  "note": "파일에 본문이 없음. 추출 실패일 수 있어 항목이 잘못 붙은 것이라고 단정할 수 없음. 원문 확인 필요."
+ },
+ {
+  "id": "N124",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The errors resulted in the understatement of income tax expense and net deferred income tax liabilities for those periods.",
+  "note": "주 법인세 배분율 미갱신. 순이익 약 2,700만 + 800만 달러 감소. 현금흐름·조정 순이익은 불변."
+ },
+ {
+  "id": "N129",
+  "who": "auditor_4_02b",
+  "cause": "spac_equity_or_warrant",
+  "noise": "immaterial_or_classification_only",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "BDO further stated that the Company's previously issued financial statements for the fiscal years ended February 28, 2025 and February 29, 2024, should no longer be relied upon.",
+  "note": "전 감사인 BDO 의 통지. 쟁점은 우선주의 자본 분류뿐. 회사는 동의하지 않고 이사회 결론도 미정. 새로 알리는 감사인 통지라 real 과 경계."
+ },
+ {
+  "id": "N134",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "revenue, gross profit, operating income (loss) and net loss were overstated for the quarter ended September 30, 2025 by an estimated $471 thousand",
+  "note": "진행률 매출 인식 오류. 원문은 net loss 도 overstated 라고 썼으나 매출·자산 과대라 이익 과대로 읽음(9개월 140만 달러)."
+ },
+ {
+  "id": "N139",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "The Accounting Change does not have any impact on Net income attributable to Century Stockholders or Total Century stockholders' equity",
+  "note": "합작사 비례연결 → 전부연결. SEC 가 중요하지 않다는 회사 판단에 반대. 재작성 담은 10-K 를 거의 동시에 제출 예정. 매출총이익 감소는 비지배지분 몫. 표시 변경 성격도 있음."
+ },
+ {
+  "id": "N144",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "Payments for capital expenditures significantly outside of a vendor's customary payment terms should be classified as financing activities, as opposed to investing activities",
+  "note": "주된 오류는 현금흐름표 분류. 2025년 분기에는 이자 자본화 오류도 있어 분류만의 문제는 아님. 이익 방향은 적지 않음."
+ },
+ {
+  "id": "N149",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "These material errors related to the recognition of revenue (and related cost of revenues, sales commissions, sales and marketing, and general and administrative expenses), and interest expense.",
+  "note": "누적 기준으로 이익 과대. 단 3분기 단독은 순손실이 약 100만 달러 줄어 반대 방향. 연간 수치는 같은 날 10-K 에 반영, 분기는 재작성 예정."
+ },
+ {
+  "id": "N154",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "These adjustments reduce overall revenue and cost of sale while leaving gross margin intact",
+  "note": "부동산 관리 매출의 총액→순액 표시. 매출과 원가가 같이 1,080만 달러 감소. 본문에 신뢰 불가라는 직접 문구는 제목에만 있음."
+ },
+ {
+  "id": "N159",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "classification, valuation, and collectability assessment of certain long-term receivables and contract assets, as well as the timing of revenue recognition and related interest income under U.S. GAAP, was incorrect",
+  "note": "2022년 1월~2025년 9월 전 기간. 금액·방향은 적지 않음."
+ },
+ {
+  "id": "N164",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "operating loss and net loss were understated for the three months and six months ended March 31, 2026 by an estimated $296 thousand",
+  "note": "고객이 바꾼 주문서의 매출 인식 오류. 매출 52.9만 달러 과대."
+ },
+ {
+  "id": "N169",
+  "who": "company_4_02a",
+  "cause": "spac_equity_or_warrant",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "The errors identified during the internal review were primarily related to highly technical derivative and debt extinguishment accounting",
+  "note": "우선주·워런트 분류, 내재파생, 채무 소멸 등 6가지. 영업손실은 불변, 순이익은 영향 있으나 합산 방향은 적지 않음. accounting_error 와 경계."
+ },
+ {
+  "id": "N174",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "Net loss was understated by $87,272,000 for the three and nine months ended January 31, 2026",
+  "note": "영업권 손상 계산의 장부금액 오류. 재작성한 10-Q/A 를 같은 날 제출. 규모가 커서 노이즈로만 보기 어려움."
+ },
+ {
+  "id": "N179",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "failed to record a related non-operating loss on settlement of debt of $1,376,890, which increased total other expense and net loss",
+  "note": "감사인이 먼저 신뢰 불가라고 알렸으나, 문서는 이사회가 감사인과 협의해 결론냈다고 적음. 4.02(b) 성격도 섞임. 대출 채무불이행 미기록."
+ },
+ {
+  "id": "N184",
+  "who": "auditor_4_02b",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "amendment_or_update",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "On July 13, 2026, GreenGrowth's opinion was deemed not to be relied upon based on their previously sent letter.",
+  "note": "8-K/A. 해임된 감사인이 2025년 감사의견을 철회, UHY 가 재감사. 재무제표 오류는 적지 않음."
+ },
+ {
+  "id": "N189",
+  "who": "company_4_02a",
+  "cause": "auditor_disqualified_or_withdrew_report",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "our audit procedures remained in process and we had not completed our audit or formed an opinion on the Company's financial statements",
+  "note": "감사인이 10-K 에 실린 감사보고서를 부인. 신뢰 불가 결론은 회사가 냄. 구체적 오류는 지적되지 않았고 재감사 예정."
+ },
+ {
+  "id": "N194",
+  "who": "auditor_4_02b",
+  "cause": "misconduct_or_investigation",
+  "noise": "real",
+  "restates": false,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company improperly recognized approximately $13.9 million of consulting revenue from certain portfolio companies",
+  "note": "SEC 소송이 계기, 감사인 Fruci 통지. 매출 과대는 판결 전 주장이라 방향은 미확정으로 둠. 재작성 여부는 평가 중."
+ },
+ {
+  "id": "N199",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "already_restated_same_day_or_before",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "increase net loss for the year ended December 31, 2024, by $826,206",
+  "note": "2026-05-28 에 10-K/A 로 이미 재작성, 8-K 는 9월 9일. 2025년 순손실도 약 157만 달러 증가. 전환사채·파생·매출 인식 등."
+ },
+ {
+  "id": "N204",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "was overstated by $3,540,000 and the net loss decreased by $2,632,000 (an increase in overall earnings for the Company)",
+  "note": "감가·감모상각비 과대 계상. 정정하면 손실이 1,010만에서 약 750만 달러로 줄어듦."
+ },
+ {
+  "id": "N209",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Bitcoin associated with the Scilex Equity Purchase did not meet the requirements for recognition as a digital asset of the Company",
+  "note": "주식 대가로 받은 비트코인을 자산에서 빼고 미수 청약금(자본 차감)으로 바꿈. 자산 최대 9,220만 달러 감소, 인출 불가 상태, 계속기업 재평가. 손익 방향은 미정."
+ },
+ {
+  "id": "N214",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the restatements are expected to increase net loss by approximately $12.5 million for the year ended December 31, 2024, primarily due to the remeasurement of liability classified warrants",
+  "note": "워런트 부채 분류·위성 손상·개발비 자본화·매출 인식이 섞임. 2024년은 손실 증가, 2025년은 약 550만 달러 감소, 2026년은 증가."
+ },
+ {
+  "id": "N219",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "immaterial_or_classification_only",
+  "restates": true,
+  "income_effect": "no_earnings_effect",
+  "quote": "This gain was incorrectly classified within other income (expense) from continuing operations, rather than within discontinued operations",
+  "note": "지분 처분이익 8,540만 달러의 계속/중단영업 분류만 바뀜. 총순이익 불변. 10-Q/A 도 같은 날 제출 예정."
+ },
+ {
+  "id": "N224",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "amendment_or_update",
+  "restates": true,
+  "income_effect": "mixed_or_unknown",
+  "quote": "the Company has concluded that no amount should have been recognized for the license",
+  "note": "원 8-K 의 4.02 를 통째로 대체하는 8-K/A(대상 기간 확대). 감사인 서면 통지(4.02(b))도 함께 있음. 무효 면허 1,257만 달러 제거로 자본잠식 전환, 순손실 영향은 미정."
+ },
+ {
+  "id": "N229",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "$151,508 of gain was incorrectly recognized in connection with a convertible note transaction",
+  "note": "주식보상 평가에 시장성 할인을 잘못 적용(29.2만 달러)하고 전환사채 이익을 잘못 인식. 이익 과대는 두 오류의 방향에서 읽은 것(문서에 직접 문구 없음)."
+ },
+ {
+  "id": "N234",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_overstated",
+  "quote": "The restatement will reverse the gain, reinstate the obligations and the accrued interest, and accrue interest at the notes' stated rates from August 1, 2024",
+  "note": "법적 면제 전에 채무 소멸이익을 인식. FY2026 순이익 85.6만 달러가 순손실 84.5만 달러로 바뀜."
+ },
+ {
+  "id": "N239",
+  "who": "company_4_02a",
+  "cause": "accounting_error",
+  "noise": "real",
+  "restates": true,
+  "income_effect": "earnings_understated",
+  "quote": "cost of revenues and net loss were each overstated by approximately $2.7 million",
+  "note": "설치비 이중 계상. 정정하면 7월 분기 손실이 줄어듦. 10월까지 6개월 누계에는 영향 없음."
+ }
+]

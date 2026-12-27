@@ -1,0 +1,50 @@
+== 4.02 본문 판독(2024-12-22 ~ 2026-12-21, 상장 회사) 240건 중 240건 라벨 · 라벨 빠짐 []
+  [상장 전체] n=240 (8-K/A 22)
+     who           {'company_4_02a': '224 (93%)', 'auditor_4_02b': '12 (5%)', 'unclear': '4 (2%)'}
+     cause         {'accounting_error': '187 (78%)', 'spac_equity_or_warrant': '23 (10%)', 'misconduct_or_investigation': '11 (5%)', 'auditor_disqualified_or_withdrew_report': '9 (4%)', 'unclear': '6 (2%)', 'other': '4 (2%)'}
+     noise         {'real': '156 (65%)', 'immaterial_or_classification_only': '32 (13%)', 'already_restated_same_day_or_before': '27 (11%)', 'amendment_or_update': '22 (9%)', 'mis_tagged_or_no_402_content': '3 (1%)'}
+     income_effect {'mixed_or_unknown': '95 (40%)', 'earnings_overstated': '72 (30%)', 'no_earnings_effect': '47 (20%)', 'earnings_understated': '26 (11%)'}
+     재작성한다고 적음 216/240  90.0% [86, 93]
+     양식×노이즈 {('8-K', 'real'): 156, ('8-K', 'immaterial_or_classification_only'): 32, ('8-K', 'already_restated_same_day_or_before'): 27, ('8-K/A', 'amendment_or_update'): 21, ('8-K', 'mis_tagged_or_no_402_content'): 2, ('8-K/A', 'mis_tagged_or_no_402_content'): 1, ('8-K', 'amendment_or_update'): 1}
+  [유니버스 또는 접수일 가드 통과] n=68 (8-K/A 3)
+     who           {'company_4_02a': '68 (100%)'}
+     cause         {'accounting_error': '52 (76%)', 'misconduct_or_investigation': '8 (12%)', 'spac_equity_or_warrant': '4 (6%)', 'auditor_disqualified_or_withdrew_report': '2 (3%)', 'unclear': '1 (1%)', 'other': '1 (1%)'}
+     noise         {'real': '43 (63%)', 'immaterial_or_classification_only': '12 (18%)', 'already_restated_same_day_or_before': '10 (15%)', 'amendment_or_update': '3 (4%)'}
+     income_effect {'mixed_or_unknown': '23 (34%)', 'earnings_overstated': '21 (31%)', 'no_earnings_effect': '18 (26%)', 'earnings_understated': '6 (9%)'}
+     재작성한다고 적음  62/68   91.2% [82, 96]
+     양식×노이즈 {('8-K', 'real'): 43, ('8-K', 'immaterial_or_classification_only'): 12, ('8-K', 'already_restated_same_day_or_before'): 10, ('8-K/A', 'amendment_or_update'): 3}
+
+== NT 본문 판독(2024-12-22 ~ 2026-12-23, 유니버스 또는 접수일 가드 통과) 349건 · 회사 209
+  [전체] n=349
+     entity               {'operating': '331 (95%)', 'spac_or_shell': '17 (5%)', 'unclear': '1 (0%)'}
+     reason               {'boilerplate_more_time': '141 (40%)', 'auditor_change_or_audit_incomplete': '55 (16%)', 'restatement_or_error': '43 (12%)', 'other': '39 (11%)', 'transaction_or_new_registrant': '34 (10%)', 'material_weakness_or_controls': '16 (5%)', 'investigation': '12 (3%)', 'going_concern_or_financing': '9 (3%)'}
+     results_change       {'no': '193 (55%)', 'yes_better_or_mixed': '98 (28%)', 'yes_worse': '48 (14%)', 'not_stated': '10 (3%)'}
+     expects_in_extension {'yes': '295 (85%)', 'not_stated': '38 (11%)', 'no': '16 (5%)'}
+     접수 시각 {'3 장후(16:00~17:30)': '237 (68%)', '1 장전(<09:30)': '53 (15%)', '4 저녁(>17:30)': '31 (9%)', '2 장중(09:30~16:00)': '28 (8%)'}
+  [NT 10-Q] n=215
+     entity               {'operating': '200 (93%)', 'spac_or_shell': '15 (7%)'}
+     reason               {'boilerplate_more_time': '104 (48%)', 'restatement_or_error': '30 (14%)', 'other': '26 (12%)', 'auditor_change_or_audit_incomplete': '22 (10%)', 'transaction_or_new_registrant': '19 (9%)', 'investigation': '8 (4%)', 'going_concern_or_financing': '4 (2%)', 'material_weakness_or_controls': '2 (1%)'}
+     results_change       {'no': '115 (53%)', 'yes_better_or_mixed': '64 (30%)', 'yes_worse': '29 (13%)', 'not_stated': '7 (3%)'}
+     expects_in_extension {'yes': '175 (81%)', 'not_stated': '25 (12%)', 'no': '15 (7%)'}
+     접수 시각 {'3 장후(16:00~17:30)': '150 (70%)', '1 장전(<09:30)': '29 (13%)', '4 저녁(>17:30)': '19 (9%)', '2 장중(09:30~16:00)': '17 (8%)'}
+  [NT 10-K] n=134
+     entity               {'operating': '131 (98%)', 'spac_or_shell': '2 (1%)', 'unclear': '1 (1%)'}
+     reason               {'boilerplate_more_time': '37 (28%)', 'auditor_change_or_audit_incomplete': '33 (25%)', 'transaction_or_new_registrant': '15 (11%)', 'material_weakness_or_controls': '14 (10%)', 'restatement_or_error': '13 (10%)', 'other': '13 (10%)', 'going_concern_or_financing': '5 (4%)', 'investigation': '4 (3%)'}
+     results_change       {'no': '78 (58%)', 'yes_better_or_mixed': '34 (25%)', 'yes_worse': '19 (14%)', 'not_stated': '3 (2%)'}
+     expects_in_extension {'yes': '120 (90%)', 'not_stated': '13 (10%)', 'no': '1 (1%)'}
+     접수 시각 {'3 장후(16:00~17:30)': '87 (65%)', '1 장전(<09:30)': '24 (18%)', '4 저녁(>17:30)': '12 (9%)', '2 장중(09:30~16:00)': '11 (8%)'}
+  [접수일 가드 통과 · 사업회사] n=276
+     entity               {'operating': '276 (100%)'}
+     reason               {'boilerplate_more_time': '99 (36%)', 'auditor_change_or_audit_incomplete': '48 (17%)', 'restatement_or_error': '39 (14%)', 'other': '32 (12%)', 'transaction_or_new_registrant': '27 (10%)', 'investigation': '12 (4%)', 'material_weakness_or_controls': '11 (4%)', 'going_concern_or_financing': '8 (3%)'}
+     results_change       {'no': '150 (54%)', 'yes_better_or_mixed': '76 (28%)', 'yes_worse': '41 (15%)', 'not_stated': '9 (3%)'}
+     expects_in_extension {'yes': '231 (84%)', 'not_stated': '33 (12%)', 'no': '12 (4%)'}
+     접수 시각 {'3 장후(16:00~17:30)': '183 (66%)', '1 장전(<09:30)': '44 (16%)', '4 저녁(>17:30)': '25 (9%)', '2 장중(09:30~16:00)': '24 (9%)'}
+  [사유별 해소 일수 — NT 접수일 → 대상 기간이 맞는 정기보고서]
+     NT 10-K  그 밖                        n=117 중앙 14일 · p75 16일 · 30일 넘거나 미해소  18/117  15.4% [10, 23] · 7일 안 31 · 회사 103
+     NT 10-K  무거운 사유(재작성·조사)             n= 17 중앙 41일 · p75 94일 · 30일 넘거나 미해소   9/17   52.9% [31, 74] · 7일 안 2 · 회사 17
+     NT 10-K  예상한다고 적지 않음                n= 14 중앙 28일 · p75 94일 · 30일 넘거나 미해소   6/14   42.9% [21, 67] · 7일 안 3
+     NT 10-K  회사가 '연장기한 안 제출'을 예상함       n=120 중앙 15일 · p75 17일 · 30일 넘거나 미해소  21/120  17.5% [12, 25] · 7일 안 30
+     NT 10-Q  그 밖                        n=177 중앙 5일 · p75 7일 · 30일 넘거나 미해소  26/177  14.7% [10, 21] · 7일 안 134 · 회사 126
+     NT 10-Q  무거운 사유(재작성·조사)             n= 38 중앙 49일 · p75 129일 · 30일 넘거나 미해소  23/38   60.5% [45, 74] · 7일 안 10 · 회사 26
+     NT 10-Q  예상한다고 적지 않음                n= 40 중앙 63일 · p75 130일 · 30일 넘거나 미해소  31/40   77.5% [62, 88] · 7일 안 3
+     NT 10-Q  회사가 '연장기한 안 제출'을 예상함       n=175 중앙 5일 · p75 7일 · 30일 넘거나 미해소  18/175  10.3% [7, 16] · 7일 안 141

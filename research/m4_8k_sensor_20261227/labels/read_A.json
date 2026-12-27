@@ -1,0 +1,3780 @@
+[
+ {
+  "id": "T003",
+  "guidance": "mixed",
+  "guidance_basis": "multi_metric",
+  "guidance_quotes": [
+   "updated its previously provided full-year 2025 guidance ranges for Net Income and FFO per diluted share, and raised its previously provided full-year 2025 guidance ranges for FFOA per diluted share and Same-Store growth.",
+   "FFO per diluted share | $0.61 | $0.61 to $0.63 | $2.45 to $2.55 | $2.42 to $2.48 | $2.45 (-$0.05)",
+   "FFOA per diluted share | $0.64 | $0.62 to $0.64 | $2.45 to $2.55 | $2.49 to $2.55 | $2.52 (+$0.02)"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net income per diluted share",
+    "period": "FY2025",
+    "direction": "down"
+   },
+   {
+    "metric": "FFO per diluted share",
+    "period": "FY2025",
+    "direction": "down"
+   },
+   {
+    "metric": "FFOA per diluted share",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Same-store revenue growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Same-store expense growth",
+    "period": "FY2025",
+    "direction": "down"
+   },
+   {
+    "metric": "Same-store NOI growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Net income / FFO / FFOA per diluted share",
+    "period": "Q3 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "회사는 말로는 FFOA와 동일점포 성장률을 raise 했다고만 쓰고, 순이익·FFO는 'updated'로만 적었다. 표에서는 순이익·FFO 가운데 값이 각각 -$0.05라 기준대로 mixed. 회사가 앞세운 말만 보면 raised로 읽힐 수 있다."
+ },
+ {
+  "id": "T004",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Pre-tax accelerated depreciation, net of noncontrolling interest impacts, is projected to total approximately $100 million in 2025 and $40 million in 2026."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Pre-tax accelerated depreciation (Kay Wind repowering)",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Pre-tax accelerated depreciation (Kay Wind repowering)",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "low",
+  "note": "매출·이익·EPS 전망은 문서에 없다. 숫자 전망은 각주의 특정 설비 가속상각비(2025년 약 1억 달러, 2026년 4천만 달러)뿐이다. 기준이 비용 전망도 가이던스로 보므로 new_only로 두었으나, 비경상 항목 각주라 none으로 볼 여지가 크다."
+ },
+ {
+  "id": "T010",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "SiriusXM Reaffirms 2025 Revenue, Adjusted EBITDA and Free Cash Flow Guidance",
+   "The company reiterated its full-year 2025 guidance for revenue, adjusted EBITDA and free cash flow as follows:"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Total revenue",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Free cash flow",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "In the second quarter of 2025, SiriusXM distributed $92 million through dividends and repurchased $45 million in shares, returning $137 million to shareholders."
+  ],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T020",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Given third quarter results and current end markets conditions, we are revising our full year 2025 guidance provided to the market on August 4th.",
+   "Allison now expects 2025 net sales in the range of $2,975 to $3,025 million, Net income in the",
+   "We are maintaining the midpoint of the implied Adjusted EBITDA margin guidance."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net sales",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net income",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net cash provided by operating activities",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Implied Adjusted EBITDA margin (midpoint)",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "including the repurchase of $27 million of our common stock and $23 million of dividend payments during the third quarter."
+  ],
+  "certainty": "low",
+  "note": "8월 4일 가이던스를 'revising' 했다고만 하고 방향도 이전 숫자도 적지 않았다. 수요 부진을 이유로 든 문맥은 하향을 시사하지만 문서 안 숫자로는 확인되지 않아 기준대로 new_only. 비교가 적힌 것은 유지한 EBITDA 마진 가운데 값뿐이다."
+ },
+ {
+  "id": "T041",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "ADS Growth (YoY) | 9.5% to 10.5%",
+   "Adjusted Operating Margin 1 | 9.5% to 10.1%",
+   "Capital expenditures of ~$90M-$100M"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Average daily sales growth",
+    "period": "Q1 FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted operating margin",
+    "period": "Q1 FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Depreciation and amortization expense",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Interest and other expense",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Free cash flow conversion",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Effective tax rate",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Repurchases of Class A Common Stock | (13,967) | (39,317)"
+  ],
+  "certainty": "high",
+  "note": "자사주 언급은 현금흐름표 행과 FCF 정의 문구(repurchase stock)뿐이다."
+ },
+ {
+  "id": "T054",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Revenue in the range of $1.1435 to $1.1495 billion.",
+   "Non-GAAP net income per share in the range of $2.92 to $2.96, assuming diluted shares outstanding of approximately 77.2 million.",
+   "Revenue in the range of $294.7 to $300.7 million."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "GAAP net income per share",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP net income per share",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Revenue",
+    "period": "Q4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "GAAP net income per share",
+    "period": "Q4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP net income per share",
+    "period": "Q4 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "new",
+  "buyback_mention": true,
+  "buyback_amount_musd": 150,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "Five9 also announced today that its Board of Directors has authorized a share repurchase program for up to $150 million of common stock, inclusive of a $50 million accelerated share repurchase.",
+   "the Company announced a $150 million share repurchase authorization"
+  ],
+  "certainty": "high",
+  "note": "연간 가이던스에 이전 값과의 비교가 없다. 5천만 달러 가속 매입(ASR)은 1억 5천만 달러 한도 안에 포함된다."
+ },
+ {
+  "id": "T058",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Revenue: Total service revenue decline of 3 to 5% year-over-year, adjusted for the Daisy Transaction",
+   "Adj. EBITDA: Mid- to high-single digit decline",
+   "Adj. EBITDAaL: Low-single digit growth"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "VMO2 total service revenue",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VMO2 Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VMO2 P&E additions",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VMO2 Adjusted FCF",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VMO2 cash distributions to shareholders",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VodafoneZiggo revenue",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VodafoneZiggo Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VodafoneZiggo P&E additions to revenue",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "VodafoneZiggo Adjusted FCF",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Telenet revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Telenet Adjusted EBITDAaL",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Telenet P&E additions to revenue",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Telenet Adjusted FCF",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "자회사·합작사별 2026년 첫 제시. 문서에 나오는 2025년 가이던스 대비 서술은 끝난 기간의 달성 여부라 방향 판단에 쓰지 않았다."
+ },
+ {
+  "id": "T060",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "resulting in very strong results, solid selling season performance, and increased revenue and profitability guidance for fiscal 25.",
+   "Total revenue is expected to be in the range of $1.558 billion to $1.568 billion, which represents approximately 11% growth over fiscal year 2024 total revenue.",
+   "Adjusted EBITDA, a non-GAAP measure, is expected to be in the range of $542.0 million to $550.0 million."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Recurring and other revenue",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Total revenue",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Adjusted EBITDA excluding interest income on funds held for clients",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Recurring and other revenue",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Total revenue",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA excluding interest income on funds held for clients",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Repurchases of common shares | - | (8,395)"
+  ],
+  "certainty": "high",
+  "note": "상향은 CEO 인용문의 'increased ... guidance' 한 곳에만 있고, 숫자가 있는 Business Outlook 절은 'issuing guidance'라고만 쓰며 이전 값이 없다. 지표별 상향은 'revenue and profitability'를 연간 네 지표에 적용한 것이다. 자사주 언급은 현금흐름표 행뿐이다."
+ },
+ {
+  "id": "T066",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "2025년 상반기 매출·조정 EBITDA가 사상 최대일 것이라는 문장은 이미 끝난 기간이고 숫자도 없어 가이던스가 아니다."
+ },
+ {
+  "id": "T089",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "new",
+  "buyback_mention": true,
+  "buyback_amount_musd": 50,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "Subsequent to quarter end, the Board of Directors reauthorized the Company's share repurchase program, providing $50.0 million available for future share repurchases through December 31, 2026.",
+   "Repurchased 1,371,073 shares of common stock at an average price of $10.48 per share for an aggregate of $14.4 million"
+  ],
+  "certainty": "medium",
+  "note": "'reauthorized'는 기존 프로그램의 재승인이다. 분기 말 뒤에 이사회가 5천만 달러 한도를 다시 채워 승인한 것으로 보고 new로 두었다. 이전 한도·잔액이 문서에 없어 기한 연장에 가까운지, 증액인지는 확인되지 않는다. 배당 $0.20 재설정은 가이던스가 아니다."
+ },
+ {
+  "id": "T002",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "There was no share repurchase activity in the first half of 2026."
+  ],
+  "certainty": "medium",
+  "note": "'Year-to-date merger-related charges represent approximately 65% of the expected full-year total' 라는 문장이 있어 연간 합병 비용을 역산할 수는 있으나, 전망 금액을 직접 제시하지 않아 가이던스로 보지 않음. 실적 전망 수치는 문서(본문·EX-99.1)에 없음. 자사주는 상반기 매입이 없었다는 언급뿐."
+ },
+ {
+  "id": "T012",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Affirms full-year 2025 Core Earnings guidance of $2.40 to $2.60 per share, targeting upper half of the range",
+   "Affirms 6-8% compounded annual Core Earnings growth rate from 2025 through 2029"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Core EPS",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Core Earnings compounded annual growth rate",
+    "period": "2025-2029",
+    "direction": "same"
+   },
+   {
+    "metric": "capital investment",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "capital investment (Energize365)",
+    "period": "2025-2029",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "범위 상단 절반을 목표로 한다는 말이 붙어 있으나 범위 자체는 재확인(affirm)."
+ },
+ {
+  "id": "T025",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Full-year planned turnaround expense is unchanged, estimated at $1.35 billion.",
+   "MPC's 2026 capital spending outlook (excluding MPLX) is $1.5 billion."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "refining planned turnaround expense",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "capital spending (excluding MPLX)",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "MPLX organic growth capital",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "MPLX distribution growth to MPC",
+    "period": "2026-2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "refining operating costs per barrel",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "distribution costs",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "refining planned turnaround costs",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "refinery throughputs",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "corporate expenses",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "increase",
+  "buyback_mention": true,
+  "buyback_amount_musd": 5000,
+  "buyback_total_musd": 8600,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "Additionally, the Board of Directors approved an incremental $5 billion share repurchase authorization.",
+   "With the addition of this new authorization, the company would have had $8.6 billion available under its share repurchase authorizations as of March 31, 2026."
+  ],
+  "certainty": "medium",
+  "note": "가이던스: 이전 값과 비교가 있는 것은 연간 정비 비용(unchanged)뿐이고 2분기 전망·설비투자는 비교가 없어, 비용 지표 하나로 maintained 로 정함(new_only 로 볼 여지 있음). 자사주: 기존 한도 36억 달러가 남은 상태에서 'incremental' 50억 달러를 더해 increase 로 봄. 문서가 'this new authorization' 이라고도 불러 new 로 볼 여지 있음. 총액 86억 달러는 총한도가 아니라 추가 승인을 더한 사용 가능 잔액."
+ },
+ {
+  "id": "T029",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Increasing full-year adjusted EPS outlook range to $9.00 to $9.50 from $7.50 to $8.00",
+   "Bunge now expects full-year 2026 adjusted EPS in the range of $9.00 to $9.50, which is up from its previous range of $7.50 to $8.00."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "adjusted EPS",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted annual effective tax rate",
+    "period": "FY2026",
+    "direction": "down"
+   },
+   {
+    "metric": "net interest expense",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "depreciation and amortization",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "부문별 전망은 이전 대비 높음 2개(대두·연질종자), 낮음 2개(열대유·곡물), 비슷함 1개로 갈리지만 숫자가 없어 방향 판정에서 제외. 세율·이자비용은 비용 계열이라 방향에 쓰지 않음."
+ },
+ {
+  "id": "T046",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "¦ Diluted EPS (GAAP) | Between $3.60 and $3.80*",
+   "¦ Local Currency Revenue (1) | Mid-Single-Digit to Double-Digit Growth"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "local currency revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "local currency adjusted EBITDA growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "diluted EPS (GAAP)",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "local currency adjusted diluted EPS growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "가이던스가 표로만 제시됨."
+ },
+ {
+  "id": "T061",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "자사주 매입을 말하는 문장은 없음. 대차대조표에 자기주식(Treasury stock) 1,054천 주 · 5,002만 달러가 새로 잡힌 줄만 있어 언급으로 치지 않음."
+ },
+ {
+  "id": "T071",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "개발 사업의 준공 예정 시기만 있고 실적·비용의 숫자 전망은 없음."
+ },
+ {
+  "id": "T076",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "new",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": 2,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "Two million shares, or 11.1%, of TrustCo common stock authorized for purchase under an additional Stock Repurchase Program announced for 2026",
+   "Consequently, during the fourth quarter, the Company announced another stock repurchase program which allows the Company to repurchase up to two million shares, or"
+  ],
+  "certainty": "high",
+  "note": "2025년 1분기에 승인된 100만 주 프로그램을 다 쓴 뒤 보고 대상 분기(4분기) 안에 별도의 200만 주 프로그램을 발표해 new 로 봄. 금액 표시는 없고 주식 수만 있음. 순이자이익 증가 기대는 숫자가 없어 가이던스 아님."
+ },
+ {
+  "id": "T084",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "targeting a Q4'26 revenue of $61.8 million, five percentage points below our Q3'26 performance of $65.1 million."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "revenue",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "8-K 본문은 'certain updated guidance for 2026' 이라고 적었지만 이전 가이던스 값이나 올림·내림을 뜻하는 말이 문서에 없음. 5%포인트 아래라는 비교는 직전 분기 실적과의 비교임."
+ },
+ {
+  "id": "T099",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "-Exceeds revenue guidance for the quarter and raises full year growth outlook",
+   "remains on track to deliver $625 million to $650 million of adjusted free cash flow for the year",
+   "•Full year reported revenue of $9.720 billion to $9.815 billion."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "revenue / constant currency revenue growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted free cash flow",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "operating income",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP operating income",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP EPS",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "effective tax rate",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "revenue",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP operating income",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP EPS",
+    "period": "Q3 FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "At May 31, 2025, the Company's remaining share repurchase authorization was $537.3 million."
+  ],
+  "certainty": "high",
+  "note": "올렸다는 말은 제목 아래 요약 줄에만 있고 숫자는 뒤쪽 Business Outlook 에 있음. 이전 값은 문서에 없어 이익·EPS 가이던스의 방향은 알 수 없음. 자사주는 매입 실적·남은 한도와 연간 환원 예상액만 있음."
+ },
+ {
+  "id": "T007",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "We reiterate our fiscal year 2025 guidance, which includes double-digit percentage growth for both revenue and earnings.",
+   "We reiterate the following guidance for fiscal 2025:"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenues",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "GAAP Net Income",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "GAAP EPS",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Non-GAAP Net Income",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Repurchases of common stock | (379,738) | (243,473)"
+  ],
+  "certainty": "high",
+  "note": "자사주 언급은 현금흐름표의 매입 실적 행뿐이고 본문 문장에는 없다. 표 행도 언급으로 보아 mention=true 로 두었다."
+ },
+ {
+  "id": "T021",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Postpaid net account additions are expected to be between 900 thousand and 1.0 million.",
+   "Core Adjusted EBITDA, which is Adjusted EBITDA less lease revenues, is expected to be between $37.0 billion and $37.5 billion, up 10% year-over-year at the midpoint."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Postpaid net account additions",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Core Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net cash provided by operating activities",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted Free Cash Flow",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Effective tax rate",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "timing_needed",
+  "buyback_quotes": [
+   "This includes 11.9 million shares of common stock repurchased for $2.5 billion in Q4 2025 and 42.4 million shares repurchased for $9.9 billion in 2025",
+   "The current authorization allows for stock repurchases and dividends through December 2026 of up to $14.6 billion."
+  ],
+  "certainty": "high",
+  "note": "2027년까지의 다년 가이던스는 별도 행사에서 갱신한다고 예고만 하고 새 숫자나 방향은 없다. 자사주·배당 합산 한도 146억 달러는 승인 시점이 없고 배경 설명으로 쓰여 none 으로 두었다."
+ },
+ {
+  "id": "T022",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "The company is reaffirming its 2025 adjusted EPS guidance range of $6.17 to $6.42 and long-term adjusted EPS growth rate of 5% to 7% through 2029 off the 2025 midpoint of $6.30."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Adjusted EPS",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EPS growth rate",
+    "period": "through 2029",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T039",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "실적 전망 숫자는 없다. 다만 'new investments over the next two years totaling over $500 million in the U.S. remain on track' 이라는 문장이 있어 설비투자 전망으로 넓게 읽으면 maintained 여지가 있다. 이미 발표한 투자 계획의 진행 상황으로 보아 none 으로 두었다. 자사주는 재무상태표의 treasury stock 잔액(변동 없음)뿐이라 언급으로 보지 않았다."
+ },
+ {
+  "id": "T049",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Repurchased 395,500 shares of Eagle's common stock for approximately $89 million"
+  ],
+  "certainty": "high",
+  "note": "자사주는 분기 매입 실적만 있고 승인·한도 언급은 없다. 향후에 대한 말은 숫자 없는 기대뿐이다."
+ },
+ {
+  "id": "T051",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Reconfirming previous FY2026 guidance:",
+   "Bruker continues to expect FY26 revenues of $3.57 to $3.60 billion, compared to FY25 revenues of $3.44 billion, with 4% to 5% year-over-year reported revenue growth, including:",
+   "Bruker continues to expect FY26 non-GAAP EPS of $2.10 to $2.15, compared to $1.83 in FY25, an increase of 15% to 17% year-over-year."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Organic revenue growth",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "period": "FY2026",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Repurchase of common stock | - | (10.0 | )"
+  ],
+  "certainty": "high",
+  "note": "자사주 언급은 현금흐름표 행(전년 동기 매입 실적)뿐이고 본문 문장에는 없다. 표 행도 언급으로 보아 mention=true 로 두었다."
+ },
+ {
+  "id": "T085",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "For the full year 2026, Genie management is projecting consolidated Adjusted EBITDA of $40 to $50 million."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Consolidated Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "returning value to our stockholders though share repurchases and our quarterly dividend"
+  ],
+  "certainty": "high",
+  "note": "'we maintain a positive outlook and solid 2026 guidance' 라는 문장이 있으나 이전 가이던스의 재확인이 아니라 이번에 낸 전망에 대한 설명으로 읽었다. 2025년 조정 EBITDA 가 가이던스에 못 미쳤다는 말은 끝난 기간의 이야기다."
+ },
+ {
+  "id": "T090",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Introduced 2025 Full-Year Normalized FFO Guidance Range of $1.00 to $1.10 per Diluted Share",
+   "The Company is introducing its 2025 full-year Normalized FFO guidance in the range of $1.00 to $1.10 per diluted share"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Normalized FFO per diluted share",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Portfolio NOI",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Construction Segment Gross Profit",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "G&A Expenses",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Interest Income",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted Interest Expense",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T091",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "The Company is updating its full year 2025 outlook.",
+   "Total revenues are expected to be down in the low-mid single digits on a same store basis(1) leading to flat same store revenue trends(1) in early 2026",
+   "Cash provided by operating activities is expected to grow in excess of 30% versus the prior year"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Total digital revenues (same store)",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Total digital revenues (same store)",
+    "period": "Q4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Total revenues (same store)",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Cash provided by operating activities",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Free cash flow",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Cash and cash equivalents",
+    "period": "year-end 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "연간 전망을 'updating' 한다고 해서 이전 전망과 달라졌다는 뜻은 있으나 이전 값도 방향을 말하는 표현도 문서에 없어 new_only 로 두었다. 자사주는 현금흐름표의 'Treasury stock' 행과 재무상태표 잔액뿐이고 매입이라는 말이 없어(세금용 원천 매입일 수 있음) 언급으로 보지 않았다. 'Repurchase of convertible debt' 는 채권 환매다."
+ },
+ {
+  "id": "T093",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "이 문서의 EX-99.1 은 실적 발표문이 아니라 Astellas 협업 발표문이고, 실적 발표문은 EX-99.2 라 읽기 범위 밖이다. 계약금·마일스톤 금액은 계약 조건이지 실적 전망으로 보지 않았다."
+ },
+ {
+  "id": "T100",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Adjusted EBITDA of $85 million to $105 million",
+   "Volume is projected to decrease by $20 million to $25 million, driven by the seasonally weakest demand quarter in Latin America and lower volume in North America from the Georgetown mill exit"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net Income",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Price and mix",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Volume",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Input and transportation costs",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Planned maintenance outage expenses",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Eastover capital projects",
+    "period": "2025-2027",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "timing_needed",
+  "buyback_quotes": [
+   "We have $82 million remaining on our $150 million share repurchase authorization from September 2023.",
+   "Repurchased approximately $68 million of our common stock, resulting in 40.6 million shares outstanding as of Dec. 31"
+  ],
+  "certainty": "high",
+  "note": "다음 분기 전망의 증감은 직전 분기 실적과의 비교이지 이전 가이던스와의 비교가 아니다. 1억 5천만 달러 한도는 2023년 9월 승인분의 재언급이라 none."
+ },
+ {
+  "id": "T001",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "The Company expects total sales volume of 570 - 620 Bcfe in the second quarter of 2026, which includes the impact of 10 - 15 Bcfe of strategic curtailments.",
+   "¦ Total sales volume (Bcfe) | 570 - 620 | 2,275 - 2,375"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "total sales volume",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "total sales volume",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "per unit operating costs",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "maintenance capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "growth capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "third-party midstream revenue",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "the amount and timing of any redemptions, repayments or repurchases of EQT's common stock"
+  ],
+  "certainty": "high",
+  "note": "연간 가이던스 표가 있으나 이전 값·유지/상향 표현이 문서에 없음. 자사주 언급은 면책 문구 안의 일반 문구 하나뿐이다."
+ },
+ {
+  "id": "T017",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Raising consolidated expected non-GAAP adjusted EPS compound annual growth rate to 10%-11% for 2027-2033",
+   "NiSource is narrowing its 2026 non-GAAP consolidated adjusted EPS guidance to the upper half of $2.02-$2.07.",
+   "In 2027, non-GAAP consolidated adjusted EPS is expected to be in the range of $2.22-$2.30."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "consolidated adjusted EPS",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "consolidated adjusted EPS",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "consolidated adjusted EPS CAGR",
+    "period": "2027-2033",
+    "direction": "up"
+   },
+   {
+    "metric": "base plan adjusted EPS annual growth",
+    "period": "2027-2033",
+    "direction": "same"
+   },
+   {
+    "metric": "consolidated capital expenditures",
+    "period": "2027-2033",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "2026년 EPS는 말로는 'narrowing'이지만 기존 범위의 위쪽 절반으로 좁혀 가운데 값이 올라간다. 장기 EPS 성장률은 'Raising'으로 명시. 둘 다 상향 방향이라 raised."
+ },
+ {
+  "id": "T023",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "reiterated its financial guidance for the year, with revenue expected to be in the range of $260 million to $285 million, and Adjusted EBITDA margin expected to be approximately 50%",
+   "We reiterate our financial outlook for 2025, as follows:"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "total revenue",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T026",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "The company is raising its 2025 full-year revenue growth outlook, which is expected to be 6.5% to 7.5% on a reported basis and 3.5% to 4.5% organically",
+   "The company is raising the outlook for 2025 full-year EPS and expects it to be in the range of $7.25 to $7.40, or $8.00 to $8.15 on an adjusted basis."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "reported revenue growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "organic revenue growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "EPS",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted EPS",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted effective tax rate",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "available cash flow as % of adjusted net income",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "In the second quarter of 2025, the company repurchased approximately 0.3 million shares for approximately $40 million"
+  ],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T030",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Organic net sales are expected to range between down 1.5 percent and up 0.5 percent.",
+   "Adjusted operating profit is expected to be down 13 percent to down 8 percent in constant currency from the base of $2.8 billion reported in fiscal 2026.",
+   "Adjusted diluted earnings are expected to be between $3.00 and $3.20 per share, including an immaterial impact from foreign currency exchange."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "organic net sales growth",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "adjusted operating profit growth",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "adjusted diluted EPS",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "free cash flow conversion",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "cumulative cost savings",
+    "period": "through FY2030",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "The company's share repurchase activity in fiscal 2026 totaled $500 million compared to $1.2 billion in share repurchases a year ago."
+  ],
+  "certainty": "high",
+  "note": "새 회계연도 첫 제시. 'down 13 percent to down 8 percent'는 전년 실적 대비이지 이전 가이던스 대비가 아니다."
+ },
+ {
+  "id": "T032",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Moderna reiterates its target of up to 10% revenue growth in 2026.",
+   "The Company expects GAAP operating expenses of approximately $4.9 billion in 2026.",
+   "Moderna expects to further reduce GAAP operating expenses to $4.2 - $4.6 billion in 2027, on the path to targeted cash breakeven in 2028."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "revenue growth",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "GAAP operating expenses",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "GAAP operating expenses",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "2025년 매출·비용·현금은 이전 범위보다 좋아졌다고 적혀 있으나 이미 끝난 기간(2025-12-31 종료)의 잠정 실적이라 가이던스에서 뺐다. 이를 가이던스로 보면 raised 로 읽힐 수 있다."
+ },
+ {
+  "id": "T034",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "MDU Resources is reaffirming guidance and expects earnings per share to be in the range of $0.93 to $1.00.",
+   "The company's long-term earnings-per-share growth objective remains 6% to 8%."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "EPS",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "long-term EPS growth",
+    "period": "long-term",
+    "direction": "same"
+   },
+   {
+    "metric": "total capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Bakken East Pipeline capital investment",
+    "period": "project total",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "2026년 설비투자 추정은 부문별로 늘고 줄었다고 하나 이전 숫자가 없고 비용 계열이라 방향에 쓰지 않았다. Bakken East 투자비 범위는 좁혀졌고 가운데 값은 같다."
+ },
+ {
+  "id": "T038",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "¦ Repurchases of common stock | (7)"
+  ],
+  "certainty": "high",
+  "note": "자사주 언급은 현금흐름 표의 매입 행과 비GAAP 정의의 'repurchase stock' 문구뿐이다."
+ },
+ {
+  "id": "T042",
+  "guidance": "withdrawn",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "the Company is withdrawing its full year 2025 financial outlook that was provided on February 4, 2025",
+   "Net sales are expected to be $575 to $600 million, representing growth of 1 to 5 percent from $570.2 million for the comparable period in 2024."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "full year financial outlook",
+    "period": "FY2025",
+    "direction": "withdrawn"
+   },
+   {
+    "metric": "net sales",
+    "period": "Q2 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "The Company repurchased 1,251,784 shares of common stock for an aggregate of $101.4 million, or an average price per share of $81.03.",
+   "At March 31, 2025, $526.1 million remained available under our stock repurchase authorization"
+  ],
+  "certainty": "high",
+  "note": "연간은 철회, 2분기 매출 전망은 새로 제시. 연간 방향을 우선했다."
+ },
+ {
+  "id": "T052",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "Core Yield 예상 범위 11.8%~12.0%는 이미 끝난 3분기에 대한 것이고, 금리 민감도 표는 가정 계산이라 가이던스로 보지 않았다. 'repurchased'는 채권에 관한 문구다."
+ },
+ {
+  "id": "T064",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "2027년 성장 복귀 기대는 숫자가 없어 가이던스가 아니다. 재무상태표에 자기주식(Treasury Stock) 잔액 행은 있으나 매입 언급은 없다."
+ },
+ {
+  "id": "T008",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "FCX is reviewing its annual consolidated sales guidance in connection with its routine quarterly forecast updates and does not currently expect a material change to its 2025 annual guidance.",
+   "its gold sales for first quarter 2025 to be approximately 100 thousand ounces below its January 2025 guidance of 225 thousand ounces",
+   "Consolidated unit net cash costs for first-quarter 2025 are currently estimated to average approximately 5% higher than the January 2025 guidance of $2.05 per pound of copper for the first quarter"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "consolidated sales volume (annual)",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "copper sales volume",
+    "period": "Q1 2025",
+    "direction": "same"
+   },
+   {
+    "metric": "gold sales volume",
+    "period": "Q1 2025",
+    "direction": "down"
+   },
+   {
+    "metric": "unit net cash cost",
+    "period": "Q1 2025",
+    "direction": "up"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "분기 금 판매량은 1월 가이던스보다 낮고 단위 현금비용은 높다고 밝혔으나(분기만 보면 lowered), 연간 방향 우선 규칙에 따라 maintained. 연간 가이던스는 숫자 없이 '중요한 변경은 예상하지 않음'이라고만 적었고 검토 중이라고 했다. 발표일(3/31)이 분기 마지막 날이라 분기 수치는 잠정 실적에 가깝다."
+ },
+ {
+  "id": "T011",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Net sales are expected to be between $174.0 billion and $179.5 billion, or to grow between 10% and 13% compared with third quarter 2024.",
+   "Operating income is expected to be between $15.5 billion and $20.5 billion, compared with $17.4 billion in third quarter 2024."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "net sales",
+    "period": "Q3 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "operating income",
+    "period": "Q3 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T018",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "미집행 약정 550억 달러가 투입되면 연 약 5.5억 달러 수수료를 벌 것이라는 문장이 있으나 기간이 정해진 전망이 아니라 가이던스로 보지 않았다. 모금 전망은 숫자 없는 기대다."
+ },
+ {
+  "id": "T048",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "quarter, Seadrill repurchased a total of approximately 2.5 million shares for $100 million under its current $500 million share repurchase authorization."
+  ],
+  "certainty": "high",
+  "note": "2025년 가동 가능일의 약 75%가 계약됐다는 문장은 수주 현황이라 가이던스로 보지 않았다. 5억 달러 한도는 기존 한도로만 언급되고 승인 시점은 없다."
+ },
+ {
+  "id": "T055",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "The Company now expects the year-over-year revenue growth rate to be in the range of 3.2% to 4.2% for 2026 and now expects the year-over-year revenue growth rate on an organic constant currency basis to be in the range of 2.0% to 3.0%;",
+   "EPAM now expects GAAP diluted EPS to be in the range of $8.22 to $8.38 and non-GAAP diluted EPS to be in the range of $13.08 to $13.24.",
+   "The Company continues to expect its GAAP effective tax rate to be approximately 27% and its non-GAAP effective tax rate to be approximately 24%; and"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "organic constant currency revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "GAAP operating margin",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP operating margin",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "effective tax rate",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP diluted EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "revenue",
+    "period": "Q3 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP diluted EPS",
+    "period": "Q3 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "The Company spent $409.0 million on share repurchases during the first six months of 2026 under its share repurchase program, which included $85.0 million during the second quarter; and"
+  ],
+  "certainty": "medium",
+  "note": "'now expects'로 연간 전망이 바뀌었음은 드러나지만 이전 값도 방향을 뜻하는 말도 문서에 없어 new_only. 세율만 'continues to expect'로 유지."
+ },
+ {
+  "id": "T059",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Company raises 2026 and 2027 revenue outlook after strong Q4 2025 on back of top customer growth and growing AI traction",
+   "With this growing momentum, we are raising our growth outlook again after raising it just last quarter. We now expect to deliver 21% growth in 2026, to exit 2026 at 25%+ growth and to reach 30% growth in 2027",
+   "Total revenue of $1.075 to $1.105 billion."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "revenue",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "revenue growth",
+    "period": "FY2027",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted EBITDA margin",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "adjusted free cash flow margin",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP diluted EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "revenue",
+    "period": "Q1 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "adjusted EBITDA margin",
+    "period": "Q1 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "non-GAAP diluted EPS",
+    "period": "Q1 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Repurchased 2,356,547 shares during the year; our cumulative share repurchases since IPO are $1.6 billion and 34.9 million shares through December 31, 2025."
+  ],
+  "certainty": "high",
+  "note": "매출만 상향이라고 밝혔고 마진·EPS는 이전 값과의 비교가 없다. 전환사채 환매는 자사주에서 제외."
+ },
+ {
+  "id": "T065",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Raised full-year 2025 revenue growth range 50 basis points to 8.5% to 9.5% on a constant-currency basis and 9.5% to 10.5% on an organic basis.",
+   "Raised full-year 2025 adjusted diluted earnings per share range by $0.10 at midpoint to $3.80 to $3.90.",
+   "In 2025, the Company now estimates adjusted free cash flow in the range of $160 million to $180 million (versus $140 million to $160 million prior)."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "constant-currency revenue growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "organic revenue growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted diluted EPS",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted free cash flow",
+    "period": "FY2025",
+    "direction": "up"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "현금흐름표의 'Shares repurchased from employees for minimum tax withholding'은 세금용 원천 매입이라 자사주 언급으로 치지 않았다."
+ },
+ {
+  "id": "T077",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "The Company did not purchase any shares of common stock in the fourth quarter of 2024 and had 110,000 shares remaining under the current share repurchase program as of December 31, 2024."
+  ],
+  "certainty": "high",
+  "note": "알래스카 원유 생산량 전망은 주 정부의 지역 경제 전망이라 회사 가이던스가 아니다."
+ },
+ {
+  "id": "T086",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "cash flow requirements, financial condition, debt levels, stock repurchases, future business developments and opportunities, and other factors deemed relevant by the Board."
+  ],
+  "certainty": "high",
+  "note": "자사주는 배당 정책의 고려 요소로 단어만 나온다(실적·한도 없음). 언급 하나라도 있으면 true 규칙에 따라 mention=true로 두었으나 경계 사례. 조명 부문 단기 수요 둔화 전망은 숫자가 없다."
+ },
+ {
+  "id": "T094",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T095",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "EX-99.1에 재무표 부록만 있고 본문 서술이 없다. 약 9천만 달러 거래가 3분기에 정산될 것이라는 문장은 2분기 현금흐름 설명이라 가이던스로 보지 않았다. 'repurchase of debt'는 채권 환매라 제외."
+ },
+ {
+  "id": "T097",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "We are again raising our full-year Adjusted EBITDA guidance to a range of $208 million to $212 million, reflecting strong momentum through the first nine months of the year and the shift of a turnaround from the fourth quarter into early 2027,",
+   "of $1,050 million to $1,070 million (change from $1,020 million to $1,060 million)",
+   "of approximately $208 million to $212 million (change from $195 million to $207 million), including an impact from Calabrian in the fourth quarter of $5 million to $6 million"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "sales",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted free cash flow",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "capital expenditures",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "interest expense",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "depreciation and amortization",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "effective tax rate",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "adjusted net income",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "adjusted diluted EPS",
+    "period": "FY2026",
+    "direction": "up"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "timing_needed",
+  "buyback_quotes": [
+   "In April 2022, the Company's Board of Directors approved a stock repurchase program authorizing the repurchase of up to $450 million of the Company's outstanding common stock.",
+   "As of September 30, 2026, $143.8 million was available for stock repurchases under the program.",
+   "We repurchased $2.7 million of our common stock in the third quarter and intend to repurchase up to a total of $20 million in the second half of 2026,"
+  ],
+  "certainty": "high",
+  "note": "4억 5천만 달러 한도는 2022년 4월 승인이고 2025년 10월에는 만료일만 없앴다(기한 변경은 none). 하반기 최대 2천만 달러 매입 의향은 기존 한도 안의 계획이라 새 승인으로 보지 않았다."
+ },
+ {
+  "id": "T013",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "increase",
+  "buyback_mention": true,
+  "buyback_amount_musd": 2200,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "In February 2026, our Board of Directors authorized an additional $2.2 billion in share repurchases, augmenting the $801.7 million remaining repurchases available under prior authorizations as of December 31, 2025.",
+   "As of March 31, 2026, $2.7 billion remained authorized for repurchase."
+  ],
+  "certainty": "high",
+  "note": "2026년 2월 승인이라 보고 분기(1분기) 안이다. 기존 잔여 한도에 더한 것이라 increase 로 봤다. 늘린 뒤 총 한도는 문서에 없고 3월 말 잔여 27억 달러만 있다."
+ },
+ {
+  "id": "T019",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "연 배당 11% 인상만 있고 숫자 있는 실적 전망은 없다."
+ },
+ {
+  "id": "T024",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "and Raises 2025 Full-Year Adjusted Diluted EPS Forecast for Currency Only;",
+   "Reported diluted EPS is forecast to be in a range of $7.01 to $7.14, at prevailing exchange rates, versus reported diluted EPS of $4.52 in 2024."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Adjusted diluted EPS",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Adjusted diluted EPS excluding currency",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Reported diluted EPS",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Organic net revenue growth",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Organic operating income growth",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Operating cash flow",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "period": "Q2 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "No share repurchases in 2025; and"
+  ],
+  "certainty": "high",
+  "note": "환율 효과만으로 올린 것이라고 제목에 적혀 있다(환율 제외 EPS 는 유지로 추론, 이전 값은 문서에 없음). 자사주는 2025년에 매입하지 않는다는 가정으로만 언급된다."
+ },
+ {
+  "id": "T033",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Expect fiscal fourth quarter 2025 revenue to be in the range of $1.75 billion to $1.85 billion.",
+   "Expect Non-GAAP earnings (loss) per share to be in the range of ($0.10) to $0.15."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue",
+    "period": "FQ4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP gross margin",
+    "period": "FQ4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP operating expenses",
+    "period": "FQ4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "period": "FQ4 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "'above the guidance range' 는 이미 끝난 3분기 실적에 대한 말이라 방향 판단에 쓰지 않았다."
+ },
+ {
+  "id": "T035",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "We reiterate our prior full-year 2025 guidance of EBITDA in the range of $380 million to $430 million.",
+   "Full-year 2025 consolidated and segment guidance remains the same as provided in the fourth quarter 2024 earnings release and call, with the addition that the Manufactured Products book-to-bill ratio is expected to be in the range of 0.9 to 1.0 for the full year."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "EBITDA",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Free cash flow",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Manufactured Products book-to-bill ratio",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "EBITDA",
+    "period": "Q2 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Unallocated Expenses",
+    "period": "Q2 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Share repurchases of 479,154 for approximately $10.0 million"
+  ],
+  "certainty": "high",
+  "note": "소제목은 'Updated 2025 guidance' 이고 'we lowered the bottom end of our guidance range' 라는 말도 있으나, 하단을 낮춘 것은 지난 4분기 발표 때의 일이고 이번에는 유지다."
+ },
+ {
+  "id": "T050",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "The Company raises its 2026 full year outlook to reflect revenue between $925 and $975 million, up approximately 25 percent at the midpoint of the range, and Adjusted EBITDA between $115 and $135 million, up approximately 40 percent at the midpoint of the range.",
+   "The updated outlook compares with the previous guidance of revenues between $850 and $950 million, and Adjusted EBITDA between $110 and $130 million.",
+   "The Company reiterates its full year free cash flow of at least 50% of Adjusted EBITDA."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "Free cash flow (% of Adjusted EBITDA)",
+    "period": "FY2026",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "our ability to repurchase shares of our common stock and the amounts and timing of repurchases, if any"
+  ],
+  "certainty": "high",
+  "note": "자사주 언급은 면책 문구와 현금흐름표 행(2024년 매입 500만 달러)뿐이다. 전망은 Thermon 합병 효과를 뺀 값이다."
+ },
+ {
+  "id": "T063",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Adjusting full-year guidance for reported EPS to be in the range of $9.60 to $10.30 and adjusted EPS to be in the range of $10.45 to $11.15",
+   "Reported operating income is now expected to be down high single-digits, with adjusted operating income now expected to be flat to down low single-digits for full-year 2026.",
+   "The Company now expects full-year 2026 net sales to be flat to up low single-digits, reflecting volume growth partially offset by lower price mix."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Reported EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net sales",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted operating income",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "All Other operating income",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Cash from operations",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net sales",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted operating income",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "During the quarter, the Company repurchased $14 million of common stock."
+  ],
+  "certainty": "low",
+  "note": "'Adjusting', 'now expects', 'Updated' 로 바뀐 것은 분명하지만 이전 범위도, 올렸다/내렸다는 말도 문서에 없어 기준대로 new_only. 1분기 실적이 예상보다 약했고 Argo 공장 문제가 적혀 있어 문맥상 하향으로 짐작되나 문서만으로 확정할 수 없다(대안 값 lowered). 'still' 로 유지된 것은 All Other 부문 영업이익뿐이다."
+ },
+ {
+  "id": "T068",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Shares of common stock outstanding decreased by 424,384 during the quarter as 447,211 shares were repurchased at an average price of $48.30 per share."
+  ],
+  "certainty": "medium",
+  "note": "'Consistent with previous guidance, we anticipate that future revenue growth will outpace expense growth' 라는 문장이 있으나 숫자가 없어 none 으로 두었다. 자사주는 매입 실적만 있다."
+ },
+ {
+  "id": "T074",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "수주잔고와 주식 공모(증자) 완료만 있고 숫자 있는 전망은 없다."
+ },
+ {
+  "id": "T082",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "130,465 shares, continuing its active buyback program. This reflects the Company's dedication to returning value to shareholders through"
+  ],
+  "certainty": "high",
+  "note": "자사주는 4분기 매입 실적만 있고 새 승인이나 증액은 없다."
+ },
+ {
+  "id": "T083",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Newsmax is reiterating its previously",
+   "issued full-year 2025 revenue guidance of $180 million to $190 million."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Share repurchase liability"
+  ],
+  "certainty": "high",
+  "note": "가이던스 문장이 원문에서 두 줄로 끊겨 인용을 둘로 나눴다. 자사주는 재무상태표의 'Share repurchase liability' 행으로만 나오고 본문 언급은 없어 buyback_mention 은 경계 사례다. 암호화폐 매입 계획(최대 500만 달러)은 자사주가 아니다."
+ },
+ {
+  "id": "T009",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Returned $139 million to shareholders in the quarter, including $75 million in share repurchases and $64 million in dividends paid."
+  ],
+  "certainty": "high",
+  "note": "세율 'expected range of 22% to 23%'는 이미 끝난 분기 실적과 견준 설명이라 가이던스로 보지 않음. 중기 목표(intermediate term targets)는 숫자 없이 존재만 언급."
+ },
+ {
+  "id": "T036",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "AND CONFIRMS 2025 GUIDANCE",
+   "Our annual guidance ranges for 2025 detailed below have not changed and are consistent with our previously reported outlook for 2025."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Diluted EPS excluding special items",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Net cash provided by operating activities excluding special items and cash taxes",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Net cash provided by operating activities excluding special items",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Cash taxes",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Maintenance capital expenditures",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "while also providing us the flexibility to be opportunistic with stock repurchases."
+  ],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T037",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "increase",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": 250,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "Our Board of Directors has increased our share buyback authorization back to a total of $250 million."
+  ],
+  "certainty": "high",
+  "note": "늘어난 금액은 없고 늘린 뒤 총액만 있음. 승인일은 안 적혔으나 이번 발표 소식으로 쓰임. 매입액 1억7,400만 달러에는 주식보상 순액결제분 3,000만 달러 포함."
+ },
+ {
+  "id": "T040",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Net production volumes are expected to range between 200-215 MBoe/d, and net oil production is expected to comprise 51%-52%, or average approximately 102-112 MBbls/d.",
+   "Capital expenditures adjusted for capital accruals(1) are expected to approximate $1.3 billion, excluding acquisitions and certain non-operated activity to be confirmed later in the year.",
+   "Net production is expected to be approximately 191-198 MBoe/d at 52%-53% oil."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net production volumes",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net oil production",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "LOE per Boe",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "G&A",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "DD&A per Boe",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Cash taxes",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net production volumes",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "Q1 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "and resuming the Company's share buyback program, as appropriate, given $500.0 million in authorization."
+  ],
+  "certainty": "high",
+  "note": "생산량 증가율(20% 이상 등)은 전년 실적 대비이지 이전 가이던스 대비가 아님. 5억 달러 한도는 승인 시점 없이 배경 설명으로만 언급되어 none."
+ },
+ {
+  "id": "T043",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "EX-99.1은 실적 자료 위치만 알리는 요약 보도자료이고 실제 내용은 EX-99.2(판독 범위 밖)에 있음."
+ },
+ {
+  "id": "T045",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Service revenue of between $1,160.7 million and $1,161.7 million;",
+   "Diluted EPS between $9.81 and $9.85; and",
+   "Service revenue of between $320.5 million and $321.5 million;"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Service revenue",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Operating margin",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Diluted EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "As adjusted diluted EPS",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Effective tax rate",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Service revenue",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Operating margin",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Diluted EPS",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "As adjusted diluted EPS",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "increase",
+  "buyback_mention": true,
+  "buyback_amount_musd": 355,
+  "buyback_total_musd": 2900,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "the Company's Board of Directors approved a $355.0 million increase under its existing stock repurchase program, reflecting an aggregate authorization for share repurchases by the Company since the initiation of the program of $2.9 billion.",
+   "As of November 2, 2026, there remained $394.5 million available under the current share repurchase authorization, which includes the increased authorization of $355.0 million."
+  ],
+  "certainty": "high",
+  "note": "3분기 발표에 실린 연간 전망이지만 이전 값이나 비교하는 말이 문서에 없음. 총액 29억 달러는 프로그램 시작 이후 누적 승인액이고, 남은 한도는 3억9,450만 달러."
+ },
+ {
+  "id": "T062",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "project to invest $185 to $225 million in 2026"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Company-funded capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "매출·이익 전망은 없고 숫자 전망은 2026년 설비투자 하나뿐. 기준에 설비투자가 포함되어 new_only로 둠. 배당 연 7% 이상 성장 정책은 배당이라 제외. ATM은 주식 발행."
+ },
+ {
+  "id": "T070",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Common stock repurchased | (15,366) | (2,295)"
+  ],
+  "certainty": "high",
+  "note": "2026년 전망은 컨퍼런스콜에서 내겠다고만 하고 본문은 숫자 없는 서술. 부채비율 목표(2.5배 미만)와 6,000만 달러 증설 투자는 기간별 전망이 아니라 제외. 자사주 언급은 현금흐름표 한 줄뿐."
+ },
+ {
+  "id": "T073",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T078",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "we are reiterating full-year guidance, including sales and adjusted EBITDA growth of 5 percent at the midpoint.",
+   "The Company is projecting a net sales range of $610 million to $625 million in fiscal 2025."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net sales",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Organic sales growth",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Free cash flow",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "The company repurchased approximately 220,000 shares of its common stock in the second quarter of fiscal 2025 for a total of $10.2 million under its share repurchase program announced in March 2022."
+  ],
+  "certainty": "high",
+  "note": "자사주 프로그램은 2022년 3월 발표분이고 이번에는 매입 실적만 적음."
+ },
+ {
+  "id": "T088",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "sharing - which we expect to lift consolidated corporate gross margins from the low-20% range to the mid-20% range over the next"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Consolidated corporate gross margin",
+    "period": "over the next year",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "정식 가이던스 항목은 없고 CEO 발언과 매출총이익 설명 안의 '향후 1년 매출총이익률 20%대 중반' 기대만 있음. 말로 된 크기도 숫자로 본다는 기준에 따라 new_only로 두었으나 none으로 볼 여지가 있음. 10억 달러 회사 목표는 기한이 없어 제외. 재무상태표의 자기주식 잔액은 매입 언급으로 보지 않음."
+ },
+ {
+  "id": "T092",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Long-term strategy to deliver over $300 million in run-rate EBITDA by the end of 2027 remains firmly intact",
+   "The Company continues to expect a strong finish to 2025, with annual Adjusted EBITDA projected to approximate $135 million to $140 million",
+   "Adjusted Free Cash Flow is expected to approximate $25 million to $30 million in the fourth quarter"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted Free Cash Flow",
+    "period": "Q4 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Run-rate EBITDA",
+    "period": "end of 2027",
+    "direction": "same"
+   },
+   {
+    "metric": "Cellulose Specialties EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Biomaterials EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Cellulose Commodities EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Paperboard EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "High-Yield Pulp EBITDA",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Corporate costs",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "partially offset by repurchases of common stock to satisfy tax withholding requirements related to stock-based compensation."
+  ],
+  "certainty": "low",
+  "note": "maintained와 new_only 사이에서 애매함. 유지한다는 말이 분명한 것은 2027년 말 3억 달러 장기 목표뿐이고, 2025년 연간 EBITDA는 'continues to expect a strong finish' 뒤에 붙어 있을 뿐 이전 값도 숫자를 유지한다는 말도 없음. 연간 수치만 보면 new_only. 자사주는 세금용 원천 매입과 잉여현금흐름 정의 속 상투 문구뿐이라 매입 프로그램 언급으로는 약함."
+ },
+ {
+  "id": "T006",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "We are introducing guidance for 2025 that builds on our momentum",
+   "¦ Normalized FFO Per Share Range* | $3.35 - $3.46",
+   "¦ Attributable Net Income Per Share Range | $0.42 - $0.53"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Attributable Net Income per share",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Nareit FFO per share",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Normalized FFO per share",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "재무상태표의 Treasury stock 잔액 행만 있고 매입 언급은 없음"
+ },
+ {
+  "id": "T027",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "•Reaffirming 2025 revenue and margin guidance",
+   "Bloom reaffirms outlook for the full-year 2025:",
+   "•Revenue: $1.65B - $1.85B"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Non-GAAP gross margin",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Non-GAAP operating income",
+    "period": "FY2025",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T028",
+  "guidance": "lowered",
+  "guidance_basis": "multi_metric",
+  "guidance_quotes": [
+   "¦ Closed sales | $240 - $300M | Previously $290 - $330M",
+   "Reaffirming FY'25 guidance of 6-8% Recurring revenue growth constant currency",
+   "¦ Adjusted Earnings per share growth (Non-GAAP) | 8 - 12% | Middle of range"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Recurring revenue growth constant currency",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted Operating income margin",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EPS growth",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Closed sales",
+    "period": "FY2025",
+    "direction": "down"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "cash generated that could be used for dividends, share repurchases, strategic acquisitions, other investments, as well as debt servicing"
+  ],
+  "certainty": "medium",
+  "note": "제목은 재확인(매출·EPS·마진 유지)이지만 표에서 Closed sales(신규 계약액) 목표만 290~330에서 240~300으로 내림. 내린 지표가 있고 올린 지표가 없어 lowered. Closed sales를 매출·이익 계열로 보지 않으면 maintained. 자사주는 잉여현금흐름 정의 문장과 현금흐름표 행에만 나옴"
+ },
+ {
+  "id": "T031",
+  "guidance": "raised",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Raises Full Year Adjusted EBITDA and Adjusted Diluted EPS Guidance",
+   "•Adjusted EBITDA growth of 9.5% to 12%, compared to previous guidance of 8% to 12%",
+   "•Adjusted Diluted EPS growth of 19.5% to 23%, compared to previous guidance of 17% to 23%"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net Sales growth",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EBITDA growth",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Adjusted Diluted EPS growth",
+    "period": "FY2025",
+    "direction": "up"
+   }
+  ],
+  "buyback": "new",
+  "buyback_mention": true,
+  "buyback_amount_musd": 1000,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "timing_needed",
+  "buyback_quotes": [
+   "On May 7, 2025, the Board authorized a new share repurchase program of up to $1 billion.",
+   "the Company repurchased 3.2 million shares of common stock at an aggregate purchase price of approximately $250 million"
+  ],
+  "certainty": "high",
+  "note": "가이던스는 하단만 올림(상단 그대로). 자사주 승인일 5/7은 보고 분기(6/28 종료) 안이라 new이나 발표일보다 3개월 앞선 승인이라 날짜를 따져야 함"
+ },
+ {
+  "id": "T044",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "low",
+  "note": "매출·이익 등 실적 전망은 없음. 8-K Item 2.05에 구조조정 계획의 예상 비용(약 $63M)과 연 환산 절감액(약 $40M)이 있으나 특정 회계기간의 실적 전망이 아닌 일회성 계획 추정으로 보아 none. 비용 전망으로 넓게 보면 new_only. MGM 지분 매입은 자사주가 아님"
+ },
+ {
+  "id": "T056",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "Net revenue for fiscal 2026 is expected to be flat to up 2%, with organic revenue expected to be approximately flat versus fiscal 2025;",
+   "Adjusted EBITDA for fiscal 2026 is expected to be in the range of $630 million to $660 million;",
+   "Adjusted EPS (diluted) is expected to be in the range of $4.35 to $4.70;"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Organic revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EPS (diluted)",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Operating cash flow",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Depreciation and amortization",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net interest expense",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Core tax rate",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net revenue growth",
+    "period": "Q1 FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "Q1 FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "¦ Repurchases of common stock | (60,713 | ) | (39,558 | )"
+  ],
+  "certainty": "high",
+  "note": "자사주 언급은 현금흐름표 행 하나뿐(본문 문장 없음)"
+ },
+ {
+  "id": "T075",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Share repurchases totaled $3.5 million year-to-date, all of which related to tax withholdings for restricted stock vesting."
+  ],
+  "certainty": "medium",
+  "note": "설비투자 소폭 증가 언급은 숫자가 없어 가이던스 아님. Share repurchases 문장은 있으나 전부 세금용 원천 매입이라 기준에 따라 buyback_mention을 false로 둠(글자 그대로의 언급으로 치면 true)"
+ },
+ {
+  "id": "T079",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "the Company expects net sales to be in the range of $207 to $214 million and loss per share to be between $0.09 to $0.24 for the three months ending August 2, 2025",
+   "The Company currently intends to open approximately 9 new stores in fiscal 2025"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net sales",
+    "period": "Q2 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Loss per share",
+    "period": "Q2 FY2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "New store openings",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "new",
+  "buyback_mention": true,
+  "buyback_amount_musd": 15,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "On June 4, 2025, Zumiez Inc. approved the repurchase of up to an aggregate of $15 million of common stock.",
+   "Board Approves New Stock Repurchase Authorization"
+  ],
+  "certainty": "high",
+  "note": ""
+ },
+ {
+  "id": "T080",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "For the full year of 2026, OSS expects:",
+   "Revenue growth of 20% to 25%",
+   "Gross margin of approximately 40%"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Gross margin",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "EBITDA and adjusted EBITDA (positive)",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "1분기 발표의 연간 전망이지만 이전 값이나 유지·상향을 뜻하는 말이 문서에 없음. 재무제표 표는 원문 텍스트에 비어 있음"
+ },
+ {
+  "id": "T087",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "•Revenues of $850 million to $858 million, representing year over year growth of 7.5% to 8.5%.",
+   "•Non-GAAP operating margin of at least 9.5%.",
+   "•Revenues of $202.5 million to $204.5 million, representing year over year growth of 8.1% to 9.2%."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenues",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP net income per share",
+    "period": "FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Revenues",
+    "period": "Q1 FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP operating profit",
+    "period": "Q1 FY2027",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Non-GAAP net income per share",
+    "period": "Q1 FY2027",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "increase",
+  "buyback_mention": true,
+  "buyback_amount_musd": 160,
+  "buyback_total_musd": 199.4,
+  "buyback_shares_m": null,
+  "buyback_basis": "verb",
+  "buyback_quotes": [
+   "approved an increase to the Company's previously announced share repurchase program, authorizing the repurchase of up to an additional $160.0 million of the Company's Class A common stock",
+   "the Company now has a total of $199.4 million available for future repurchases under the Stock Repurchase Program",
+   "•Our Board of Directors increased our share repurchase authorization by $160 million."
+  ],
+  "certainty": "high",
+  "note": "buyback_total_musd 199.4는 누적 승인 총액이 아니라 증액 뒤 남은 한도(기존 잔여 39.4 + 160)"
+ },
+ {
+  "id": "T098",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "The Company reaffirms the following key guidance figures for fiscal 2026:",
+   "¦ Net sales | $4.60 - $4.72 billion",
+   "¦ Adjusted EBITDA | $220 million to $235 million"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "New store openings, net",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Net sales",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Comparable store sales",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Gross margin",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Diluted adjusted earnings per share",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Capital expenditures (net of tenant improvement allowances)",
+    "period": "FY2026",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "별도로 구조조정 비용 $20~27M 추정이 있으나 이전 값과의 비교는 없음"
+ },
+ {
+  "id": "T005",
+  "guidance": "mixed",
+  "guidance_basis": "multi_metric",
+  "guidance_quotes": [
+   "we are increasing our 2026 AFFO per share guidance range to $4.41 to $4.44, reflecting projected annual per share growth of 3.0% to 3.7%",
+   "Net income per share (2) | $1.60 - $1.63 | $1.65 - $1.69 | $0.33",
+   "we are increasing our full‐year investment guidance to $9.5 billion from $8 billion."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "AFFO per share",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "Net income per share",
+    "period": "FY2026",
+    "direction": "down"
+   },
+   {
+    "metric": "Investment volume",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "Lease termination income",
+    "period": "FY2026",
+    "direction": "up"
+   },
+   {
+    "metric": "Same store rent growth",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Occupancy",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Income tax expenses",
+    "period": "FY2026",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "We used approximately $101.9 million of the net proceeds to repurchase approximately 1.8 million shares of our common stock concurrently with the pricing of the offering."
+  ],
+  "certainty": "medium",
+  "note": "본문 말은 AFFO·투자액 상향뿐이지만 같은 표에서 주당순이익 범위는 내려갔다(1.65~1.69 → 1.60~1.63). 기준 글자대로 mixed. 회사가 앞세운 지표(AFFO)만 보면 raised."
+ },
+ {
+  "id": "T014",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "FedEx is reaffirming its fiscal 2026 forecast of:",
+   "Capital spending of $4.5 billion, with a priority on investments in network optimization and efficiency improvement",
+   "Diluted earnings per share of $14.20 to $16.00 before the MTM retirement plans accounting adjustments, and $17.20 to $19.00 after also excluding costs"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Revenue growth",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Diluted EPS (before MTM / adjusted)",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Effective tax rate",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Pension contributions",
+    "period": "FY2026",
+    "direction": "down"
+   },
+   {
+    "metric": "Permanent cost reductions",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Capital spending",
+    "period": "FY2026",
+    "direction": "same"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "As of August 31, 2025, $1.6 billion remained available for repurchases under the company's 2024 stock repurchase authorization."
+  ],
+  "certainty": "low",
+  "note": "매출·EPS 연간 전망은 이번이 첫 제시(제목 'Initiates')라 비교가 없고, 비용 절감·설비투자만 재확인, 연금 납입액은 하향(6억→4억 달러 이하). 비교가 있는 지표만으로 maintained 로 뒀으나 매출·이익만 보면 new_only."
+ },
+ {
+  "id": "T015",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "to continue delivering high-single digit EBITDA growth in the"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "EBITDA growth",
+    "period": "unspecified future",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "Midstream had approximately $318 million of remaining capacity under its share",
+   "repurchased 1.0 million shares for $18 million."
+  ],
+  "certainty": "low",
+  "note": "숫자 전망은 CFO 발언의 'high-single digit EBITDA growth in the future' 하나뿐이고 기간이 특정되지 않았다. 말로 된 크기도 숫자로 본다는 기준에 따라 new_only, 기간이 없다고 보면 none."
+ },
+ {
+  "id": "T016",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "EBITDA Current Mid-Cycle EBITDA Expected Mid-Cycle ~2030 CF Mid-Cycle Expectations",
+   "$ millions FCF $1,500+ $3,000+"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Mid-cycle EBITDA",
+    "period": "~2030",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Mid-cycle free cash flow",
+    "period": "~2030",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Gross ammonia capacity",
+    "period": "2030",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "$1.7B Remaining in Current $2B Share Repurchase Authorization(4)"
+  ],
+  "certainty": "low",
+  "note": "EX-99.1 이 보도자료가 아니라 발표 자료다. 올해 가이던스는 없고 2030년 무렵 중간 사이클 EBITDA·FCF 기대치와 생산능력만 있다. 이를 장기 목표로만 보면 none. 도표 글자가 섞여 현재값과 2030년값의 짝은 확실치 않다."
+ },
+ {
+  "id": "T047",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "As of December 31, 2024, the Company had $813.0 million in repurchase authority remaining under the equity repurchase program."
+  ],
+  "certainty": "high",
+  "note": "테이블 게임 승률의 'expected range'는 끝난 분기 실적을 견주는 통상 범위라 가이던스로 보지 않았다. 2027년 개장 예정도 숫자 전망이 아님."
+ },
+ {
+  "id": "T053",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Mosaic continues to expect total potash production of approximately 9 million tonnes in 2026",
+   "Capital expenditures in 2026 are now expected to be $1.20 billion, down from the previous expectation of $1.25 billion.",
+   "For the full year, SG&A is now expected to be in the range of $510 to $530 million."
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Potash production volumes",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2026",
+    "direction": "down"
+   },
+   {
+    "metric": "SG&A expense",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Depreciation, depletion & amortization",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net interest expense",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Cash tax",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Mosaic Biosciences net sales",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Phosphate sales volumes",
+    "period": "Q3 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "DAP price",
+    "period": "Q3 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Potash sales volumes",
+    "period": "Q3 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "MOP price",
+    "period": "Q3 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "내린 것은 설비투자(12.5억→12억 달러)뿐이고 칼륨 생산량은 유지라 기준에 따라 maintained. SG&A 는 'now expected'라 바뀐 듯하나 이전 값이 문서에 없다."
+ },
+ {
+  "id": "T057",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "The Company's second quarter and full year 2026 financial guidance is as follows.",
+   "Net sales | $3,200 - $3,400 | $12,800 - $13,200",
+   "Adjusted net income per share | $1.30 - $1.50 | $5.70 - $6.10"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net sales",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted net income per share",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "U.S. GAAP diluted net income per share",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Free cash flow",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Net sales",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted net income per share",
+    "period": "Q2 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "As of March 31, 2026, $2.0 billion remained available for future share repurchases under the existing $5.0 billion authorization."
+  ],
+  "certainty": "high",
+  "note": "EDS 분사 뒤 기준(New Aptiv)으로 낸 전망이고 이전 값과의 비교는 문서에 없다."
+ },
+ {
+  "id": "T067",
+  "guidance": "new_only",
+  "guidance_basis": "no_comparison",
+  "guidance_quotes": [
+   "The Company estimates it will invest an additional $23.8 million in 2025, excluding acquisitions"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Capital expenditures (additional, remainder of year)",
+    "period": "FY2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "medium",
+  "note": "숫자 전망은 올해 남은 설비투자액 하나뿐이고 매출·이익 전망은 없다."
+ },
+ {
+  "id": "T069",
+  "guidance": "raised",
+  "guidance_basis": "prior_new_numbers",
+  "guidance_quotes": [
+   "Net sales | $1.340 billion to $1.365 billion | $1.315 billion to $1.365 billion",
+   "Full Fiscal Year 2025 Outlook | Previous Full Fiscal Year 2025 Outlook"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Net sales",
+    "period": "FY2025",
+    "direction": "up"
+   },
+   {
+    "metric": "Adjusted gross profit margin",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted SG&A expenses",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted interest & other expenses",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted effective income tax rate",
+    "period": "FY2025",
+    "direction": "down"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2025",
+    "direction": "same"
+   },
+   {
+    "metric": "Net sales",
+    "period": "Q2 2025",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Adjusted gross profit margin",
+    "period": "Q2 2025",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "상향이라는 말은 없고 표의 이전·새 범위로만 드러난다. 매출 하단만 올라 가운데 값이 높아졌다(상단 동일)."
+ },
+ {
+  "id": "T072",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "2027년부터 매출 성장에 기여할 것이라는 말은 있으나 숫자가 없다. 우선주 상환 언급은 자사주가 아님."
+ },
+ {
+  "id": "T081",
+  "guidance": "maintained",
+  "guidance_basis": "verb",
+  "guidance_quotes": [
+   "Planned capital expenditures remain at approximately $70 million in 2026, inclusive of $35 million of capital expenditures partially funded by the U.S. government.",
+   "we expect full-year adjusted EBITDA for 2026 to be between $100 to $105 million.",
+   "Fourth-quarter shipments are expected to decrease sequentially by a high-single-digit percentage"
+  ],
+  "guidance_metrics": [
+   {
+    "metric": "Adjusted EBITDA",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Capital expenditures",
+    "period": "FY2026",
+    "direction": "same"
+   },
+   {
+    "metric": "Adjusted effective income tax rate",
+    "period": "FY2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Shipments (sequential change)",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   },
+   {
+    "metric": "Shutdown maintenance impact on adjusted EBITDA",
+    "period": "Q4 2026",
+    "direction": "no_comparison"
+   }
+  ],
+  "buyback": "none",
+  "buyback_mention": true,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [
+   "As of September 30, 2026, the company had $78.2 million remaining under its authorized share repurchase program."
+  ],
+  "certainty": "low",
+  "note": "이전 전망과 견주는 말은 설비투자의 'remain at'뿐이고 핵심인 연간 조정 EBITDA 에는 비교가 없다. 이익 지표만 보면 new_only."
+ },
+ {
+  "id": "T096",
+  "guidance": "none",
+  "guidance_basis": "none",
+  "guidance_quotes": [],
+  "guidance_metrics": [],
+  "buyback": "none",
+  "buyback_mention": false,
+  "buyback_amount_musd": null,
+  "buyback_total_musd": null,
+  "buyback_shares_m": null,
+  "buyback_basis": "none",
+  "buyback_quotes": [],
+  "certainty": "high",
+  "note": "일반 실적 발표가 아니라 다논 관련 성명이며, 숫자는 이미 끝난 기간의 주간 매출뿐이다."
+ }
+]

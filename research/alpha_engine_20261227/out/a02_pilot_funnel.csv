@@ -1,0 +1,21 @@
+﻿step,events,ciks_or_symbols
+0_8K_with_202_all_years,112317,4240
+1_et_accept_date_ge_20230713,53939,4151
+1a_  cik has no ticker in daily_ohlcv,1783,203
+1b_  cik has 2+ tickers in daily_ohlcv (dropped),5685,445
+1c_  cik has 1 ticker but ticker has 2+ ciks (dropped),86,4
+2_unique_ticker,46385,3499
+2a_  reaction day beyond last ohlcv date (dropped),0,0
+2b_  accepted on non-trading ET date (-> next trading day),26,0
+3_reaction_day_bar_exists,46154,3489
+3a_  no bar on reaction day (dropped),231,45
+3b_  prev-day close missing,15,0
+3c_  prev-day amt20 missing (<15 bars in 20d),1160,0
+"3d_  fail price guard (close<5, incl. missing)",7336,0
+"3e_  fail amount guard (amt20<1M, incl. missing)",10916,0
+4_guard_pass (rdate>=20230713),32129,2985
+4a_  of which symbol first seen in listing_daily after 20260712 and rdate before it (rule 4),20,3
+4b_  of which symbol never in listing_daily (gone before 20260712),1,1
+5_guard_pass and rdate>=20231101,30204,2963
+5a_  and not rule4-excluded,30184,2961
+"5b_  unique (symbol, reaction day)",30083,2961

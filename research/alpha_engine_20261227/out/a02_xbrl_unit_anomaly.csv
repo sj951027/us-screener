@@ -1,0 +1,28 @@
+﻿tag,check,rows,ciks
+EarningsPerShareBasic,abs(val) > 100,404,173
+EarningsPerShareBasic,abs(val) > 1000,102,61
+EarningsPerShareBasic,abs(val) > 10000,63,37
+EarningsPerShareDiluted,abs(val) > 100,398,175
+EarningsPerShareDiluted,abs(val) > 1000,122,69
+EarningsPerShareDiluted,abs(val) > 10000,83,42
+CommonStockSharesOutstanding,val <= 0,255,135
+CommonStockSharesOutstanding,0 < val < 1000,238,93
+CommonStockSharesOutstanding,val > 5e10,130,12
+CommonStockSharesOutstanding,jump x1000 or x0.001 vs previous row (same cik),537,308
+EntityCommonStockSharesOutstanding,val <= 0,384,140
+EntityCommonStockSharesOutstanding,0 < val < 1000,80,26
+EntityCommonStockSharesOutstanding,val > 5e10,142,37
+EntityCommonStockSharesOutstanding,jump x1000 or x0.001 vs previous row (same cik),278,224
+Assets,val <= 0,737,104
+Assets,0 < val < 1000 (USD),764,134
+Revenues,val < 0,217,51
+RevenueFromContractWithCustomerExcludingAssessedTax,val < 0,9,5
+SalesRevenueNet,val < 0,0,0
+(all),"unit not in {USD, USD/shares, shares}",0,0
+(all),tags with 2+ units,0,0
+(all),fp is null,2161,73
+(all),fp not in Q1/Q2/Q3/FY and not null,147,0
+(all),fy is null,2122,0
+(all),filed < end (lag<0),0,0
+(all),lag > 400d,0,0
+(all),"same (cik,tag,end,filed) in 2+ forms",1969,0

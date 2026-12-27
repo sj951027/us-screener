@@ -1,0 +1,43 @@
+﻿name,value
+insider_tx rows,921925
+distinct accn,420667
+quarters,31
+code P rows,224079
+code S rows,697846
+filed min,2019-01-02
+filed max,2026-09-30
+insider_last_probe(meta),2026-12-26
+ohlcv max date,20261224
+days from filed max to ohlcv max date,85
+pct officer,60.242535998047565
+pct director,51.923854977357166
+pct tenpct,25.802858150066438
+pct no flag,2.7065108333107357
+P rows officer or director,162944
+pct of P rows officer or director,72.71721134064325
+lag median,2.0
+lag p90,4.0
+lag negative rows,69
+lag > 365 rows,7484
+trans_date unparseable rows,6
+trans_date year outside 2018~2026 rows,1650
+symbol blank rows,0
+pct rows symbol in ohlcv,78.71236814274481
+distinct symbols,8916
+distinct symbols in ohlcv,4831
+symbols with >1 issuer_cik,227
+issuer_cik with >1 symbol,1145
+owner_cik null rows,0
+price null rows,2659
+price zero rows,5645
+shares <= 0 rows,1224
+trading days in calendar,868
+calendar first,20230713
+calendar last,20261224
+calendar days dropped (<10% rows),1
+first guard-eligible day,20230809
+officer/director P rows with blank symbol,0
+events all (2019~),70558
+events filed>=CUT,24992
+events guard pass filed>=CUT,10426
+events guard pass filed>=20240801,7648

@@ -1,0 +1,4 @@
+﻿group,rows,rows_with_close,price_null_or_le0,n_off_0.5_2,pct_off_0.5_2,n_below_0.5,n_above_2,n_off_integer_multiple_like,amount_share_off_pct
+rows in guard-pass events,20132,19618,108,2255,11.4945,1258,997,2113,13.3952
+rows in guard-pass events filed>=20240801,14699,14428,81,1504,10.4242,936,568,1383,14.6706
+rows in guard-pass events filed>=20260101,5559,5430,42,384,7.07182,369,15,318,17.5271

@@ -1,0 +1,78 @@
+﻿key,value,how
+si_rows_total,1764006,short_interest 전체 행
+si_distinct_settlement_values,86,서로 다른 settlement_date 값(형식 불량 포함)
+si_malformed_rows,45176,NOT settlement_date GLOB 8자리 숫자 (pandas)
+si_malformed_rows_sql,45176,같은 조건을 SQL GLOB 로
+px_thin_days_removed,1,daily_ohlcv 20230401 이후 행수 < 최대(7291)의 10% 인 날
+finra_key_collisions,0,daily_ohlcv 심볼 중 finra_key 가 겹치는 심볼 수
+si_good_settlement_dates,84,"8자리 결제일 수, 20230615~20261130"
+si_expected_dates_calendar,84,매월 15일·말일(주말이면 앞 평일) 달력 근사
+si_expected_missing,0,기대 날짜 ±3일 안에 실제 결제일이 없는 수: 
+si_expected_shifted,2,정확히는 안 맞지만 ±3일 안에 있는 수(공휴일 조정): 20240115->20240112 20240329->20240328
+si_unexpected_extra_dates,0,
+files_done_n,84,"short_files_done 행, 20230615~20261130"
+files_done_not_in_si,0,
+si_not_in_files_done,0,
+files_done_columns,"date,rows",적재 시각 열이 있는가 — PRAGMA table_info
+si_latest_vs_px,최신 결제일 20261130 · 시세 최신일 20261224 · 그 사이 평일 18일,다음 결제분(달력상 12-15)이 이 판에 없다 — 12-15 뒤 시세 최신일까지 평일 7일
+si_gap_cal_days,min 13 / median 15 / max 19,연속 결제일 사이 달력일
+si_rows_per_date,min 19205 / median 20151 / max 22595,정상 결제일별 행수
+si_dup_symbol_within_date,0,행수 ≠ 종목 수인 결제일 수(PK 라 0 이어야 함)
+si_files_done_rows_mismatch,0,short_files_done.rows ≠ 실제 행수인 결제일 수: 
+si_good_qty_null,0,정상 결제일 행 중 short_qty NULL
+si_good_qty_zero,213,정상 결제일 행 중 short_qty = 0
+si_good_adv_zero,235329,정상 결제일 행 중 avg_daily_vol = 0
+si_market_rows,OTC:750788 NNM:280330 NYSE:245955 ARCA:193111 SC:141351 BZX:80386 AMEX:26815 TXSE:94,정상 결제일 행의 market 분포
+guard_latest,20261130: 가드 3581 중 잔고 행 3581(100.0%) · short_qty>0 3581(100.0%),"최근 결제일의 가드(종가≥5·20일 평균 거래대금≥$1M, 63일 조건 없음) × finra_key 조인"
+guard_latest_cover_raw_symbol,96.17,finra_key 없이 심볼 그대로 조인했을 때의 보유율(%)
+guard_cover_range_anchor_ok,min 96.36 / median 97.515 / max 100.0 (n=74),결제일 ≥ 20231101 의 가드 보유율(%)
+dtc_mismatch_rows,0,"dtc 가 round(qty/adv,2)·바닥 1.00·천장 999.99·adv=0 어느 것으로도 설명 안 되는 행"
+dtc_floor_rows,645014,전체 정상 행 1718830 중 qty/adv<1 인데 dtc=1.00 인 행
+dtc_floor_in_guard_latest,462 / 3581,최근 결제일 가드 종목 중 dtc = 1.00 인 수 / dtc 가 있는 수
+adv_ratio_guard_latest_median,1.0,"최근 결제일·가드 종목: FINRA avg_daily_vol / 야후 평균 거래량((s−1,s]) 의 중앙값"
+adv_ratio_guard_latest_p10_p90,0.978 ~ 1.001 (n=3581),같은 비의 10~90 백분위
+guard_later_reverse_split,결제일당 중앙값 140종목(4.44%) · 최대 207 · 그중 '종가/r < $5' 중앙값 116 · split_events 에 뒤 분할 기록이 있는 종목 합 3929/10018,"가드 통과 종목 중 FINRA adv/야후 거래량 > 1.5 (뒤에 병합이 있었던 종목 — 진단용), s ≥ 20231101"
+split_events_with_ratio,219,split_events 중 ratio 가 있고 1 이 아닌 사건
+split_step_pairs,143,분할일 앞·뒤 결제일에 잔고가 모두 있는 사건
+split_step_qty_median_log_ratio,잔고 after/before 중앙값 0.1625 · 분할 비율 중앙값 0.0667 · (after/before)/ratio 중앙값 2.256 · 로그 상관 0.520 (n=143),"원천 주식수(분할 미반영)면 after/before ≈ ratio, 즉 (after/before)/ratio ≈ 1"
+split_step_within_2x_of_ratio,56 / 143,(after/before)/ratio 가 0.5~2 사이인 사건
+split_step_within_2x_of_one,22 / 143,after/before 자체가 0.5~2 사이인 사건(분할 반영값이면 대부분 여기)
+split_adv_check_before,중앙값 1.001 · 0.5~2 사이 91/167,분할 직전 결제일: (FINRA adv/야후 거래량) × ratio — 원천 주식수면 ≈ 1
+split_adv_check_after,중앙값 7.763 · 0.5~2 사이 58/139,분할 뒤 두 번째 결제일: FINRA adv/야후 거래량 — ≈ 1
+split_adv_check_last_only,직전 결제일 (adv비 × ratio) 중앙값 0.994 · 0.8~1.25 사이 81/90 | 직전 결제일 adv비 자체가 0.8~1.25 사이 9/90 | 뒤 두 번째 결제일 adv비 중앙값 0.998 · 0.8~1.25 사이 43/45,마지막 분할만: 같은 종목에 더 뒤의 split_events 기록이 없는 사건 98건
+split_step_qty_last_only,after/before 중앙값 0.1411 · ratio 중앙값 0.0833 · after/before 가 0.5~2 사이 4/56 · 병합(ratio<1) 49건 중 잔고 감소 42건,마지막 분할만: 분할일 앞·뒤 결제일 잔고 주식수
+event_checked_split_range,20260827~20261223 (329행),event_checked kind='split' 의 날짜 범위 — 그 앞 구간은 분할 사건 기록이 없다
+pairs_guard_total,248586,"가드(s0 기준) 통과 · 두 결제일 모두 잔고 있고 직전 잔고>0 인 (종목, 결제일쌍), s0 ≥ 20231101"
+pairs_known_split,83,"그중 구간 (s−1, s0] 에 split_events·event_checked(split) 기록이 있는 쌍"
+pairs_suspect_split,1368,그중 FINRA adv/야후 거래량 비가 두 결제일 사이 1.5배 넘게 움직인 쌍(진단용 — 분할 외의 이유도 섞임)
+pairs_known_and_suspect,75,둘 다인 쌍
+known_split_pairs_by_period,s0<20260827: 35 · s0≥20260827: 48,분할 기록이 있는 쌍의 시기 — event_checked 는 20260827 부터
+drop_le30_per_settlement,합 11712 · 결제일당 min 109 / median 156 / max 256 (결제일쌍 74),변화율 ≤ -30% · 가드 · 분할 기록·의심 제외 · s0 ≥ 20231101
+drop_le30_per_settlement_no_exclusion,합 12261 · median 162,분할 제외 없이
+drop_le50_per_settlement,합 5378 · 결제일당 min 36 / median 70 / max 136 (결제일쌍 74),변화율 ≤ -50% · 가드 · 분할 기록·의심 제외 · s0 ≥ 20231101
+drop_le50_per_settlement_no_exclusion,합 5849 · median 78,분할 제외 없이
+shares_available_from,20260712 (s0 20260731 부터 9개 결제일쌍),valuation_rotate.shares 가 s−1 이전 날짜에 있는 쌍이 생기는 첫 s0
+shares_coverage_in_those,29721 / 32871 (90.4%),그 결제일쌍들에서 직전 발행주식수가 있는 쌍
+drop_le30_with_shares_period,"급감 1419 중 주식수 있음 1018 · 직전 잔고/주식수 ≥ 5%: 168 · 직전 잔고/주식수 ≥ 10%: 84 (결제일쌍 9개, 결제일당 중앙값 19/9)",valuation_rotate 가 있는 구간만
+drop_le50_with_shares_period,"급감 703 중 주식수 있음 463 · 직전 잔고/주식수 ≥ 5%: 61 · 직전 잔고/주식수 ≥ 10%: 41 (결제일쌍 9개, 결제일당 중앙값 7/5)",valuation_rotate 가 있는 구간만
+valuation_rotate_rows_per_symbol,종목 6156 · 종목당 행 중앙값 12 · 첫 행 날짜 중앙값 20260715,valuation_rotate(shares>0) — 순환 수집이라 종목마다 첫 날짜가 다르다
+sv_rows,5313146,"short_volume_daily 전체 행, 20230501~20261224, 날짜 918개, 종목 7631개"
+sv_date_format_bad,0,date 가 8자리 숫자가 아닌 행
+sv_trading_days_expected,918,daily_ohlcv 거래일(잔행 날 제외) 중 short_volume_daily 범위 안
+sv_missing_days,0,
+sv_extra_days,0,daily_ohlcv 거래일 목록에 없는데 short_volume_daily 에 있는 날: 
+sv_rows_per_day,min 4944 (20230518) / median 5710 / max 6820,날짜별 행수
+sv_low_row_days,0,행수가 주변 21일 중앙값의 80% 미만인 날: 
+sv_files_done_mismatch,0,shortvol_files_done.rows ≠ 실제 행수인 날
+sv_fetched_at_range,2026-09-08T00:14:12 ~ 2026-12-25T08:30:18,shortvol_files_done.fetched_at (ISO)
+sv_fetch_lag,적재 달력일 지연 ≤3일인 날 76 · 4일 이상 842 · 한 날짜에 몰아 받은 날(파일 수 상위): 20260911:368 20260908:145 20260909:139 20260910:134,fetched_at 날짜 − 거래일
+sv_fetch_lag_incremental,1일:73 2일:2 3일:1 4일:1,지연 5일 이하(일일 증분으로 받은 날)의 달력일 지연 분포
+sv_short_gt_total,0,short_vol > total_vol 인 행
+sv_total_vol_zero_or_null,0,total_vol 0 또는 NULL
+sv_fractional_total,1311156,total_vol 이 정수가 아닌 행(소수 주식)
+sv_market,"B,Q,N:2644652 Q,N:1624282 Q:923127 B,Q:114704 N:5780 B:540 B,N:61",market 칸 분포(B·Q·N = 보고 시설)
+sv_rows_no_ohlcv_match,241274,"같은 (날짜, 심볼)의 daily_ohlcv 행이 없는 short_volume_daily 행"
+sv_ratio_overall,행별 중앙값 0.3951 · p10 0.2252 · p90 0.7755 · 합계비 0.4651 · 비>1 7.86% (n=5024147),total_vol / daily_ohlcv.volume (둘 다 > 0 인 행). 야후 거래량은 분할 반영값
+sv_ratio_recent_guard,행별 중앙값 0.3711 · p10 0.2520 · p90 0.5474 · 합계비 0.3876 · 비>1 0.23% (n=216477),최근 60거래일(20261001~20261224) · 20261224 가드 종목만
+sv_guard_coverage_last5,20261218:99.9% 20261221:99.8% 20261222:99.8% 20261223:99.8% 20261224:99.9%,최근 5거래일 가드 종목 중 short_volume_daily 행이 있는 비율
+sv_svr_median,0.4740 (p10 0.2145 · p90 0.7077),short_vol/total_vol 행별 분포

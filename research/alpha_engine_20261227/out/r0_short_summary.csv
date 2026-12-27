@@ -1,0 +1,144 @@
+name,value
+si_rows_total,1764006
+si_rows_bad,45176
+si_rows_ok,1718830
+si_bad_values,"'""2026091':22595; '""2026093':22581"
+si_dates_n,84
+si_dates_first_last,20230615~20261130
+si_gap_days_min_med_max,13/15/19
+si_months_not_2,
+si_dup_key,0
+si_qty_null,0
+si_qty_zero,213
+dtc_adv0,235329
+dtc_eq_calc,774505
+dtc_floor1,643855
+dtc_cap999,65141
+dtc_unexplained,0
+dtc_floor1_all_have_q_lt_adv,643855
+tdays_n,868
+tdays_dropped_thin,20260907
+fkey_collisions_all_symbols,0
+guard_latest_tday,20261130
+guard_latest_n,3568
+guard_latest_have_si_rawsym,3431 (96.16%)
+guard_latest_have_si_fkey,3567 (99.97%)
+guard_latest_qty_pos,3567
+guard_latest_dtc_eq_1,453
+guard_latest_n_prev20_excl_day,3555
+guard_latest_sym_diff_incl_vs_excl,31
+guard_latest_fkey_dups,0
+si_dates_not_tday(>=20230713),
+guard_cover_n_dates,74
+guard_cover_min_med_max,96.18/97.29/99.97
+listing_daily_first_snapshot,20260712
+guard_op_latest_n,3581
+guard_op_latest_have_si,3581
+guard_op_latest_window_lt20,14
+guard_op_latest_dtc_eq_1,462
+guard_strict_only_latest,SLTE
+strict_pairs_n,247925
+strict_pairs_n_datepairs,74
+"strict_pairs_dup_(s0,fkey)",0
+strict_pairs_window_lt20days,0
+strict_pairs_rec_split,82
+strict_pairs_rec_split_s0_lt_20260827,37
+strict_pairs_suspect_auditdef,900
+strict_pairs_suspect_positive_only,900
+strict_pairs_suspect_auditdef_due_to_adv0,0
+strict_pairs_rec_and_suspect_auditdef,75
+strict_drop30_noexcl,12065
+strict_drop50_noexcl,5697
+strict_drop30_in_lt20days,0
+strict_exA_pairs_after_excl,247018
+"strict_exA_chg_q(p0.1,1,5,10,25,50,75,90,95,99)",-0.9297/-0.6770/-0.2878/-0.1721/-0.0680/0.0087/0.0983/0.2622/0.5326/3.2341
+strict_exA_chg_neg_share,0.4672
+strict_exA_drop30,11646
+strict_exA_drop30_per_date_min_med_max,109/156/256
+strict_exA_drop30_last10,196 147 163 132 137 176 165 169 162 164
+strict_exA_drop30_guard_prev20_too,11445
+strict_exA_drop50,5327
+strict_exA_drop50_per_date_min_med_max,35/70/135
+strict_exA_drop50_last10,98 66 74 65 74 88 87 95 70 83
+strict_exA_drop50_guard_prev20_too,5210
+strict_exM_pairs_after_excl,247018
+"strict_exM_chg_q(p0.1,1,5,10,25,50,75,90,95,99)",-0.9297/-0.6770/-0.2878/-0.1721/-0.0680/0.0087/0.0983/0.2622/0.5326/3.2341
+strict_exM_chg_neg_share,0.4672
+strict_exM_drop30,11646
+strict_exM_drop30_per_date_min_med_max,109/156/256
+strict_exM_drop30_last10,196 147 163 132 137 176 165 169 162 164
+strict_exM_drop30_guard_prev20_too,11445
+strict_exM_drop50,5327
+strict_exM_drop50_per_date_min_med_max,35/70/135
+strict_exM_drop50_last10,98 66 74 65 74 88 87 95 70 83
+strict_exM_drop50_guard_prev20_too,5210
+strict_pairs_per_date_min_max,2830/3835
+op_pairs_n,248586
+op_pairs_n_datepairs,74
+"op_pairs_dup_(s0,fkey)",0
+op_pairs_window_lt20days,723
+op_pairs_rec_split,83
+op_pairs_rec_split_s0_lt_20260827,35
+op_pairs_suspect_auditdef,1368
+op_pairs_suspect_positive_only,1368
+op_pairs_suspect_auditdef_due_to_adv0,0
+op_pairs_rec_and_suspect_auditdef,75
+op_drop30_noexcl,12261
+op_drop50_noexcl,5849
+op_drop30_in_lt20days,209
+op_exA_pairs_after_excl,247210
+"op_exA_chg_q(p0.1,1,5,10,25,50,75,90,95,99)",-0.9317/-0.6791/-0.2889/-0.1725/-0.0680/0.0087/0.0984/0.2629/0.5355/3.2701
+op_exA_chg_neg_share,0.4673
+op_exA_drop30,11712
+op_exA_drop30_per_date_min_med_max,109/156/256
+op_exA_drop30_last10,206 150 163 132 137 177 165 169 162 164
+op_exA_drop30_guard_prev20_too,11436
+op_exA_drop50,5378
+op_exA_drop50_per_date_min_med_max,36/70/136
+op_exA_drop50_last10,105 67 74 65 74 88 87 95 70 83
+op_exA_drop50_guard_prev20_too,5204
+op_exM_pairs_after_excl,247210
+"op_exM_chg_q(p0.1,1,5,10,25,50,75,90,95,99)",-0.9317/-0.6791/-0.2889/-0.1725/-0.0680/0.0087/0.0984/0.2629/0.5355/3.2701
+op_exM_chg_neg_share,0.4673
+op_exM_drop30,11712
+op_exM_drop30_per_date_min_med_max,109/156/256
+op_exM_drop30_last10,206 150 163 132 137 177 165 169 162 164
+op_exM_drop30_guard_prev20_too,11436
+op_exM_drop50,5378
+op_exM_drop50_per_date_min_med_max,36/70/136
+op_exM_drop50_last10,105 67 74 65 74 88 87 95 70 83
+op_exM_drop50_guard_prev20_too,5204
+op_pairs_per_date_min_max,2833/3861
+shares_first_s0_with_any,20260731
+shares_datepairs_with_any,9
+shares_cover_all_pairs_in_window,0.904
+drop30_window_n,1419
+drop30_window_has_shares,1018
+drop30_sir_ge_0.05,168 (per-date median 19)
+drop30_sir_ge_0.10,84 (per-date median 9)
+drop50_window_n,703
+drop50_window_has_shares,463
+drop50_sir_ge_0.05,61 (per-date median 7)
+drop50_sir_ge_0.10,41 (per-date median 5)
+split_events_with_ratio,219
+split_step_pairs_all,143
+split_step_med_after_over_before_all,0.1625
+split_step_pairs_last,56
+split_step_med_after_over_before_last,0.1411
+split_step_ratio_field_median_last,0.0833
+split_step_last_within_0.5_2,4
+sv_rows,5313146
+sv_symbols,7631
+sv_dates,20230501~20261224 n=918
+sv_date_format_bad,0
+sv_expected_tdays,918
+sv_missing_days,
+sv_extra_days,
+sv_ratio_n,5024147
+sv_ratio_median,0.3951
+sv_ratio_sum,0.4651
+sv_ratio_gt1_share,0.0786
+sv60_guard_n,216986
+sv60_guard_median,0.3703
+sv60_guard_sum,0.4039
+sv60_guard_gt1_share,0.0079

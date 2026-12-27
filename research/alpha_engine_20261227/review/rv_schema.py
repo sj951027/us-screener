@@ -1,0 +1,28 @@
+import sqlite3,sys
+B="C:/Users/SAMSUNG/AppData/Local/Temp/claude/s/752554869148/scratchpad/dbdl/x/us-screener-data/"
+def c(n): return sqlite3.connect("file:"+B+n+"?mode=ro",uri=True)
+for db,tabs in [("us_ohlcv.db",["daily_ohlcv"]),("us_fundamentals.db",["insider_tx","earnings_events","cik_ticker"]),("us_seed.db",["listing_daily"]),("us_market.db",["market_daily"])]:
+    k=c(db)
+    for t in tabs:
+        print(db,t); print(k.execute("select sql from sqlite_master where name=?",(t,)).fetchone()[0])
+        for r in k.execute(f"select * from {t} limit 2"): print("  ",r)
+k=c("us_market.db")
+print(k.execute("select series,count(*),min(date),max(date) from market_daily group by 1").fetchall())
+print(k.execute("select * from market_daily where series like '%SPX%' or series like '%GSPC%' order by date desc limit 3").fetchall())
+k=c("us_fundamentals.db")
+q=lambda s:print(s,"=>",k.execute(s).fetchall())
+q("select count(*),min(filed),max(filed),sum(filed is null),sum(filed=''),sum(length(filed)!=10) from insider_tx")
+q("select length(filed),count(*) from insider_tx group by 1")
+q("select length(trans_date),count(*),min(trans_date),max(trans_date) from insider_tx group by 1")
+q("select count(*) from insider_tx where symbol!=upper(symbol) or symbol!=trim(symbol)")
+q("select count(*) from insider_tx where symbol is null or trim(symbol)=''")
+q("select typeof(is_officer),typeof(is_director),typeof(shares),typeof(price),typeof(owner_cik),typeof(issuer_cik),count(*) from insider_tx group by 1,2,3,4,5,6")
+q("select code,count(*) from insider_tx group by 1 order by 2 desc limit 8")
+q("select form,count(*) from earnings_events group by 1")
+q("select length(accepted),substr(accepted,11,1),substr(accepted,-1),count(*) from earnings_events group by 1,2,3")
+q("select items,count(*) from earnings_events where items like '%2.02%' group by 1 order by 2 desc limit 8")
+q("select count(*) from earnings_events where items like '%2.02%' and form='8-K' and (accepted is null or accepted='')")
+q("select count(*),count(distinct cik),count(distinct ticker),sum(ticker!=upper(ticker)),sum(ticker!=trim(ticker)) from cik_ticker")
+q("select typeof(cik),count(*) from cik_ticker group by 1"); q("select typeof(cik),count(*) from earnings_events group by 1")
+k=c("us_seed.db"); q("select min(date),max(date),count(distinct date),count(distinct symbol) from listing_daily")
+k=c("us_ohlcv.db"); q("select min(date),max(date),count(distinct date) from daily_ohlcv"); q("select count(*) from daily_ohlcv where close is null or close<=0"); q("select count(*) from daily_ohlcv where symbol!=upper(symbol)"); q("select count(*) from daily_ohlcv where volume is null"); q("select count(*) from daily_ohlcv where volume=0")

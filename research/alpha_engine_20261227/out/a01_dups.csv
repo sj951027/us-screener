@@ -1,0 +1,7 @@
+﻿key,rows,distinct_keys,extra_rows,keys_with_dup,max_group,pct_extra_rows
+"accn,owner,trans_date,shares,price",921925,901400,20525,14917,23,2.22632
+"accn,owner,trans_date,shares,price,code",921925,901914,20011,14427,23,2.17057
+"P only: accn,owner,trans_date,shares,price",224079,211990,12089,8230,22,5.39497
+"P officer/director: accn,owner,trans_date,shares,price",162944,157172,5772,4574,15,3.54232
+"cross-accn ALL: issuer,owner,trans_date,code,shares,price",921925,891531,10383,7542,64,2.05613
+cross-accn P officer/director,162944,152406,4766,2105,64,4.41317

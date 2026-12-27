@@ -1,0 +1,56 @@
+﻿name,value
+tdays_n,868
+tdays_first_last,20230713~20261224
+tdays_dropped,20260907
+guard_g_incl_min_med_max_last,1771 / 3374 / 3871 / 3631
+guard_g_excl_min_med_max_last,1771 / 3372 / 3866 / 3643
+rc_rows_symbols,408196 / 3172
+rc_ts_format,len=[np.int64(19)] sample=2026-08-28T08:37:56
+rc_after_1112_rows_symbols,478 / 168
+rc_after_1209_rows,0
+rc_after_1112_min_fetched,2026-12-22
+rc_last_event_bins,<2026 235 · 2026H1 189 · 0701~1012 612 · 1013~1112 1968 · 1113~1209 168
+rc_fill,firm 1.0000 to 0.9992 from 0.6248 pt_cur 0.9108 pt_act 0.9143
+rc_pt_current_notnull_incl0,1.0000
+rc_since_rows_symbols,193418 / 3076
+rc_since_action,"{'main': np.int64(143642), 'reit': np.int64(19767), 'init': np.int64(12155), 'down': np.int64(8930), 'up': np.int64(8924)}"
+rc_utc_hour_mode,14
+rc_et_hour_dist_0-3/4-8/9-15/16-23,227 / 62660 / 123029 / 7502
+rc_rows_utcdate!=etdate,391
+rc_symdays_utc8,all 135734 · firms>=2 24886 · up 8752 · down 8253 · both 70 · up&guard 8465 · down&guard 7920
+rc_symdays_et8,all 135570 · firms>=2 24899 · up 8752 · down 8251 · both 71 · up&guard 8465 · down&guard 7918
+rc_same_symbol_firm_day_multi,24 묶음 / 48 행
+rc_updown_rows_on_non_tday,31
+rc_updown_et>=0930_share,0.293
+eps_rows_sessions_format,107684 / 54 / 20260928~20261224
+eps_partial_days,20261013(419) · 20261113(115) · 20261117(366)
+eps_dates_not_tday,
+eps_missing_tdays,"20260930,20261005,20261124,20261130,20261201,20261208,20261209,20261210,20261222"
+opt_sessions_range,73 / 20260831~20261224
+opt_missing_tdays,"20260930,20261005,20261124,20261130,20261201,20261208,20261209,20261210,20261222"
+opt_dates_not_tday,
+opt_fake_sessions,41 (20260921~20261221) f 0.000~0.070
+opt_good_sessions,32 f>=0.968 · ns>=800: 15
+opt_fake_before_20260921_or_after_1221,
+opt_sessions_in_0921_1221,57
+split_status,"{'legacy': np.int64(234), 'adjusted': np.int64(197), 'unadjusted': np.int64(15), 'unverified': np.int64(9), 'pending': np.int64(1)}"
+split_ratio_null,237/456 · detected null 237
+split_since_with_ratio,200 · ratio<1 189 · ratio>1 11 · ==1 0 · symbols 97
+split_guard_prev_all456,104
+split_guard_prev_since_with_ratio,61
+split_detect_lag<=3d,18 (효력일 20261221~20261223) · lag<0 0
+split_dup_symbol_within_5d,5
+le_counts,"{'NEW': np.int64(1114), 'DISAPPEARED': np.int64(839)}"
+le_by_month,"{('DISAPPEARED', '202607'): 111, ('DISAPPEARED', '202608'): 168, ('DISAPPEARED', '202609'): 82, ('DISAPPEARED', '202610'): 171, ('DISAPPEARED', '202611'): 133, ('DISAPPEARED', '202612'): 174, ('NEW', '202607'): 168, ('NEW', '202608'): 264, ('NEW', '202609'): 188, ('NEW', '202610'): 170, ('NEW', '202611'): 155, ('NEW', '202612'): 169}"
+ld_dates,117 / 20260712~20261225
+le_NEW,all 1114 · etf Y 653 · N 461 · unknown 0 · nonETF&px 287 · nonETF&px&guard 17 · guard(any) 17
+le_DISAPPEARED,all 839 · etf Y 282 · N 557 · unknown 0 · nonETF&px 464 · nonETF&px&guard 73 · guard(any) 73
+le_symbols_with_multi_events,72
+le_event_dates_not_tday,5행
+me_counts,"{('NDX100', 'ADDED'): 6, ('NDX100', 'REMOVED'): 6, ('SP500', 'ADDED'): 14, ('SP500', 'REMOVED'): 14}"
+me_dates,"{'NDX100': 3, 'SP500': 7}"
+me_range,20260806~20261222
+me_guard_prev,"{'ADDED': 18, 'REMOVED': 13}"
+me_has_px,"{'ADDED': 20, 'REMOVED': 20}"
+sector_cover_last_guard,3491/3631 (행 있음 3491)
+valrot_cover_last_guard,3403/3631 (market_cap 있음 3403)

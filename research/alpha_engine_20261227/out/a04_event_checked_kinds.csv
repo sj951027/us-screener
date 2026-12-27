@@ -1,0 +1,4 @@
+﻿kind,n,n_symbols,date_min,date_max,n_dates,in_split_events,split_events_not_in_event_checked
+div,4713,2708,20260827,20261224,83,,
+gap,51,51,20260710,20261120,2,,
+split,329,288,20260827,20261223,76,329.0,127.0

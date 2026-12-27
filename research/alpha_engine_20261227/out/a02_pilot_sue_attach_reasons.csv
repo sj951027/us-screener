@@ -1,0 +1,10 @@
+﻿bucket,events
+events,30204
+cik has no xbrl_facts row at all,70
+"cik has xbrl but no EPS row (10-Q/10-K, fp Q1-Q3/FY)",721
+cik has EPS rows but no recoverable quarter,176
+has quarters but none matched to this 8-K (no end within 120d before filed),1049
+"quarter matched but SUE not finite (history < 4 prior yoy diffs, or sd=0, or no prior-year quarter)",2978
+SUE exists (hindsight),25210
+  of which 10-Q/K filed on or before the 8-K filed date,12290
+  of which 10-Q/K filed after the 8-K filed date,12920

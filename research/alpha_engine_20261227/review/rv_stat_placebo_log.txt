@@ -1,0 +1,270 @@
+dates all=869 D=868 dropped=['20260907']
+first entry 20231101 guard day 20231031: base n=2895 share with bar at window start=0.9959
+guard pass per day: min=2883 median=3448 max=3871
+h20: days=770 cross-section sd median=16.0%p  max r median=251% max r overall=9006%  days with any r>300%=0.386 cells r>300% total=448  p99 median=43.5% p1 median=-42.0%
+h60: days=730 cross-section sd median=28.8%p  max r median=446% max r overall=12645%  days with any r>300%=0.737 cells r>300% total=1496  p99 median=79.9% p1 median=-67.3%
+P1 real-shape events 2024-08~: nb30>=2 3058 -> after 90d rule 1415 (ratio 0.463) -> guard at entry 1396
+P1 amt20 decile share (0=lowest): [0.107 0.125 0.124 0.116 0.087 0.096 0.105 0.089 0.082 0.069]
+P2 all guard-pass earnings events with entry>= 20231101: 29951; decile share: [0.047 0.074 0.09  0.099 0.112 0.115 0.114 0.109 0.114 0.125]
+shape P1: events=1847 months>0=36 n_m min/med/max=2/50/113 months n_m<5=1 days=598
+   n_m: {np.str_('202311'): 89, np.str_('202312'): 46, np.str_('202401'): 22, np.str_('202402'): 40, np.str_('202403'): 66, np.str_('202404'): 23, np.str_('202405'): 89, np.str_('202406'): 55, np.str_('202407'): 21, np.str_('202408'): 84, np.str_('202409'): 32, np.str_('202410'): 12, np.str_('202411'): 48, np.str_('202412'): 52, np.str_('202501'): 14, np.str_('202502'): 61, np.str_('202503'): 113, np.str_('202504'): 30, np.str_('202505'): 69, np.str_('202506'): 39, np.str_('202507'): 22, np.str_('202508'): 89, np.str_('202509'): 37, np.str_('202510'): 26, np.str_('202511'): 110, np.str_('202512'): 51, np.str_('202601'): 22, np.str_('202602'): 57, np.str_('202603'): 110, np.str_('202604'): 24, np.str_('202605'): 83, np.str_('202606'): 59, np.str_('202607'): 26, np.str_('202608'): 65, np.str_('202609'): 59, np.str_('202610'): 2, np.str_('202611'): 0, np.str_('202612'): 0}
+shape P2A: events=5938 months>0=38 n_m min/med/max=19/136/335 months n_m<5=0 days=643
+   n_m: {np.str_('202311'): 234, np.str_('202312'): 27, np.str_('202401'): 85, np.str_('202402'): 301, np.str_('202403'): 87, np.str_('202404'): 118, np.str_('202405'): 278, np.str_('202406'): 23, np.str_('202407'): 127, np.str_('202408'): 273, np.str_('202409'): 24, np.str_('202410'): 150, np.str_('202411'): 270, np.str_('202412'): 24, np.str_('202501'): 110, np.str_('202502'): 278, np.str_('202503'): 102, np.str_('202504'): 128, np.str_('202505'): 292, np.str_('202506'): 30, np.str_('202507'): 155, np.str_('202508'): 299, np.str_('202509'): 28, np.str_('202510'): 185, np.str_('202511'): 260, np.str_('202512'): 28, np.str_('202601'): 110, np.str_('202602'): 293, np.str_('202603'): 101, np.str_('202604'): 145, np.str_('202605'): 335, np.str_('202606'): 33, np.str_('202607'): 200, np.str_('202608'): 299, np.str_('202609'): 19, np.str_('202610'): 190, np.str_('202611'): 277, np.str_('202612'): 20}
+shape P2B: events=1715 months>0=38 n_m min/med/max=2/36/102 months n_m<5=1 days=459
+   n_m: {np.str_('202311'): 85, np.str_('202312'): 10, np.str_('202401'): 35, np.str_('202402'): 80, np.str_('202403'): 27, np.str_('202404'): 37, np.str_('202405'): 73, np.str_('202406'): 7, np.str_('202407'): 34, np.str_('202408'): 85, np.str_('202409'): 5, np.str_('202410'): 44, np.str_('202411'): 68, np.str_('202412'): 17, np.str_('202501'): 31, np.str_('202502'): 78, np.str_('202503'): 31, np.str_('202504'): 36, np.str_('202505'): 80, np.str_('202506'): 7, np.str_('202507'): 46, np.str_('202508'): 89, np.str_('202509'): 2, np.str_('202510'): 51, np.str_('202511'): 74, np.str_('202512'): 14, np.str_('202601'): 22, np.str_('202602'): 89, np.str_('202603'): 36, np.str_('202604'): 29, np.str_('202605'): 102, np.str_('202606'): 15, np.str_('202607'): 43, np.str_('202608'): 75, np.str_('202609'): 8, np.str_('202610'): 53, np.str_('202611'): 88, np.str_('202612'): 9}
+done P1 all
+done P1 low
+done P1 high
+done P1 match
+done P2A all
+done P2A low
+done P2A high
+done P2A match
+done P2B all
+done P2B low
+done P2B high
+done P2B match
+
+===== 요약 (단위 %p) =====
+
+[P1 all h20] ev=1847 months=35.0 dropped(n<5)=1.0
+  M mean=-0.021 sd=0.647 | Mw mean=-0.024 sd=0.373 | pooled mean=-0.031 sd=0.623
+  boot sd: b1=0.519 b3=0.503 b6=0.478 (w b3=0.345) | xm sd=3.12 ac1..3=-0.03,-0.02,-0.03
+  cover95(0): b1=0.913 b3=0.907 b6=0.870 w-b3=0.907 bonf=0.960 | gross lo>0 both=0.017 gross hi<0 both=0.033
+  ladder(50bp): harm=0.250 cand=0.000 lean=0.000 grosspos=0.017 gap=0.000 none=0.733 | harm@25bp=0.103
+  delta for 80%: lean gross=1.80 (net 1.30) | cand(no control) gross=2.25 | gross-pos=1.30 | P(3 years net>0 | d80)=0.81
+  n_m rule: sd(M) n>=1 0.712 (36.0 mo) / n>=5 0.647 / n>=10 0.647 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.256 max=5.351 corr=0.60 | max|x| median=199 max=6819 | max month |xm-xmw| median=3.21 max=191.53
+  years mean(sd): -0.06(0.79) +0.01(1.57) +0.00(1.07) | liq-top M=+0.430(0.570)
+
+[P1 all h60] ev=1845 months=35.0 dropped(n<5)=0.0
+  M mean=-0.009 sd=0.882 | Mw mean=+0.031 sd=0.655 | pooled mean=-0.033 sd=0.759
+  boot sd: b1=0.830 b3=0.804 b6=0.774 (w b3=0.610) | xm sd=4.99 ac1..3=-0.03,-0.01,-0.02
+  cover95(0): b1=0.930 b3=0.917 b6=0.897 w-b3=0.907 bonf=0.973 | gross lo>0 both=0.023 gross hi<0 both=0.030
+  ladder(50bp): harm=0.090 cand=0.000 lean=0.000 grosspos=0.020 gap=0.003 none=0.887 | harm@25bp=0.047
+  delta for 80%: lean gross=2.60 (net 2.10) | cand(no control) gross=3.25 | gross-pos=2.10 | P(3 years net>0 | d80)=0.80
+  n_m rule: sd(M) n>=1 0.882 (35.0 mo) / n>=5 0.882 / n>=10 0.882 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.363 max=3.966 corr=0.80 | max|x| median=334 max=4568 | max month |xm-xmw| median=5.31 max=140.66
+  years mean(sd): -0.05(1.37) -0.06(1.76) +0.12(1.65) | liq-top M=+1.256(0.957)
+
+[P1 low h20] ev=1847 months=35.0 dropped(n<5)=1.0
+  M mean=-0.369 sd=0.998 | Mw mean=-0.595 sd=0.396 | pooled mean=-0.298 sd=1.036
+  boot sd: b1=0.713 b3=0.696 b6=0.660 (w b3=0.376) | xm sd=4.28 ac1..3=-0.02,-0.03,-0.04
+  cover95(0): b1=0.727 b3=0.710 b6=0.693 w-b3=0.640 bonf=0.873 | gross lo>0 both=0.000 gross hi<0 both=0.223
+  ladder(50bp): harm=0.513 cand=0.000 lean=0.000 grosspos=0.000 gap=0.000 none=0.487 | harm@25bp=0.373
+  delta for 80%: lean gross=2.50 (net 2.00) | cand(no control) gross=3.00 | gross-pos=2.00 | P(3 years net>0 | d80)=0.83
+  n_m rule: sd(M) n>=1 1.023 (36.0 mo) / n>=5 0.998 / n>=10 0.998 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.448 max=5.511 corr=0.53 | max|x| median=298 max=9007 | max month |xm-xmw| median=4.60 max=145.45
+  years mean(sd): -0.48(0.94) -0.12(2.40) -0.53(1.08) | liq-top M=-0.206(0.841)
+
+[P1 low h60] ev=1845 months=35.0 dropped(n<5)=0.0
+  M mean=-1.155 sd=1.376 | Mw mean=-1.538 sd=0.678 | pooled mean=-1.181 sd=1.322
+  boot sd: b1=1.140 b3=1.101 b6=1.051 (w b3=0.659) | xm sd=6.83 ac1..3=-0.01,-0.03,-0.03
+  cover95(0): b1=0.620 b3=0.593 b6=0.583 w-b3=0.370 bonf=0.730 | gross lo>0 both=0.000 gross hi<0 both=0.383
+  ladder(50bp): harm=0.513 cand=0.000 lean=0.000 grosspos=0.000 gap=0.000 none=0.487 | harm@25bp=0.437
+  delta for 80%: lean gross=4.25 (net 3.75) | cand(no control) gross=5.00 | gross-pos=3.75 | P(3 years net>0 | d80)=0.85
+  n_m rule: sd(M) n>=1 1.376 (35.0 mo) / n>=5 1.376 / n>=10 1.376 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.668 max=6.548 corr=0.56 | max|x| median=483 max=12644 | max month |xm-xmw| median=9.47 max=205.31
+  years mean(sd): -1.13(1.70) -1.05(3.34) -1.34(1.63) | liq-top M=-0.260(1.365)
+
+[P1 high h20] ev=1847 months=35.0 dropped(n<5)=1.0
+  M mean=+0.453 sd=0.391 | Mw mean=+0.595 sd=0.340 | pooled mean=+0.403 sd=0.294
+  boot sd: b1=0.373 b3=0.351 b6=0.334 (w b3=0.312) | xm sd=2.24 ac1..3=-0.06,-0.03,-0.02
+  cover95(0): b1=0.757 b3=0.697 b6=0.663 w-b3=0.473 bonf=0.840 | gross lo>0 both=0.300 gross hi<0 both=0.000
+  ladder(50bp): harm=0.020 cand=0.003 lean=0.020 grosspos=0.277 gap=0.000 none=0.680 | harm@25bp=0.000
+  delta for 80%: lean gross=1.10 (net 0.60) | cand(no control) gross=1.50 | gross-pos=0.60 | P(3 years net>0 | d80)=0.85
+  n_m rule: sd(M) n>=1 0.442 (36.0 mo) / n>=5 0.391 / n>=10 0.391 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.161 max=0.503 corr=0.96 | max|x| median=134 max=498 | max month |xm-xmw| median=1.96 max=12.52
+  years mean(sd): +0.44(0.59) +0.41(0.65) +0.53(0.82) | liq-top M=+0.696(0.486)
+
+[P1 high h60] ev=1845 months=35.0 dropped(n<5)=0.0
+  M mean=+1.229 sd=0.696 | Mw mean=+1.535 sd=0.623 | pooled mean=+1.253 sd=0.618
+  boot sd: b1=0.643 b3=0.624 b6=0.589 (w b3=0.560) | xm sd=3.86 ac1..3=-0.01,-0.04,-0.03
+  cover95(0): b1=0.517 b3=0.477 b6=0.453 w-b3=0.273 bonf=0.670 | gross lo>0 both=0.523 gross hi<0 both=0.000
+  ladder(50bp): harm=0.000 cand=0.120 lean=0.130 grosspos=0.270 gap=0.003 none=0.477 | harm@25bp=0.000
+  delta for 80%: lean gross=1.15 (net 0.65) | cand(no control) gross=1.75 | gross-pos=0.65 | P(3 years net>0 | d80)=0.87
+  n_m rule: sd(M) n>=1 0.696 (35.0 mo) / n>=5 0.696 / n>=10 0.696 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.332 max=0.574 corr=0.96 | max|x| median=239 max=1392 | max month |xm-xmw| median=2.97 max=20.92
+  years mean(sd): +1.08(1.02) +1.35(1.18) +1.30(1.40) | liq-top M=+1.909(0.913)
+
+[P1 match h20] ev=1847 months=35.0 dropped(n<5)=1.0
+  M mean=+0.008 sd=0.727 | Mw mean=-0.073 sd=0.386 | pooled mean=+0.023 sd=0.661
+  boot sd: b1=0.573 b3=0.550 b6=0.525 (w b3=0.349) | xm sd=3.45 ac1..3=-0.03,-0.03,-0.01
+  cover95(0): b1=0.883 b3=0.867 b6=0.843 w-b3=0.900 bonf=0.947 | gross lo>0 both=0.010 gross hi<0 both=0.073
+  ladder(50bp): harm=0.273 cand=0.000 lean=0.003 grosspos=0.007 gap=0.000 none=0.717 | harm@25bp=0.150
+  delta for 80%: lean gross=1.85 (net 1.35) | cand(no control) gross=2.25 | gross-pos=1.35 | P(3 years net>0 | d80)=0.80
+  n_m rule: sd(M) n>=1 0.770 (36.0 mo) / n>=5 0.727 / n>=10 0.727 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.315 max=3.395 corr=0.65 | max|x| median=233 max=7645 | max month |xm-xmw| median=3.68 max=123.34
+  years mean(sd): -0.03(0.91) +0.05(1.55) +0.01(1.13) | liq-top M=+0.482(0.628)
+
+[P1 match h60] ev=1845 months=35.0 dropped(n<5)=0.0
+  M mean=-0.062 sd=1.204 | Mw mean=-0.181 sd=0.670 | pooled mean=-0.072 sd=0.871
+  boot sd: b1=0.945 b3=0.919 b6=0.879 (w b3=0.625) | xm sd=5.67 ac1..3=-0.02,-0.01,-0.03
+  cover95(0): b1=0.920 b3=0.897 b6=0.883 w-b3=0.903 bonf=0.960 | gross lo>0 both=0.007 gross hi<0 both=0.057
+  ladder(50bp): harm=0.167 cand=0.000 lean=0.000 grosspos=0.007 gap=0.000 none=0.827 | harm@25bp=0.093
+  delta for 80%: lean gross=2.90 (net 2.40) | cand(no control) gross=3.50 | gross-pos=2.40 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 1.204 (35.0 mo) / n>=5 1.204 / n>=10 1.204 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.468 max=7.965 corr=0.64 | max|x| median=421 max=8731 | max month |xm-xmw| median=6.50 max=293.15
+  years mean(sd): -0.20(1.38) +0.01(2.93) +0.06(1.63) | liq-top M=+1.133(1.006)
+
+[P2A all h20] ev=5916 months=37.0 dropped(n<5)=0.0
+  M mean=-0.008 sd=0.404 | Mw mean=-0.000 sd=0.253 | pooled mean=+0.002 sd=0.397
+  boot sd: b1=0.348 b3=0.339 b6=0.321 (w b3=0.230) | xm sd=2.16 ac1..3=-0.03,-0.01,-0.01
+  cover95(0): b1=0.900 b3=0.890 b6=0.880 w-b3=0.927 bonf=0.973 | gross lo>0 both=0.020 gross hi<0 both=0.027
+  ladder(50bp): harm=0.397 cand=0.000 lean=0.000 grosspos=0.020 gap=0.000 none=0.583 | harm@25bp=0.160
+  delta for 80%: lean gross=1.40 (net 0.90) | cand(no control) gross=1.75 | gross-pos=0.90 | P(3 years net>0 | d80)=0.81
+  n_m rule: sd(M) n>=1 0.404 (37.0 mo) / n>=5 0.404 / n>=10 0.404 (37.0 mo)
+  raw vs winsor: |M-Mw| mean=0.192 max=1.756 corr=0.72 | max|x| median=379 max=9007 | max month |xm-xmw| median=2.70 max=63.46
+  years mean(sd): -0.04(0.50) +0.02(0.93) -0.00(0.60) | liq-top M=+0.552(0.376)
+
+[P2A all h60] ev=5451 months=35.0 dropped(n<5)=0.0
+  M mean=-0.002 sd=0.668 | Mw mean=-0.006 sd=0.459 | pooled mean=+0.029 sd=0.561
+  boot sd: b1=0.628 b3=0.600 b6=0.572 (w b3=0.445) | xm sd=3.75 ac1..3=-0.04,-0.01,-0.02
+  cover95(0): b1=0.933 b3=0.927 b6=0.907 w-b3=0.943 bonf=0.990 | gross lo>0 both=0.013 gross hi<0 both=0.007
+  ladder(50bp): harm=0.147 cand=0.000 lean=0.000 grosspos=0.013 gap=0.000 none=0.840 | harm@25bp=0.060
+  delta for 80%: lean gross=2.10 (net 1.60) | cand(no control) gross=2.75 | gross-pos=1.60 | P(3 years net>0 | d80)=0.83
+  n_m rule: sd(M) n>=1 0.668 (35.0 mo) / n>=5 0.668 / n>=10 0.668 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.291 max=3.300 corr=0.75 | max|x| median=904 max=12644 | max month |xm-xmw| median=5.08 max=84.37
+  years mean(sd): +0.07(1.08) -0.09(1.27) +0.01(1.09) | liq-top M=+1.297(0.692)
+
+[P2A low h20] ev=5916 months=37.0 dropped(n<5)=0.0
+  M mean=-0.522 sd=0.515 | Mw mean=-0.658 sd=0.268 | pooled mean=-0.474 sd=0.531
+  boot sd: b1=0.460 b3=0.452 b6=0.418 (w b3=0.263) | xm sd=2.85 ac1..3=-0.01,-0.04,-0.05
+  cover95(0): b1=0.620 b3=0.597 b6=0.557 w-b3=0.290 bonf=0.730 | gross lo>0 both=0.000 gross hi<0 both=0.387
+  ladder(50bp): harm=0.643 cand=0.000 lean=0.000 grosspos=0.000 gap=0.000 none=0.357 | harm@25bp=0.557
+  delta for 80%: lean gross=2.15 (net 1.65) | cand(no control) gross=2.50 | gross-pos=1.65 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 0.515 (37.0 mo) / n>=5 0.515 / n>=10 0.515 (37.0 mo)
+  raw vs winsor: |M-Mw| mean=0.279 max=2.136 corr=0.66 | max|x| median=888 max=9007 | max month |xm-xmw| median=5.43 max=64.58
+  years mean(sd): -0.56(0.55) -0.26(1.31) -0.76(0.65) | liq-top M=-0.344(0.548)
+
+[P2A low h60] ev=5451 months=35.0 dropped(n<5)=0.0
+  M mean=-1.169 sd=0.810 | Mw mean=-1.517 sd=0.502 | pooled mean=-1.164 sd=0.747
+  boot sd: b1=0.777 b3=0.760 b6=0.724 (w b3=0.513) | xm sd=4.65 ac1..3=-0.00,-0.01,-0.04
+  cover95(0): b1=0.540 b3=0.527 b6=0.503 w-b3=0.157 bonf=0.687 | gross lo>0 both=0.000 gross hi<0 both=0.473
+  ladder(50bp): harm=0.637 cand=0.000 lean=0.000 grosspos=0.000 gap=0.000 none=0.363 | harm@25bp=0.547
+  delta for 80%: lean gross=3.70 (net 3.20) | cand(no control) gross=4.25 | gross-pos=3.20 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 0.810 (35.0 mo) / n>=5 0.810 / n>=10 0.810 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.466 max=3.237 corr=0.68 | max|x| median=1283 max=12644 | max month |xm-xmw| median=8.68 max=96.69
+  years mean(sd): -0.99(1.28) -1.17(1.68) -1.44(1.28) | liq-top M=-0.255(1.024)
+
+[P2A high h20] ev=5916 months=37.0 dropped(n<5)=0.0
+  M mean=+0.533 sd=0.242 | Mw mean=+0.655 sd=0.217 | pooled mean=+0.485 sd=0.177
+  boot sd: b1=0.260 b3=0.260 b6=0.241 (w b3=0.226) | xm sd=1.61 ac1..3=-0.01,-0.01,-0.07
+  cover95(0): b1=0.453 b3=0.440 b6=0.367 w-b3=0.167 bonf=0.680 | gross lo>0 both=0.560 gross hi<0 both=0.000
+  ladder(50bp): harm=0.007 cand=0.020 lean=0.013 grosspos=0.527 gap=0.000 none=0.433 | harm@25bp=0.000
+  delta for 80%: lean gross=0.70 (net 0.20) | cand(no control) gross=1.00 | gross-pos=0.20 | P(3 years net>0 | d80)=0.85
+  n_m rule: sd(M) n>=1 0.242 (37.0 mo) / n>=5 0.242 / n>=10 0.242 (37.0 mo)
+  raw vs winsor: |M-Mw| mean=0.134 max=0.336 corr=0.94 | max|x| median=186 max=558 | max month |xm-xmw| median=1.77 max=14.31
+  years mean(sd): +0.55(0.42) +0.34(0.43) +0.72(0.45) | liq-top M=+0.765(0.325)
+
+[P2A high h60] ev=5451 months=35.0 dropped(n<5)=0.0
+  M mean=+1.214 sd=0.463 | Mw mean=+1.517 sd=0.416 | pooled mean=+1.222 sd=0.329
+  boot sd: b1=0.481 b3=0.477 b6=0.449 (w b3=0.430) | xm sd=2.88 ac1..3=+0.02,-0.02,-0.06
+  cover95(0): b1=0.250 b3=0.257 b6=0.237 w-b3=0.080 bonf=0.480 | gross lo>0 both=0.743 gross hi<0 both=0.000
+  ladder(50bp): harm=0.000 cand=0.170 lean=0.190 grosspos=0.383 gap=0.000 none=0.257 | harm@25bp=0.000
+  delta for 80%: lean gross=0.60 (net 0.10) | cand(no control) gross=1.00 | gross-pos=0.10 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 0.463 (35.0 mo) / n>=5 0.463 / n>=10 0.463 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.314 max=0.537 corr=0.95 | max|x| median=315 max=1392 | max month |xm-xmw| median=2.38 max=13.79
+  years mean(sd): +1.01(0.74) +1.31(0.83) +1.41(0.94) | liq-top M=+1.811(0.649)
+
+[P2A match h20] ev=5916 months=37.0 dropped(n<5)=0.0
+  M mean=+0.141 sd=0.307 | Mw mean=+0.204 sd=0.219 | pooled mean=+0.111 sd=0.315
+  boot sd: b1=0.310 b3=0.301 b6=0.282 (w b3=0.227) | xm sd=1.92 ac1..3=-0.03,-0.03,-0.02
+  cover95(0): b1=0.957 b3=0.943 b6=0.907 w-b3=0.843 bonf=0.983 | gross lo>0 both=0.033 gross hi<0 both=0.000
+  ladder(50bp): harm=0.203 cand=0.000 lean=0.000 grosspos=0.033 gap=0.000 none=0.763 | harm@25bp=0.040
+  delta for 80%: lean gross=1.15 (net 0.65) | cand(no control) gross=1.50 | gross-pos=0.65 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 0.307 (37.0 mo) / n>=5 0.307 / n>=10 0.307 (37.0 mo)
+  raw vs winsor: |M-Mw| mean=0.149 max=1.368 corr=0.78 | max|x| median=331 max=9007 | max month |xm-xmw| median=2.27 max=53.04
+  years mean(sd): +0.19(0.43) +0.15(0.67) +0.07(0.53) | liq-top M=+0.701(0.316)
+
+[P2A match h60] ev=5451 months=35.0 dropped(n<5)=0.0
+  M mean=+0.363 sd=0.570 | Mw mean=+0.466 sd=0.431 | pooled mean=+0.321 sd=0.525
+  boot sd: b1=0.571 b3=0.553 b6=0.525 (w b3=0.435) | xm sd=3.42 ac1..3=-0.02,-0.02,-0.04
+  cover95(0): b1=0.903 b3=0.897 b6=0.867 w-b3=0.777 bonf=0.953 | gross lo>0 both=0.077 gross hi<0 both=0.003
+  ladder(50bp): harm=0.030 cand=0.003 lean=0.007 grosspos=0.067 gap=0.000 none=0.893 | harm@25bp=0.007
+  delta for 80%: lean gross=1.65 (net 1.15) | cand(no control) gross=2.00 | gross-pos=1.15 | P(3 years net>0 | d80)=0.82
+  n_m rule: sd(M) n>=1 0.570 (35.0 mo) / n>=5 0.570 / n>=10 0.570 (35.0 mo)
+  raw vs winsor: |M-Mw| mean=0.273 max=1.533 corr=0.82 | max|x| median=629 max=12644 | max month |xm-xmw| median=3.46 max=52.30
+  years mean(sd): +0.31(0.82) +0.44(1.16) +0.34(1.08) | liq-top M=+1.535(0.616)
+
+[P2B all h20] ev=1703 months=36.0 dropped(n<5)=1.0
+  M mean=+0.048 sd=0.726 | Mw mean=+0.005 sd=0.401 | pooled mean=+0.061 sd=0.938
+  boot sd: b1=0.618 b3=0.602 b6=0.578 (w b3=0.408) | xm sd=3.74 ac1..3=-0.01,-0.01,-0.03
+  cover95(0): b1=0.933 b3=0.927 b6=0.917 w-b3=0.930 bonf=0.967 | gross lo>0 both=0.013 gross hi<0 both=0.027
+  ladder(50bp): harm=0.157 cand=0.000 lean=0.000 grosspos=0.013 gap=0.000 none=0.830 | harm@25bp=0.080
+  delta for 80%: lean gross=1.95 (net 1.45) | cand(no control) gross=2.50 | gross-pos=1.45 | P(3 years net>0 | d80)=0.81
+  n_m rule: sd(M) n>=1 0.835 (37.0 mo) / n>=5 0.726 / n>=10 0.737 (32.0 mo)
+  raw vs winsor: |M-Mw| mean=0.305 max=3.536 corr=0.63 | max|x| median=195 max=8013 | max month |xm-xmw| median=3.77 max=100.08
+  years mean(sd): -0.00(0.89) +0.18(2.02) -0.03(0.99) | liq-top M=+0.473(0.583)
+
+[P2B all h60] ev=1565 months=34.0 dropped(n<5)=1.0
+  M mean=+0.010 sd=1.121 | Mw mean=+0.018 sd=0.769 | pooled mean=-0.030 sd=1.031
+  boot sd: b1=1.045 b3=1.012 b6=0.976 (w b3=0.779) | xm sd=6.15 ac1..3=-0.02,-0.02,-0.03
+  cover95(0): b1=0.940 b3=0.933 b6=0.900 w-b3=0.950 bonf=0.980 | gross lo>0 both=0.007 gross hi<0 both=0.027
+  ladder(50bp): harm=0.077 cand=0.000 lean=0.000 grosspos=0.007 gap=0.000 none=0.917 | harm@25bp=0.057
+  delta for 80%: lean gross=3.20 (net 2.70) | cand(no control) gross=4.00 | gross-pos=2.70 | P(3 years net>0 | d80)=0.82
+  n_m rule: sd(M) n>=1 1.264 (35.0 mo) / n>=5 1.121 / n>=10 1.068 (30.0 mo)
+  raw vs winsor: |M-Mw| mean=0.439 max=5.541 corr=0.79 | max|x| median=339 max=9041 | max month |xm-xmw| median=5.83 max=132.17
+  years mean(sd): +0.04(1.82) -0.04(2.35) +0.03(1.91) | liq-top M=+1.243(1.057)
+
+[P2B low h20] ev=1703 months=36.0 dropped(n<5)=1.0
+  M mean=-0.482 sd=0.963 | Mw mean=-0.646 sd=0.474 | pooled mean=-0.471 sd=1.045
+  boot sd: b1=0.764 b3=0.737 b6=0.702 (w b3=0.445) | xm sd=4.63 ac1..3=-0.03,-0.03,-0.02
+  cover95(0): b1=0.740 b3=0.723 b6=0.710 w-b3=0.673 bonf=0.850 | gross lo>0 both=0.000 gross hi<0 both=0.227
+  ladder(50bp): harm=0.503 cand=0.000 lean=0.000 grosspos=0.000 gap=0.000 none=0.497 | harm@25bp=0.373
+  delta for 80%: lean gross=2.85 (net 2.35) | cand(no control) gross=3.25 | gross-pos=2.35 | P(3 years net>0 | d80)=0.79
+  n_m rule: sd(M) n>=1 1.636 (37.0 mo) / n>=5 0.963 / n>=10 0.874 (32.0 mo)
+  raw vs winsor: |M-Mw| mean=0.412 max=4.680 corr=0.67 | max|x| median=283 max=9007 | max month |xm-xmw| median=5.53 max=118.39
+  years mean(sd): -0.60(1.03) -0.07(2.52) -0.74(1.34) | liq-top M=-0.295(0.899)
+
+[P2B low h60] ev=1565 months=34.0 dropped(n<5)=1.0
+  M mean=-1.240 sd=1.470 | Mw mean=-1.610 sd=0.831 | pooled mean=-1.193 sd=1.431
+  boot sd: b1=1.309 b3=1.255 b6=1.210 (w b3=0.847) | xm sd=7.71 ac1..3=-0.02,-0.03,-0.01
+  cover95(0): b1=0.673 b3=0.660 b6=0.633 w-b3=0.470 bonf=0.793 | gross lo>0 both=0.000 gross hi<0 both=0.320
+  ladder(50bp): harm=0.460 cand=0.000 lean=0.000 grosspos=0.000 gap=0.000 none=0.540 | harm@25bp=0.407
+  delta for 80%: lean gross=4.90 (net 4.40) | cand(no control) gross=5.75 | gross-pos=4.40 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 2.008 (35.0 mo) / n>=5 1.470 / n>=10 1.373 (30.0 mo)
+  raw vs winsor: |M-Mw| mean=0.667 max=7.009 corr=0.69 | max|x| median=562 max=12644 | max month |xm-xmw| median=10.32 max=158.93
+  years mean(sd): -1.27(2.24) -1.08(3.51) -1.39(2.14) | liq-top M=-0.270(1.611)
+
+[P2B high h20] ev=1703 months=36.0 dropped(n<5)=1.0
+  M mean=+0.563 sd=0.457 | Mw mean=+0.677 sd=0.404 | pooled mean=+0.493 sd=0.346
+  boot sd: b1=0.432 b3=0.413 b6=0.388 (w b3=0.367) | xm sd=2.63 ac1..3=-0.04,-0.02,-0.04
+  cover95(0): b1=0.710 b3=0.703 b6=0.667 w-b3=0.530 bonf=0.833 | gross lo>0 both=0.297 gross hi<0 both=0.000
+  ladder(50bp): harm=0.007 cand=0.017 lean=0.050 grosspos=0.230 gap=0.000 none=0.697 | harm@25bp=0.000
+  delta for 80%: lean gross=1.10 (net 0.60) | cand(no control) gross=1.50 | gross-pos=0.60 | P(3 years net>0 | d80)=0.82
+  n_m rule: sd(M) n>=1 0.605 (37.0 mo) / n>=5 0.457 / n>=10 0.426 (32.0 mo)
+  raw vs winsor: |M-Mw| mean=0.149 max=0.550 corr=0.96 | max|x| median=145 max=536 | max month |xm-xmw| median=2.19 max=16.66
+  years mean(sd): +0.59(0.74) +0.32(0.72) +0.77(0.82) | liq-top M=+0.720(0.534)
+
+[P2B high h60] ev=1565 months=34.0 dropped(n<5)=1.0
+  M mean=+1.247 sd=0.830 | Mw mean=+1.561 sd=0.738 | pooled mean=+1.216 sd=0.566
+  boot sd: b1=0.811 b3=0.773 b6=0.735 (w b3=0.705) | xm sd=4.77 ac1..3=-0.03,-0.02,-0.04
+  cover95(0): b1=0.647 b3=0.597 b6=0.560 w-b3=0.393 bonf=0.800 | gross lo>0 both=0.400 gross hi<0 both=0.000
+  ladder(50bp): harm=0.003 cand=0.077 lean=0.097 grosspos=0.227 gap=0.000 none=0.597 | harm@25bp=0.003
+  delta for 80%: lean gross=1.40 (net 0.90) | cand(no control) gross=2.00 | gross-pos=0.90 | P(3 years net>0 | d80)=0.85
+  n_m rule: sd(M) n>=1 0.931 (35.0 mo) / n>=5 0.830 / n>=10 0.733 (30.0 mo)
+  raw vs winsor: |M-Mw| mean=0.362 max=0.899 corr=0.96 | max|x| median=238 max=1326 | max month |xm-xmw| median=2.65 max=39.63
+  years mean(sd): +1.12(1.33) +1.12(1.30) +1.60(1.72) | liq-top M=+1.817(0.932)
+
+[P2B match h20] ev=1703 months=36.0 dropped(n<5)=1.0
+  M mean=+0.061 sd=0.555 | Mw mean=+0.121 sd=0.417 | pooled mean=+0.040 sd=0.391
+  boot sd: b1=0.524 b3=0.499 b6=0.465 (w b3=0.397) | xm sd=3.18 ac1..3=-0.04,-0.04,-0.04
+  cover95(0): b1=0.947 b3=0.927 b6=0.880 w-b3=0.913 bonf=0.980 | gross lo>0 both=0.040 gross hi<0 both=0.007
+  ladder(50bp): harm=0.170 cand=0.003 lean=0.007 grosspos=0.030 gap=0.000 none=0.790 | harm@25bp=0.050
+  delta for 80%: lean gross=1.85 (net 1.35) | cand(no control) gross=2.25 | gross-pos=1.35 | P(3 years net>0 | d80)=0.90
+  n_m rule: sd(M) n>=1 0.618 (37.0 mo) / n>=5 0.555 / n>=10 0.466 (32.0 mo)
+  raw vs winsor: |M-Mw| mean=0.214 max=1.817 corr=0.86 | max|x| median=178 max=2014 | max month |xm-xmw| median=3.51 max=72.95
+  years mean(sd): +0.03(0.82) +0.06(1.04) +0.10(0.92) | liq-top M=+0.670(0.554)
+
+[P2B match h60] ev=1565 months=34.0 dropped(n<5)=1.0
+  M mean=+0.349 sd=1.053 | Mw mean=+0.437 sd=0.794 | pooled mean=+0.275 sd=0.767
+  boot sd: b1=0.990 b3=0.943 b6=0.896 (w b3=0.762) | xm sd=5.83 ac1..3=-0.03,-0.03,-0.03
+  cover95(0): b1=0.947 b3=0.923 b6=0.877 w-b3=0.873 bonf=0.983 | gross lo>0 both=0.053 gross hi<0 both=0.010
+  ladder(50bp): harm=0.043 cand=0.003 lean=0.007 grosspos=0.043 gap=0.000 none=0.903 | harm@25bp=0.010
+  delta for 80%: lean gross=2.70 (net 2.20) | cand(no control) gross=3.25 | gross-pos=2.20 | P(3 years net>0 | d80)=0.84
+  n_m rule: sd(M) n>=1 1.183 (35.0 mo) / n>=5 1.053 / n>=10 0.939 (30.0 mo)
+  raw vs winsor: |M-Mw| mean=0.390 max=5.375 corr=0.83 | max|x| median=325 max=4455 | max month |xm-xmw| median=5.48 max=141.09
+  years mean(sd): +0.18(1.55) +0.59(2.10) +0.32(1.72) | liq-top M=+1.617(1.026)
+
+saved.

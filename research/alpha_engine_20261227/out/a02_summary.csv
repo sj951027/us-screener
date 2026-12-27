@@ -1,0 +1,67 @@
+﻿section,key,value,how
+ee,rows,720119,count(*)
+ee,distinct_cik,7116,
+ee,filed_min,2019-01-02,형식 YYYY-MM-DD
+ee,filed_max,2026-12-21,
+ee,filed_before_2019_rows,0,수집기 MIN_FILED=2019-01-01
+ee,filed_len_values,10,len(filed)
+ee,accepted_len_values,24,len(accepted) — 24 = YYYY-MM-DDTHH:MM:SS.000Z
+ee,accepted_missing_rows,0,NULL 또는 빈 문자열
+ee,accepted_endswith_Z_rows,720119,
+ee,report_date_empty_rows,4,
+ee,accepted_min,2018-12-31T22:32:06.000Z,
+ee,accepted_max,2026-12-21T22:30:18.000Z,
+meta,earnings_last_attempt,2026-12-22,xbrl_meta
+meta,earnings_last_success,2026-12-22,xbrl_meta
+meta,insider_last_probe,2026-12-26,xbrl_meta
+meta,insider_parser_ver,2,xbrl_meta
+meta,last_attempt,2026-12-22,xbrl_meta
+meta,last_success,2026-12-22,xbrl_meta
+ee,is_earnings_mismatch_rows,0,is_earnings != (form 이 8-K 로 시작 and items 에 '2.02' 포함)
+ee,is_earnings_1_rows,113227,
+ee,is_earnings_1_form_8K,112317,
+ee,is_earnings_1_form_8KA,910,
+ee,items_contains_202_but_no_exact_code_rows,0,부분 문자열 일치가 코드 일치와 다른 행(8-K 계열)
+ee,accepted_parse_fail_rows,0,
+ee,8K_202_filed_max,2026-12-21,
+ee,8K_202_rows,112317,form='8-K' and items like '%2.02%'
+ee,8K_202_distinct_cik,4240,
+map,cik_ticker_rows,11157,
+map,cik_ticker_distinct_cik,8321,
+map,cik_ticker_distinct_ticker,11134,대문자 기준
+map,ticker_not_upper_rows,0,
+map,updated_values,2026-08-19:35;2026-08-25:1;2026-09-01:41;2026-09-08:74;2026-09-15:28;2026-09-22:57;2026-09-29:59;2026-10-06:17;2026-10-13:42;2026-10-20:53;2026-10-27:48;2026-11-03:47;2026-11-10:89;2026-11-17:19;2026-11-24:63;2026-12-01:37;2026-12-08:68;2026-12-15:65;2026-12-22:10314,현재 스냅샷(이력 없음)
+map,tickers_with_2plus_cik,23,
+map,ciks_with_2plus_ticker,1689,
+map,ciks_with_2plus_ticker_max,46,
+map,ee_cik_not_in_cik_ticker,0,티커 없는 CIK(earnings_events 기준)
+map,ee_rows_cik_not_in_cik_ticker,0,
+map,cik_ticker_cik_without_ee_rows,1205,
+map,cik_ticker_cik_without_8K_202,4081,
+map,ohlcv_symbols,7634,daily_ohlcv distinct symbol
+map,ohlcv_symbols_in_cik_ticker,7536,대문자 정확 일치
+map,ohlcv_symbols_matched_only_after_punct_strip,1,'.'·'-' 제거 뒤에만 일치
+map,cik_ticker_tickers_in_ohlcv,7557,
+map,ciks_with_ohlcv_ticker,6066,
+map,ciks_with_exactly1_ohlcv_ticker,5197,
+map,ciks_with_2plus_ohlcv_ticker,869,
+map,ciks_unique_ticker_main_rule,5183,ohlcv 티커 1개 and 그 티커의 CIK 1개
+xbrl,rows,1764082,
+xbrl,distinct_cik,6611,
+xbrl,end_len_values,10,형식 YYYY-MM-DD
+xbrl,filed_len_values,10,
+xbrl,cik_not_in_cik_ticker,0,
+xbrl,cik_8K202_without_any_xbrl,26,
+ohlcv,date_len_values,8,형식 YYYYMMDD
+ohlcv,dates_ge_20230713,869,
+ohlcv,trading_days_kept,868,행수 >= 최대의 10%
+ohlcv,dropped_dates,20260907:1,휴장일 잔행
+ohlcv,cal_first,20230713,
+ohlcv,cal_last,20261224,
+seed,listing_daily_date_len,8,형식 YYYYMMDD
+sue,eps_ytd_rows_after_first_filed_dedup,108867,
+sue,recovered_quarter_rows,101445,
+sue,recovered_quarter_rows_with_sue,62367,유한한 SUE 가 나오는 분기 수
+sue,sue_filed_min,20210219,
+sue,sue_filed_max,20261221,
+sue,ciks_with_any_sue,4078,

@@ -1,0 +1,80 @@
+# 러너 시험 전용(v53, 2026-12-29 커밋 0) — research/event_ledger_20261227/impl/probe-sec.yml 의 사본(이 줄만 다르다). 순서는 같은 폴더의 MERGE_CHECKLIST.md.
+#   무엇을 재나: DESIGN_form4_8k_daily_collector_20261227.md §7-2 (저녁 Form 4 가 새벽 묶음에 드는지 · 묶음 갱신 시각 · 원문 주소와 응답 속도 ·
+#   분기 묶음과 200건 대조 · 일별 색인 형식). 결과는 이 실행의 로그에만 남는다.
+# 아무것도 올리지 않는다 — 정본(Release) · 페이지 커밋 · 텔레그램에 영향이 없다. 내려받은 DB 는 이 실행이 끝나면 사라지는 사본이다.
+# 버튼을 눌러야만 돈다: Actions 탭 → probe-sec → Run workflow. 정기 실행이 끝난 직후(한국 화 ~ 토 18시 무렵)에 한 번.
+name: probe-sec
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read      # 정기 수집이 돌고 있거나 기다리는 중인지 확인하는 데만 쓴다
+
+# 정기 수집(collect-us)과 **다른** 묶음이다. 같은 묶음에 넣으면 GitHub 는 기다리는 실행을 하나만 남기므로, 이 버튼이 대기 중인 정기 실행을 취소시키거나 끝날 때까지 붙잡아 둘 수 있다.
+# 대신 아래 첫 단계가 '정기 실행 직전이 아니고, 수집이 돌거나 기다리지 않을 때'만 시작하게 한다(SEC 한도는 같은 사용자의 합계라 겹치지 않게).
+concurrency:
+  group: probe-sec
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IMPL: research/event_ledger_20261227/impl
+      PYTHONUNBUFFERED: '1'      # 시간 한도로 끊겨도 그때까지 잰 것이 로그에 남게
+    steps:
+      # 정기 실행은 08:17 UTC 화 ~ 토. 이 시험은 최대 45분이라 그 앞 1시간에는 시작하지 않는다
+      - name: Guard (정기 수집과 겹치지 않을 때만)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dow=$(date -u +%u); hm=$(date -u +%H%M)
+          echo "지금 $(date -u +%Y-%m-%dT%H:%MZ)"
+          if [ "$dow" -ge 2 ] && [ "$dow" -le 6 ] && [ "$hm" -ge 0715 ] && [ "$hm" -lt 0830 ]; then
+            echo "❌ 정기 실행(08:17 UTC) 직전 · 직후 — 정기 실행이 끝난 뒤 다시 누른다"; exit 1
+          fi
+          for wf in collect-data.yml probe-runner.yml; do
+            busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --limit 20 --json status -q '[.[] | select(.status != "completed")] | length')
+            echo "$wf 끝나지 않은 실행: $busy"
+            if [ "$busy" != "0" ]; then echo "❌ $wf 가 돌고 있거나 기다리는 중 — 끝난 뒤 다시 누른다"; exit 1; fi
+          done
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Offline tests (러너의 파이썬 · SQLite 에서도 통과하는지)
+        run: python "$IMPL/test_event_ledger.py" && python "$IMPL/test_probe_sec.py"
+
+      - name: Download data store (버리는 사본 — 올리지 않는다)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-store --pattern 'us-data.tar.gz' --dir "$RUNNER_TEMP"
+          tar xzf "$RUNNER_TEMP/us-data.tar.gz" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/us-data.tar.gz"
+          mkdir -p "$RUNNER_TEMP/probe_work"
+          (cd "$RUNNER_TEMP/us-screener-data" && sha256sum *.db > "$RUNNER_TEMP/before.sha256" && ls -la)
+          df -h "$RUNNER_TEMP" | tail -1
+
+      - name: Probe
+        timeout-minutes: 30
+        env:
+          # 저장소 비밀값에 collect-data.yml 의 SEC_USER_AGENT 와 같은 값('이름 이메일' 단순형)을 넣어 둔다. 비어 있으면 시험이 바로 실패한다
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python "$IMPL/probe_sec.py" "$RUNNER_TEMP/us-screener-data" "$RUNNER_TEMP/probe_work"
+
+      - name: Existing DBs unchanged (기존 DB 0-diff)
+        if: always()
+        run: cd "$RUNNER_TEMP/us-screener-data" && sha256sum -c "$RUNNER_TEMP/before.sha256"
+
+      - name: Done (아무것도 올리지 않았다)
+        run: echo "시험 종료 — 정본 · 페이지 · 텔레그램 변경 없음. 사본은 이 실행과 함께 사라진다."

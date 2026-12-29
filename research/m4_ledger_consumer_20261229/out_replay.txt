@@ -1,0 +1,69 @@
+회사 4,551곳(유니버스 3,796) · 재생 자료 25,883행 · 대상 기간을 모르는 NT 60건
+
+20260810 배지 OFFER/info 62
+20260811 배지 LATE/watch 1 · OFFER/info 72
+    🧨 지뢰 공시: 정기보고서 제출 지연 HUBG(10-Q)
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): TNGX
+20260812 배지 LATE/watch 2 · OFFER/info 72
+    🧨 지뢰 공시: 정기보고서 제출 지연 HLIT(10-Q)
+20260813 배지 402/alert 1 · LATE/watch 2 · OFFER/info 76
+    🧨 지뢰 공시: 재무제표 신뢰 불가(8-K 4.02) PTHS
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): AMD
+20260814 배지 402/alert 1 · LATE/watch 6 · OFFER/info 76
+    🧨 지뢰 공시: 정기보고서 제출 지연 BRUN(10-Q), DFNS(10-Q), DBGI(10-Q), INHD(10-Q)
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): AMD, UPS
+20260817 배지 402/alert 1 · LATE/watch 8 · OFFER/info 49
+    🧨 지뢰 공시: 정기보고서 제출 지연 DUOT(10-Q), FIRY(10-Q), IPST(10-Q)
+20260818 배지 402/alert 1 · LATE/alert 1 · LATE/watch 5 · OFFER/info 45
+    🧨 지뢰 공시: 지연 연장기한 넘김 HUBG(10-Q)
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): SAN
+20260819 배지 402/alert 1 · LATE/alert 1 · LATE/watch 1 · OFFER/info 50
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): SAN
+20260820 배지 402/alert 1 · LATE/alert 1 · LATE/watch 1 · OFFER/info 51
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): AMLX
+20260821 배지 402/alert 1 · LATE/alert 1 · LATE/watch 1 · OFFER/info 41
+20260824 배지 402/alert 1 · LATE/alert 1 · LATE/watch 1 · OFFER/info 18
+20260825 배지 402/alert 1 · LATE/alert 2 · OFFER/info 14
+    🧨 지뢰 공시: 지연 연장기한 넘김 IPST(10-Q)
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): BBVA
+20260826 배지 402/alert 1 · LATE/alert 3 · OFFER/info 15
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): BBVA
+20260827 배지 402/alert 1 · LATE/alert 2 · OFFER/info 15
+20260828 배지 402/alert 1 · LATE/alert 1 · OFFER/info 15
+20260831 배지 402/alert 1 · LATE/alert 1 · OFFER/info 9
+20260901 배지 402/alert 1 · LATE/alert 1 · OFFER/info 10
+20260902 배지 402/alert 1 · LATE/alert 1 · OFFER/info 9
+20260903 배지 402/alert 1 · LATE/alert 1 · OFFER/info 10
+20260904 배지 402/alert 1 · LATE/alert 1 · OFFER/info 11
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): HSBC
+20260907 배지 402/alert 1 · LATE/alert 1 · OFFER/info 9
+20260908 배지 402/alert 1 · LATE/alert 1 · OFFER/info 15
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): BMO, RY
+20260909 배지 402/alert 1 · LATE/alert 1 · OFFER/info 24
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): PH
+20260910 배지 402/alert 1 · LATE/alert 1 · OFFER/info 27
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): AXGN
+20260911 배지 402/alert 1 · LATE/alert 1 · OFFER/info 32
+20260914 배지 402/alert 1 · LATE/alert 1 · OFFER/info 33
+20260915 배지 402/alert 1 · LATE/alert 1 · OFFER/info 38
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): NVT, PLSE
+20260916 배지 402/alert 1 · LATE/alert 1 · OFFER/info 41
+    📄 증권 발행 설명서(424B5, 상위 200 · 채권/증자 미구분): NVT
+20260917 배지 402/alert 1 · LATE/alert 2 · OFFER/info 45
+20260918 배지 402/alert 1 · LATE/alert 1 · OFFER/info 45
+20260921 배지 402/alert 1 · LATE/alert 1 · OFFER/info 31
+20260922 배지 402/alert 1 · LATE/alert 1 · OFFER/info 24
+20260923 배지 402/alert 1 · LATE/alert 1 · OFFER/info 28
+20260924 배지 402/alert 1 · LATE/alert 1 · OFFER/info 33
+20260925 배지 LATE/alert 1 · OFFER/info 33
+20260928 배지 LATE/alert 1 · OFFER/info 21
+20260929 배지 LATE/alert 1 · LATE/watch 1 · OFFER/info 19
+    🧨 지뢰 공시: 정기보고서 제출 지연 NVA(10-K)
+20260930 배지 LATE/alert 1 · OFFER/info 19
+
+── 결산 ──
+실행 38회 · 알림 줄이 있던 날 17 · 하루 글자 수 중앙 0 · 최대 117 · 읽기 0.27초 이하 · 원장 해시 앞뒤 같음 · 상태 {'ok': 38}
+알린 공시 {('OFFER', 'new'): 196, ('LATE', 'new'): 10, ('402', 'new'): 1, ('LATE', 'overdue'): 2}
+따로 센 유니버스 live 공시 {'OFFER': 207, 'LATE': 12, '402': 1} · 알리지 않은 까닭 {('OFFER', 'CIK 가 둘인 회사의 같은 공시'): 8, ('OFFER', '순위는 옛 종목코드 · 원장은 새 코드'): 3, ('LATE', '처음 본 실행에 보고서도 이미 있음'): 2}
+맞음: 예 — 빠짐 · 되풀이 0
+전체 56초

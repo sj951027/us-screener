@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-us_event_ledger_collector.py — 일별 공시 사건 원장(us_events.db) 수집기 · **초안, 운영에 연결되지 않음**
+us_event_ledger_collector.py — 일별 공시 사건 원장(us_events.db) 수집기 — 관측 전용. collect-data.yml 의 'SEC event ledger' 스텝이 부른다(v55)
 ==============================================================================
 정의: research/SPEC_daily_event_ledger_20261227.md · 변경안: research/DESIGN_form4_8k_daily_collector_20261227.md
 

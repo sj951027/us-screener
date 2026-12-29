@@ -45,6 +45,8 @@ STALE_RULES = [
     ("실적공표", "us_fundamentals.db", "SELECT MAX(filed) FROM earnings_events", "day", 7, 4),
     # 분기 파일: 마지막 분기 말 + 한 분기(최대 92일) + 게시 지연. 지연은 실측 상한 57일(2026q3 를 2026-11-26 에 확인)을 올린 60 — 더 일찍 나오는지는 모른다
     ("내부자", "us_fundamentals.db", "SELECT MAX(quarter) FROM insider_tx", "day", 92, 60),
+    # v55: EDGAR 만 쉬는 날(콜럼버스데이 등)이 있어 지연 1 을 둔다 — 과거 865거래일에 대입하면 넘은 날 0(SPEC_daily_event_ledger §5-2)
+    ("공시원장", "us_events.db", "SELECT MAX(filing_date) FROM event_ledger", "session", 1, 1),
 ]
 import argparse
 import datetime as dt
@@ -147,6 +149,48 @@ def delisted_by(day):
         c.close()
 
 
+def ledger_health():
+    """v55: 공시 원장 → (건강 줄에 넣을 말, 경고 목록). 파일이 없으면 둘 다 비어 종전 문구 그대로다.
+    경고는 마지막 실행이 이번 세션 것일 때만 올린다 — 원장이 며칠 실패하면 지난 경고가 날마다 되풀이된다(실패 자체는 실패 알림과 STALE_RULES 가 맡는다)."""
+    p = DATA_DIR / "us_events.db"
+    if not p.exists():
+        return "", []
+    try:
+        import json
+        from us_event_ledger_collector import queue_overdue
+        c = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+        try:
+            n, last = c.execute("SELECT COUNT(*), MAX(filing_date) FROM event_ledger").fetchone()
+            run = c.execute("SELECT run_id, session_date, n_new, note FROM ledger_run ORDER BY run_id DESC LIMIT 1").fetchone()
+            step = c.execute("SELECT note FROM ledger_run_step WHERE run_id=? AND step='form4_xml'", (run[0],)).fetchone() if run else None
+            old = queue_overdue(c)
+        finally:
+            c.close()
+        text = f"공시원장 {_fmt_n(n)}" + (f"(~{last[5:]})" if last else "")
+        if not run or run[1] and run[1] != os.environ.get("US_SESSION_DATE", "").strip():
+            return text, []
+        note, warn = json.loads(run[3] or "{}"), []
+        if note.get("created"):
+            warn.append("공시원장 새로 만듦 — 첫 도입이 아니면 앞의 처음 본 시각이 사라진 것")
+        late = sum(m.get("lagged", 0) for m in json.loads(run[2] or "{}").values())
+        if late:
+            warn.append(f"공시원장 늦게 나타난 공시 {late}건")
+        if old:
+            warn.append(f"공시원장 원문 {old}건이 두 실행 넘게 밀림")
+        failed = json.loads(step[0] or "{}").get("new_failed", 0) if step else 0
+        if failed:
+            warn.append(f"공시원장 원문 {failed}건 포기(3회 실패)")
+        return text, warn + [f"공시원장 {w}" for w in note.get("warnings", [])]
+    except Exception as e:
+        return "공시원장 ?", [f"공시원장 확인 실패({e})"]
+
+
+def ledger_line():
+    """v55: 순위를 보내지 않는 날(부분 수집 · 시세 없음 · 휴장)의 메시지에 덧붙일 원장 경고 줄 목록 — 원장은 그날도 돌고, 한 번뿐인 경고라 다음 날로 넘어가지 않는다."""
+    warn = ledger_health()[1]
+    return [html.escape("⚠️ " + " · ".join(warn), quote=False)] if warn else []
+
+
 def db_health():
     """[v03 2026-08-22] 테이블별 행수 요약 한 줄 — '조용한 실패' 감시.
     배경: SEC 3종이 403으로 35회 연속 0행 적재였는데 워크플로는 전부 녹색이었다
@@ -228,6 +272,10 @@ def db_health():
     if (DATA_DIR / "us_analyst.db").exists():   # v20: 애널리스트 등급변경 이력·추정치 스냅샷 최신일
         parts.append(q("us_analyst.db", "SELECT COUNT(*) FROM rating_changes", "등급변경"))
         parts.append(q("us_analyst.db", "SELECT MAX(date) FROM eps_snapshot", "추정치", str))
+    text, more = ledger_health()   # v55
+    if text:
+        parts.append(text)
+    warn += more
     try:  # 분할 재조정 잔여 큐(수집기 v2026-08-21) — 테이블 없으면 생략
         c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
         nq = c.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0]
@@ -298,7 +346,7 @@ def build_message():
         return "\n".join([
             "⚠️ <b>[US] 시세 부분 수집 의심</b>",
             f"최신 세션 {gone[-1]} 시세 0행(지수 봉은 있음) = 0% — 순위·점수 적재 생략.",
-            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone)), gone[-1], True
+            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone) + ledger_line()), gone[-1], True
     dates = all_dates[-LOOKBACK:]
     if len(dates) >= 2:  # [v08] 완전성 게이트 — us_page_data 와 같은 기준(전일의 90%)
         n_t, n_p = counts[dates[-1]], baseline(counts, dates[-1])
@@ -308,7 +356,7 @@ def build_message():
                 "⚠️ <b>[US] 시세 부분 수집 의심</b>",
                 f"최신일 {dates[-1]} 심볼 {n_t:,} / 최근 기준 {n_p:,} = {n_t/n_p:.0%} (기준 {COMPLETENESS_MIN:.0%})",
                 "오늘 순위·점수 적재는 생략됨(반토막 유니버스 박제 방지). 로그의 '2차 수집' 줄 확인.",
-                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates))
+                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates) + ledger_line())
             return msg, dates[-1], True
     raw = pd.read_sql(
         "SELECT symbol,date,close,adj_close,volume FROM daily_ohlcv WHERE date>=?",
@@ -512,7 +560,7 @@ def main():
         # [v08] 평일인데 오늘 시세가 없으면 한 줄만 보낸다 — 휴장일이면 정상, 아니면 수집 실패
         #   (리뷰 H4: 0행 수집일이 휴장일로 위장돼 아무도 몰랐던 구멍). 연 ~10회 휴장일 잡음은 감수.
         if now_session.weekday() < 5:
-            notice = no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()   # v21 · v51(수동 실행 표시)
+            notice = "\n".join([no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()] + ledger_line())   # v21 · v51(수동 실행 표시) · v55(원장 경고)
             print(notice)   # v51: 어떤 문구가 갔는지 로그에도 남긴다(종전엔 '전송: OK' 만 남았다)
             send(notice)
         return

@@ -37,6 +37,8 @@ TABLES = {
     "us_shortvol.db": ["short_volume_daily"],
     "us_fundamentals.db": ["xbrl_facts", "earnings_events"],
     "us_analyst.db": ["eps_snapshot", "rating_changes"],   # v20
+    # v55: 공시 원장의 덧붙이기 전용 표 9개(us_event_ledger_collector.APPEND_ONLY). fetch_queue 는 받으면 지우는 대기열이라 뺀다
+    "us_events.db": ["event_ledger", "ledger_cik", "form4_filing", "form4_owner", "form4_tx", "event_text", "ledger_run", "ledger_run_step", "ledger_change"],
 }
 SCORE_KEY = "us_ohlcv.db:score_daily"   # v21: 이 테이블은 (모델, 날짜)별로도 센다 — 수동 재계산은 지정 날짜만 예외
 

@@ -32,8 +32,9 @@ TABLES = {
     "재무": ("us_fundamentals.db", "xbrl_facts(filed TEXT)", "INSERT INTO xbrl_facts VALUES (?)"),
     "실적공표": ("us_fundamentals.db", "earnings_events(filed TEXT, is_earnings INTEGER)", "INSERT INTO earnings_events VALUES (?, 1)"),
     "내부자": ("us_fundamentals.db", "insider_tx(quarter TEXT)", "INSERT INTO insider_tx VALUES (?)"),
+    "공시원장": ("us_events.db", "event_ledger(filing_date TEXT)", "INSERT INTO event_ledger VALUES (?)"),
 }
-FRESH = {k: "20261224" for k in TABLES} | {"재무": "2026-12-21", "실적공표": "2026-12-21", "내부자": "2026q3"}
+FRESH = {k: "20261224" for k in TABLES} | {"재무": "2026-12-21", "실적공표": "2026-12-21", "내부자": "2026q3", "공시원장": "2026-12-23"}
 
 
 class Base(unittest.TestCase):
@@ -77,6 +78,10 @@ class Stale(Base):
     def test_short_volume_has_one_more_day(self):
         self.assertEqual(self.stale(일별공매도=TD[-3])[1], [])
         self.assertEqual(len(self.stale(일별공매도=TD[-4])[1]), 1)
+
+    def test_ledger_has_one_more_day(self):      # v55: EDGAR 만 쉬는 날
+        self.assertEqual(self.stale(공시원장="2026-12-22")[1], [])
+        self.assertEqual(len(self.stale(공시원장="2026-12-21")[1]), 1)
 
     def test_weekend_and_holiday_do_not_count(self):
         self.assertEqual(self.stale(상장목록="20261218", td=[d for d in TD if d <= "20261221"])[1], [])     # 금 → 월

@@ -260,6 +260,29 @@ jobs:
           # v21: 동시에 대기하던 실행이 먼저 페이지를 갱신했으면(충돌) 이번 커밋은 버리고 넘어간다 — 정본 업로드는 계속
           git diff --cached --quiet || (git commit -m "data: us_latest 자동 갱신" && { git pull --rebase || { git rebase --abort; echo "::warning::다른 실행이 먼저 페이지를 갱신 — 이번 페이지 커밋 생략"; exit 0; }; } && git push)
 
+      # v55 2026-12-29: 일별 공시 원장(us_events.db) — 관측 전용 · 점수 미투입. SEC 는 시각에 민감하지 않아 야후 단계 뒤에 둔다(DESIGN_form4_8k_daily_collector §3-2).
+      #   비치명이다: 무슨 일이 나도 시세 · 점수 · 정본 업로드는 그대로 간다. 쓰기 전에 직전 원장을 따로 남기고(남기지 못하면 수집하지 않는다), 다음 스텝이 필요하면 되돌린다.
+      #   exec timeout: 스텝 한도로 끊기면 셸만 죽고 수집기가 살아남아 업로드 중인 파일에 쓸 수 있다 → 한도보다 먼저 수집기에 직접 멈춤 신호를 보낸다.
+      - name: SEC event ledger (공시 원장 · 관측 전용)
+        id: ledger
+        timeout-minutes: 20       # 평소 2 ~ 5분. 수집기 자체 한도 1,080초 < timeout 1,140초 + 30초 < 1,200초
+        continue-on-error: true
+        env:
+          US_DATA_DIR: ${{ github.workspace }}/us-screener-data
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}      # 비어 있으면 수집기가 요청 없이 끝내고 알린다
+        run: |
+          python us_ledger_guard.py save "$RUNNER_TEMP/ledger_prev/us_events.db"
+          exec timeout --signal=INT --kill-after=30 1140 python us_event_ledger_collector.py
+
+      # 원장 파일 하나가 깨져 무결성 게이트가 정본 업로드 전체를 막으면 그날의 옵션 · 추정치(소급 불가)까지 잃는다 → 게이트 앞에서 원장만 되돌린다(멀쩡하면 손대지 않는다).
+      - name: Event ledger check (깨졌으면 원장만 직전본으로)
+        id: ledger_check
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          US_DATA_DIR: ${{ github.workspace }}/us-screener-data
+        run: python us_ledger_guard.py check "$RUNNER_TEMP/ledger_prev/us_events.db" "$RUNNER_TEMP/rows_before.json" us-data-prev.tar.gz
+
       # 손상된 DB 를 업로드하면 멀쩡한 이전본을 덮어써 버린다 — quick_check 통과 시에만 진행.
       # v19: + 추가 전용 테이블 행수 감소 검사(us_integrity.py). score_daily 같은 작은 테이블이 비어도 50% 크기 게이트는 통과했다.
       - name: Integrity gate (손상·행수 감소 DB 업로드 차단)
@@ -330,11 +353,12 @@ jobs:
           failure() || cancelled() || steps.pages.outcome == 'failure' || steps.page_data.outcome == 'failure' ||
           steps.options.outcome == 'failure' || steps.analyst.outcome == 'failure' || steps.notify.outcome == 'failure' ||
           env.SOFT_FAIL_PAGE == '1' || env.SOFT_FAIL_NOTIFY == '1' || env.SOFT_FAIL_ANALYST == '1' || env.SOFT_FAIL_OPTIONS == '1' ||
-          env.SOFT_FAIL_SEED == '1' || env.SOFT_FAIL_XBRL == '1'
+          env.SOFT_FAIL_SEED == '1' || env.SOFT_FAIL_XBRL == '1' ||
+          steps.ledger.outcome == 'failure' || steps.ledger_check.outcome == 'failure' || env.SOFT_FAIL_LEDGER == '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무 ' || '' }}${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

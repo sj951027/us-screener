@@ -1,0 +1,806 @@
+diff --git a/.github/workflows/collect-data.yml b/.github/workflows/collect-data.yml
+index c31a1bb..4701234 100644
+--- a/.github/workflows/collect-data.yml
++++ b/.github/workflows/collect-data.yml
+@@ -260,6 +260,29 @@ jobs:
+           # v21: 동시에 대기하던 실행이 먼저 페이지를 갱신했으면(충돌) 이번 커밋은 버리고 넘어간다 — 정본 업로드는 계속
+           git diff --cached --quiet || (git commit -m "data: us_latest 자동 갱신" && { git pull --rebase || { git rebase --abort; echo "::warning::다른 실행이 먼저 페이지를 갱신 — 이번 페이지 커밋 생략"; exit 0; }; } && git push)
+ 
++      # vNN 2026-12-NN: 일별 공시 원장(us_events.db) — 관측 전용 · 점수 미투입. SEC 는 시각에 민감하지 않아 야후 단계 뒤에 둔다(DESIGN_form4_8k_daily_collector §3-2).
++      #   비치명이다: 무슨 일이 나도 시세 · 점수 · 정본 업로드는 그대로 간다. 쓰기 전에 직전 원장을 따로 남기고(남기지 못하면 수집하지 않는다), 다음 스텝이 필요하면 되돌린다.
++      #   exec timeout: 스텝 한도로 끊기면 셸만 죽고 수집기가 살아남아 업로드 중인 파일에 쓸 수 있다 → 한도보다 먼저 수집기에 직접 멈춤 신호를 보낸다.
++      - name: SEC event ledger (공시 원장 · 관측 전용)
++        id: ledger
++        timeout-minutes: 20       # 평소 2 ~ 5분. 수집기 자체 한도 1,080초 < timeout 1,140초 + 30초 < 1,200초
++        continue-on-error: true
++        env:
++          US_DATA_DIR: ${{ github.workspace }}/us-screener-data
++          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}      # 비어 있으면 수집기가 요청 없이 끝내고 알린다
++        run: |
++          python us_ledger_guard.py save "$RUNNER_TEMP/ledger_prev/us_events.db"
++          exec timeout --signal=INT --kill-after=30 1140 python us_event_ledger_collector.py
++
++      # 원장 파일 하나가 깨져 무결성 게이트가 정본 업로드 전체를 막으면 그날의 옵션 · 추정치(소급 불가)까지 잃는다 → 게이트 앞에서 원장만 되돌린다(멀쩡하면 손대지 않는다).
++      - name: Event ledger check (깨졌으면 원장만 직전본으로)
++        id: ledger_check
++        timeout-minutes: 5
++        continue-on-error: true
++        env:
++          US_DATA_DIR: ${{ github.workspace }}/us-screener-data
++        run: python us_ledger_guard.py check "$RUNNER_TEMP/ledger_prev/us_events.db" "$RUNNER_TEMP/rows_before.json" us-data-prev.tar.gz
++
+       # 손상된 DB 를 업로드하면 멀쩡한 이전본을 덮어써 버린다 — quick_check 통과 시에만 진행.
+       # v19: + 추가 전용 테이블 행수 감소 검사(us_integrity.py). score_daily 같은 작은 테이블이 비어도 50% 크기 게이트는 통과했다.
+       - name: Integrity gate (손상·행수 감소 DB 업로드 차단)
+@@ -330,11 +353,12 @@ jobs:
+           failure() || cancelled() || steps.pages.outcome == 'failure' || steps.page_data.outcome == 'failure' ||
+           steps.options.outcome == 'failure' || steps.analyst.outcome == 'failure' || steps.notify.outcome == 'failure' ||
+           env.SOFT_FAIL_PAGE == '1' || env.SOFT_FAIL_NOTIFY == '1' || env.SOFT_FAIL_ANALYST == '1' || env.SOFT_FAIL_OPTIONS == '1' ||
+-          env.SOFT_FAIL_SEED == '1' || env.SOFT_FAIL_XBRL == '1'
++          env.SOFT_FAIL_SEED == '1' || env.SOFT_FAIL_XBRL == '1' ||
++          steps.ledger.outcome == 'failure' || steps.ledger_check.outcome == 'failure' || env.SOFT_FAIL_LEDGER == '1'
+         env:
+           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+         run: |
+           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+             -d chat_id="${TELEGRAM_CHAT_ID}" \
+-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무' || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
++            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무 ' || '' }}${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+diff --git a/.github/workflows/probe-sec.yml b/.github/workflows/probe-sec.yml
+deleted file mode 100644
+index 93332d3..0000000
+--- a/.github/workflows/probe-sec.yml
++++ /dev/null
+@@ -1,80 +0,0 @@
+-# 러너 시험 전용(v53, 2026-12-29 커밋 0) — research/event_ledger_20261227/impl/probe-sec.yml 의 사본(이 줄만 다르다). 순서는 같은 폴더의 MERGE_CHECKLIST.md.
+-#   무엇을 재나: DESIGN_form4_8k_daily_collector_20261227.md §7-2 (저녁 Form 4 가 새벽 묶음에 드는지 · 묶음 갱신 시각 · 원문 주소와 응답 속도 ·
+-#   분기 묶음과 200건 대조 · 일별 색인 형식). 결과는 이 실행의 로그에만 남는다.
+-# 아무것도 올리지 않는다 — 정본(Release) · 페이지 커밋 · 텔레그램에 영향이 없다. 내려받은 DB 는 이 실행이 끝나면 사라지는 사본이다.
+-# 버튼을 눌러야만 돈다: Actions 탭 → probe-sec → Run workflow. 정기 실행이 끝난 직후(한국 화 ~ 토 18시 무렵)에 한 번.
+-name: probe-sec
+-
+-on:
+-  workflow_dispatch:
+-
+-permissions:
+-  contents: read
+-  actions: read      # 정기 수집이 돌고 있거나 기다리는 중인지 확인하는 데만 쓴다
+-
+-# 정기 수집(collect-us)과 **다른** 묶음이다. 같은 묶음에 넣으면 GitHub 는 기다리는 실행을 하나만 남기므로, 이 버튼이 대기 중인 정기 실행을 취소시키거나 끝날 때까지 붙잡아 둘 수 있다.
+-# 대신 아래 첫 단계가 '정기 실행 직전이 아니고, 수집이 돌거나 기다리지 않을 때'만 시작하게 한다(SEC 한도는 같은 사용자의 합계라 겹치지 않게).
+-concurrency:
+-  group: probe-sec
+-  cancel-in-progress: false
+-
+-jobs:
+-  probe:
+-    runs-on: ubuntu-latest
+-    timeout-minutes: 45
+-    env:
+-      IMPL: research/event_ledger_20261227/impl
+-      PYTHONUNBUFFERED: '1'      # 시간 한도로 끊겨도 그때까지 잰 것이 로그에 남게
+-    steps:
+-      # 정기 실행은 08:17 UTC 화 ~ 토. 이 시험은 최대 45분이라 그 앞 1시간에는 시작하지 않는다
+-      - name: Guard (정기 수집과 겹치지 않을 때만)
+-        env:
+-          GH_TOKEN: ${{ github.token }}
+-        run: |
+-          dow=$(date -u +%u); hm=$(date -u +%H%M)
+-          echo "지금 $(date -u +%Y-%m-%dT%H:%MZ)"
+-          if [ "$dow" -ge 2 ] && [ "$dow" -le 6 ] && [ "$hm" -ge 0715 ] && [ "$hm" -lt 0830 ]; then
+-            echo "❌ 정기 실행(08:17 UTC) 직전 · 직후 — 정기 실행이 끝난 뒤 다시 누른다"; exit 1
+-          fi
+-          for wf in collect-data.yml probe-runner.yml; do
+-            busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --limit 20 --json status -q '[.[] | select(.status != "completed")] | length')
+-            echo "$wf 끝나지 않은 실행: $busy"
+-            if [ "$busy" != "0" ]; then echo "❌ $wf 가 돌고 있거나 기다리는 중 — 끝난 뒤 다시 누른다"; exit 1; fi
+-          done
+-
+-      - uses: actions/checkout@v4
+-
+-      - uses: actions/setup-python@v5
+-        with:
+-          python-version: '3.11'
+-
+-      - name: Install deps
+-        run: pip install -r requirements.txt
+-
+-      - name: Offline tests (러너의 파이썬 · SQLite 에서도 통과하는지)
+-        run: python "$IMPL/test_event_ledger.py" && python "$IMPL/test_probe_sec.py"
+-
+-      - name: Download data store (버리는 사본 — 올리지 않는다)
+-        env:
+-          GH_TOKEN: ${{ github.token }}
+-        run: |
+-          gh release download data-store --pattern 'us-data.tar.gz' --dir "$RUNNER_TEMP"
+-          tar xzf "$RUNNER_TEMP/us-data.tar.gz" -C "$RUNNER_TEMP"
+-          rm "$RUNNER_TEMP/us-data.tar.gz"
+-          mkdir -p "$RUNNER_TEMP/probe_work"
+-          (cd "$RUNNER_TEMP/us-screener-data" && sha256sum *.db > "$RUNNER_TEMP/before.sha256" && ls -la)
+-          df -h "$RUNNER_TEMP" | tail -1
+-
+-      - name: Probe
+-        timeout-minutes: 30
+-        env:
+-          # 저장소 비밀값에 collect-data.yml 의 SEC_USER_AGENT 와 같은 값('이름 이메일' 단순형)을 넣어 둔다. 비어 있으면 시험이 바로 실패한다
+-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+-        run: python "$IMPL/probe_sec.py" "$RUNNER_TEMP/us-screener-data" "$RUNNER_TEMP/probe_work"
+-
+-      - name: Existing DBs unchanged (기존 DB 0-diff)
+-        if: always()
+-        run: cd "$RUNNER_TEMP/us-screener-data" && sha256sum -c "$RUNNER_TEMP/before.sha256"
+-
+-      - name: Done (아무것도 올리지 않았다)
+-        run: echo "시험 종료 — 정본 · 페이지 · 텔레그램 변경 없음. 사본은 이 실행과 함께 사라진다."
+diff --git a/research/test_issue_fixes_20261221.py b/research/test_issue_fixes_20261221.py
+index 74bb188..fe807d2 100644
+--- a/research/test_issue_fixes_20261221.py
++++ b/research/test_issue_fixes_20261221.py
+@@ -35,7 +35,7 @@ class Issue13(unittest.TestCase):
+ 
+     def test_alert_condition_includes_options(self):
+         cond = self.alert[self.alert.index("if: >-"):self.alert.index("env:")]
+-        for tag in ("PAGE", "NOTIFY", "ANALYST", "OPTIONS", "SEED", "XBRL"):     # v49: SEED · XBRL
++        for tag in ("PAGE", "NOTIFY", "ANALYST", "OPTIONS", "SEED", "XBRL", "LEDGER"):     # v49: SEED · XBRL · vNN: LEDGER
+             self.assertIn(f"env.SOFT_FAIL_{tag} == '1'", cond, tag)
+         self.assertIn("steps.options.outcome == 'failure'", cond)      # 스텝 자체가 죽는 경우(시간 초과 등)는 종전 조건 그대로
+ 
+@@ -43,7 +43,7 @@ class Issue13(unittest.TestCase):
+         text = next(l for l in self.alert.splitlines() if "삼킨 실패" in l and "-d text=" in l)
+         swallowed = text[text.index("삼킨 실패"):text.index("시세 복구")]
+         self.assertIn("${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}", swallowed)
+-        self.assertEqual(swallowed.count("env.SOFT_FAIL_"), 6)          # 점수·페이지 · 알림 · 옵션 · 애널리스트 · v49: 상장목록·지수구성 · 재무
++        self.assertEqual(swallowed.count("env.SOFT_FAIL_"), 7)          # 점수·페이지 · 알림 · 옵션 · 애널리스트 · v49: 상장목록·지수구성 · 재무 · vNN: 공시원장
+         self.assertIn("· 옵션 ${{ steps.options.outcome || '-' }}", text)   # 스텝 결과 표시는 그대로 둔다
+ 
+     def test_collector_writes_the_same_tag(self):
+diff --git a/research/test_issue_fixes_20261226b.py b/research/test_issue_fixes_20261226b.py
+index ad69f7b..65c22dc 100644
+--- a/research/test_issue_fixes_20261226b.py
++++ b/research/test_issue_fixes_20261226b.py
+@@ -32,8 +32,9 @@ TABLES = {
+     "재무": ("us_fundamentals.db", "xbrl_facts(filed TEXT)", "INSERT INTO xbrl_facts VALUES (?)"),
+     "실적공표": ("us_fundamentals.db", "earnings_events(filed TEXT, is_earnings INTEGER)", "INSERT INTO earnings_events VALUES (?, 1)"),
+     "내부자": ("us_fundamentals.db", "insider_tx(quarter TEXT)", "INSERT INTO insider_tx VALUES (?)"),
++    "공시원장": ("us_events.db", "event_ledger(filing_date TEXT)", "INSERT INTO event_ledger VALUES (?)"),
+ }
+-FRESH = {k: "20261224" for k in TABLES} | {"재무": "2026-12-21", "실적공표": "2026-12-21", "내부자": "2026q3"}
++FRESH = {k: "20261224" for k in TABLES} | {"재무": "2026-12-21", "실적공표": "2026-12-21", "내부자": "2026q3", "공시원장": "2026-12-23"}
+ 
+ 
+ class Base(unittest.TestCase):
+@@ -78,6 +79,10 @@ class Stale(Base):
+         self.assertEqual(self.stale(일별공매도=TD[-3])[1], [])
+         self.assertEqual(len(self.stale(일별공매도=TD[-4])[1]), 1)
+ 
++    def test_ledger_has_one_more_day(self):      # vNN: EDGAR 만 쉬는 날
++        self.assertEqual(self.stale(공시원장="2026-12-22")[1], [])
++        self.assertEqual(len(self.stale(공시원장="2026-12-21")[1]), 1)
++
+     def test_weekend_and_holiday_do_not_count(self):
+         self.assertEqual(self.stale(상장목록="20261218", td=[d for d in TD if d <= "20261221"])[1], [])     # 금 → 월
+         self.assertEqual(self.stale(옵션="20261125", td=[d for d in TD if d <= "20261127" and d != "20261126"])[1], [])   # 추수감사절
+diff --git a/research/test_ledger_wiring_DRAFT.py b/research/test_ledger_wiring_DRAFT.py
+new file mode 100644
+index 0000000..1b3bb4a
+--- /dev/null
++++ b/research/test_ledger_wiring_DRAFT.py
+@@ -0,0 +1,334 @@
++# -*- coding: utf-8 -*-
++"""vNN 공시 원장을 정기 실행에 잇는 부분의 시험 — 네트워크 0. 수집기 자체는 test_event_ledger_20261229.py 가 본다.
++① collect-data.yml 의 스텝 자리 · 격리 · 비밀값 ② us_ledger_guard.py 를 고장 상황마다 명령 줄로 실행한 뒤 무결성 게이트가 통과하는지 ③ 알림 문구."""
++import contextlib
++import io
++import json
++import os
++import pathlib
++import re
++import sqlite3
++import subprocess
++import sys
++import tarfile
++import tempfile
++import textwrap
++import time
++import unittest
++from unittest import mock
++
++ROOT = pathlib.Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++import us_event_ledger_collector as L  # noqa: E402
++import us_integrity  # noqa: E402
++import us_notify_test as notify  # noqa: E402
++
++TEXT = (ROOT / ".github" / "workflows" / "collect-data.yml").read_text(encoding="utf-8")
++STEPS = ["      - " + s for s in TEXT.split("    steps:\n", 1)[1].split("\n      - ")]      # 러너에 yaml 모듈이 없을 수 있어 글자로 자른다(requirements.txt 에 없다)
++
++
++def key(step, k):
++    """스텝 바로 아래 칸의 값(주석 뺌). 없으면 ''."""
++    m = re.search(rf"^(?:      - |        ){k}: *(.*?)(?: +#.*)?$", step, re.M)
++    return m.group(1) if m else ""
++
++
++def script(step):
++    """run: 의 셸."""
++    if key(step, "run") != "|":
++        return key(step, "run") + "\n"
++    out = []
++    for line in step.split("        run: |\n", 1)[1].splitlines():
++        if line.strip() and not line.startswith(" " * 10):
++            break
++        out.append(line)
++    return textwrap.dedent("\n".join(out)).strip() + "\n"
++
++
++BY_ID = {key(s, "id"): s for s in STEPS if key(s, "id")}
++T0, T1 = "2026-12-29T08:40:00Z", "2026-12-30T08:40:00Z"
++
++
++def add_run(con, run_id, at, n=2, session="20261228", note=None, n_new=None, day="2026-12-28"):
++    with L.transaction(con):
++        for i in range(n):
++            con.execute("INSERT INTO event_ledger (accession_no,cik,event_type,form,filing_date,first_seen_at,seen_mode,run_id) VALUES (?,?,?,?,?,?,?,?)", (f"{run_id}-{i}", 1, "8K", "8-K", day, at, "live", run_id))
++        con.execute("INSERT INTO ledger_run VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (run_id, session, at, "ok", at, 1, 1, 1, day, day, json.dumps(n_new or {"8K": {"live": n}}), 0, 0, json.dumps(note or {})))
++
++
++class Tmp(unittest.TestCase):
++    def setUp(self):
++        self._t = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
++        self.dir = pathlib.Path(self._t.name)
++
++    def tearDown(self):
++        self._t.cleanup()
++
++
++class Wiring(unittest.TestCase):
++    def test_place_and_isolation(self):
++        names = [key(s, "id") or key(s, "name") for s in STEPS]
++        i = names.index("ledger")
++        self.assertEqual(names[i - 1:i + 2], ["pages", "ledger", "ledger_check"])
++        self.assertTrue(names[i + 2].startswith("Integrity gate"))
++        for k in ("ledger", "ledger_check"):
++            self.assertEqual(key(BY_ID[k], "continue-on-error"), "true")
++
++    def test_collector_is_stopped_before_the_step_limit(self):
++        """스텝 한도로 끊기면 셸만 죽고 수집기가 남을 수 있다 — exec 로 자리를 넘기고 더 짧은 한도로 직접 멈춘다."""
++        m = re.search(r"^exec timeout --signal=INT --kill-after=(\d+) (\d+) python us_event_ledger_collector\.py$", script(BY_ID["ledger"]), re.M)
++        self.assertLess(int(m[1]) + int(m[2]), int(key(BY_ID["ledger"], "timeout-minutes")) * 60)
++        self.assertGreater(int(m[2]), L.STEP_LIMIT_S)                                    # 수집기가 스스로 멈출 시간은 준다
++
++    def test_secret_only_where_needed(self):
++        self.assertRegex(BY_ID["ledger"], r"\n          SEC_USER_AGENT: \$\{\{ secrets\.SEC_USER_AGENT \}\}")
++        self.assertEqual(TEXT.count("secrets.SEC_USER_AGENT"), 1)
++        self.assertNotIn("SEC_USER_AGENT", script(BY_ID["ledger"]))                      # 명령 줄에 끼워 넣지 않는다
++
++    def test_guard_gets_the_files_the_job_really_makes(self):
++        prev, rows, tar = re.search(r'us_ledger_guard\.py check "(.+?)" "(.+?)" (\S+)$', script(BY_ID["ledger_check"]), re.M).groups()
++        run = script(BY_ID["ledger"])
++        self.assertLess(run.index(f'us_ledger_guard.py save "{prev}"'), run.index("us_event_ledger_collector.py"))
++        self.assertIn(f'us_integrity.py snapshot "{rows}"', TEXT)
++        self.assertIn(f"cp us-data.tar.gz {tar}", TEXT)
++        self.assertIn("tar czf us-data.tar.gz us-screener-data", TEXT)                   # tar 안의 자리(us_ledger_guard.MEMBER)
++
++    def test_alert_covers_every_way_to_fail(self):
++        a = next(s for s in STEPS if key(s, "name").startswith("Failure alert"))
++        cond = a[a.index("if: >-"):a.index("env:")]
++        for c in ("steps.ledger.outcome == 'failure'", "steps.ledger_check.outcome == 'failure'", "env.SOFT_FAIL_LEDGER == '1'"):
++            self.assertIn(c, cond)
++        for c in ("${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }}", "공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }}"):
++            self.assertIn(c, a)
++
++    def test_integrity_covers_append_only_tables(self):
++        self.assertEqual(sorted(us_integrity.TABLES["us_events.db"]), sorted(L.APPEND_ONLY))
++
++    @unittest.skipUnless(sys.platform == "linux", "러너와 같은 리눅스에서만")
++    def test_exec_timeout_really_ends_the_child(self):
++        with tempfile.TemporaryDirectory() as td:
++            mark = pathlib.Path(td) / "alive"
++            code = f"import time,pathlib\nwhile True: pathlib.Path({str(mark)!r}).write_text(str(time.time())); time.sleep(.05)"
++            r = subprocess.run(["bash", "-e", "-c", 'exec timeout --signal=INT --kill-after=2 1 "$0" -c "$1"', sys.executable, code], capture_output=True)
++            self.assertNotEqual(r.returncode, 0)
++            last = mark.read_text()
++            time.sleep(.5)
++            self.assertEqual(mark.read_text(), last)
++
++
++class Guard(Tmp):
++    """정본에 r1 이 든 원장이 있고(실행 전 행수 · 직전 정본 tar), 이번 실행이 r2 를 더한 상황에서 하나씩 고장 낸다."""
++
++    def setUp(self):
++        super().setUp()
++        self.data = self.dir / "us-screener-data"
++        self.db, self.prev = self.data / "us_events.db", self.dir / "tmp" / "ledger_prev" / "us_events.db"
++        self.rows, self.tar, self.env = self.dir / "rows_before.json", self.dir / "us-data-prev.tar.gz", self.dir / "env"
++        self.data.mkdir()
++        self.env.write_text("")
++
++    def make(self, path, runs, extra=None):
++        con, _ = L.open_ledger(path)
++        for r, at in runs:
++            add_run(con, r, at)
++        if extra:
++            con.execute(extra)
++        con.close()
++
++    def published(self, extra=None):
++        self.make(self.db, [("r1", T0)], extra)
++        self.snapshot()
++        with tarfile.open(self.tar, "w:gz") as t:
++            t.add(self.data, arcname="us-screener-data")
++
++    def snapshot(self):
++        with contextlib.redirect_stdout(io.StringIO()):
++            self.rows.write_text(json.dumps(us_integrity.counts(self.data)), encoding="utf-8")
++
++    def cli(self, *args):
++        r = subprocess.run([sys.executable, str(ROOT / "us_ledger_guard.py"), *map(str, args)], capture_output=True, text=True, encoding="utf-8",
++                           env={**os.environ, "US_DATA_DIR": str(self.data), "GITHUB_ENV": str(self.env), "PYTHONIOENCODING": "utf-8"})
++        self.assertNotIn("Traceback", r.stderr)
++        return r
++
++    def save(self):
++        return self.cli("save", self.prev).returncode
++
++    def second_run(self):
++        con, _ = L.open_ledger(self.db)
++        add_run(con, "r2", T1)
++        con.close()
++
++    def check(self):
++        r = self.cli("check", self.prev, self.rows, self.tar)
++        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
++        self.out = r.stdout
++        return "SOFT_FAIL_LEDGER=1" in self.env.read_text(encoding="utf-8")
++
++    def gate(self):
++        """진짜 게이트 → 통과했나."""
++        with mock.patch.object(us_integrity, "DATA_DIR", self.data), contextlib.redirect_stdout(io.StringIO()):
++            return us_integrity.main(["check", str(self.rows)]) == 0
++
++    def runs(self):
++        with contextlib.closing(sqlite3.connect(self.db)) as c:
++            return [r for (r,) in c.execute("SELECT run_id FROM ledger_run ORDER BY 1")]
++
++    def after(self, runs, alarm):
++        self.assertEqual(self.check(), alarm, self.out)
++        self.assertEqual(self.runs(), runs, self.out)
++        self.assertTrue(self.gate(), self.out)
++        self.assertEqual([p.name for p in self.data.iterdir()], ["us_events.db"])        # 저널 · 임시 파일이 정본 tar 에 섞이지 않는다
++
++    def kill_mid_write(self, n=20000):
++        code = ("import sqlite3,os,sys; c=sqlite3.connect(sys.argv[1],isolation_level=None); c.execute('PRAGMA cache_size=%d'); c.execute('BEGIN IMMEDIATE')\n" % (1 if n > 1000 else 2000) +
++                f"for i in range({n}): c.execute(\"INSERT INTO fetch_queue(accession_no,kind,cik,queued_at) VALUES (?,'form4_xml',1,'x')\",(str(i),))\nos._exit(9)")
++        subprocess.run([sys.executable, "-c", code, str(self.db)])
++        self.assertTrue(self.db.with_name("us_events.db-journal").exists(), "저널이 남아야 이 시험이 뜻이 있다")
++
++    def test_good_file_is_kept(self):
++        self.published(), self.save(), self.second_run()
++        self.after(["r1", "r2"], False)
++
++    def test_killed_mid_write_keeps_what_was_committed(self):
++        self.published(), self.save(), self.second_run(), self.kill_mid_write()
++        self.after(["r1", "r2"], False)
++
++    def test_killed_in_a_small_transaction(self):
++        """아직 파일에 안 쓴 채 죽으면 SQLite 는 남은 저널을 되감지도 지우지도 않는다 — 그대로 두면 정본 tar 에 섞인다."""
++        self.published(), self.save(), self.second_run(), self.kill_mid_write(50)
++        self.after(["r1", "r2"], False)
++
++    def test_damaged(self):
++        self.published(), self.save()
++        self.db.write_bytes(b"not a database" * 1000)
++        self.after(["r1"], True)
++
++    def test_missing(self):
++        self.published(), self.save()
++        self.db.unlink()
++        self.after(["r1"], True)
++
++    def test_fewer_rows_but_consistent(self):
++        """자체 검사는 통과하지만 게이트가 막는 모양 — 원장이 통째로 새로 만들어짐."""
++        self.published(), self.save()
++        self.db.unlink()
++        self.make(self.db, [])
++        self.after(["r1"], True)
++
++    def test_damaged_and_copy_missing_uses_the_tar(self):
++        self.published()
++        self.db.write_bytes(b"x" * 9000)
++        self.after(["r1"], True)
++
++    def test_damaged_and_copy_truncated_uses_the_tar(self):
++        self.published(), self.save()
++        self.prev.write_bytes(self.prev.read_bytes()[:30000])
++        self.db.write_bytes(b"x" * 9000)
++        self.after(["r1"], True)
++
++    def test_intact_file_is_never_dropped_without_a_good_copy(self):
++        self.published(), self.second_run()
++        with contextlib.closing(sqlite3.connect(self.db)) as c, c:
++            c.execute("CREATE INDEX extra ON event_ledger(form)")                       # 자체 검사에만 걸린다
++        self.tar.unlink()
++        self.after(["r1", "r2"], True)
++
++    def test_published_file_itself_fails_the_self_check(self):
++        self.published("CREATE INDEX extra ON event_ledger(form)"), self.save()
++        self.after(["r1"], True)
++        self.assertIn("사람이 봐야 한다", self.out)
++        self.assertIn("LEDGER_GUARD=직전본도 이상-확인 필요\n", self.env.read_text(encoding="utf-8"))
++
++    def test_first_run_ever(self):
++        self.snapshot()
++        self.assertEqual(self.save(), 0)
++        self.assertFalse(self.check(), self.out)                                         # 묶음을 못 받아 파일도 없음
++        self.make(self.db, [("r1", T0)])
++        self.after(["r1"], False)
++
++    def test_first_run_damaged_leaves_nothing(self):
++        self.snapshot(), self.save()
++        self.db.write_bytes(b"x" * 5000)
++        self.assertTrue(self.check(), self.out)
++        self.assertEqual(list(self.data.iterdir()), [])
++        self.assertTrue(self.gate())
++
++    def test_save_refuses_to_go_on_without_a_good_copy(self):
++        self.published()
++        self.db.write_bytes(b"x" * 9000)
++        self.assertEqual(self.save(), 1)                                                 # bash -e 라 수집기를 부르지 않는다
++        self.assertFalse(self.prev.exists())
++        self.assertIn("SOFT_FAIL_LEDGER=1", self.env.read_text(encoding="utf-8"))
++
++
++class Notify(Tmp):
++    def setUp(self):
++        super().setUp()
++        p = mock.patch.object(notify, "DATA_DIR", self.dir)
++        p.start(), self.addCleanup(p.stop)
++
++    def ledger(self, *runs):
++        con, _ = L.open_ledger(self.dir / "us_events.db")
++        for kw in runs:
++            add_run(con, **kw)
++        return con
++
++    def health(self, session="20261228"):
++        with mock.patch.dict(os.environ, {"US_SESSION_DATE": session}):
++            return notify.ledger_health()
++
++    NOTE = dict(run_id="r1", at=T0, note={"created": True, "warnings": ["2026-12-28 8-K 접수 시각 이상"]}, n_new={"8K": {"live": 1, "lagged": 1}})
++    WARN = ["공시원장 새로 만듦 — 첫 도입이 아니면 앞의 처음 본 시각이 사라진 것", "공시원장 늦게 나타난 공시 1건", "공시원장 원문 2건 포기(3회 실패)", "공시원장 2026-12-28 8-K 접수 시각 이상"]
++
++    def noted(self):
++        con = self.ledger(self.NOTE)
++        L.add_step(con, "r1", "form4_xml", lambda: L.from_iso(T0), 1, 0, 2, {"new_failed": 2})
++        con.close()
++
++    def test_no_file_no_change(self):
++        self.assertEqual((self.health(), notify.ledger_line()), (("", []), []))
++
++    def test_quiet_day(self):
++        self.ledger(dict(run_id="r1", at=T0)).close()
++        self.assertEqual(self.health(), ("공시원장 2(~12-28)", []))
++
++    def test_warnings_only_from_this_session(self):
++        self.noted()
++        self.assertEqual(self.health(), ("공시원장 2(~12-28)", self.WARN))
++        self.assertEqual(self.health("20261229"), ("공시원장 2(~12-28)", []))            # 다음 날 원장이 실패해 새 기록이 없으면 되풀이하지 않는다
++
++    def test_queue_older_than_two_runs(self):
++        con = self.ledger(*(dict(run_id=f"r{i}", at=f"2026-12-2{i}T08:40:00Z") for i in (6, 7, 8)))
++        con.execute("INSERT INTO fetch_queue(accession_no,kind,cik,queued_at) VALUES ('a','form4_xml',1,'2026-12-26T08:40:00Z')")
++        con.close()
++        self.assertEqual(self.health()[1], ["공시원장 원문 1건이 두 실행 넘게 밀림"])
++
++    def test_reaches_the_health_line(self):
++        self.noted()
++        with mock.patch.dict(os.environ, {"US_SESSION_DATE": "20261228"}):
++            line, warn = notify.db_health()
++        self.assertIn(" · 공시원장 2(~12-28)", line)
++        self.assertEqual([w for w in warn if w.startswith("공시원장")], self.WARN)
++
++    def test_reaches_the_messages_without_ranking(self):
++        """부분 수집 · 시세 0행 · 휴장일 — 순위를 안 보내는 세 갈래가 모두 원장 경고 줄을 붙인다."""
++        self.noted()
++        with mock.patch.dict(os.environ, {"US_SESSION_DATE": "20261228"}):
++            self.assertEqual(notify.ledger_line(), ["⚠️ " + " · ".join(self.WARN)])
++        src = (ROOT / "us_notify_test.py").read_text(encoding="utf-8")
++        self.assertEqual(len(re.findall(r"\+ ledger_line\(\)", src)), 3)
++
++    def test_unreadable_is_a_warning_not_a_crash(self):
++        (self.dir / "us_events.db").write_bytes(b"x" * 5000)
++        self.assertEqual((self.health()[0], len(self.health()[1])), ("공시원장 ?", 1))
++
++    def test_bad_note_is_a_warning_not_a_crash(self):
++        con = self.ledger(dict(run_id="r1", at=T0))
++        con.execute("INSERT INTO ledger_run SELECT 'r2', session_date, listed_at, status, zip_built_at, zip_bytes, ciks_known, ciks_read, max_filing_date, settled_date, n_new, n_seen, n_old_skipped, '{bad' FROM ledger_run")
++        con.close()
++        self.assertEqual((self.health()[0], len(self.health()[1])), ("공시원장 ?", 1))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/us_event_ledger_collector.py b/us_event_ledger_collector.py
+index a669891..fa99363 100644
+--- a/us_event_ledger_collector.py
++++ b/us_event_ledger_collector.py
+@@ -1,6 +1,6 @@
+ # -*- coding: utf-8 -*-
+ """
+-us_event_ledger_collector.py — 일별 공시 사건 원장(us_events.db) 수집기 · **초안, 운영에 연결되지 않음**
++us_event_ledger_collector.py — 일별 공시 사건 원장(us_events.db) 수집기 — 관측 전용. collect-data.yml 의 'SEC event ledger' 스텝이 부른다(vNN)
+ ==============================================================================
+ 정의: research/SPEC_daily_event_ledger_20261227.md · 변경안: research/DESIGN_form4_8k_daily_collector_20261227.md
+ 
+diff --git a/us_integrity.py b/us_integrity.py
+index 73e263a..cc1d0ab 100644
+--- a/us_integrity.py
++++ b/us_integrity.py
+@@ -37,6 +37,8 @@ TABLES = {
+     "us_shortvol.db": ["short_volume_daily"],
+     "us_fundamentals.db": ["xbrl_facts", "earnings_events"],
+     "us_analyst.db": ["eps_snapshot", "rating_changes"],   # v20
++    # vNN: 공시 원장의 덧붙이기 전용 표 9개(us_event_ledger_collector.APPEND_ONLY). fetch_queue 는 받으면 지우는 대기열이라 뺀다
++    "us_events.db": ["event_ledger", "ledger_cik", "form4_filing", "form4_owner", "form4_tx", "event_text", "ledger_run", "ledger_run_step", "ledger_change"],
+ }
+ SCORE_KEY = "us_ohlcv.db:score_daily"   # v21: 이 테이블은 (모델, 날짜)별로도 센다 — 수동 재계산은 지정 날짜만 예외
+ 
+diff --git a/us_ledger_guard.py b/us_ledger_guard.py
+new file mode 100644
+index 0000000..d0c48ee
+--- /dev/null
++++ b/us_ledger_guard.py
+@@ -0,0 +1,152 @@
++# -*- coding: utf-8 -*-
++"""us_ledger_guard.py — 공시 원장(us_events.db)만 직전본으로 되돌리는 안전장치(vNN). 네트워크 0.
++
++왜: 무결성 게이트(us_integrity.py)는 폴더의 DB 하나만 깨져도 정본 업로드 전체를 막는다. 관측 전용인 원장 때문에
++  그날의 시세 · 옵션 · 추정치(뒤의 둘은 소급 불가)를 잃지 않게, 게이트 앞에서 원장 파일만 되돌린다.
++원칙: ① 멀쩡하면 손대지 않는다 — 수집 스텝이 실패했어도 목록은 먼저 커밋돼 있다 ② 되돌릴 사본이 온전한 것을 확인하기 전에는 지금 파일을 지우지 않는다
++  ③ 되돌렸거나 되돌리지 못했으면 반드시 알린다(SOFT_FAIL_LEDGER).
++
++사용(워크플로):
++    python us_ledger_guard.py save  <사본 경로>                               # 수집 직전. 실패하면 종료 코드 1 → 수집기를 부르지 않는다
++    python us_ledger_guard.py check <사본 경로> <실행 전 행수 JSON> <직전 정본 tar>   # 무결성 게이트 직전. 종료 코드 0
++환경: US_DATA_DIR · GITHUB_ENV
++"""
++import json
++import os
++import shutil
++import sqlite3
++import sys
++import tarfile
++from pathlib import Path
++
++if hasattr(sys.stdout, "reconfigure"):
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++
++HERE = Path(__file__).resolve().parent
++DATA_DIR = Path(os.environ.get("US_DATA_DIR", "").strip() or (HERE / ".." / "us-screener-data"))
++NAME = "us_events.db"
++MEMBER = f"us-screener-data/{NAME}"      # 정본 tar 안의 자리
++
++
++def broken(path, before):
++    """게이트가 막을 이유 → 문구 | None: 파일이 없음 · 손상 · 덧붙이기 전용 표의 행이 실행 전보다 적음."""
++    if not path.exists():
++        return "파일 없음"
++    try:
++        con = sqlite3.connect(path)      # 읽기 · 쓰기로 연다 — 강제 종료로 남은 저널을 여기서 되감는다(읽기 전용으로는 못 되감는다)
++        try:
++            r = con.execute("PRAGMA quick_check(1)").fetchone()[0]
++            if r != "ok":
++                return f"손상: {r}"
++            for key, n in before.items():
++                got = con.execute(f"SELECT COUNT(*) FROM {key.split(':', 1)[1]}").fetchone()[0]
++                if got < n:
++                    return f"행 감소: {key.split(':', 1)[1]} {n:,} → {got:,}"
++        finally:
++            con.close()
++    except sqlite3.Error as e:
++        return f"손상: {e}"
++    return None
++
++
++def audit(path):
++    """수집기의 자체 검사(표 정의 · 잠금 · 실행 기록과 행수) → 문구 | None. 게이트는 보지 않는 것까지 본다."""
++    try:
++        import us_event_ledger_collector as L
++        return None if L.verify(path.parent) else "수집기 자체 검사(--verify)에 걸림"
++    except Exception as e:
++        return f"수집기 자체 검사 실패: {type(e).__name__}: {e}"
++
++
++def put(src, dst):
++    """옆에 다 쓴 뒤 바꿔치기 — 중간에 멈춰도 dst 는 옛것 아니면 새것이다."""
++    tmp = dst.with_name(dst.name + ".tmp")
++    try:
++        shutil.copyfile(src, tmp)
++        os.replace(tmp, dst)
++    finally:
++        tmp.unlink(missing_ok=True)
++
++
++def tidy(db, tails=("-journal", "-wal", "-shm")):
++    for t in tails:
++        db.with_name(NAME + t).unlink(missing_ok=True)
++
++
++def alarm(msg, did):
++    """did = 실패 알림에 그대로 찍히는 짧은 말 — 수집기의 가벼운 실패와 원장을 되돌린 일을 알림에서 가른다."""
++    print(f"::error::❌ 공시원장: {' '.join(str(msg).split())[:500]}")
++    p = os.environ.get("GITHUB_ENV", "").strip()
++    if p:
++        with open(p, "a", encoding="utf-8") as fh:
++            fh.write(f"SOFT_FAIL_LEDGER=1\nLEDGER_GUARD={did}\n")
++
++
++def save(prev):
++    db = DATA_DIR / NAME
++    if not db.exists():
++        print("공시원장: 아직 파일 없음 — 남길 직전본 없음")
++        return 0
++    prev.parent.mkdir(parents=True, exist_ok=True)
++    put(db, prev)
++    why = broken(prev, {})
++    if why:
++        prev.unlink(missing_ok=True)
++        alarm(f"직전본을 남기지 못함({why}) — 이번 실행은 원장을 수집하지 않음", "직전본 저장 실패")
++        return 1
++    print(f"공시원장: 직전본 {prev.stat().st_size:,}바이트를 남김")
++    return 0
++
++
++def check(prev, before_json, prev_tar):
++    db = DATA_DIR / NAME
++    try:
++        before = {k: n for k, n in json.loads(before_json.read_text(encoding="utf-8")).items() if k.startswith(NAME + ":")}
++    except (OSError, ValueError):
++        before = {}
++    if not db.exists() and not before and not prev.exists():
++        print("공시원장: 파일 없음(아직 한 번도 성공하지 않음)")
++        return 0
++    why = broken(db, before)
++    fatal = why is not None               # 그대로 두면 게이트가 정본 업로드를 막는다
++    why = why or audit(db)
++    if not why:
++        tidy(db)                          # 강제 종료가 남긴 빈 저널 — 되감을 것은 broken() 이 이미 되감았다. 정본 tar 에 섞이지 않게 치운다
++        return 0
++
++    good = prev if prev.exists() and not broken(prev, before) else None
++    if not good and before and prev_tar.exists():      # 사본이 없거나 깨졌으면 이번 실행이 처음에 내려받은 정본에서 꺼낸다
++        try:
++            out = prev.with_name("from_tar.db")
++            out.parent.mkdir(parents=True, exist_ok=True)
++            with tarfile.open(prev_tar) as t, open(out, "wb") as fh:
++                shutil.copyfileobj(t.extractfile(MEMBER), fh)
++            good = out if not broken(out, before) else None
++        except (OSError, KeyError, tarfile.TarError) as e:
++            print(f"공시원장: 직전 정본에서 꺼내지 못함({type(e).__name__}: {e})")
++
++    size = db.stat().st_size if db.exists() else 0
++    if good:
++        tidy(db)                          # 버릴 파일의 저널이 새 파일에 붙지 않게
++        put(good, db)
++        again = audit(db)
++        alarm(f"{why}({size:,}바이트) → 직전본으로 되돌림. " + (f"직전본도 검사에 걸림({again}) — 원장 수집이 멈춘 상태다. 사람이 봐야 한다" if again else "이번에 본 공시는 다음 실행이 더 늦은 시각으로 다시 넣는다"), "직전본도 이상-확인 필요" if again else "직전본으로 되돌림")
++    elif not before:                      # 정본에 원장이 없던 첫 도입 — 버려도 잃는 기록이 없다
++        tidy(db, ("", "-journal", "-wal", "-shm"))
++        alarm(f"{why}({size:,}바이트) — 첫 파일이라 버림. 다음 실행이 기준선부터 다시 만든다", "첫 파일 버림")
++    else:
++        alarm(f"{why} — 되돌릴 온전한 직전본이 없어 그대로 둠" + (". 무결성 게이트가 정본 업로드를 막는다" if fatal else ". 파일과 행수는 온전해 업로드는 이어진다"), "되돌리지 못함-확인 필요")
++    return 0
++
++
++def main(argv):
++    if len(argv) == 2 and argv[0] == "save":
++        return save(Path(argv[1]))
++    if len(argv) == 4 and argv[0] == "check":
++        return check(*map(Path, argv[1:]))
++    print(__doc__)
++    return 2
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/us_notify_test.py b/us_notify_test.py
+index af1086d..87a9c71 100644
+--- a/us_notify_test.py
++++ b/us_notify_test.py
+@@ -45,6 +45,8 @@ STALE_RULES = [
+     ("실적공표", "us_fundamentals.db", "SELECT MAX(filed) FROM earnings_events", "day", 7, 4),
+     # 분기 파일: 마지막 분기 말 + 한 분기(최대 92일) + 게시 지연. 지연은 실측 상한 57일(2026q3 를 2026-11-26 에 확인)을 올린 60 — 더 일찍 나오는지는 모른다
+     ("내부자", "us_fundamentals.db", "SELECT MAX(quarter) FROM insider_tx", "day", 92, 60),
++    # vNN: EDGAR 만 쉬는 날(콜럼버스데이 등)이 있어 지연 1 을 둔다 — 과거 865거래일에 대입하면 넘은 날 0(SPEC_daily_event_ledger §5-2)
++    ("공시원장", "us_events.db", "SELECT MAX(filing_date) FROM event_ledger", "session", 1, 1),
+ ]
+ import argparse
+ import datetime as dt
+@@ -147,6 +149,48 @@ def delisted_by(day):
+         c.close()
+ 
+ 
++def ledger_health():
++    """vNN: 공시 원장 → (건강 줄에 넣을 말, 경고 목록). 파일이 없으면 둘 다 비어 종전 문구 그대로다.
++    경고는 마지막 실행이 이번 세션 것일 때만 올린다 — 원장이 며칠 실패하면 지난 경고가 날마다 되풀이된다(실패 자체는 실패 알림과 STALE_RULES 가 맡는다)."""
++    p = DATA_DIR / "us_events.db"
++    if not p.exists():
++        return "", []
++    try:
++        import json
++        from us_event_ledger_collector import queue_overdue
++        c = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
++        try:
++            n, last = c.execute("SELECT COUNT(*), MAX(filing_date) FROM event_ledger").fetchone()
++            run = c.execute("SELECT run_id, session_date, n_new, note FROM ledger_run ORDER BY run_id DESC LIMIT 1").fetchone()
++            step = c.execute("SELECT note FROM ledger_run_step WHERE run_id=? AND step='form4_xml'", (run[0],)).fetchone() if run else None
++            old = queue_overdue(c)
++        finally:
++            c.close()
++        text = f"공시원장 {_fmt_n(n)}" + (f"(~{last[5:]})" if last else "")
++        if not run or run[1] and run[1] != os.environ.get("US_SESSION_DATE", "").strip():
++            return text, []
++        note, warn = json.loads(run[3] or "{}"), []
++        if note.get("created"):
++            warn.append("공시원장 새로 만듦 — 첫 도입이 아니면 앞의 처음 본 시각이 사라진 것")
++        late = sum(m.get("lagged", 0) for m in json.loads(run[2] or "{}").values())
++        if late:
++            warn.append(f"공시원장 늦게 나타난 공시 {late}건")
++        if old:
++            warn.append(f"공시원장 원문 {old}건이 두 실행 넘게 밀림")
++        failed = json.loads(step[0] or "{}").get("new_failed", 0) if step else 0
++        if failed:
++            warn.append(f"공시원장 원문 {failed}건 포기(3회 실패)")
++        return text, warn + [f"공시원장 {w}" for w in note.get("warnings", [])]
++    except Exception as e:
++        return "공시원장 ?", [f"공시원장 확인 실패({e})"]
++
++
++def ledger_line():
++    """vNN: 순위를 보내지 않는 날(부분 수집 · 시세 없음 · 휴장)의 메시지에 덧붙일 원장 경고 줄 목록 — 원장은 그날도 돌고, 한 번뿐인 경고라 다음 날로 넘어가지 않는다."""
++    warn = ledger_health()[1]
++    return [html.escape("⚠️ " + " · ".join(warn), quote=False)] if warn else []
++
++
+ def db_health():
+     """[v03 2026-08-22] 테이블별 행수 요약 한 줄 — '조용한 실패' 감시.
+     배경: SEC 3종이 403으로 35회 연속 0행 적재였는데 워크플로는 전부 녹색이었다
+@@ -228,6 +272,10 @@ def db_health():
+     if (DATA_DIR / "us_analyst.db").exists():   # v20: 애널리스트 등급변경 이력·추정치 스냅샷 최신일
+         parts.append(q("us_analyst.db", "SELECT COUNT(*) FROM rating_changes", "등급변경"))
+         parts.append(q("us_analyst.db", "SELECT MAX(date) FROM eps_snapshot", "추정치", str))
++    text, more = ledger_health()   # vNN
++    if text:
++        parts.append(text)
++    warn += more
+     try:  # 분할 재조정 잔여 큐(수집기 v2026-08-21) — 테이블 없으면 생략
+         c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
+         nq = c.execute("SELECT COUNT(*) FROM adjust_queue").fetchone()[0]
+@@ -298,7 +346,7 @@ def build_message():
+         return "\n".join([
+             "⚠️ <b>[US] 시세 부분 수집 의심</b>",
+             f"최신 세션 {gone[-1]} 시세 0행(지수 봉은 있음) = 0% — 순위·점수 적재 생략.",
+-            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone)), gone[-1], True
++            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone) + ledger_line()), gone[-1], True
+     dates = all_dates[-LOOKBACK:]
+     if len(dates) >= 2:  # [v08] 완전성 게이트 — us_page_data 와 같은 기준(전일의 90%)
+         n_t, n_p = counts[dates[-1]], baseline(counts, dates[-1])
+@@ -308,7 +356,7 @@ def build_message():
+                 "⚠️ <b>[US] 시세 부분 수집 의심</b>",
+                 f"최신일 {dates[-1]} 심볼 {n_t:,} / 최근 기준 {n_p:,} = {n_t/n_p:.0%} (기준 {COMPLETENESS_MIN:.0%})",
+                 "오늘 순위·점수 적재는 생략됨(반토막 유니버스 박제 방지). 로그의 '2차 수집' 줄 확인.",
+-                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates))
++                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates) + ledger_line())
+             return msg, dates[-1], True
+     raw = pd.read_sql(
+         "SELECT symbol,date,close,adj_close,volume FROM daily_ohlcv WHERE date>=?",
+@@ -512,7 +560,7 @@ def main():
+         # [v08] 평일인데 오늘 시세가 없으면 한 줄만 보낸다 — 휴장일이면 정상, 아니면 수집 실패
+         #   (리뷰 H4: 0행 수집일이 휴장일로 위장돼 아무도 몰랐던 구멍). 연 ~10회 휴장일 잡음은 감수.
+         if now_session.weekday() < 5:
+-            notice = no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()   # v21 · v51(수동 실행 표시)
++            notice = "\n".join([no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()] + ledger_line())   # v21 · v51(수동 실행 표시) · vNN(원장 경고)
+             print(notice)   # v51: 어떤 문구가 갔는지 로그에도 남긴다(종전엔 '전송: OK' 만 남았다)
+             send(notice)
+         return

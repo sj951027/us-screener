@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,P,Everpure  Inc. Class A common stock,Technology,24,0.0536,2.05,3.1,45.5,137.76,20261130,50,20261228
-2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,12,0.0591,2.25,2.8,52.7,40.38,20261130,50,20261228
-3,FROG,JFrog Ltd. - Ordinary shares,Technology,14,0.0659,2.33,-3.5,10.9,116.29,20261130,50,20261228
-4,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0474,2.06,3.2,14.5,230.97,20261130,50,20261228
-5,NSIT,Insight Enterprises  Inc. - Common Stock,Technology,37,0.0356,2.16,1.2,10.8,175.91,20261130,50,20261228
-6,TIGO,Millicom International Cellular S.A. - C,Communication Services,23,0.0296,1.0,1.0,10.3,87.28,20261130,50,20261228
-7,GMAB,Genmab A/S - American Depositary Shares,Healthcare,21,0.0457,2.59,3.0,-6.4,53.17,20261130,50,20261228
-8,FTNT,Fortinet  Inc. - Common Stock,Technology,2,0.0446,2.51,6.8,50.3,202.79,20261130,50,20261228
-9,RXO,RXO  Inc. Common Stock,Industrials,48,0.033,2.26,1.4,1.7,29.8,20261130,50,20261228
-10,S,SentinelOne  Inc. Class A Common Stock,Technology,5,0.0453,2.81,2.4,44.6,34.83,20261130,50,20261228
+1,FROG,JFrog Ltd. - Ordinary shares,Technology,14,0.066,1.02,-0.2,8.1,120.58,20261215,50,20261229
+2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,7,0.0588,1.52,7.1,45.6,41.49,20261215,50,20261229
+3,S,SentinelOne  Inc. Class A Common Stock,Technology,4,0.0455,1.45,7.4,44.6,36.58,20261215,50,20261229
+4,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.0478,1.67,8.1,16.9,242.5,20261215,50,20261229
+5,GKOS,Glaukos Corporation Common Stock,Healthcare,24,0.0504,1.74,0.4,4.5,275.97,20261215,50,20261229
+6,GMAB,Genmab A/S - American Depositary Shares,Healthcare,31,0.0457,1.69,1.1,-8.1,53.06,20261215,50,20261229
+7,RBRK,Rubrik  Inc. Class A Common Stock,Technology,13,0.0533,2.11,7.2,32.4,149.42,20261215,50,20261229
+8,FTNT,Fortinet  Inc. - Common Stock,Technology,2,0.0447,1.8,6.6,49.1,208.01,20261215,50,20261229
+9,BB,BlackBerry Limited Common Stock,Technology,50,0.0454,2.43,-3.3,43.1,12.95,20261215,50,20261229
+10,SN,SharkNinja  Inc. Ordinary Shares,Consumer Cyclical,6,0.0257,1.69,-2.5,4.3,247.06,20261215,50,20261229

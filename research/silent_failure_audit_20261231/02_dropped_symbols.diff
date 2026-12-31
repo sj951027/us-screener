@@ -1,0 +1,78 @@
+diff --git a/us_notify_test.py b/us_notify_test.py
+index 9631de8..46c2a8e 100644
+--- a/us_notify_test.py
++++ b/us_notify_test.py
+@@ -324,4 +324,36 @@ def oos_tag(k_oos):
+ 
+ 
++DROP_LOOKBACK = 5   # 직전 이 세션 수 안에 점수가 있던 종목만 본다(신규 상장 · 이력 부족은 원래 점수가 없다)
++
++
++def dropped_members(C, ds, i):
++    """S&P500 · NDX100 구성 종목이 봉이 비어 오늘 점수에서 빠졌으면 이름과 까닭 → 경고 목록. C = 수정 종가 표(종목 × 거래일), ds[i] = 오늘.
++    missing_bars 는 '직전 세션 봉이 있던 종목의 당일 봉'만, 200위 안만 이름을 올린다. 그래서 (가) 이틀째 빠진 종목 (나) 당일 봉은 있는데 모멘텀 기준일
++    (21 · 252거래일 전) 봉이 빈 종목이 안 보였다(실측 SNDK: 11~12월 9세션 점수 없음). 가드(가격 · 변동)로 빠진 것은 정상이라 적지 않는다."""
++    if not SEED_DB.exists() or i < 252:
++        return []
++    s = sqlite3.connect(f"file:{SEED_DB}?mode=ro", uri=True)
++    c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
++    try:
++        mem = {x.replace(".", "-") for (x,) in s.execute(
++            "SELECT DISTINCT m.symbol FROM index_membership m WHERE m.date=(SELECT MAX(date) FROM index_membership WHERE idx=m.idx)")}
++        q = "SELECT symbol, rank FROM score_daily WHERE model='us_mus_v0' AND date=?"
++        now = dict(c.execute(q, (ds[i],)))
++        had = {}
++        for d in ds[i - DROP_LOOKBACK: i]:
++            had.update(c.execute(q, (d,)))     # 뒤 세션이 앞 세션을 덮는다 = 가장 최근 순위
++    except sqlite3.OperationalError:
++        return []
++    finally:
++        s.close()
++        c.close()
++    out = []
++    for x in sorted((mem & set(had)) - set(now), key=had.get) if now else []:
++        empty = [name for name, k in (("당일", i), ("21거래일 전", i - 21), ("252거래일 전", i - 252)) if x not in C.index or pd.isna(C.at[x, ds[k]])]
++        if empty:
++            out.append(f"{x}({had[x]}위 · {'·'.join(empty)} 봉 없음)")
++    return [f"지수 구성 종목 {len(out)}개가 오늘 점수에서 빠짐: {', '.join(out[:TOP_N])}"] if out else []
++
++
+ def run_label():
+     """순위 알림 제목 뒤의 표시. v19: force_notify=1(TELEGRAM_FORCE) → '(수동 실행 · 재전송)'.
+@@ -481,4 +513,8 @@ def build_message():
+         except Exception as e:
+             print(f"::warning::당일 봉 없는 종목 점검 실패(비치명): {e}")
++        try:
++            h_warn += dropped_members(C, ds, i)
++        except Exception as e:
++            print(f"::warning::점수에서 빠진 지수 구성 종목 점검 실패(비치명): {e}")
+         lines += ["", h_line]
+         lines.insert(0, ("⚠️ <b>점검 필요</b>: " + html.escape(" · ".join(h_warn), quote=False)) if h_warn else "✅ 수집·기록 점검 이상 없음")
+diff --git a/us_ohlcv_collector.py b/us_ohlcv_collector.py
+index 13bc5e1..0f87c31 100644
+--- a/us_ohlcv_collector.py
++++ b/us_ohlcv_collector.py
+@@ -139,4 +139,5 @@ REPAIR_CAP = 200      # 회당 재조정(전체 재수집) 심볼 상한 — 남
+ DIV_RESERVE = 50      # v15: 회당 배당 재조정 최소 슬롯(상한의 1/4) — 절벽이 상한을 독점해 배당 1,304건이 3주간 시도 0(실측 09-27)
+ GIVE_UP_ATTEMPTS = 6  # v08: 재조정 시도 상한(배치 예외도 세므로 3→6)
++MISS_LOOKBACK = 5     # 최신일 결측 판정의 대상 = 직전 이 거래일 수 안에 봉이 있던 종목
+ LOW_YIELD_FRAC = 0.9  # v10: 최신일 수집 심볼 / 대상 — 이 미만이면 ⚠️ + 사유 집계 상세 출력(page_data 게이트와 같은 기준)
+ from us_calendar import STRAY_FRAC  # noqa: E402  v18: 잔행 판정 기준은 us_calendar 한 곳(값 0.1 그대로)
+@@ -857,5 +858,7 @@ def missing_latest(con, symbols):
+     d_t, d_p = real[0], real[1]
+     have = {s for (s,) in con.execute("SELECT symbol FROM daily_ohlcv WHERE date=?", (d_t,))}
+-    prev = {s for (s,) in con.execute("SELECT symbol FROM daily_ohlcv WHERE date=?", (d_p,))}
++    # 직전 하루만 보면 이틀째 못 받은 종목이 분모에서 빠져 '정상'이 된다(실측 SNDK: 20261222 · 20261223 두 세션 결손) → 직전 MISS_LOOKBACK 거래일 중 하루라도 봉이 있으면 대상
++    back = real[1:1 + MISS_LOOKBACK]
++    prev = {s for (s,) in con.execute(f"SELECT DISTINCT symbol FROM daily_ohlcv WHERE date IN ({','.join('?' * len(back))})", back)}
+     want = set(symbols) & prev
+     return d_t, d_p, sorted(want - have), len(want)
+@@ -1850,5 +1853,7 @@ def main():
+                 print(f"    결측 예시: {', '.join(q[:SAMPLE_SYMS])} … {', '.join(q[-SAMPLE_SYMS:])}")
+             elif d_t:
+-                print(f"최신일 {d_t} 수집 {n_have:,}/{n_want:,}심볼 — 정상")
++                plain = [s for s in miss if "-" not in s]   # 하이픈 붙은 코드(우선주)는 매일 약 270개가 늦는다 — 이름은 보통 코드만
++                print(f"최신일 {d_t} 수집 {n_have:,}/{n_want:,}심볼 — 기준({LOW_YIELD_FRAC:.0%}) 통과 · 봉 없음 {len(miss):,}종목"
++                      + (f"(하이픈 없는 코드 {len(plain)}: {', '.join(plain[:2 * SAMPLE_SYMS])})" if plain else ""))
+         except Exception as e:
+             print(f"  ⚠️ 수확량 점검 실패(비치명): {e}")

@@ -1,0 +1,121 @@
+diff --git a/.github/workflows/collect-data.yml b/.github/workflows/collect-data.yml
+index e074f74..0a3fc23 100644
+--- a/.github/workflows/collect-data.yml
++++ b/.github/workflows/collect-data.yml
+@@ -259,5 +259,5 @@ jobs:
+           git add docs/data/us_history.json 2>/dev/null || true   # v20: 모델별 과거 기록·등락(us_history.html)
+           # v21: 동시에 대기하던 실행이 먼저 페이지를 갱신했으면(충돌) 이번 커밋은 버리고 넘어간다 — 정본 업로드는 계속
+-          git diff --cached --quiet || (git commit -m "data: us_latest 자동 갱신" && { git pull --rebase || { git rebase --abort; echo "::warning::다른 실행이 먼저 페이지를 갱신 — 이번 페이지 커밋 생략"; exit 0; }; } && git push)
++          git diff --cached --quiet || (git commit -m "data: us_latest 자동 갱신" && { git pull --rebase || { if [ -d "$(git rev-parse --git-path rebase-merge)" ]; then git rebase --abort; echo "::warning::다른 실행이 먼저 페이지를 갱신 — 이번 페이지 커밋 생략"; exit 0; fi; echo "::error::❌ 페이지 올리기 전 git pull 실패(충돌 아님) — 오늘 페이지가 갱신되지 않음"; exit 1; }; } && git push)
+ 
+       # v55 2026-12-29: 일별 공시 원장(us_events.db) — 관측 전용 · 점수 미투입. SEC 는 시각에 민감하지 않아 야후 단계 뒤에 둔다(DESIGN_form4_8k_daily_collector §3-2).
+@@ -360,5 +360,5 @@ jobs:
+           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+         run: |
+-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
++          curl -fsS --retry 3 --max-time 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+             -d chat_id="${TELEGRAM_CHAT_ID}" \
+-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무 ' || '' }}${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
++            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무 ' || '' }}${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || { echo "::error::❌ 실패 알림을 텔레그램으로 보내지 못함 — 이 실행을 빨갛게 남긴다"; exit 1; }
+diff --git a/.github/workflows/collect-options-evening.yml b/.github/workflows/collect-options-evening.yml
+index 931453b..878c1d7 100644
+--- a/.github/workflows/collect-options-evening.yml
++++ b/.github/workflows/collect-options-evening.yml
+@@ -94,5 +94,5 @@ jobs:
+           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+         run: |
+-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
++          curl -fsS --retry 3 --max-time 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+             -d chat_id="${TELEGRAM_CHAT_ID}" \
+-            -d text="❌ [US] 저녁 옵션 수집 ${{ job.status == 'success' && '일부 실패(완주율·IV·거래일 확인)' || job.status }} — 세션 ${US_SESSION_DATE:-?} · 올림 ${{ steps.upload.outcome || '안 함' }} · 정본은 그대로 — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null || true
++            -d text="❌ [US] 저녁 옵션 수집 ${{ job.status == 'success' && '일부 실패(완주율·IV·거래일 확인)' || job.status }} — 세션 ${US_SESSION_DATE:-?} · 올림 ${{ steps.upload.outcome || '안 함' }} · 정본은 그대로 — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null || { echo "::error::❌ 실패 알림을 텔레그램으로 보내지 못함 — 이 실행을 빨갛게 남긴다"; exit 1; }
+diff --git a/us_cron_watch.py b/us_cron_watch.py
+index 5adca4a..bcb51be 100644
+--- a/us_cron_watch.py
++++ b/us_cron_watch.py
+@@ -9,6 +9,7 @@ v26 부터 수집(collect-us-data)은 cron-job.org 가 workflow_dispatch 를 불
+ 
+ 판정: '지금 − GRACE_MIN' 이전의 가장 최근 예정 시각(EXPECT_UTC, 화~토)을 구하고, 그 시각(− EARLY_MIN) 뒤에 만들어진(또는 다시 실행된)
+-  collect-data.yml 실행이 하나라도 있으면 정상. 출처(external-cron·manual)와 성공 여부는 보지 않는다 — 실행이 생겼다면
+-  실패는 그 워크플로의 실패 알림이 맡고, 수동 실행으로 메웠다면 조치가 끝난 것이다.
++  collect-data.yml 실행 가운데 성공했거나 아직 돌고 있는 것(시작 뒤 ACTIVE_MAX_MIN 안)이 하나라도 있으면 정상. 출처(external-cron·manual)는 보지 않는다.
++  실행은 있는데 전부 끝까지 못 갔으면(startup_failure · 대기 중 취소 · 러너 끊김 · 오래 대기 …) 그 결론을 적어 알린다 — 이런 실행은
++  워크플로 안의 'Failure alert' 스텝까지 가지 못해 스스로는 알리지 못한다.
+   미국 휴장일에도 외부 크론은 부르므로(수집 쪽이 '시세 없음'으로 처리) 휴장일 달력은 필요 없다.
+ 
+@@ -46,4 +47,5 @@ EARLY_MIN = 5          # 예정 시각보다 이만큼 일찍 만들어진 실
+ #   그 뒤에 시작한 실행은 다음 세션으로 판정돼 스냅샷을 건너뛴다.
+ ROLLOVER_ET_H = 9
++ACTIVE_MAX_MIN = 240   # 안 끝난 실행을 '도는 중'으로 봐 주는 시간 — 잡 한도 180분(collect-data.yml timeout-minutes) + 러너 대기 여유
+ RUNS_PER_PAGE = 30     # 최근 실행 몇 개를 읽을지 — 하루 1~4회라 한 주치 이상
+ 
+@@ -67,4 +69,23 @@ def judge(now, run_times):
+ 
+ 
++def run_state(now, started, status, conclusion):
++    """실행 한 건 → 'ok'(성공) · 'active'(도는 중) · 그 밖은 사람이 볼 말(끝까지 못 간 까닭)."""
++    if status == "completed":
++        return "ok" if conclusion == "success" else (conclusion or "결론 없음")
++    age = int((now - started).total_seconds() // 60)
++    return "active" if age <= ACTIVE_MAX_MIN else f"{status or '상태 없음'} {age // 60}시간째"
++
++
++def build_stuck_alert(now, exp, bad):
++    """예정 뒤 실행은 있는데 전부 끝까지 못 간 경우의 문구. bad = [(시각, 까닭)]."""
++    dl = rescue_deadline(exp)
++    lines = [f"⚠️ [US] 예정 {exp:%m-%d %H:%M} UTC 뒤 collect-us-data 실행 {len(bad)}개가 모두 끝까지 가지 못함 — "
++             + " · ".join(f"{t:%m-%d %H:%M} {why}" for t, why in bad),
++             "실행 안의 실패 알림이 이미 왔으면 같은 일이다. 안 왔으면 알림 스텝까지 못 간 것이니 Actions 로그를 본다."]
++    if dl and now < dl:
++        lines.append(f"{dl:%H:%M} UTC(미국 동부 09:00) 전에 수동 실행하면 그 세션의 옵션·추정치 스냅샷을 살린다.")
++    return "\n".join(lines)
++
++
+ def rescue_deadline(exp):
+     """그 회차가 받을 세션을 수동 실행으로 살릴 수 있는 마지막 시각(UTC) — 예정일의 미국 동부 ROLLOVER_ET_H 시. 시간대 자료가 없으면 None."""
+@@ -105,6 +126,6 @@ def run_time(x):
+ 
+ 
+-def fetch_run_times():
+-    """collect-data.yml 최근 실행들의 시각(UTC, run_time) 목록 — GitHub REST API(읽기 전용)."""
++def fetch_runs():
++    """collect-data.yml 최근 실행들의 [(시각(UTC, run_time), status, conclusion)] — GitHub REST API(읽기 전용)."""
+     repo = os.environ["GITHUB_REPOSITORY"]
+     req = urllib.request.Request(
+@@ -116,5 +137,5 @@ def fetch_run_times():
+     with urllib.request.urlopen(req, timeout=30) as r:
+         runs = json.loads(r.read().decode("utf-8")).get("workflow_runs", [])
+-    return [t for t in map(run_time, runs) if t is not None]
++    return [(t, x.get("status"), x.get("conclusion")) for x in runs if (t := run_time(x)) is not None]
+ 
+ 
+@@ -146,5 +167,5 @@ def main():
+     now = dt.datetime.now(UTC)
+     try:
+-        times = fetch_run_times()
++        runs = fetch_runs()
+     except Exception as e:
+         print(f"::error::❌ 실행 목록을 읽지 못했다({type(e).__name__}: {e}) — 판정 불가")
+@@ -152,11 +173,13 @@ def main():
+             send(f"⚠️ [US] 외부 크론 감시가 실행 목록을 읽지 못했다({type(e).__name__}) — 판정 불가. Actions 탭의 watch-external-cron 로그 확인")
+         return 1
++    times = [t for t, _, _ in runs]
+     exp, seen = judge(now, times)
+     print(f"지금 {now:%Y-%m-%d %H:%M} UTC · 예정 {exp:%Y-%m-%d %H:%M} UTC · 그 뒤 실행 {len(seen)}개"
+           + (f"(첫 실행 {seen[0]:%m-%d %H:%M:%S})" if seen else "") + f" · 읽은 실행 {len(times)}개")
+-    if seen:
++    states = sorted((t, run_state(now, t, s, c)) for t, s, c in runs if t in seen)
++    if any(w in ("ok", "active") for _, w in states):
+         print("✅ 외부 크론 정상 — 예정 시각 뒤에 실행이 있다.")
+         return 0
+-    msg = build_alert(now, exp, max(times) if times else None)
++    msg = build_stuck_alert(now, exp, states) if seen else build_alert(now, exp, max(times) if times else None)
+     print(msg)
+     if dry:
+@@ -164,5 +187,5 @@ def main():
+         return 0
+     send(msg)
+-    print("::error::❌ 외부 크론 무응답 의심 — 예정 시각 뒤에 collect-us-data 실행이 없다")
++    print("::error::❌ " + ("예정 시각 뒤의 collect-us-data 실행이 끝까지 가지 못했다" if seen else "외부 크론 무응답 의심 — 예정 시각 뒤에 collect-us-data 실행이 없다"))
+     return 1
+ 

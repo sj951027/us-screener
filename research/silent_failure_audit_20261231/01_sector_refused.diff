@@ -1,0 +1,65 @@
+diff --git a/us_notify_test.py b/us_notify_test.py
+index 9631de8..ac4d5e6 100644
+--- a/us_notify_test.py
++++ b/us_notify_test.py
+@@ -307,4 +307,22 @@ def missing_bars(prev_ranked, close_today):
+ 
+ 
++def industry_gaps(day):
++    """업종이 비어 us_mus_v1_ind 후보에 들 수 없는 종목 → 경고 목록. 순위 MISSING_RANK_MAX 안만 이름을 올린다(그 밖의 빈칸은 대부분 업종이 원래 없는 ETN·우선주).
++    업종 캐시(sector_cache)는 시총 순환 단계가 채우는데, 야후가 거부하면 조용히 +0 으로 끝난다."""
++    c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
++    try:
++        top = [f"{s}({r}위)" for s, r in c.execute(
++            "SELECT symbol, rank FROM score_daily WHERE model='us_mus_v0' AND date=? AND rank<=? AND (industry IS NULL OR industry='') ORDER BY rank",
++            (day, MISSING_RANK_MAX))]
++        last = c.execute("SELECT MAX(updated) FROM sector_cache").fetchone()[0]
++    except sqlite3.OperationalError:   # 표·열이 아직 없는 DB
++        return []
++    finally:
++        c.close()
++    if not top:
++        return []
++    return [f"업종 없음 {len(top)}종목(순위 {MISSING_RANK_MAX} 안): {', '.join(top[:TOP_N])} — us_mus_v1_ind 후보에서 빠짐, 업종 캐시 마지막 갱신 {last or '없음'}"]
++
++
+ def status_header():
+     """v32: '관측 현황' 제목 줄 — 판정이 끝난 라운드는 진행 표시 대신 결과 한 줄(OOS_VERDICT)."""
+@@ -479,4 +497,5 @@ def build_message():
+             h_line += m_note
+             h_warn += m_warn
++            h_warn += industry_gaps(ds[i])
+         except Exception as e:
+             print(f"::warning::당일 봉 없는 종목 점검 실패(비치명): {e}")
+diff --git a/us_rotate_collector.py b/us_rotate_collector.py
+index e3db51f..3ee2ecd 100644
+--- a/us_rotate_collector.py
++++ b/us_rotate_collector.py
+@@ -120,4 +120,5 @@ def main():
+         "SELECT symbol FROM sector_cache WHERE sector IS NOT NULL")}
+     ok = fail = n_sec = 0
++    n_ask = n_ans = 0   # 업종을 물은 종목 수 · 야후가 답한 수(quoteType 이 있으면 답한 것 — 우선주·펀드처럼 업종이 원래 없는 종목과 거부를 가른다)
+     rows, sec_rows = [], []
+     for s in batch:
+@@ -136,6 +137,8 @@ def main():
+             # 섹터: 캐시에 없는 심볼만 1회 조회 (실패는 다음 바퀴 재시도)
+             if s not in have_sector:
++                n_ask += 1
+                 try:
+                     info = t.info
++                    n_ans += bool(info.get("quoteType"))
+                     sec = (info.get("sector") or "").strip()
+                     ind = (info.get("industry") or "").strip()
+@@ -173,8 +176,10 @@ def main():
+     n, nd = con.execute(
+         "SELECT COUNT(*), COUNT(DISTINCT symbol) FROM valuation_rotate").fetchone()
+-    nsec = con.execute("SELECT COUNT(*) FROM sector_cache").fetchone()[0]
++    nsec, sec_last = con.execute("SELECT COUNT(*), MAX(updated) FROM sector_cache").fetchone()
++    if n_ask and not n_ans:   # 전부 거부 — 종전엔 '섹터 캐시 …(+0)' 로만 남아 새로 받을 업종이 없는 날과 같아 보였다(실측 2026-11-18 ~ 12-30)
++        print(f"::warning::업종 조회 {n_ask}종목 전부 거부(야후 크럼 의심) — 업종 캐시는 {sec_last or '-'} 뒤로 그대로. 업종이 빈 종목은 us_mus_v1_ind 후보에서 빠진다")
+     con.close()
+     print(f"완료: 성공 {ok} · 실패 {fail}(다음 바퀴 재시도). "
+-          f"누적 {n:,}행/{nd:,}심볼 · 섹터 캐시 {nsec:,}(+{n_sec}).")
++          f"누적 {n:,}행/{nd:,}심볼 · 섹터 캐시 {nsec:,}(+{n_sec}) · 업종 조회 {n_ask}종목 중 응답 {n_ans}.")
+ 
+ 

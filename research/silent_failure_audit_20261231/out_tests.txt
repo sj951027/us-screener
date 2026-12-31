@@ -1,0 +1,33 @@
+[T03AnalystFreshness] 종료 코드 0
+test_first_session_and_small_overlap_do_not_judge (__main__.T03AnalystFreshness.test_first_session_and_small_overlap_do_not_judge) ... ok
+test_one_still_day_or_normal_day_only_adds_a_line (__main__.T03AnalystFreshness.test_one_still_day_or_normal_day_only_adds_a_line) ... ok
+test_two_still_days_are_reported (__main__.T03AnalystFreshness.test_two_still_days_are_reported) ... ok
+Ran 3 tests
+OK
+[T01Sector] 종료 코드 0
+test_all_refused (__main__.T01Sector.test_all_refused) ... ok
+test_answered_with_sector_same_rows (__main__.T01Sector.test_answered_with_sector_same_rows) ... ok
+test_answered_without_sector_is_not_refused (__main__.T01Sector.test_answered_without_sector_is_not_refused) ... ok
+test_notify_names_top_ranked_gaps (__main__.T01Sector.test_notify_names_top_ranked_gaps) ... ok
+Ran 4 tests
+OK
+[T04CronWatch] 종료 코드 0
+test_runs_that_never_reached_the_alert_step (__main__.T04CronWatch.test_runs_that_never_reached_the_alert_step) ... ok
+test_unchanged_cases (__main__.T04CronWatch.test_unchanged_cases) ... ok
+Ran 2 tests
+OK
+[T04AlertDelivery] 종료 코드 0
+페이지 커밋 줄을 그대로 떼어 와 임시 저장소에서 돌린다: 진짜 충돌은 종전대로 0, 원격에 못 닿으면 1. ... ok
+test_refused_alert_turns_the_step_red (__main__.T04AlertDelivery.test_refused_alert_turns_the_step_red) ... ok
+Ran 2 tests
+OK
+[T05OptionsSkip] 종료 코드 0
+test_band_80_to_95_is_topped_up (__main__.T05OptionsSkip.test_band_80_to_95_is_topped_up) ... ok
+test_normal_and_low_days_unchanged (__main__.T05OptionsSkip.test_normal_and_low_days_unchanged) ... ok
+Ran 2 tests
+OK
+[T02Dropped] 종료 코드 0
+test_notify_names_dropped_index_members (__main__.T02Dropped.test_notify_names_dropped_index_members) ... ok
+SNDK · HUBB 는 이틀째 봉이 없고, 우선주 하나는 오늘만 없다. ... ok
+Ran 2 tests
+OK

@@ -1,0 +1,13 @@
+group,h,mean,tail,mean_tag,tail_tag,draft
+A,20,통과,통과,,,True
+A,40,통과,통과,,,True
+A,60,통과,통과,,,True
+AK,20,통과,통과,,,True
+AK,40,통과,통과,,,True
+AK,60,통과,통과,,,True
+B,20,비용 전에만 양(+),통과,,,False
+B,40,비용 전에만 양(+),통과,,,False
+B,60,기움,통과,,,False
+O,20,비용 뒤 음(-),급등만 늘고 비대칭은 구분 안 됨,,,False
+O,40,비용 뒤 음(-),근거 없음,,,False
+O,60,근거 없음,급등만 늘고 비대칭은 구분 안 됨,,,False

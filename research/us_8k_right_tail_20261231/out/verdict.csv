@@ -1,0 +1,13 @@
+group,h,mean,tail,mean_tag,tail_tag,draft
+A,20,해로움,거꾸로,,,False
+A,40,해로움,거꾸로,,,False
+A,60,해로움,거꾸로,,,False
+AK,20,해로움,거꾸로,,,False
+AK,40,해로움,거꾸로,,,False
+AK,60,해로움,거꾸로,,,False
+B,20,해로움,거꾸로,,,False
+B,40,해로움,거꾸로,,,False
+B,60,해로움,거꾸로,,,False
+O,20,비용 뒤 음(-),근거 없음,,,False
+O,40,근거 없음,근거 없음,,,False
+O,60,근거 없음,근거 없음,,,False

@@ -1,0 +1,61 @@
+id,set,accn,reader_a,reader_b,certainty_a,quote_a
+Z00,real,0001213900-26-132836,common,common,high,each Unit consisting of one Class A Share
+Z01,replay,0001193125-26-345662,debt,debt,high,5.108% Fixed-to-Floating Rate Senior Notes due 2032
+Z02,real,0001213900-26-132610,common,common,high,"522,000,000 Ordinary Shares Represented by 1,740,000 American Depositary Shares"
+Z03,replay,0001193125-26-338292,atm,atm,high,"deemed to be an ""at the market offering"" as defined in Rule 415(a)(4)"
+Z04,replay,0001193125-26-359416,common,common,high,"We are offering 14,090,000 shares of our common stock"
+Z05,replay,0001193125-26-384399,debt,debt,medium,"Fixed Rate Reset Limited Recourse Capital Notes, Series 7"
+Z06,replay,0001104659-26-091202,common,common,high,"Twist Bioscience Corporation is offering 3,125,000 shares of its common stock"
+Z07,real,0001437749-26-040622,common,common,high,"We are offering 4,497,828 shares of our common stock"
+Z08,real,0001178913-26-005911,atm,atm,medium,reduce the amount of ADSs registered under the Prospectus to $0.00
+Z09,real,0001493152-26-057601,common,common,high,in connection with a Standby Equity Purchase Agreement
+Z10,real,0001493152-26-058350,atm,atm,high,have entered into an At-The-Market Issuance Sales Agreement
+Z11,real,0001213900-26-132634,atm,atm,high,"from time to time through Aegis, acting as our exclusive agent"
+Z12,real,0001213900-26-132000,common,common,high,"are offering 2,165,332 shares of common stock at a public offering price"
+Z13,replay,0001104659-26-090503,common,common,high,offering $250.0 million of shares of its common stock
+Z14,replay,0001628280-26-061394,common,common,high,"We are offering 4,910,000 shares of our common stock"
+Z15,replay,0001193125-26-384276,debt,debt,high,Senior Callable Fixed-to-Fixed Reset Rate Notes due
+Z16,real,0001493152-26-058006,common,common,high,"are offering 500,000 shares of our common stock at an offering price"
+Z17,replay,0001193125-26-335199,atm,atm,high,"up to $500,000,000 from time to time through our sales agents"
+Z18,real,0001493152-26-058162,atm,atm,low,"by any method deemed to be an ""at the market"" offering"
+Z19,replay,0001193125-26-352628,debt,debt,high,"$1,250,000,000 4.600% Senior Notes due 2029"
+Z20,real,0001477932-26-007773,common,common,high,"registered direct offering to a single purchaser, pre-funded warrants"
+Z21,replay,0001104659-26-093060,debt,debt,high,% Senior Notes due 20
+Z22,replay,0000950103-26-013664,debt,debt,high,LIRNs are unsecured senior debt securities issued by Royal Bank of Canada
+Z23,replay,0001193125-26-341345,debt,debt,high,Fixed-to-Floating Rate Senior Notes due 2032
+Z24,replay,0001193125-26-348029,debt,debt,high,aggregate principal amount of our % Senior Notes due 20
+Z25,replay,0001628280-26-060644,debt,debt,high,6.061% Fixed Rate/Floating Rate Senior Unsecured Notes due 2035
+Z26,replay,0001213900-26-095041,atm,atm,high,"""at the market offering"" as defined in Rule 415(a)(4)"
+Z27,replay,0001193125-26-356978,debt,debt,high,5.005% Senior Non Preferred Fixed-to-Fixed Rate Notes due 2030
+Z28,real,0001437749-26-040623,common,common,high,"We are offering 276,401 shares of our common stock"
+Z29,real,0001193125-26-503476,atm,atm,high,"up to an additional 50,000,000 Ordinary Shares pursuant to the Sales Agreement"
+Z30,replay,0001193125-26-333987,preferred,preferred,high,Depositary Shares Each Representing a 1/100th Ownership Interest
+Z31,replay,0001104659-26-097139,debt,debt,high,"$325,105,000 Floating Rate Senior Notes due 2076"
+Z32,replay,0001552781-26-000413,debt,debt,high,"$750,000,000 aggregate principal amount of our 5.500% notes due 2036"
+Z33,replay,0001104659-26-107724,debt,debt,high,Hoffman Schroff is offering aggregate principal amount of % Senior Notes
+Z34,real,0001213900-26-133125,common,common,high,"31,000,000 Class A Ordinary Shares; Warrants to Purchase up to 50,000,000"
+Z35,real,0001213900-26-131671,common,common,high,"Units, each consisting of one Class A Ordinary Share"
+Z36,replay,0001193125-26-354769,debt,debt,high,% Senior Non Preferred Fixed-to-Fixed Rate Notes due 2030
+Z37,replay,0001193125-26-342683,atm,atm,high,"""at the market offering"" as defined in Rule 415(a)(4)"
+Z38,replay,0001104659-26-101364,debt,debt,high,4.977% Senior Non-Preferred Fixed Rate Notes due 2029
+Z39,replay,0001193125-26-344989,atm,atm,high,from time to time through Leerink Partners acting as our sales agent
+Z40,real,0001214659-26-015873,atm,atm,high,"sales deemed to be an ""at the market offering"""
+Z41,replay,0001193125-26-385830,debt,debt,high,% Senior Notes due 2030
+Z42,real,0001493152-26-058360,common,common,high,"We are offering 456,000 shares of our common stock"
+Z43,real,0001493152-26-058591,common,common,high,"We are offering 200,000 shares of our common stock"
+Z44,real,0001213900-26-131184,common,common,high,"offering on a best-efforts basis up to 8,000,000 Class A ordinary shares"
+Z45,real,0001193125-26-503753,common,common,high,"We are offering 83,677,000 shares of our common stock"
+Z46,real,0001213900-26-132970,resale,resale,medium,offering from time to time by the selling securityholders named in this prospectus
+Z47,replay,0001104659-26-094564,debt,debt,high,Floating Rate Senior Notes due 2076
+Z48,replay,0001193125-26-389382,debt,debt,high,4.250% Senior Notes due 2033
+Z49,replay,0001104659-26-108238,debt,debt,high,6.150% Senior Notes due 2036
+Z50,real,0001493152-26-058183,preferred,preferred,high,"Shares of 8.00% Cumulative Preferred Stock, Series A"
+Z51,real,0001213900-26-131624,atm,atm,medium,suspend the ATM Program and to suspend the continuous offering
+Z52,replay,0001104659-26-100551,debt,debt,high,Senior Non-Preferred Fixed Rate Notes due 2029
+Z53,replay,0001193125-26-384343,debt,debt,high,% Senior Notes due 2033
+Z54,real,0001213900-26-131151,common,common,high,"Units, each consisting of one Ordinary Share, or, in lieu thereof"
+Z55,real,0001193125-26-505312,common,common,high,"We are offering 29,735,314 shares of our common stock"
+Z56,replay,0001193125-26-339386,debt,debt,high,Fixed Rate/Floating Rate Senior Unsecured Notes due 2032
+Z57,real,0001493152-26-058356,atm,atm,high,reduce the maximum aggregate gross sales price of our Common Stock
+Z58,real,0001213900-26-132267,common,common,high,"We are offering up to 1,500,000 ordinary shares"
+Z59,real,0001493152-26-057894,atm,atm,high,"an ""at the market offering"" as defined in Rule 415(a)(4)"

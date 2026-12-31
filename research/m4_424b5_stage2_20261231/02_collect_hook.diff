@@ -1,0 +1,15 @@
+--- a/us_event_ledger_collector.py
++++ b/us_event_ledger_collector.py
+@@ -1062,6 +1062,12 @@ def collect(data_dir, sec, clock=utcnow, tmp_dir=None, with_index=False, budget=
+         if x:
+             report_forms(x)
+             blocked = x["stop"] == "blocked"
++
++        def offer_docs():       # 424B5 앞 128KB → 발췌 · 판정(event_text). 여기서 부르면 모듈이 없거나 깨져도 이 단계만 실패한다
++            import draft_424b5_stage2 as S
++            return S.run(con, sec, run_id, load_universe(data_dir / "us_ohlcv.db"), info["settled"], clock, max(0, min(S.BUDGET_S, STEP_LIMIT_S - (sec.mono() - t0))))
++        y = None if blocked else stage("424B5 본문 단계", offer_docs)
++        blocked = blocked or bool(y) and y["stop"] == "blocked"
+         old = queue_overdue(con)
+         if old:
+             warn(f"원문 대기열이 밀림 — {old}건이 실행 {QUEUE_MAX_RUNS}번을 넘김")

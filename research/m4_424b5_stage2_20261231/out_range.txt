@@ -1,0 +1,30 @@
+문서 8건(전문 5,558 ~ 6,319,708바이트) × 방식 3 · 같은 연결 재사용 · 요청 시작 간격 0.2초
+      5,558B cut      HTTP 200 · 앞 128KB 가 전문과 다름(5557바이트 받음) · 오간   1,841B · 첫 응답 0.16초 · 끝 0.16초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': '1841'}
+      5,558B range_id HTTP 200 · 앞 128KB 가 전문과 다름(5557바이트 받음) · 오간   5,557B · 첫 응답 0.09초 · 끝 0.09초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': '5557'}
+      5,558B range_gz HTTP 206 · 앞 128KB 가 전문과 다름(5557바이트 받음) · 오간   1,841B · 첫 응답 0.19초 · 끝 0.19초 · {'Accept-Ranges': 'bytes', 'Content-Range': 'bytes 0-1840/1841', 'Content-Encoding': 'gzip', 'Content-Length': '1841'}
+    281,295B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 147,446B · 첫 응답 0.44초 · 끝 0.48초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+    281,295B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  32,055B · 첫 응답 0.11초 · 끝 0.11초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    281,295B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  31,425B · 첫 응답 0.16초 · 끝 0.17초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    370,988B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  32,055B · 첫 응답 0.39초 · 끝 0.41초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    370,988B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  31,425B · 첫 응답 0.08초 · 끝 0.09초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    370,988B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 141,374B · 첫 응답 0.19초 · 끝 0.23초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+    464,967B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  31,447B · 첫 응답 0.62초 · 끝 0.62초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    464,967B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 147,446B · 첫 응답 0.09초 · 끝 0.17초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+    464,967B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  32,075B · 첫 응답 0.11초 · 끝 0.12초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    558,213B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 131,072B · 첫 응답 0.41초 · 끝 0.45초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+    558,213B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  15,671B · 첫 응답 0.11초 · 끝 0.11초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    558,213B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  15,596B · 첫 응답 0.23초 · 끝 0.23초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    718,660B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  15,691B · 첫 응답 0.52초 · 끝 0.52초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    718,660B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  15,616B · 첫 응답 0.09초 · 끝 0.09초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    718,660B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 131,072B · 첫 응답 0.26초 · 끝 0.30초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+    935,105B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  31,446B · 첫 응답 0.28초 · 끝 0.30초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+    935,105B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 134,969B · 첫 응답 0.08초 · 끝 0.12초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+    935,105B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  32,075B · 첫 응답 0.17초 · 끝 0.19초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+  6,319,708B range_id HTTP 200 · 앞 128KB 가 전문과 같음 · 오간 147,446B · 첫 응답 0.62초 · 끝 0.66초 · {'Accept-Ranges': None, 'Content-Range': None, 'Content-Encoding': None, 'Content-Length': None}
+  6,319,708B range_gz HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  15,671B · 첫 응답 0.31초 · 끝 0.31초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+  6,319,708B cut      HTTP 200 · 앞 128KB 가 전문과 같음 · 오간  15,596B · 첫 응답 0.11초 · 끝 0.11초 · {'Accept-Ranges': 'bytes', 'Content-Range': None, 'Content-Encoding': 'gzip', 'Content-Length': None}
+
+cut      상태 [200] · 같음 7/8 · 오간 바이트 중앙 23,520 · 최대 31,447 · 한 건 중앙 0.16초 · 최대 0.62초
+range_id 상태 [200] · 같음 7/8 · 오간 바이트 중앙 138,172 · 최대 147,446 · 한 건 중앙 0.27초 · 최대 0.66초
+range_gz 상태 [200, 206] · 같음 7/8 · 오간 바이트 중앙 23,873 · 최대 32,075 · 한 건 중앙 0.19초 · 최대 0.52초
+요청 24회

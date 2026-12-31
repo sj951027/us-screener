@@ -1,0 +1,18 @@
+--- a/us_event_ledger_collector.py
++++ b/us_event_ledger_collector.py
+@@ -909,12 +909,12 @@ def add_step(con, run_id, step, clock, done, left, failed, note):
+         con.execute("INSERT INTO ledger_run_step VALUES (?,?,?,?,?,?,?)", (run_id, step, iso(clock()), done, left, failed, json.dumps(note, ensure_ascii=False)))
+ 
+ 
+-def queue_overdue(con):
+-    """아직 시도 중인 원문 가운데 넣은 실행까지 세어 QUEUE_MAX_RUNS 번을 넘긴 것의 수."""
++def queue_overdue(con, kind="form4_xml"):
++    """아직 시도 중인 그 종류의 원문 가운데 넣은 실행까지 세어 QUEUE_MAX_RUNS 번을 넘긴 것의 수. 종류를 가르지 않으면 밀린 424B5 본문(mine_doc)이 Form 4 경고로 섞인다."""
+     runs = sorted(r for (r,) in con.execute("SELECT listed_at FROM ledger_run"))
+     if len(runs) <= QUEUE_MAX_RUNS:
+         return 0
+-    return con.execute("SELECT COUNT(*) FROM fetch_queue WHERE status='pending' AND queued_at<=?", (runs[-QUEUE_MAX_RUNS - 1],)).fetchone()[0]
++    return con.execute("SELECT COUNT(*) FROM fetch_queue WHERE kind=? AND status='pending' AND queued_at<=?", (kind, runs[-QUEUE_MAX_RUNS - 1])).fetchone()[0]
+ 
+ 
+ # ── 대조 ──────────────────────────────────────────────────────────

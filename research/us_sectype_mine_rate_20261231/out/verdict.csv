@@ -1,0 +1,6 @@
+group,share50,share200,verdict,why,지뢰 많음,급등은 안 많음,초과수익 음,빼면 나아짐,빼면 지뢰 안 늘어남,한 종목에 안 기댐,max_whi20,max_whi60,max_wlo
+ADR,0.04785,0.05962,보류,구간이 넓어 못 가름(표본 부족),False,True,False,False,False,True,0.00332,0.00479,-0.00038
+LP·MLP,0.00099,0.00165,유지,상위 목록에 없음 — 비중만으로 정해짐,False,True,False,False,False,True,0.00030,0.00055,-0.00004
+우선주·채권형,0.00000,0.00004,유지,상위 목록에 없음 — 비중만으로 정해짐,False,True,False,False,False,True,0.00035,0.00071,-0.00009
+상장 1년 미만,0.00000,0.00000,유지,상위 목록에 없음 — 비중만으로 정해짐,True,False,True,False,True,True,0.00049,0.00054,-0.00021
+거래대금 하위 10%,0.00000,0.00000,유지,상위 목록에 없음 — 비중만으로 정해짐,False,True,True,False,True,True,0.00069,0.00191,-0.00033

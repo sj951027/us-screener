@@ -1,0 +1,59 @@
+== A. 분기 묶음 insider_tx (us_fundamentals.db) ==
+열: quarter, accn, issuer_cik, symbol, owner_cik, is_officer, is_director, is_tenpct, trans_date, code, shares, price, shares_after, filed
+     행     공시  분기       첫공시일       끝공시일     P행     S행
+921925 420667  31 2019-01-02 2026-09-30 224079 697846 
+
+  연도    P행    임원    이사  대주주만  표시없음  단가없음  주수없음  신고인
+2019 40091 11860 18466  5974 10907   912   259 7170
+2020 32229 11868 20472  5707  1047   578   133 8697
+2021 26772  9233 16541  5490  1070   471    66 6783
+2022 34310 12480 21168  7701  1130   457    81 7342
+2023 28993 12489 18909  5488   851  2486    74 6786
+2024 22807  8567 13819  5086  1070   693    98 5498
+2025 22432  9549 13319  4045   858   282    57 5855
+2026 16445  6075  8659  4267   444   243    38 4900 
+
+공시 하나에 owner_cik 가 둘 이상 붙은 공시: 0건 / 165378건 → 공동 신고의 둘째 신고인부터는 버려져 있다
+2023-07-13 이후 임원·이사 P행(주수·단가 있음) 53,746 · 공시 32,296 · 종목 4,053
+서로 다른 신고인이 '거래일·주수·단가·거래 뒤 보유'까지 똑같이 적은 거래(같은 거래의 중복 신고로 봄): 526건 / 52,405건
+  보유 주수를 빼고 같은 것: 1192건(증자 참여처럼 여러 사람이 같은 수량을 산 것이 섞임)
+공시당 매수 금액($) 분위: {'5%': 708, '25%': 7748, '50%': 32059, '75%': 131206, '95%': 1678592, '99%': 15271573}
+공시 지연(일) 분위: {'50%': 2.0, '90%': 9.0, '95%': 76.0, '99%': 603.0} · 30일 초과 6.68%
+
+== B. 일별 원장 us_events.db ==
+event_ledger: 4,472행 · 열 accession_no, cik, event_type, form, tickers, ticker_map_date, filing_date, accepted_at, item_codes, report_date, primary_doc, size_bytes, first_seen_at, seen_mode, run_id
+form4_filing: 0행 · 열 accession_no, issuer_cik, issuer_symbol, doc_type, period_of_report, orig_filed, not_sec16, aff10b5one, n_owners, codes, fetched_at, parser_ver, run_id
+form4_owner: 0행 · 열 accession_no, owner_cik, is_director, is_officer, is_tenpct, is_other, officer_title
+form4_tx: 0행 · 열 accession_no, seq, trans_date, code, acq_disp, shares, price, shares_after, direct_indirect, security_title
+fetch_queue: 0행 · 열 accession_no, kind, cik, primary_doc, queued_at, attempts, last_error, last_try_at, status
+ledger_run: 1행 · 열 run_id, session_date, listed_at, status, zip_built_at, zip_bytes, ciks_known, ciks_read, max_filing_date, settled_date, n_new, n_seen, n_old_skipped, note
+ledger_change: 0행 · 열 accession_no, cik, field, old_value, new_value, seen_at, run_id
+          run_id session_date            listed_at status settled_date                                                                                                                                                                                  n_new
+20261230T083630Z     20261229 2026-12-30T08:36:52Z     ok   2026-12-29 {"8K": {"baseline": 830}, "F4": {"baseline": 2436}, "OTHER": {"baseline": 1145}, "SHELF": {"baseline": 20}, "OFFER": {"baseline": 28}, "LATE": {"baseline": 8}, "F5": {"baseline": 5}} 
+
+          run_id         step          finished_at  done  left_cnt  failed                                                                                                                note
+20261230T083630Z check_weekly 2026-12-30T08:36:52Z   715         0       0                                    {"from": "2026-12-19", "to": "2026-12-28", "only_ledger": [], "only_weekly": []}
+20261230T083630Z    form4_xml 2026-12-30T08:36:52Z     0         0       0 {"new_failed": 0, "parse_fail": 0, "bad": 0, "retry": 0, "stop": null, "requests": 0, "seconds": 0.0, "errors": {}} 
+
+event_type form seen_mode    n          첫          끝  코드없음
+        F4    4  baseline 2379 2026-12-21 2026-12-29     0
+        F4  4/A  baseline   57 2026-12-21 2026-12-29     0
+        F5    5  baseline    5 2026-12-22 2026-12-22     0 
+
+Empty DataFrame
+Columns: [status, n, 첫]
+Index: [] 
+
+
+== C. 과거 사건에 직함을 붙일 수 있나 ==
+원장에 직함이 있는 신고인 0명, 그중 CEO·CFO 0명 · 2023-07-13 이후 임원·이사 매수자 11,780명 중 원장에서 직함이 붙는 사람 0명
+
+== D. 시세에 없는 매수 종목(생존편향의 크기) ==
+       공시일   시세있음
+yr               
+2023  4178  0.742
+2024  7276  0.773
+2025  7602  0.846
+2026  5571  0.893
+
+listing_daily 첫날 20260712 · 시세 마지막 날 20261229

@@ -145,12 +145,17 @@ from us_calendar import STRAY_FRAC  # noqa: E402  v18: 잔행 판정 기준은 u
 MSG_TOP = 8           # 사유별 집계에서 보여줄 상위 메시지 수
 MSG_KEEP = 180        # 메시지 1건 보관 길이(문자)
 SAMPLE_SYMS = 5       # 예시로 찍을 심볼 수
-REASON_PRI = {"split": 0, "cliff": 1, "div": 2, "gap": 2, "new": 2}   # v49: new(새 종목 전체 이력)도 배당 묶음 — 그 안에서는 먼저(select_queue). v08 처리 순서(분할 > 절벽 > 배당). v40: gap(시세 구멍)은 배당과 같은 묶음
+REASON_PRI = {"split": 0, "cliff": 1, "div": 2, "gap": 2, "new": 2, "hole": 2}   # v58: hole(이력 안쪽 빈 봉). v49: new(새 종목 전체 이력)도 배당 묶음 — 그 안에서는 먼저(select_queue). v08 처리 순서(분할 > 절벽 > 배당). v40: gap(시세 구멍)은 배당과 같은 묶음
 # v40: 마지막 저장일이 최신 거래일보다 이만큼(달력일) 넘게 오래된 유니버스 종목은 증분 창으로 못 메운다 — 증분 창(period=7d)과 같은 값.
 GAP_MIN_DAYS = 7
 # v49(이슈 #21): 사라진 종목을 더 요청하는 기간(달력일) — 증분 창과 같은 값. 이 안이면 사라진 날이 요청 창에 들어 있고, 주말·휴장일이 껴도 실행이 3번 이상 있다.
 #   근거(2026-12-26 조회): 사라진 지 14일 이내 35종목은 전부 야후에 남아 있고, 31일 지난 뒤로는 287종목 중 62개만 남아 있다.
 GRACE_DAYS = GAP_MIN_DAYS
+# v58: 이력 안쪽 빈 봉(hole) — mom12 가 보는 252거래일 안을 본다
+HOLE_WINDOW = 253          # 최신일 포함 거래일 수(t-252 까지)
+HOLE_RECHECK_DAYS = 7      # 다시 받아도 안 채워지면 이 간격으로
+HOLE_TRIES = 8             # 이만큼 받아 보고도 비어 있으면 그 봉은 그만둔다(거래 정지였거나 야후에 없는 날)
+HOLE_CAP = 25              # 회당 종목 상한(정본 12-30 판의 대상은 6종목)
 GRACE_CAP = 2 * CHUNK      # 유예 수집 회당 종목 상한(요청 2묶음). 실측 7일 합계 최대 35종목(research/us_listing_change_audit_20261226.py)
 GRACE_SCALE_TOL = 1e-3     # 유예: 같은 날짜의 새 종가·수정 종가가 저장값과 이 비율 넘게 다르면 가격 기준이 달라진 것으로 본다(같은 기준이면 부동소수 오차뿐)
 SCORE_MODEL = "us_mus_v0"  # 유예 봉을 저장해도 되는 날짜(점수 적재가 끝난 날) 판정용 — us_page_data.MODEL_ID
@@ -670,6 +675,66 @@ def register_gaps(con, symbols, now):
     return [s for s in symbols if s in last and last[s] < cut and register_event(con, s, "gap", last[s], now)]
 
 
+def register_holes(con, symbols, now, members=()):
+    """v58: 최근 252거래일 안쪽에 빈 봉이 있는 종목을 hole 사유로 큐에 넣는다(전체 이력 재수집). → 등록한 {종목: 빈 날짜 목록}.
+    왜: 증분 창(7일)을 벗어난 구멍은 아무도 채우지 않고, 그 날이 mom12 의 기준일(21 · 252거래일 전)이 되면 종목이 점수에서 빠진다
+    (실측 SNDK: 20261120 · 20261123 이 약 40일 비어 있어 20261222 · 20261223 점수에 없음).
+    대상 = 최근 5세션 us_mus_v0 점수 종목과 지수 구성 종목(members) 중 지금 수집 대상인 것. 첫 봉 앞은 구멍이 아니고, 최근 7일은 증분 수집이 채운다.
+    봉이 덜 들어온 날(기준 행수의 90% 미만)은 세지 않는다 — 종목의 구멍이 아니라 그날의 부분 수집이다(전 종목이 큐로 몰리지 않게)."""
+    from us_calendar import baseline, index_dates_for, trading_dates
+    last = con.execute("SELECT MAX(date) FROM daily_ohlcv").fetchone()[0]
+    if not last:
+        return {}
+    g = dt.date(int(last[:4]), int(last[4:6]), int(last[6:]))
+    since = (g - dt.timedelta(days=int(HOLE_WINDOW * 1.6))).strftime("%Y%m%d")
+    counts = dict(con.execute("SELECT date, COUNT(*) FROM daily_ohlcv WHERE date>=? AND close>0 GROUP BY date ORDER BY date", (since,)))
+    days = trading_dates(con, counts, index_dates_for(OHLCV_DB))[0][-HOLE_WINDOW:]
+    cut = (g - dt.timedelta(days=GAP_MIN_DAYS)).strftime("%Y%m%d")
+    look = [d for d in days if d < cut and counts[d] >= LOW_YIELD_FRAC * baseline(counts, d)]
+    try:
+        scored = {s for (s,) in con.execute("SELECT DISTINCT symbol FROM score_daily WHERE model=? AND date IN "
+                                            "(SELECT DISTINCT date FROM score_daily WHERE model=? ORDER BY date DESC LIMIT ?)", (SCORE_MODEL, SCORE_MODEL, MISS_LOOKBACK))}
+    except sqlite3.OperationalError:
+        scored = set()
+    want = (scored | set(members)) & set(symbols)
+    if not look or not want:
+        return {}
+    have = {}
+    for s, d in con.execute("SELECT symbol, date FROM daily_ohlcv WHERE date>=? AND date<? AND close>0", (days[0], cut)):
+        if s in want:
+            have.setdefault(s, set()).add(d)
+    queued = {s for (s,) in con.execute("SELECT symbol FROM adjust_queue")}
+    recent = (dt.date.fromisoformat(now[:10]) - dt.timedelta(days=HOLE_RECHECK_DAYS)).strftime("%Y%m%d")
+    due = {}
+    for s, h in have.items():
+        first = min(h)
+        holes = [d for d in look if d > first and d not in h]
+        if not holes or s in queued:
+            continue
+        tried = [d for (d,) in con.execute("SELECT date FROM event_checked WHERE symbol=? AND kind='hole'", (s,))]   # 받아 본 날(실행 날짜)
+        open_ = [d for d in holes if sum(t > d for t in tried) < HOLE_TRIES]
+        if open_ and not any(t > recent for t in tried):
+            due[s] = open_
+    ref = {days[-k - 1] for k in (*range(16, 22), *range(247, 253)) if k < len(days)}   # 며칠 안에 기준일이 될 날 — 상한에 걸리면 이쪽부터
+    out = {}
+    for s in sorted(due, key=lambda s: (not ref & set(due[s]), s))[:HOLE_CAP]:
+        if register_event(con, s, "hole", now[:10].replace("-", ""), now):
+            out[s] = due[s]
+    return out
+
+
+def index_members():
+    """v58: 최신 지수 구성 종목(S&P500 · NDX100, 야후 표기). 표가 없으면 빈 집합."""
+    con = sqlite3.connect(f"file:{SEED_DB}?mode=ro", uri=True)
+    try:
+        return {s.replace(".", "-") for (s,) in con.execute(
+            "SELECT DISTINCT m.symbol FROM index_membership m WHERE m.date=(SELECT MAX(date) FROM index_membership WHERE idx=m.idx)")}
+    except sqlite3.OperationalError:
+        return set()
+    finally:
+        con.close()
+
+
 def listing_changes(symbols, days=GRACE_DAYS):
     """v49: 상장 목록 이벤트 → (ends, gone, new), 모두 {종목(야후 표기): 날짜}.
     ends = 사라졌고 지금 수집 대상에 없는 종목 전부의 사라진 날. gone = 그중 최신 라벨에서 days(달력일) 안에 사라졌고 수집 대상이던 것(ETF·워런트·유닛·라이츠 제외).
@@ -882,6 +947,8 @@ def _queue_fail(con, sym, reason, detail, max_attempts=GIVE_UP_ATTEMPTS, answere
                     con.execute(f"UPDATE cliff_recheck SET {'checked_utc' if answered else 'sealed_utc'}=? WHERE symbol=? AND date=?", (utc, sym, dd))
         if reason == "split":   # v50: 응답이 없어 끝난 재확인도 시각을 남긴다(안 남기면 다음 실행에 또 등록된다)
             con.execute("UPDATE split_events SET checked_utc=? WHERE symbol=? AND (status='unadjusted' OR ratio IS NULL)", (utc, sym))
+        if reason == "hole":    # v58: 응답이 없어 끝난 것도 받아 본 날로 남긴다 — 등록한 날(detail)이 아니라 포기한 날(안 그러면 간격이 이미 지나 다음 실행에 또 등록된다)
+            con.execute("INSERT OR IGNORE INTO event_checked VALUES (?,?,?)", (sym, utc[:10].replace("-", ""), reason))
         if not answered:
             print(f"  [포기] {sym} — 이번에도 응답 없음, 큐에서 뺌 · 원본 유지")   # 재확인은 한 번 만에 여기로 오므로 횟수 · 상폐 추정을 적지 않는다
         return True   # v39: 포기했는지 알려 준다(부르는 쪽이 문구·봉인을 실제 처리대로)
@@ -1770,6 +1837,15 @@ def main():
                       f"(예: {', '.join(gaps[:SAMPLE_SYMS])})")
         except Exception as e:
             print(f"  ⚠️ 시세 구멍 등록 실패(비치명): {e}")
+        # v58: 이력 안쪽의 빈 봉 — 점수 계산(us_page_data) 전에 큐가 돌므로 오늘 채워지면 오늘 점수부터 들어간다
+        try:
+            holes = register_holes(con, symbols, now, index_members())
+            con.commit()
+            if holes:
+                print(f"[안쪽 빈 봉] 최근 {HOLE_WINDOW - 1}거래일 안쪽이 빈 {len(holes)}종목을 전체 재수집 큐에 — "
+                      + ", ".join(f"{s}({len(v)}일 · {v[-1]})" for s, v in list(holes.items())[:2 * SAMPLE_SYMS]))
+        except Exception as e:
+            print(f"::warning::안쪽 빈 봉 등록 실패(비치명): {e}")
         # v49: 새 종목 전체 이력 등록(이슈 #20) — 증분보다 먼저 · 사라진 종목(이슈 #21)은 증분 뒤에 따로 받는다
         ends, gone = {}, {}
         try:

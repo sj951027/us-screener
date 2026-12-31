@@ -311,9 +311,13 @@ def industry_gaps(day):
     업종 캐시(sector_cache)는 시총 순환 단계가 채우는데, 야후가 거부하면 조용히 +0 으로 끝난다."""
     c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
     try:
+        none = {s for (s,) in c.execute("SELECT symbol FROM sector_asked WHERE state='none'")}   # v58: 야후가 '업종 없음'으로 답한 종목은 채울 것이 없으니 적지 않는다
+    except sqlite3.OperationalError:
+        none = set()
+    try:
         top = [f"{s}({r}위)" for s, r in c.execute(
             "SELECT symbol, rank FROM score_daily WHERE model='us_mus_v0' AND date=? AND rank<=? AND (industry IS NULL OR industry='') ORDER BY rank",
-            (day, MISSING_RANK_MAX))]
+            (day, MISSING_RANK_MAX)) if s not in none]
         last = c.execute("SELECT MAX(updated) FROM sector_cache").fetchone()[0]
     except sqlite3.OperationalError:   # 표·열이 아직 없는 DB
         return []

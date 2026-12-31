@@ -42,13 +42,23 @@ DDL = [
     # 심볼만 1회 조회(첫 바퀴 ~12일에 채워짐, 이후 요청 0 수렴). 점수 미포함 관측.
     """CREATE TABLE IF NOT EXISTS sector_cache (
         symbol TEXT PRIMARY KEY, sector TEXT, industry TEXT, updated TEXT)""",
+    # v58: 물었는데 업종을 못 받은 종목과 물어본 날. state = none(회사 정보는 왔는데 업종이 없음 — 우선주 · 채권 · ETN 류, SECTOR_RECHECK_DAYS 뒤 다시) ·
+    #   partial(시세 응답만 오고 회사 정보가 없음, SECTOR_PARTIAL_DAYS 뒤 다시)
+    "CREATE TABLE IF NOT EXISTS sector_asked (symbol TEXT PRIMARY KEY, asked TEXT, state TEXT)",
 ]
+# v58: 업종 채우기(us_analyst_collector 가 크럼을 확보한 뒤 부른다). 시총 순환 단계에서는 2026-11-18 부터 업종 요청이 전부 거부됐다
+SECTOR_FILL_CAP = 150       # 회당 종목 수 — 12-30 판에서 업종 없는 대상 458종목 = 3 ~ 4회, 점수 종목 87개는 첫 회에 다 든다
+SECTOR_FILL_SEC = 300       # 시간 상한(초) — 추정치 스텝 한도 45분 안(크럼 대기 17.5분 + 수집 20분 + 5분)
+SECTOR_RECHECK_DAYS = 30
+SECTOR_PARTIAL_DAYS = 7
+SECTOR_REFUSED_STOP = 10    # 연속 이만큼 거부되면 그만둔다
 
 
-def load_symbols():
-    if not SEED_DB.exists():
-        raise SystemExit(f"us_seed.db 없음({SEED_DB}) — 먼저 python us_seed_collector.py")
-    con = sqlite3.connect(f"file:{SEED_DB}?mode=ro", uri=True)
+def load_symbols(seed=None):
+    seed = seed or SEED_DB
+    if not seed.exists():
+        raise SystemExit(f"us_seed.db 없음({seed}) — 먼저 python us_seed_collector.py")
+    con = sqlite3.connect(f"file:{seed}?mode=ro", uri=True)
     last = con.execute("SELECT MAX(date) FROM listing_daily").fetchone()[0]
     rows = con.execute(
         "SELECT symbol, name FROM listing_daily WHERE date=? AND (etf IS NULL OR etf!='Y')",
@@ -88,6 +98,87 @@ def snapshot_label(con):
     return label if label == want.strftime("%Y%m%d") else None
 
 
+def recently_asked(con, today):
+    """v58: 업종을 다시 물을 때가 아직 안 된 종목."""
+    ago = lambda n: (today - dt.timedelta(days=n)).isoformat()   # noqa: E731
+    return {s for (s,) in con.execute("SELECT symbol FROM sector_asked WHERE asked >= CASE state WHEN 'none' THEN ? ELSE ? END",
+                                      (ago(SECTOR_RECHECK_DAYS), ago(SECTOR_PARTIAL_DAYS)))}
+
+
+def sector_queue(con, symbols, today):
+    """v58: 업종을 물을 종목 — 최신 us_mus_v0 점수 종목(순위순) 먼저, 그다음 나머지 수집 대상. 업종이 이미 있거나 최근에 물어본 종목은 뺀다.
+    전에 물었던 종목은 맨 뒤(오래전에 물은 것부터) — 답이 없는 종목이 앞자리를 차지해 새 종목을 가로막지 않게."""
+    have = {s for (s,) in con.execute("SELECT symbol FROM sector_cache WHERE sector IS NOT NULL")} | recently_asked(con, today)
+    asked = dict(con.execute("SELECT symbol, asked FROM sector_asked"))
+    try:
+        scored = [s for (s,) in con.execute("SELECT symbol FROM score_daily WHERE model='us_mus_v0' AND date="
+                                            "(SELECT MAX(date) FROM score_daily WHERE model='us_mus_v0') ORDER BY rank")]
+    except sqlite3.OperationalError:
+        scored = []
+    listed = set(symbols)
+    first = [s for s in scored if s in listed]
+    out = [s for s in first + sorted(listed - set(first)) if s not in have]
+    return [s for s in out if s not in asked] + sorted((s for s in out if s in asked), key=asked.get)
+
+
+def fill_sectors(db, fetch, label, today=None, pause=0.3):
+    """v58: 업종 없는 종목을 물어 sector_cache 를 채운다. db = us_ohlcv.db 경로(같은 폴더의 us_seed.db 에서 수집 대상을 읽는다),
+    fetch(s) → yfinance 의 info 사전, label = 갱신일로 적을 거래일. → (채운 수, 업종 없음, 회사 정보 안 옴, 응답 없음). 이미 있는 업종은 건드리지 않는다.
+    먼저 업종이 이미 있는 종목 하나(확인 종목)를 물어 회사 정보 요청이 살아 있는지 본다 — 막혀 있으면 아무것도 적지 않고 끝낸다.
+    '업종 없음'(none)은 회사 정보(quoteSummary)가 온 경우만이다. 그 응답에만 있는 maxAge 로 가른다. 시세 응답만 온 종목은 partial 로 적고 더 일찍 다시 묻는다."""
+    today = today or dt.date.today()
+    symbols = load_symbols(db.with_name("us_seed.db"))
+
+    def ask(s):
+        try:
+            info = fetch(s) or {}
+        except Exception:
+            info = {}
+        time.sleep(pause)
+        return info, (info.get("sector") or "").strip(), (info.get("industry") or "").strip()
+    con = sqlite3.connect(db)
+    try:
+        for d in DDL:
+            con.execute(d)
+        todo = sector_queue(con, symbols, today)
+        if not todo:
+            return 0, 0, 0, 0
+        probe = next((s for (s,) in con.execute("SELECT c.symbol FROM sector_cache c JOIN score_daily d ON d.symbol=c.symbol AND d.model='us_mus_v0' "
+                                                "AND d.date=(SELECT MAX(date) FROM score_daily WHERE model='us_mus_v0') WHERE c.sector IS NOT NULL ORDER BY d.rank LIMIT 1")), None)
+        if probe and not ask(probe)[1]:
+            print(f"::warning::업종 채우기 — 확인 종목 {probe} 의 회사 정보가 오지 않아 건너뜀(업종 없는 {len(todo)}종목, 다음 실행이 다시 묻는다)")
+            return 0, 0, 0, 0
+        got, asked, silent, refused, t0 = [], [], [], 0, time.monotonic()   # silent = 아무 답도 없던 종목(뒤에서 다른 응답이 오면 그 종목만의 문제로 보고 partial 로 적는다)
+        for s in todo[:SECTOR_FILL_CAP]:
+            if time.monotonic() - t0 > SECTOR_FILL_SEC:
+                break
+            info, sec, ind = ask(s)
+            answered = bool(sec or "maxAge" in info or info.get("quoteType"))
+            if not answered:
+                refused += 1
+                silent.append((s, today.isoformat(), "partial"))
+                if len(silent) < SECTOR_REFUSED_STOP:
+                    continue
+                if not (probe and ask(probe)[1]):
+                    break                       # 중간에 막혔다 — 답이 없던 종목은 적지 않는다
+            asked += silent
+            silent = []
+            if sec:
+                got.append((s, sec, ind, label))
+            elif answered:
+                asked.append((s, today.isoformat(), "none" if "maxAge" in info else "partial"))
+        con.executemany("INSERT OR IGNORE INTO sector_cache VALUES (?,?,?,?)", got)
+        con.executemany("INSERT OR REPLACE INTO sector_asked VALUES (?,?,?)", asked)
+        con.commit()
+        n = con.execute("SELECT COUNT(*) FROM sector_cache").fetchone()[0]
+    finally:
+        con.close()
+    none, part = sum(r[2] == "none" for r in asked), sum(r[2] == "partial" for r in asked)
+    print(f"[업종 채우기] 업종 없는 {len(todo)}종목 중 채움 {len(got)} · 업종 없음 {none}({SECTOR_RECHECK_DAYS}일 뒤 다시) · 회사 정보 안 옴 {part}({SECTOR_PARTIAL_DAYS}일 뒤 다시) · "
+          f"응답 없음 {refused} · 업종 캐시 {n:,}" + (f" (예: {', '.join(f'{s}={i}' for s, _, i, _ in got[:5])})" if got else ""))
+    return len(got), none, part, refused
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", type=int, default=600)
@@ -118,6 +209,7 @@ def main():
 
     have_sector = {s for (s,) in con.execute(
         "SELECT symbol FROM sector_cache WHERE sector IS NOT NULL")}
+    have_sector |= recently_asked(con, dt.date.today())   # v58: 얼마 전에 물어본 종목은 묻지 않는다
     ok = fail = n_sec = 0
     n_ask = n_ans = 0   # v57: 업종을 물은 종목 수 · 야후가 답한 수(quoteType 이 있으면 답한 것 — 우선주·펀드처럼 업종이 원래 없는 종목과 거부를 가른다)
     rows, sec_rows = [], []

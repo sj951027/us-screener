@@ -693,6 +693,14 @@ def run(force=False):
           f"누적 {n_r:,}건/{n_s:,}종목 · 이력 받은 종목 {n_done:,} ({secs:.0f}s)" + (f" · 중단: {h['stop']}" if h["stop"] else ""))
     if h["last_ts"]:   # v51(이슈 #3): 야후는 접속한 서버마다 등급 이력이 끝나는 날이 다르다 — 실행마다 어디까지 받았는지 남긴다(종목이 적은 날은 서버의 끝이 아닐 수 있다)
         print(f"  [등급 이력 최신 이벤트] 이번에 받은 {ok_h}종목 중 가장 늦은 것 {h['last_ts']}Z")
+    # ③ v58: 업종 채우기 — 시총 순환 단계의 업종 요청은 크럼이 없어 전부 거부된다. 크럼이 살아 있는 이 자리에서 us_ohlcv.db 의 sector_cache 를 채운다.
+    #   점수 계산(us_page_data)은 이미 끝났으므로 오늘 점수는 그대로고, 다음 실행부터 us_mus_v1_ind 후보에 들어간다. 등급 이력 저장이 끝난 뒤에 부른다(여기서 끊겨도 앞의 자료는 남는다).
+    if not (snap_blocked or h["blocked"]) and OHLCV_DB.with_name("us_seed.db").exists() and probe_ok(fetch_ud, probes[:1], exc_all):
+        try:
+            from us_rotate_collector import fill_sectors
+            fill_sectors(OHLCV_DB, lambda s: yf.Ticker(s).info, last or today8, pause=PAUSE_SEC)
+        except Exception as e:
+            print(f"::warning::업종 채우기 실패(비치명 — 추정치 · 등급 이력은 그대로): {type(e).__name__}: {e}")
     print(f"  {tally.summary()}")
     if exc_all:   # v28: 429 가 예외로 온 날은 위 로그 집계가 0건이어도 여기에 남는다
         print("  [예외 종류] " + " · ".join(f"{k} {v}건" for k, v in sorted(exc_all.items(), key=lambda kv: (-kv[1], kv[0]))))

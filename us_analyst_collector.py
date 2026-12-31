@@ -35,6 +35,8 @@ v45(2026-12-24, 이슈 #7): ① 등급 이력만 받는 실행(휴장일 가드 
      확인 종목이 하나도 없는 DB 에서 '확인 종목도 빈 응답(확인 종목 없음)'이던 것을 '확인할 종목 없음'으로.
 v51(2026-12-26, 이슈 #10 · #3): ① 시세가 안 왔어도 거래소 달력상 거래일이고 그 세션이 끝났으면 추정치를 받는다(종전엔 '휴장일'로 건너뛰어 12-22 세션을 잃었다).
   ② 등급 이력이 어디까지 왔는지(이번에 받은 이벤트의 최신 시각)를 로그에 남긴다 — 야후 서버마다 끝나는 날이 다르다(12-26 실측: 서버 이름 usw2 는 12-09 · use1 은 11-12, 한국이 붙는 sg3 은 12-23 이벤트까지 확인).
+v56(2026-12-31, 이슈 #3): 이력 순환 전에 확인 종목(이벤트가 잦은 FRESH_PROBE_N 개)의 최신 이벤트를 본다. 전부 STALE_DAYS 일보다 오래됐으면
+  옛 자료를 주는 서버에 붙은 것으로 보고 그 실행의 이력 순환만 건너뛴다(한 줄 안내 · 실패 알림 아님 · history_done 미기록). 추정치 스냅샷은 그대로 받는다.
 
 사용:
     python us_analyst_collector.py                 # 스냅샷(휴장일이면 생략) + 이력 순환
@@ -80,6 +82,11 @@ SNAP_SECOND_PASS_GIVEUP = 20
 CRUMB_RETRY_SEC = 210
 CRUMB_RETRY_MAX = 5
 PROBE_N = 3               # v27: 차단 확인에 쓰는 종목 수(등급 이력이 가장 많은 종목) — 하나만 쓰면 그 종목 사정에 전체가 걸린다
+# v56(이슈 #3): 옛 자료를 주는 서버 가리기 — 확인 종목 전부의 최신 이벤트가 STALE_DAYS 일보다 오래되면 이력 순환을 건너뛴다.
+#   근거(정본 12-26 판, 정상 구간 2023-07~2026-11-12 · 이벤트가 많은 순): 이벤트 사이 최대 공백이 3종목이면 23.3일, 5종목이면 6.9일 → 5종목 · 그 두 배인 14일.
+#   같은 구간 1,231일을 하루씩 돌려 보면 '멈춤'으로 잘못 보는 날 0일, 1,044일은 첫 종목에서 끝난다. 서버의 끝이 14일 안쪽으로 늦는 것은 가리지 않는다.
+FRESH_PROBE_N = 5
+STALE_DAYS = 14
 LOG_FIRST_CHARS = 160     # v27: yfinance 로그 요약에 남기는 첫 줄 길이
 
 DDL = [
@@ -262,6 +269,27 @@ def probe_ok(fetch, symbols, exc=None):
             _count_exc(exc, e)
         time.sleep(PAUSE_SEC)
     return False
+
+
+def stale_history(fetch, symbols, exc=None, now=None):
+    """v56: 지금 붙은 야후 서버가 옛 등급 이력을 주나. symbols 를 앞에서부터 받아 STALE_DAYS 일 안의 이벤트가 하나라도 있으면 거기서 끝낸다(정상일은 대개 요청 1회).
+    → 전부 오래됐으면 그중 가장 늦은 이벤트 시각, 아니면 ''. 종목이 모자라거나 하나라도 빈 응답 · 예외면 판단하지 않는다('' — 종전대로 순환)."""
+    if len(symbols) < FRESH_PROBE_N:
+        return ""
+    now = now or dt.datetime.utcnow()
+    cutoff = (now - dt.timedelta(days=STALE_DAYS)).strftime("%Y-%m-%dT%H:%M:%S")
+    last = ""
+    for s in symbols:
+        try:
+            rows = parse_ud(fetch(s), now)
+        except Exception as e:
+            _count_exc(exc, e)
+            return ""
+        last = max([last] + [r[0] for r in rows])
+        if not rows or last >= cutoff:
+            return ""
+        time.sleep(PAUSE_SEC)
+    return last
 
 
 def reset_yahoo_session():
@@ -599,7 +627,16 @@ def run(force=False):
         if ready is False:
             h["stop"], h["blocked"] = "시작 확인 종목 빈 응답", True
         else:
-            h = collect_history(con, queue, fetch_ud, probes, now, t0)
+            fresh_syms = probe_symbols(con, universe, FRESH_PROBE_N) if queue else []
+            stale = stale_history(fetch_ud, fresh_syms, exc_all)
+            if stale:   # v56(이슈 #3): 최신 이벤트를 못 받으니 미룬다 — 실패가 아니므로 알림 없이 안내 한 줄. 받지 않은 종목은 다음 실행의 큐에 그대로 남는다
+                h["stop"] = "옛 자료를 주는 서버 — 이력 생략"
+                ago = lambda ts: (dt.datetime.utcnow() - dt.datetime.fromisoformat(ts)).days   # noqa: E731
+                db_ts = con.execute("SELECT MAX(ts) FROM rating_changes").fetchone()[0]
+                print(f"⏭ 등급 이력 {len(queue)}종목 생략 — 확인 종목({', '.join(fresh_syms)})의 최신 이벤트가 {stale}Z({ago(stale)}일 전, 기준 {STALE_DAYS}일)에서 끝나 "
+                      f"옛 자료를 주는 야후 서버로 본다 · DB 의 MAX(ts) {db_ts}Z({ago(db_ts)}일 전) · 다음 실행에서 다시 확인")
+            else:
+                h = collect_history(con, queue, fetch_ud, probes, now, t0)
     for k, v in h["exc"].items():
         exc_all[k] = exc_all.get(k, 0) + v
     ok_h, fail_h = h["ok"], h["fail"]

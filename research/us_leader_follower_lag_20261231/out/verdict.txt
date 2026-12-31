@@ -1,0 +1,34 @@
+    군             거래  보유     n     달  순초과_02     하     상  순초과_05  평소대비    d하    d상  깨끗한평소대비    c하    c상 ①보정하한-0.2% ②95%하한-0.5% ③평소대비보정하한   ④규칙군  ⑤종가진입   ⑥두기간 ⑦한달빼기·건수     채택     닫음  닫음기준
+0   A        상승 뒤 매수   1  47.0  22.0    0.22 -0.23  0.69   -0.08  0.31 -0.17  0.80     0.32 -0.15  0.80      False       False     False  False  False  False     True  False  False   0.5
+1   A        상승 뒤 매수   3  47.0  22.0    0.88 -0.56  2.42    0.58  0.50 -1.06  2.14     0.80 -0.67  2.40      False       False     False   True   True   True     True  False  False   0.7
+2   A        상승 뒤 매수   5  47.0  22.0    1.39 -0.28  3.09    1.09  0.67 -0.93  2.43     1.38 -0.54  3.46      False       False     False   True   True   True     True  False  False   0.9
+3   A        상승 뒤 매수  10  45.0  22.0    3.78  1.21  6.68    3.48  1.98 -0.23  4.50     3.46 -0.60  8.09       True        True     False   True   True   True     True  False  False   1.2
+4   A        하락 뒤 매수   1  44.0  20.0   -0.51 -1.45  0.29   -0.81 -0.42 -1.40  0.42    -0.40 -1.38  0.41      False       False     False  False   True  False    False  False   True   0.5
+5   A        하락 뒤 매수   3  44.0  20.0    0.28 -1.09  1.58   -0.02 -0.10 -1.70  1.29     0.19 -1.51  1.75      False       False     False  False   True  False    False  False  False   0.7
+6   A        하락 뒤 매수   5  44.0  20.0    2.60  0.86  4.14    2.30  1.87 -0.11  3.51     2.59  0.46  4.59      False        True     False   True   True   True     True  False  False   0.9
+7   A        하락 뒤 매수  10  44.0  20.0    4.10  0.97  6.82    3.80  2.30 -0.92  5.10     3.78 -0.40  7.71      False        True     False   True   True   True     True  False  False   1.2
+8   A  (참고) 하락 뒤 공매도   1  44.0  20.0    0.11 -0.69  1.05   -0.19  0.42 -0.42  1.40     0.40 -0.41  1.38        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+9   A  (참고) 하락 뒤 공매도   3  44.0  20.0   -0.68 -1.98  0.69   -0.98  0.10 -1.29  1.70    -0.19 -1.75  1.51        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+10  A  (참고) 하락 뒤 공매도   5  44.0  20.0   -3.00 -4.54 -1.26   -3.30 -1.87 -3.51  0.11    -2.59 -4.59 -0.46        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+11  A  (참고) 하락 뒤 공매도  10  44.0  20.0   -4.50 -7.22 -1.37   -4.80 -2.30 -5.10  0.92    -3.78 -7.71  0.40        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+12  B        상승 뒤 매수   1  28.0  18.0    0.24 -0.23  0.82   -0.06  0.40 -0.04  0.98     0.40 -0.04  0.99      False       False     False  False   True   True     True  False  False   0.5
+13  B        상승 뒤 매수   3  28.0  18.0    0.91 -0.17  2.01    0.61  0.76 -0.51  2.04     0.76 -0.58  2.14      False       False     False   True  False   True     True  False  False   0.7
+14  B        상승 뒤 매수   5  28.0  18.0    0.83 -0.42  2.14    0.53  0.35 -1.09  1.84     0.67 -0.82  2.22      False       False     False   True   True   True     True  False  False   0.9
+15  B        상승 뒤 매수  10  27.0  18.0    1.73 -0.15  3.73    1.43  0.52 -1.40  2.58     0.14 -2.11  2.56      False       False     False   True   True  False     True  False  False   1.2
+16  B        하락 뒤 매수   1  19.0  14.0    0.43 -0.45  1.06    0.13  0.59 -0.31  1.23     0.59 -0.31  1.24      False       False     False   True  False   True    False  False  False   0.5
+17  B        하락 뒤 매수   3  19.0  14.0    0.23 -2.77  2.81   -0.07  0.07 -2.95  2.68     0.08 -2.99  2.76      False       False     False   True  False  False    False  False  False   0.7
+18  B        하락 뒤 매수   5  19.0  14.0    1.03 -1.13  3.11    0.73  0.55 -1.48  2.36     0.87 -1.12  2.68      False       False     False   True  False  False    False  False  False   0.9
+19  B        하락 뒤 매수  10  19.0  14.0    1.22 -1.80  3.86    0.92  0.02 -2.62  2.14    -0.36 -3.19  2.02      False       False     False   True  False  False    False  False  False   1.2
+20  B  (참고) 하락 뒤 공매도   1  19.0  14.0   -0.83 -1.46  0.05   -1.13 -0.59 -1.23  0.31    -0.59 -1.24  0.31        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+21  B  (참고) 하락 뒤 공매도   3  19.0  14.0   -0.63 -3.21  2.37   -0.93 -0.07 -2.68  2.95    -0.08 -2.76  2.99        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+22  B  (참고) 하락 뒤 공매도   5  19.0  14.0   -1.43 -3.51  0.73   -1.73 -0.55 -2.36  1.48    -0.87 -2.68  1.12        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+23  B  (참고) 하락 뒤 공매도  10  19.0  14.0   -1.62 -4.26  1.40   -1.92 -0.02 -2.14  2.62     0.36 -2.02  3.19        NaN         NaN       NaN    NaN    NaN    NaN      NaN    NaN    NaN   NaN
+
+              채택     닫음  판정
+군 거래                       
+A 상승 뒤 매수  False  False  보류
+  하락 뒤 매수  False  False  보류
+B 상승 뒤 매수  False  False  보류
+  하락 뒤 매수  False  False  보류
+
+전체 판정: 보류(표본 부족)

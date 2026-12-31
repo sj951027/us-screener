@@ -1,0 +1,49 @@
+군,구분,종목,업종,거래대금_백만달러_20240801,가드통과일,거래일
+A,대장주,NVDA,Semiconductors,36976,606,606
+A,대장주,TSM,Semiconductors,3739,606,606
+A,대장주,ASML,Semiconductor Equipment & Materials,1591,606,606
+A,지정군,AMAT,Semiconductor Equipment & Materials,1431,606,606
+A,지정군,KLAC,Semiconductor Equipment & Materials,849,606,606
+A,지정군,LRCX,Semiconductor Equipment & Materials,1190,606,606
+A,지정군,MU,Semiconductors,2791,606,606
+A,지정군,STX,Computer Hardware,299,606,606
+A,지정군,WDC,Computer Hardware,500,606,606
+A,지정군,VRT,Electrical Equipment & Parts,819,606,606
+A,규칙군,SMCI,Computer Hardware,4696,606,606
+A,규칙군,AMAT,Semiconductor Equipment & Materials,1431,606,606
+A,규칙군,DELL,Computer Hardware,1275,606,606
+A,규칙군,LRCX,Semiconductor Equipment & Materials,1190,606,606
+A,규칙군,KLAC,Semiconductor Equipment & Materials,849,606,606
+A,규칙군,ANET,Computer Hardware,844,606,606
+A,규칙군,WDC,Computer Hardware,500,606,606
+A,규칙군,TER,Semiconductor Equipment & Materials,351,606,606
+A,규칙군,STX,Computer Hardware,299,606,606
+A,규칙군,ENTG,Semiconductor Equipment & Materials,253,606,606
+A,규칙군,HPQ,Computer Hardware,229,606,606
+A,규칙군,P,Computer Hardware,162,606,606
+A,규칙군,ONTO,Semiconductor Equipment & Materials,149,606,606
+A,규칙군,ACLS,Semiconductor Equipment & Materials,102,606,606
+A,규칙군,CAMT,Semiconductor Equipment & Materials,101,606,606
+B,대장주,MSFT,Software - Infrastructure,9391,606,606
+B,대장주,META,Internet Content & Information,8388,606,606
+B,대장주,GOOGL,Internet Content & Information,4507,606,606
+B,대장주,AMZN,Internet Retail,7721,606,606
+B,지정군,GEV,Specialty Industrial Machinery,517,606,606
+B,지정군,ETN,Specialty Industrial Machinery,870,606,606
+B,지정군,PWR,Engineering & Construction,268,606,606
+B,지정군,GLW,Electronic Components,499,606,606
+B,규칙군,ETN,Specialty Industrial Machinery,870,606,606
+B,규칙군,VRT,Electrical Equipment & Parts,819,606,606
+B,규칙군,CEG,Utilities - Independent Power Producers,648,606,606
+B,규칙군,VST,Utilities - Independent Power Producers,545,606,606
+B,규칙군,GEV,Specialty Industrial Machinery,517,606,606
+B,규칙군,SERV,Specialty Industrial Machinery,477,501,606
+B,규칙군,PH,Specialty Industrial Machinery,376,606,606
+B,규칙군,ITW,Specialty Industrial Machinery,277,606,606
+B,규칙군,PWR,Engineering & Construction,268,606,606
+B,규칙군,EMR,Specialty Industrial Machinery,262,606,606
+B,규칙군,IR,Specialty Industrial Machinery,243,606,606
+B,규칙군,CMI,Specialty Industrial Machinery,243,606,606
+B,규칙군,OTIS,Specialty Industrial Machinery,234,606,606
+B,규칙군,HUBB,Electrical Equipment & Parts,208,606,606
+B,규칙군,AME,Specialty Industrial Machinery,204,606,606

@@ -1,0 +1,32 @@
+diff --git a/.github/workflows/collect-data.yml b/.github/workflows/collect-data.yml
+index 2b8b83d..d80e02b 100644
+--- a/.github/workflows/collect-data.yml
++++ b/.github/workflows/collect-data.yml
+@@ -328,6 +328,7 @@ jobs:
+           US_DATA_DIR: ${{ github.workspace }}/us-screener-data
+           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
++          US_WATCHLIST: ${{ secrets.US_WATCHLIST }}   # v60: 내 보유 점검. 이 스텝에만 준다 · 'my:' 로 시작하는 한 줄(us_watchlist.py 머리말)
+           # v26: force_notify=1 일 때만 휴장일 가드를 무시하고 전송. 예전 조건(workflow_dispatch 면 항상 강제)을 두면
+           #   외부 크론 실행이 매일 강제 전송이 되어 휴장일에도 전날 순위가 나가고 '(수동 실행 · 재전송)' 표시가 붙는다.
+           # v33: us_notify_test.py 는 RUN_SRC(잡 첫 스텝이 GITHUB_ENV 에 적은 출처)도 읽는다 — external-cron 이 아니면 제목에 '(수동 실행)'.
+diff --git a/us_notify_test.py b/us_notify_test.py
+index 2a8998e..60e773e 100644
+--- a/us_notify_test.py
++++ b/us_notify_test.py
+@@ -645,7 +645,14 @@ def main():
+             print(notice)   # v51: 어떤 문구가 갔는지 로그에도 남긴다(종전엔 '전송: OK' 만 남았다)
+             send(notice)
+         return
+-    send(msg)
++    parts = [msg]
++    try:   # v60: '[내 보유] 점검'. 저장소와 로그가 공개라 위의 print(msg) 뒤, 보내기 직전에만 붙인다 — build_message() 안으로 옮기지 말 것
++        from us_watchlist import attach
++        parts = attach(msg, DATA_DIR, latest)
++    except Exception as e:
++        print(f"::warning::보유 점검 실패(비치명): {type(e).__name__}")
++    for part in parts:
++        send(part)
+ 
+ 
+ if __name__ == "__main__":

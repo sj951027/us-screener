@@ -191,6 +191,25 @@ def ledger_line():
     return [html.escape("⚠️ " + " · ".join(warn), quote=False)] if warn else []
 
 
+def mine_lines(ranked=None):
+    """v59: 지뢰 공시 배지(관측 · 점수 미반영) → 메시지에 덧붙일 줄 목록. 원장이 없거나 깨졌거나 새 소식이 없으면 [] — 문구가 종전과 한 글자도 다르지 않다.
+    ranked = 오늘 순위대로의 종목. 순위를 안 보내는 날(부분 수집 · 시세 없음 · 휴장)은 안 주며 저장된 최신 순위를 쓴다 — 원장은 그날도 돌고 소식은 한 번뿐이다."""
+    p = DATA_DIR / "us_events.db"
+    if not p.exists():
+        return []
+    try:
+        import us_mine_badges as M
+        ranks = M.ranks_from_db(OHLCV_DB) if ranked is None else {M.sym(s): r for r, s in enumerate(ranked, 1)}
+        own = M.read_owners(DATA_DIR / "us_fundamentals.db", ranks)
+        res = M.load(p, ranks, os.environ.get("US_SESSION_DATE", "").strip() or None, own)
+        linked = {t for _, codes in own.values() for t in codes}
+        print(f"지뢰배지: {res['status']} · {'CIK' if res.get('by_cik') else '티커'} 매칭 · 순위 {len(ranks):,}종목 중 CIK 없음 {len(set(ranks) - linked):,} · 새 소식 {len(res.get('news', ()))}")
+        return M.lines(res, ranks)
+    except Exception as e:
+        print(f"::warning::지뢰 배지 실패(비치명): {e}")
+        return []
+
+
 def db_health():
     """[v03 2026-08-22] 테이블별 행수 요약 한 줄 — '조용한 실패' 감시.
     배경: SEC 3종이 403으로 35회 연속 0행 적재였는데 워크플로는 전부 녹색이었다
@@ -400,7 +419,7 @@ def build_message():
         return "\n".join([
             "⚠️ <b>[US] 시세 부분 수집 의심</b>",
             f"최신 세션 {gone[-1]} 시세 0행(지수 봉은 있음) = 0% — 순위·점수 적재 생략.",
-            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone) + ledger_line()), gone[-1], True
+            "다음 실행에서 시세가 채워지면 자동 보충(v09). 같은 경고가 이틀 연속이면 price_repair_dates 로 복구."] + stale_line(all_dates + gone) + ledger_line() + mine_lines()), gone[-1], True
     dates = all_dates[-LOOKBACK:]
     if len(dates) >= 2:  # [v08] 완전성 게이트 — us_page_data 와 같은 기준(전일의 90%)
         n_t, n_p = counts[dates[-1]], baseline(counts, dates[-1])
@@ -410,7 +429,7 @@ def build_message():
                 "⚠️ <b>[US] 시세 부분 수집 의심</b>",
                 f"최신일 {dates[-1]} 심볼 {n_t:,} / 최근 기준 {n_p:,} = {n_t/n_p:.0%} (기준 {COMPLETENESS_MIN:.0%})",
                 "오늘 순위·점수 적재는 생략됨(반토막 유니버스 박제 방지). 로그의 '2차 수집' 줄 확인.",
-                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates) + ledger_line())
+                "다음 실행에서 시세가 채워지면 자동 보충(v09) — 사람 조치 불필요."] + stale_line(all_dates) + ledger_line() + mine_lines())
             return msg, dates[-1], True
     raw = pd.read_sql(
         "SELECT symbol,date,close,adj_close,volume FROM daily_ohlcv WHERE date>=?",
@@ -543,6 +562,8 @@ def build_message():
         lines.insert(0, ("⚠️ <b>점검 필요</b>: " + html.escape(" · ".join(h_warn), quote=False)) if h_warn else "✅ 수집·기록 점검 이상 없음")
     except Exception:
         pass
+    mines = mine_lines(score.index)   # v59
+    lines += [""] + mines if mines else []
     lines += ["", "⚠️ <b>매수신호 아님</b> — 검증 전 관측(in-sample 가설, 생존편향 미보정)"]
     return "\n".join(lines), ds[i], False
 
@@ -618,8 +639,9 @@ def main():
         print(f"⏭ 오늘 시세 없음(최신 {latest} ≠ 오늘 ET {today_et}) — 순위 전송 생략.")
         # [v08] 평일인데 오늘 시세가 없으면 한 줄만 보낸다 — 휴장일이면 정상, 아니면 수집 실패
         #   (리뷰 H4: 0행 수집일이 휴장일로 위장돼 아무도 몰랐던 구멍). 연 ~10회 휴장일 잡음은 감수.
-        if now_session.weekday() < 5:
-            notice = "\n".join([no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()] + ledger_line())   # v21 · v51(수동 실행 표시) · v55(원장 경고)
+        mines = mine_lines()   # v59: 주말 세션(금요일 실행이 실패해 토요일에 다시 돌린 날)에도 새 공시가 있으면 보낸다 — 다음 실행에서는 이미 본 것이 된다
+        if now_session.weekday() < 5 or mines:
+            notice = "\n".join([no_quote_notice(today_et, latest, index_dates_for(OHLCV_DB)) + run_label()] + ledger_line() + mines)   # v21 · v51(수동 실행 표시) · v55(원장 경고)
             print(notice)   # v51: 어떤 문구가 갔는지 로그에도 남긴다(종전엔 '전송: OK' 만 남았다)
             send(notice)
         return

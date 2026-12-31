@@ -478,6 +478,7 @@ class Listing(unittest.TestCase):
         self.assertEqual(w.q("SELECT accepted_at FROM event_ledger WHERE accession_no=?", a), [(f"{MON}T21:10:00.000Z",)])
 
     def test_424b5_is_offer_only(self):
+        """원장의 묶음은 OFFER 하나고 Form 4 원문 단계는 424B5 를 받지 않는다. v59 부터 424B5 앞부분은 다른 종류(mine_doc)로 따로 받는다(test_mine_badges_*.py)."""
         w = started()
         w.day(MON)
         w.file(1, "0000000001-26-000901", "424B5", MON, doc="d1.htm")
@@ -487,7 +488,8 @@ class Listing(unittest.TestCase):
         res, _, flag = w.run(TUE_RUN)
         self.assertEqual((flag, res["info"]["n_new"]), ("", {"F4": {"live": 1}, "8K": {"live": 1}, "OFFER": {"live": 2}}))
         self.assertEqual(w.q("SELECT DISTINCT event_type, form, item_codes FROM event_ledger WHERE event_type='OFFER'"), [("OFFER", "424B5", "")])
-        self.assertEqual((len(w.xml_paths()), w.q("SELECT COUNT(*) FROM fetch_queue")), (1, [(0,)]))
+        self.assertEqual(w.q("SELECT accession_no FROM form4_filing WHERE accession_no LIKE '0000000001-26-0009%'"), [])
+        self.assertEqual(w.q("SELECT kind, COUNT(*) FROM fetch_queue GROUP BY 1"), [("mine_doc", 2)])      # 본문이 없어(404) 남은 것. Form 4 대기열에는 없다
 
     def test_424b5_does_not_hide_missing_forms(self):
         """직전 영업일에 424B5 만 있고 Form 4 · 8-K 가 없으면 '휴무'도 '정상'도 아니다."""

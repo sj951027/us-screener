@@ -7,12 +7,13 @@ us_event_ledger_collector.py — 일별 공시 사건 원장(us_events.db) 수�
 하는 일(관측 전용 — 점수·순위에 닿지 않는다):
   1) submissions.zip(전 회사 제출 이력 묶음)을 받아 상장 회사의 대상 양식 목록을 '처음 본 시각'과 함께 덧붙인다.
   2) 새로 본 Form 4 · 5 의 원문(XML)을 대기열에서 꺼내 받는다 — 점수 유니버스 종목 먼저, 초당 5회, 예산 600초.
-  3) 주간 earnings_events 와 8-K 목록을 대조한다.
+  3) 유니버스 회사의 424B5 앞 128KB 를 받아 종류를 적고(us_offer_docs, v59), 지뢰 배지를 us_mines.json 에 남긴다(us_mine_badges, v59).
+  4) 주간 earnings_events 와 8-K 목록을 대조한다.
   하지 않는 것: 분기 묶음(insider_tx)과의 분기 대조(SPEC §5-1) — 2026q4 파일이 나올 때 research/ 스크립트로 한다. insider_tx 의 주식수 · 단가는 소수 둘째 자리까지라 반올림해 견줘야 한다.
 SPEC 보다 엄하게 한 것(2026-12-27 독립 검토에서 재현된 구멍): settle() 의 확정일 규칙 둘 · 원문을 못 받은 것(404 등)도 실패 알림에 넣음 · 형식이 틀린 목록 행은 그 행만 빼고 알림.
 
 지키는 것:
-  - 기존 DB(us_fundamentals.db · us_ohlcv.db)는 mode=ro 로만 연다. 쓰는 파일은 us_events.db 하나다.
+  - 기존 DB(us_fundamentals.db · us_ohlcv.db)는 mode=ro 로만 연다. 쓰는 DB 는 us_events.db 하나다(us_mines.json 은 거기서 다시 만들 수 있는 사본이다).
   - 목록 · 실행 기록 · 대기열은 한 트랜잭션이다. 원문 단계에서 죽어도 처음 본 시각과 확정일이 남는다.
   - 덧붙이기 전용 표 9개는 DB 잠금 27개로 지키고, 매 실행 시작 때 표 정의 · 잠금 · 지난 실행의 행수를 검사한다(audit).
   - 중복은 DB 잠금이 무시하고 형식 위반은 오류로 드러난다 — 그래서 평범한 INSERT 만 쓴다.
@@ -86,7 +87,7 @@ FORM_TYPE = {f: t for t, forms in {
     "OTHER": ("6-K", "6-K/A", "10-K", "10-K/A", "10-Q", "10-Q/A", "144", "144/A", "SCHEDULE 13D", "SCHEDULE 13D/A"),
 }.items() for f in forms}
 CORE = {"F4", "8K"}               # 영업일이면 반드시 있어야 하는 묶음
-XML_TYPES = {"F4", "F5"}          # 원문까지 받는 묶음(424B5 등은 목록까지만)
+XML_TYPES = {"F4", "F5"}          # 이 파일이 원문까지 받는 묶음(424B5 는 us_offer_docs 가 유니버스 회사의 앞부분만)
 
 _DATE = "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
 _TS = _DATE + "T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z"
@@ -909,12 +910,12 @@ def add_step(con, run_id, step, clock, done, left, failed, note):
         con.execute("INSERT INTO ledger_run_step VALUES (?,?,?,?,?,?,?)", (run_id, step, iso(clock()), done, left, failed, json.dumps(note, ensure_ascii=False)))
 
 
-def queue_overdue(con):
-    """아직 시도 중인 원문 가운데 넣은 실행까지 세어 QUEUE_MAX_RUNS 번을 넘긴 것의 수."""
+def queue_overdue(con, kind="form4_xml"):
+    """아직 시도 중인 그 종류의 원문 가운데 넣은 실행까지 세어 QUEUE_MAX_RUNS 번을 넘긴 것의 수. 종류를 가르지 않으면 밀린 424B5 본문(mine_doc)이 Form 4 경고로 섞인다."""
     runs = sorted(r for (r,) in con.execute("SELECT listed_at FROM ledger_run"))
     if len(runs) <= QUEUE_MAX_RUNS:
         return 0
-    return con.execute("SELECT COUNT(*) FROM fetch_queue WHERE status='pending' AND queued_at<=?", (runs[-QUEUE_MAX_RUNS - 1],)).fetchone()[0]
+    return con.execute("SELECT COUNT(*) FROM fetch_queue WHERE kind=? AND status='pending' AND queued_at<=?", (kind, runs[-QUEUE_MAX_RUNS - 1])).fetchone()[0]
 
 
 # ── 대조 ──────────────────────────────────────────────────────────
@@ -1062,6 +1063,13 @@ def collect(data_dir, sec, clock=utcnow, tmp_dir=None, with_index=False, budget=
         if x:
             report_forms(x)
             blocked = x["stop"] == "blocked"
+
+        def offer_docs():       # 424B5 앞 128KB → 발췌 · 판정(event_text). 여기서 부르면 모듈이 없거나 깨져도 이 단계만 실패한다
+            import us_mine_badges as B
+            import us_offer_docs as S
+            return S.run(con, sec, run_id, B.owners(fund, load_universe(data_dir / "us_ohlcv.db")), info["settled"], clock, max(0, min(S.BUDGET_S, STEP_LIMIT_S - (sec.mono() - t0))))
+        y = None if blocked else stage("424B5 본문 단계", offer_docs)
+        blocked = blocked or bool(y) and y["stop"] == "blocked"
         old = queue_overdue(con)
         if old:
             warn(f"원문 대기열이 밀림 — {old}건이 실행 {QUEUE_MAX_RUNS}번을 넘김")
@@ -1072,6 +1080,15 @@ def collect(data_dir, sec, clock=utcnow, tmp_dir=None, with_index=False, budget=
             print("  일별 색인 대조 생략 — SEC 가 요청을 막은 실행")
         elif with_index:
             print(f"  일별 색인 대조: {stage('일별 색인 대조', lambda: check_index(con, sec, set(mapping), info, run_id, clock))}")
+
+        def badges():           # 알림에서 빠지는 확실한 채권까지 모두 남기는 기록 — 정본 tar 에 함께 올라간다
+            import us_mine_badges as B
+            ranks = B.ranks_from_db(data_dir / "us_ohlcv.db")
+            res = B.load(data_dir / "us_events.db", ranks, None, B.read_owners(data_dir / "us_fundamentals.db", ranks))
+            wrote = B.write_json(res, data_dir / "us_mines.json")
+            print(f"  지뢰 배지 {res['status']}: 종목 {len(res.get('badges', ()))} · us_mines.json {'씀' if wrote else '그대로'}")
+        if sec.mono() - t0 < STEP_LIMIT_S:
+            stage("지뢰 배지 기록", badges)
         total = counts(con)
         print(f"💾 공시원장 {total['event_ledger']:,}행 · Form 4 상세 {total['form4_filing']:,}건 · 관측 전용(점수 미투입)")
         return dict(run_id=run_id, info=info, forms=x, weekly=w)

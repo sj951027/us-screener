@@ -4,4 +4,5 @@
 requests==2.34.2
 pandas==3.0.5
 lxml==6.1.3
+beautifulsoup4==4.14.3   # v59: us_offer_docs 가 직접 쓴다(전에는 yfinance 를 따라 들어왔다)
 yfinance==1.7.0

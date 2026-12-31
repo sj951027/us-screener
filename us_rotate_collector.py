@@ -119,6 +119,7 @@ def main():
     have_sector = {s for (s,) in con.execute(
         "SELECT symbol FROM sector_cache WHERE sector IS NOT NULL")}
     ok = fail = n_sec = 0
+    n_ask = n_ans = 0   # v57: 업종을 물은 종목 수 · 야후가 답한 수(quoteType 이 있으면 답한 것 — 우선주·펀드처럼 업종이 원래 없는 종목과 거부를 가른다)
     rows, sec_rows = [], []
     for s in batch:
         try:
@@ -135,8 +136,10 @@ def main():
                 fail += 1
             # 섹터: 캐시에 없는 심볼만 1회 조회 (실패는 다음 바퀴 재시도)
             if s not in have_sector:
+                n_ask += 1
                 try:
                     info = t.info
+                    n_ans += bool(info.get("quoteType"))
                     sec = (info.get("sector") or "").strip()
                     ind = (info.get("industry") or "").strip()
                     if sec:
@@ -172,10 +175,12 @@ def main():
     con.commit()
     n, nd = con.execute(
         "SELECT COUNT(*), COUNT(DISTINCT symbol) FROM valuation_rotate").fetchone()
-    nsec = con.execute("SELECT COUNT(*) FROM sector_cache").fetchone()[0]
+    nsec, sec_last = con.execute("SELECT COUNT(*), MAX(updated) FROM sector_cache").fetchone()
+    if n_ask and not n_ans:   # 전부 거부 — 종전엔 '섹터 캐시 …(+0)' 로만 남아 새로 받을 업종이 없는 날과 같아 보였다(실측 2026-11-18 ~ 12-30)
+        print(f"::warning::업종 조회 {n_ask}종목 전부 거부(야후 크럼 의심) — 업종 캐시는 {sec_last or '-'} 뒤로 그대로. 업종이 빈 종목은 us_mus_v1_ind 후보에서 빠진다")
     con.close()
     print(f"완료: 성공 {ok} · 실패 {fail}(다음 바퀴 재시도). "
-          f"누적 {n:,}행/{nd:,}심볼 · 섹터 캐시 {nsec:,}(+{n_sec}).")
+          f"누적 {n:,}행/{nd:,}심볼 · 섹터 캐시 {nsec:,}(+{n_sec}) · 업종 조회 {n_ask}종목 중 응답 {n_ans}.")
 
 
 if __name__ == "__main__":

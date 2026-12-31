@@ -8,8 +8,9 @@ v26 부터 수집(collect-us-data)은 cron-job.org 가 workflow_dispatch 를 불
 (v26 에서 GitHub schedule 을 없앤 이유).
 
 판정: '지금 − GRACE_MIN' 이전의 가장 최근 예정 시각(EXPECT_UTC, 화~토)을 구하고, 그 시각(− EARLY_MIN) 뒤에 만들어진(또는 다시 실행된)
-  collect-data.yml 실행이 하나라도 있으면 정상. 출처(external-cron·manual)와 성공 여부는 보지 않는다 — 실행이 생겼다면
-  실패는 그 워크플로의 실패 알림이 맡고, 수동 실행으로 메웠다면 조치가 끝난 것이다.
+  collect-data.yml 실행 가운데 성공했거나 아직 돌고 있는 것(시작 뒤 ACTIVE_MAX_MIN 안)이 하나라도 있으면 정상. 출처(external-cron·manual)는 보지 않는다.
+  실행은 있는데 전부 끝까지 못 갔으면(startup_failure · 대기 중 취소 · 러너 끊김 · 오래 대기 …) 그 결론을 적어 알린다 — 이런 실행은
+  워크플로 안의 'Failure alert' 스텝까지 가지 못해 스스로는 알리지 못한다.
   미국 휴장일에도 외부 크론은 부르므로(수집 쪽이 '시세 없음'으로 처리) 휴장일 달력은 필요 없다.
 
 돌리는 곳: .github/workflows/watch-cron.yml (GitHub schedule). GitHub schedule 은 늦게 올 수 있다(이 저장소 12월 실측 11~22시간) —
@@ -45,6 +46,7 @@ EARLY_MIN = 5          # 예정 시각보다 이만큼 일찍 만들어진 실�
 # 그 세션의 옵션·추정치 스냅샷을 수동 실행으로 살릴 수 있는 한계 = 미국 동부 09:00 (collect-data.yml 의 WF_ROLLOVER_H=9 와 같은 값).
 #   그 뒤에 시작한 실행은 다음 세션으로 판정돼 스냅샷을 건너뛴다.
 ROLLOVER_ET_H = 9
+ACTIVE_MAX_MIN = 240   # v57: 안 끝난 실행을 '도는 중'으로 봐 주는 시간 — 잡 한도 180분(collect-data.yml timeout-minutes) + 러너 대기 여유
 RUNS_PER_PAGE = 30     # 최근 실행 몇 개를 읽을지 — 하루 1~4회라 한 주치 이상
 
 
@@ -64,6 +66,25 @@ def judge(now, run_times):
     exp = last_expected(now)
     start = exp - dt.timedelta(minutes=EARLY_MIN)
     return exp, sorted(t for t in run_times if t >= start)
+
+
+def run_state(now, started, status, conclusion):
+    """실행 한 건 → 'ok'(성공) · 'active'(도는 중) · 그 밖은 사람이 볼 말(끝까지 못 간 까닭)."""
+    if status == "completed":
+        return "ok" if conclusion == "success" else (conclusion or "결론 없음")
+    age = int((now - started).total_seconds() // 60)
+    return "active" if age <= ACTIVE_MAX_MIN else f"{status or '상태 없음'} {age // 60}시간째"
+
+
+def build_stuck_alert(now, exp, bad):
+    """예정 뒤 실행은 있는데 전부 끝까지 못 간 경우의 문구. bad = [(시각, 까닭)]."""
+    dl = rescue_deadline(exp)
+    lines = [f"⚠️ [US] 예정 {exp:%m-%d %H:%M} UTC 뒤 collect-us-data 실행 {len(bad)}개가 모두 끝까지 가지 못함 — "
+             + " · ".join(f"{t:%m-%d %H:%M} {why}" for t, why in bad),
+             "실행 안의 실패 알림이 이미 왔으면 같은 일이다. 안 왔으면 알림 스텝까지 못 간 것이니 Actions 로그를 본다."]
+    if dl and now < dl:
+        lines.append(f"{dl:%H:%M} UTC(미국 동부 09:00) 전에 수동 실행하면 그 세션의 옵션·추정치 스냅샷을 살린다.")
+    return "\n".join(lines)
 
 
 def rescue_deadline(exp):
@@ -104,8 +125,8 @@ def run_time(x):
     return max(ts) if ts else None
 
 
-def fetch_run_times():
-    """collect-data.yml 최근 실행들의 시각(UTC, run_time) 목록 — GitHub REST API(읽기 전용)."""
+def fetch_runs():
+    """collect-data.yml 최근 실행들의 [(시각(UTC, run_time), status, conclusion)] — GitHub REST API(읽기 전용)."""
     repo = os.environ["GITHUB_REPOSITORY"]
     req = urllib.request.Request(
         f"https://api.github.com/repos/{repo}/actions/workflows/{WORKFLOW_FILE}/runs?per_page={RUNS_PER_PAGE}",
@@ -115,7 +136,7 @@ def fetch_run_times():
         req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=30) as r:
         runs = json.loads(r.read().decode("utf-8")).get("workflow_runs", [])
-    return [t for t in map(run_time, runs) if t is not None]
+    return [(t, x.get("status"), x.get("conclusion")) for x in runs if (t := run_time(x)) is not None]
 
 
 def send(msg):
@@ -145,25 +166,27 @@ def main():
     dry = a.dry_run or os.environ.get("WATCH_DRY_RUN", "").strip() == "1"
     now = dt.datetime.now(UTC)
     try:
-        times = fetch_run_times()
+        runs = fetch_runs()
     except Exception as e:
         print(f"::error::❌ 실행 목록을 읽지 못했다({type(e).__name__}: {e}) — 판정 불가")
         if not dry:
             send(f"⚠️ [US] 외부 크론 감시가 실행 목록을 읽지 못했다({type(e).__name__}) — 판정 불가. Actions 탭의 watch-external-cron 로그 확인")
         return 1
+    times = [t for t, _, _ in runs]
     exp, seen = judge(now, times)
     print(f"지금 {now:%Y-%m-%d %H:%M} UTC · 예정 {exp:%Y-%m-%d %H:%M} UTC · 그 뒤 실행 {len(seen)}개"
           + (f"(첫 실행 {seen[0]:%m-%d %H:%M:%S})" if seen else "") + f" · 읽은 실행 {len(times)}개")
-    if seen:
+    states = sorted((t, run_state(now, t, s, c)) for t, s, c in runs if t in seen)
+    if any(w in ("ok", "active") for _, w in states):
         print("✅ 외부 크론 정상 — 예정 시각 뒤에 실행이 있다.")
         return 0
-    msg = build_alert(now, exp, max(times) if times else None)
+    msg = build_stuck_alert(now, exp, states) if seen else build_alert(now, exp, max(times) if times else None)
     print(msg)
     if dry:
         print("(dry-run — 알림을 보내지 않았다)")
         return 0
     send(msg)
-    print("::error::❌ 외부 크론 무응답 의심 — 예정 시각 뒤에 collect-us-data 실행이 없다")
+    print("::error::❌ " + ("예정 시각 뒤의 collect-us-data 실행이 끝까지 가지 못했다" if seen else "외부 크론 무응답 의심 — 예정 시각 뒤에 collect-us-data 실행이 없다"))
     return 1
 
 

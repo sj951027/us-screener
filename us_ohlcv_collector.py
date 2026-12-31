@@ -138,6 +138,7 @@ SLEEP_BETWEEN = 1.0   # 배치 간 대기(초)
 REPAIR_CAP = 200      # 회당 재조정(전체 재수집) 심볼 상한 — 남은 건 다음 실행이 처리
 DIV_RESERVE = 50      # v15: 회당 배당 재조정 최소 슬롯(상한의 1/4) — 절벽이 상한을 독점해 배당 1,304건이 3주간 시도 0(실측 09-27)
 GIVE_UP_ATTEMPTS = 6  # v08: 재조정 시도 상한(배치 예외도 세므로 3→6)
+MISS_LOOKBACK = 5     # v57: 최신일 결측 판정의 대상 = 직전 이 거래일 수 안에 봉이 있던 종목
 LOW_YIELD_FRAC = 0.9  # v10: 최신일 수집 심볼 / 대상 — 이 미만이면 ⚠️ + 사유 집계 상세 출력(page_data 게이트와 같은 기준)
 from us_calendar import STRAY_FRAC  # noqa: E402  v18: 잔행 판정 기준은 us_calendar 한 곳(값 0.1 그대로)
 # v10 계측 출력 크기 — 로그가 길어지지 않게 상한을 둔다
@@ -856,7 +857,9 @@ def missing_latest(con, symbols):
         return None, None, [], 0
     d_t, d_p = real[0], real[1]
     have = {s for (s,) in con.execute("SELECT symbol FROM daily_ohlcv WHERE date=?", (d_t,))}
-    prev = {s for (s,) in con.execute("SELECT symbol FROM daily_ohlcv WHERE date=?", (d_p,))}
+    # 직전 하루만 보면 이틀째 못 받은 종목이 분모에서 빠져 '정상'이 된다(실측 SNDK: 20261222 · 20261223 두 세션 결손) → 직전 MISS_LOOKBACK 거래일 중 하루라도 봉이 있으면 대상
+    back = real[1:1 + MISS_LOOKBACK]
+    prev = {s for (s,) in con.execute(f"SELECT DISTINCT symbol FROM daily_ohlcv WHERE date IN ({','.join('?' * len(back))})", back)}
     want = set(symbols) & prev
     return d_t, d_p, sorted(want - have), len(want)
 
@@ -1849,7 +1852,9 @@ def main():
                 q = sorted(miss)
                 print(f"    결측 예시: {', '.join(q[:SAMPLE_SYMS])} … {', '.join(q[-SAMPLE_SYMS:])}")
             elif d_t:
-                print(f"최신일 {d_t} 수집 {n_have:,}/{n_want:,}심볼 — 정상")
+                plain = [s for s in miss if "-" not in s]   # 하이픈 붙은 코드(우선주)는 매일 약 270개가 늦는다 — 이름은 보통 코드만
+                print(f"최신일 {d_t} 수집 {n_have:,}/{n_want:,}심볼 — 기준({LOW_YIELD_FRAC:.0%}) 통과 · 봉 없음 {len(miss):,}종목"
+                      + (f"(하이픈 없는 코드 {len(plain)}: {', '.join(plain[:2 * SAMPLE_SYMS])})" if plain else ""))
         except Exception as e:
             print(f"  ⚠️ 수확량 점검 실패(비치명): {e}")
 

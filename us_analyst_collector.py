@@ -76,6 +76,11 @@ SNAP_COMPLETE_MIN = 0.95
 # v38: 2차 수집에서 연속 이만큼 못 받으면 아직 막혀 있는 것으로 보고 그만둔다(옵션 v30 의 SECOND_PASS_GIVEUP 과 같은 값).
 #   근거(같은 51일): 정상일에 원래 추정치가 없어 비는 종목은 대상 514 안팎 중 1~4개 — 20연속은 차단이 이어진다는 뜻.
 SNAP_SECOND_PASS_GIVEUP = 20
+# v57: 내용이 새로운지 — 앞 세션과 견줘 현재 추정(eps_cur)이 바뀐 행의 비율. 이보다 작은 세션이 이틀 이어지면 알린다.
+#   근거(정본 12-30 판, 55개 비교): 20261104 0.04 · 20261224 0.03 · 20261228 0.03 · 20261229 0.02, 그다음이 20261127 0.07 · 20261105 0.08, 나머지는 0.12 이상.
+#   같은 자료에서 고른 값이라 연말처럼 조용한 때 거짓 알림이 날 수 있다. 하루만 낮은 날은 줄만 남긴다. 겹치는 행이 적은 날(부분 수집)은 판단하지 않는다.
+EPS_MOVED_MIN = 0.05
+MOVED_MIN_ROWS = 1000
 # v43: 크럼이 거부될 때 새 세션으로 다시 받아 보는 간격(초)과 대기 횟수. 근거(위 실행 9개): 순환 수집 뒤 1~2분에는 5회 모두 거부,
 #   10~15분 뒤에는 4회 모두 정상 — 그 사이 어디서 풀리는지는 모른다. 3분 30초 간격 5번이면 17분 30초까지 본다(사용자 지정 12-24: 3~4분 간격 · 총 18~20분 안쪽).
 #   워크플로의 이 스텝 제한은 45분 — 대기 17.5분 + 수집 예산 BUDGET_SEC 20분 + 여유.
@@ -429,6 +434,29 @@ def snap_held(con, today8):
     return {s for (s,) in con.execute("SELECT DISTINCT symbol FROM eps_snapshot WHERE date=?", (today8,))}
 
 
+def moved_share(con, day8):
+    """v57: 앞 세션과 겹치는 행 중 바뀐 비율 → (앞 세션, 겹치는 행 수, 현재 추정이 바뀐 비율, 상향·하향 건수 4열이 바뀐 비율). 견줄 것이 없으면 None. 읽기만 한다.
+    왜: 받은 종목 수는 정상인데 내용이 거의 그대로인 날도 '성공 510' 으로만 남았다(건수 4열은 몇 주씩 멈춰 있기도 하다)."""
+    prev = con.execute("SELECT MAX(date) FROM eps_snapshot WHERE date<?", (day8,)).fetchone()[0]
+    if not prev:
+        return None
+    n, cur, cnt = con.execute("""SELECT COUNT(*), SUM(a.eps_cur IS NOT b.eps_cur),
+                                         SUM(a.up7 IS NOT b.up7 OR a.up30 IS NOT b.up30 OR a.down7 IS NOT b.down7 OR a.down30 IS NOT b.down30)
+                                  FROM eps_snapshot a JOIN eps_snapshot b ON b.date=? AND b.symbol=a.symbol AND b.period=a.period WHERE a.date=?""", (prev, day8)).fetchone()
+    return (prev, n, cur / n, cnt / n) if n else None
+
+
+def still_days(con, day8):
+    """day8 부터 거꾸로, 현재 추정이 거의 안 바뀐(EPS_MOVED_MIN 미만) 세션이 몇 개 이어지나(최대 2까지만 센다)."""
+    k = 0
+    while k < 2:
+        m = moved_share(con, day8)
+        if not m or m[1] < MOVED_MIN_ROWS or m[2] >= EPS_MOVED_MIN:
+            break
+        k, day8 = k + 1, m[0]
+    return k
+
+
 def snapshot_step(con, target, fetch, today8, t0, confirm, started):
     """v38: ① 스냅샷 한 단계 — 건너뛰기·이어받기 판단, 1차·2차 수집, 로그·실패 알림, run_log 에 적을 값까지.
     target = 이번 세션의 대상 종목(휴장일 가드에 걸린 실행은 run() 이 이 함수를 부르지 않는다).
@@ -486,6 +514,13 @@ def snapshot_step(con, target, fetch, today8, t0, confirm, started):
         print(f"::error::❌ 애널리스트 스냅샷 {today8} 보유 {n_in}/{n_t} = {n_in / n_t:.1%} < {SNAP_COMPLETE_MIN:.0%} — 이 날짜분 결손(소급 불가). "
               f"같은 세션을 다시 돌리면 없는 종목만 받는다")
         _soft_fail("ANALYST")
+    m = moved_share(con, today8) if ok_s else None
+    if m:
+        print(f"  [추정치 변화] 앞 세션 {m[0]} 대비 현재 추정이 바뀐 행 {m[2]:.1%} · 상향·하향 건수가 바뀐 행 {m[3]:.1%} (겹치는 {m[1]:,}행)")
+        if still_days(con, today8) >= 2:
+            print(f"::error::❌ 애널리스트 스냅샷 {today8} — 현재 추정이 이틀째 거의 그대로({m[2]:.1%} < {EPS_MOVED_MIN:.0%}). 연휴가 아니면 야후가 옛 자료를 주는 것으로 의심"
+                  "(받은 값은 그대로 둔다 — 이 날짜를 '변경 없음'으로 읽지 않는다)")
+            _soft_fail("ANALYST")
     return out
 
 

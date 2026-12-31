@@ -306,6 +306,24 @@ def missing_bars(prev_ranked, close_today):
     return note, [f"직전 순위 {MISSING_RANK_MAX} 안 {len(top)}종목 당일 봉 없음: {', '.join(top[:TOP_N])}{more} — 오늘 점수에서 빠짐(시세 미수신 또는 상장폐지·종목코드 변경)"]
 
 
+def industry_gaps(day):
+    """v57: 업종이 비어 us_mus_v1_ind 후보에 들 수 없는 종목 → 경고 목록. 순위 MISSING_RANK_MAX 안만 이름을 올린다(그 밖의 빈칸은 대부분 업종이 원래 없는 ETN·우선주).
+    업종 캐시(sector_cache)는 시총 순환 단계가 채우는데, 야후가 거부하면 조용히 +0 으로 끝난다."""
+    c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
+    try:
+        top = [f"{s}({r}위)" for s, r in c.execute(
+            "SELECT symbol, rank FROM score_daily WHERE model='us_mus_v0' AND date=? AND rank<=? AND (industry IS NULL OR industry='') ORDER BY rank",
+            (day, MISSING_RANK_MAX))]
+        last = c.execute("SELECT MAX(updated) FROM sector_cache").fetchone()[0]
+    except sqlite3.OperationalError:   # 표·열이 아직 없는 DB
+        return []
+    finally:
+        c.close()
+    if not top:
+        return []
+    return [f"업종 없음 {len(top)}종목(순위 {MISSING_RANK_MAX} 안): {', '.join(top[:TOP_N])} — us_mus_v1_ind 후보에서 빠짐, 업종 캐시 마지막 갱신 {last or '없음'}"]
+
+
 def status_header():
     """v32: '관측 현황' 제목 줄 — 판정이 끝난 라운드는 진행 표시 대신 결과 한 줄(OOS_VERDICT)."""
     if OOS_VERDICT:
@@ -321,6 +339,38 @@ def oos_tag(k_oos):
     if k_oos > OOS_LEN:
         return f"OOS D{OOS_LEN}/{OOS_LEN} 완료(판정 대기)"
     return f"OOS D{k_oos}/{OOS_LEN}"
+
+
+DROP_LOOKBACK = 5   # v57: 직전 이 세션 수 안에 점수가 있던 종목만 본다(신규 상장 · 이력 부족은 원래 점수가 없다)
+
+
+def dropped_members(C, ds, i):
+    """S&P500 · NDX100 구성 종목이 봉이 비어 오늘 점수에서 빠졌으면 이름과 까닭 → 경고 목록. C = 수정 종가 표(종목 × 거래일), ds[i] = 오늘.
+    missing_bars 는 '직전 세션 봉이 있던 종목의 당일 봉'만, 200위 안만 이름을 올린다. 그래서 (가) 이틀째 빠진 종목 (나) 당일 봉은 있는데 모멘텀 기준일
+    (21 · 252거래일 전) 봉이 빈 종목이 안 보였다(실측 SNDK: 11~12월 9세션 점수 없음). 가드(가격 · 변동)로 빠진 것은 정상이라 적지 않는다."""
+    if not SEED_DB.exists() or i < 252:
+        return []
+    s = sqlite3.connect(f"file:{SEED_DB}?mode=ro", uri=True)
+    c = sqlite3.connect(f"file:{OHLCV_DB}?mode=ro", uri=True)
+    try:
+        mem = {x.replace(".", "-") for (x,) in s.execute(
+            "SELECT DISTINCT m.symbol FROM index_membership m WHERE m.date=(SELECT MAX(date) FROM index_membership WHERE idx=m.idx)")}
+        q = "SELECT symbol, rank FROM score_daily WHERE model='us_mus_v0' AND date=?"
+        now = dict(c.execute(q, (ds[i],)))
+        had = {}
+        for d in ds[i - DROP_LOOKBACK: i]:
+            had.update(c.execute(q, (d,)))     # 뒤 세션이 앞 세션을 덮는다 = 가장 최근 순위
+    except sqlite3.OperationalError:
+        return []
+    finally:
+        s.close()
+        c.close()
+    out = []
+    for x in sorted((mem & set(had)) - set(now), key=had.get) if now else []:
+        empty = [name for name, k in (("당일", i), ("21거래일 전", i - 21), ("252거래일 전", i - 252)) if x not in C.index or pd.isna(C.at[x, ds[k]])]
+        if empty:
+            out.append(f"{x}({had[x]}위 · {'·'.join(empty)} 봉 없음)")
+    return [f"지수 구성 종목 {len(out)}개가 오늘 점수에서 빠짐: {', '.join(out[:TOP_N])}"] if out else []
 
 
 def run_label():
@@ -478,8 +528,13 @@ def build_message():
             m_note, m_warn = missing_bars([s for s in rank_at(i - 1).index if s not in left] if i > 252 else [], RAWC[ds[i]])
             h_line += m_note
             h_warn += m_warn
+            h_warn += industry_gaps(ds[i])
         except Exception as e:
             print(f"::warning::당일 봉 없는 종목 점검 실패(비치명): {e}")
+        try:
+            h_warn += dropped_members(C, ds, i)
+        except Exception as e:
+            print(f"::warning::점수에서 빠진 지수 구성 종목 점검 실패(비치명): {e}")
         lines += ["", h_line]
         lines.insert(0, ("⚠️ <b>점검 필요</b>: " + html.escape(" · ".join(h_warn), quote=False)) if h_warn else "✅ 수집·기록 점검 이상 없음")
     except Exception:

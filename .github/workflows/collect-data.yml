@@ -258,7 +258,7 @@ jobs:
           git add docs/data/us_tilt.csv 2>/dev/null || true
           git add docs/data/us_history.json 2>/dev/null || true   # v20: 모델별 과거 기록·등락(us_history.html)
           # v21: 동시에 대기하던 실행이 먼저 페이지를 갱신했으면(충돌) 이번 커밋은 버리고 넘어간다 — 정본 업로드는 계속
-          git diff --cached --quiet || (git commit -m "data: us_latest 자동 갱신" && { git pull --rebase || { git rebase --abort; echo "::warning::다른 실행이 먼저 페이지를 갱신 — 이번 페이지 커밋 생략"; exit 0; }; } && git push)
+          git diff --cached --quiet || (git commit -m "data: us_latest 자동 갱신" && { git pull --rebase || { if [ -d "$(git rev-parse --git-path rebase-merge)" ]; then git rebase --abort; echo "::warning::다른 실행이 먼저 페이지를 갱신 — 이번 페이지 커밋 생략"; exit 0; fi; echo "::error::❌ 페이지 올리기 전 git pull 실패(충돌 아님) — 오늘 페이지가 갱신되지 않음"; exit 1; }; } && git push)
 
       # v55 2026-12-29: 일별 공시 원장(us_events.db) — 관측 전용 · 점수 미투입. SEC 는 시각에 민감하지 않아 야후 단계 뒤에 둔다(DESIGN_form4_8k_daily_collector §3-2).
       #   비치명이다: 무슨 일이 나도 시세 · 점수 · 정본 업로드는 그대로 간다. 쓰기 전에 직전 원장을 따로 남기고(남기지 못하면 수집하지 않는다), 다음 스텝이 필요하면 되돌린다.
@@ -359,6 +359,6 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+          curl -fsS --retry 3 --max-time 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
-            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무 ' || '' }}${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+            -d text="❌ [US] collect-us-data ${{ job.status == 'success' && '(일부 단계 실패 · 정본 업로드는 정상)' || job.status }} — 정본 업로드 ${{ steps.upload.outcome || '미실행' }} · 점수·페이지 ${{ steps.page_data.outcome || '-' }} · 페이지 푸시 ${{ steps.pages.outcome || '-' }} · 옵션 ${{ steps.options.outcome || '-' }} · 애널리스트 ${{ steps.analyst.outcome || '-' }} · 공시원장 ${{ steps.ledger.outcome || '-' }}/${{ steps.ledger_check.outcome || '-' }} · 알림 ${{ steps.notify.outcome || '-' }} · 삼킨 실패 ${{ env.SOFT_FAIL_PAGE && '점수·페이지 ' || '' }}${{ env.SOFT_FAIL_NOTIFY && '알림 ' || '' }}${{ env.SOFT_FAIL_OPTIONS && '옵션 ' || '' }}${{ env.SOFT_FAIL_ANALYST && '애널리스트 ' || '' }}${{ env.SOFT_FAIL_SEED && '상장목록·지수구성 ' || '' }}${{ env.SOFT_FAIL_XBRL && '재무 ' || '' }}${{ env.SOFT_FAIL_LEDGER && '공시원장' || '' }}${{ env.LEDGER_GUARD && format('({0})', env.LEDGER_GUARD) || '' }} · 시세 복구 ${{ steps.price_repair.outcome || '-' }} · 출처 ${RUN_SRC:-unknown} — 로그: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || { echo "::error::❌ 실패 알림을 텔레그램으로 보내지 못함 — 이 실행을 빨갛게 남긴다"; exit 1; }

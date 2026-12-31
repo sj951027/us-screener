@@ -72,6 +72,9 @@ EMPTY_RETRY_PAUSE_SEC = 1.0   # v08: 빈 응답 직후 같은 종목을 한 번 
 SECOND_PASS_GIVEUP = 20
 # v33: 완주율(받은 종목 / 대상) 기준. 종전 '결손 많음' 경고 줄에 숫자로 박혀 있던 0.8 에 이름을 붙이고, 같은 세션 재실행을 건너뛸지도 이 값으로 정한다.
 COMPLETE_MIN = 0.8
+# v57: 같은 세션을 '이미 있음'으로 건너뛰는 기준 — 알림 기준(COMPLETE_MIN)과 나눈다. 0.8~0.95 인 날은 알리지는 않되, 새벽 실행이 없는 종목만 이어받는다.
+#   근거(정본 12-30 판 snapshot_log 76세션): 이 띠에 든 20세션 중 16세션은 그날 모델 상위 50종목이 통째로 비어 있었다(마지막 20261204). 추정치의 SNAP_COMPLETE_MIN 과 같은 값.
+SKIP_MIN = 0.95
 # v41: 저녁 분리 수집
 TERM_TARGETS = (30, 60)       # 고정 만기 지표의 목표 남은 일수(사용자 확정 2026-12-22)
 TERM_DTE_MAX = 120            # 60일을 끼울 뒤쪽 만기를 찾는 상한 — 이 용도에만 쓴다(option_daily 의 만기 창 5~75일은 그대로)
@@ -150,12 +153,12 @@ def flag_failure(msg):
 
 
 def session_done(con, today8):
-    """v33: 그 세션의 스냅샷이 이미 완주율 COMPLETE_MIN 이상으로 들어 있으면 (대상, 받은 종목), 아니면 None.
+    """v33: 그 세션의 스냅샷이 이미 완주율 SKIP_MIN 이상으로 들어 있으면 (대상, 받은 종목), 아니면 None.
     같은 세션을 다시 돌리면 option_daily 가 나중 시각의 호가로 덮이고, 둘째 실행이 빈 체인이 많으면 snapshot_log 수치만 나빠졌다(이슈 #4)."""
     row = con.execute("SELECT planned, done FROM snapshot_log WHERE date=?", (today8,)).fetchone()
     if not row or not row[0] or row[1] is None:
         return None
-    return (row[0], row[1]) if row[1] / row[0] >= COMPLETE_MIN else None
+    return (row[0], row[1]) if row[1] / row[0] >= SKIP_MIN else None
 
 
 def write_log(con, today8, planned, r, seconds, started_utc):
@@ -644,7 +647,7 @@ def run(force=False, max_symbols=TOP_N, evening_file=None):
     apply_ddl(con)
     have = session_done(con, today8)
     if have and not force:   # v33
-        print(f"⏭  옵션 스냅샷 {today8} 이미 있음(받은 종목 {have[1]}/{have[0]} = {have[1] / have[0]:.0%} ≥ {COMPLETE_MIN:.0%})"
+        print(f"⏭  옵션 스냅샷 {today8} 이미 있음(받은 종목 {have[1]}/{have[0]} = {have[1] / have[0]:.0%} ≥ {SKIP_MIN:.0%})"
               f" — 같은 세션 재실행은 건너뜀. --force 로 다시 받기")
         con.close()
         return
@@ -761,12 +764,12 @@ def self_test():
           and v08.execute("SELECT planned-cut, seconds FROM snapshot_log WHERE date<'20261215' ORDER BY date DESC LIMIT 1").fetchone() == (1000, 906.0))
 
     # ── v33: 같은 세션 재실행 — 이미 완주율 기준 이상이면 건너뛴다 ──
-    check(f"session_done: 완주율 {COMPLETE_MIN:.0%} 이상(995/1000)이면 건너뛸 대상", session_done(v08, "20261214") == (1000, 995))
+    check(f"session_done: 완주율 {SKIP_MIN:.0%} 이상(995/1000)이면 건너뛸 대상", session_done(v08, "20261214") == (1000, 995))
     check("session_done: 완주율 미만(774/1000)은 다시 받는다", session_done(v08, "20261211") is None)
     check("session_done: 그 세션 기록이 없으면 받는다", session_done(v08, "20261215") is None)
-    v08.execute("INSERT INTO snapshot_log (date, planned, done) VALUES ('20261216', 1000, 800), ('20261217', 0, 0), ('20261218', 1000, NULL)")
-    check("session_done: 경계값(800/1000)은 건너뜀 · 대상 0 · 받은 수 NULL 은 받는다",
-          session_done(v08, "20261216") == (1000, 800) and session_done(v08, "20261217") is None and session_done(v08, "20261218") is None)
+    v08.execute("INSERT INTO snapshot_log (date, planned, done) VALUES ('20261216', 1000, 950), ('20261217', 0, 0), ('20261218', 1000, NULL)")
+    check("session_done: 경계값(950/1000)은 건너뜀 · 대상 0 · 받은 수 NULL 은 받는다",
+          session_done(v08, "20261216") == (1000, 950) and session_done(v08, "20261217") is None and session_done(v08, "20261218") is None)
 
     # 유니버스: 픽스처 ohlcv/score_daily 로 가드·합집합 확인
     o = sqlite3.connect(":memory:")

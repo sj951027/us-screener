@@ -1,0 +1,25 @@
+real       1,634자 → 1,634자 · 바이트까지 같음
+    로그: 지뢰배지: ok · CIK 매칭 · 순위 3,325종목 중 CIK 없음 5 · 새 소식 0
+absent     1,026자 → 1,026자 · 바이트까지 같음
+broken     1,124자 → 1,124자 · 바이트까지 같음
+    로그: ::warning::지뢰배지: 읽지 못함 - 'DatabaseError: database disk image is malformed'
+    로그: 지뢰배지: broken · 티커 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 0
+stale      1,078자 → 1,078자 · 바이트까지 같음
+    로그: 지뢰배지: stale · CIK 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 0
+debt_only  1,104자 → 1,137자 · 배지 줄 1개만 늘어남
+    + 🧨 지뢰 공시: 정기보고서 제출 지연 JAGX(10-Q)
+    로그: 지뢰배지: ok · CIK 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 6
+mixed      1,106자 → 1,175자 · 배지 줄 1개만 늘어남
+    + 📄 증권 발행 설명서(424B5, 상위 200): ATM PLSE · 미구분 OKE, CDW, AON, AXON, XYL
+    로그: 지뢰배지: ok · CIK 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 10
+no_quote     121자 →   153자 · 배지 줄 1개만 늘어남
+    + 🧨 지뢰 공시: 정기보고서 제출 지연 JAGX(10-Q)
+    로그: 지뢰배지: ok · CIK 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 6
+    로그: 🧨 지뢰 공시: 정기보고서 제출 지연 <a href="https://www.sec.gov/Archives/edgar/data/1585608/000119312526352657/main.htm">JAGX</a>(10-Q)
+    로그: 지뢰배지: ok · CIK 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 6
+    로그: 🧨 지뢰 공시: 정기보고서 제출 지연 <a href="https://www.sec.gov/Archives/edgar/data/1585608/000119312526352657/main.htm">JAGX</a>(10-Q)
+partial      233자 →   265자 · 배지 줄 1개만 늘어남
+    + 🧨 지뢰 공시: 정기보고서 제출 지연 JAGX(10-Q)
+    로그: 지뢰배지: ok · CIK 매칭 · 순위 420종목 중 CIK 없음 0 · 새 소식 6
+정본 사본 앞뒤 같음
+판정: 통과

@@ -1,0 +1,26 @@
+기준 커밋 5b1135e 2026-12-31
+
+== 1. 01 ~ 03 이 지금 커밋에 적용되나
+  01_queue_overdue.diff: 그대로 적용됨
+  02_collect_hook.diff: 그대로 적용됨
+  03_mine_badges.diff: 그대로 적용됨
+  여섯 순서로 모두 적용: 결과가 같음 — 서로 부딪히지 않음
+
+== 2. 통합 패치 00
+  지금 커밋에 적용: 됨
+  새 파일 ['research/test_mine_badges_20261231.py', 'us_mine_badges.py', 'us_offer_docs.py', 'us_rules_424b5.py']
+  고치는 파일 ['requirements.txt', 'research/test_event_ledger_20261229.py', 'us_event_ledger_collector.py', 'us_notify_test.py'] · 지우는 파일 []
+  워크플로 · 페이지 · 앞 두 연구 폴더는 건드리지 않음: 예
+  01 ~ 03 을 차례로 넣은 것과 견주면(= 통합하며 더 고친 줄):
+    us_event_ledger_collector.py: +16 −5
+    us_mine_badges.py ← 01~03 뒤의 draft_mine_badges.py: +125 −34
+    us_offer_docs.py ← draft_424b5_stage2.py: +80 −25
+    us_rules_424b5.py: 얼린 규칙과 바이트까지 같음
+    01 의 queue_overdue(): 그대로 들어 있음
+
+== 3. 작업 폴더의 줄바꿈 그대로 — 실제 적용 명령과 같은 조건(core.autocrlf=true, CRLF 와 LF 가 섞여 있다)
+  {'us_event_ledger_collector.py': 'CRLF', 'us_notify_test.py': 'CRLF', 'requirements.txt': 'LF', 'research/test_event_ledger_20261229.py': 'LF'}
+  git apply 됨 — 내용이 2번과 같고 한 파일 안에서 줄바꿈이 섞이지 않음
+  끄는 패치 90: 됨 — 부르는 곳만 빠지고 01(queue_overdue)은 남음
+
+판정: 통과

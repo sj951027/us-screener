@@ -1,0 +1,3 @@
+# diff 는 만든 그대로(LF) 둔다 — CRLF 로 바뀌면 git apply 가 실패한다
+*.diff -text
+*.sha256 -text

@@ -1,0 +1,4 @@
+# 받은 원문은 커밋하지 않는다
+work/
+__pycache__/
+.pytest_cache/

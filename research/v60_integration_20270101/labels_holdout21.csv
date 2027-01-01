@@ -1,0 +1,22 @@
+set,accn,filed,what,reader_a,reader_b,quote
+N,0001193125-26-515242,2026-12-30,atm_open,atm_open,atm_open,We have entered into an Open Market Sale Agreement
+N,0001193125-26-515315,2026-12-30,atm_open,atm_open,atm_open,"aggregate offering price of up to $50,000,000 from time to time"
+N,0001213900-26-134599,2026-12-31,atm_open,atm_open,atm_open,"up to an additional $95,000,000 of our subordinate voting shares"
+N,0001493152-26-058634,2026-12-30,atm_open,atm_open,atm_open,"adding Rodman & Renshaw LLC (""Rodman"") as an additional sales agent"
+N,0001493152-26-058860,2026-12-30,atm_open,atm_open,atm_open,"We have entered into an ATM Sales Agreement, dated December 29, 2026"
+N,0001493152-26-058973,2026-12-31,common,common,common,"We are offering 2,982,456 shares of our Class B common stock"
+N,0001493152-26-059046,2026-12-31,atm_open,atm_open,atm_open,"from $100,000,000 to $196,500,000"
+N,0001829126-26-014035,2026-12-31,resale,resale,resale,We are not selling any securities under this prospectus
+N,0001829126-26-014038,2026-12-31,mixed,mixed,mixed,also relates to the potential offer and sale from time to time
+H,0001640334-25-001727,2025-09-29,common,common,common,"We are offering 2,666,667 shares of our common stock"
+H,0001193125-25-159788,2025-07-16,common_warrant,common_warrant,common_warrant,"We are also offering pre-funded warrants to purchase 3,146,000 shares"
+H,0001628280-25-015313,2025-03-28,debt,debt,debt,"$250,000,000 5.375% Senior Notes due 2031"
+H,0000950170-25-101001,2025-07-31,resale,resale,resale,We will not receive any of the proceeds from the sale
+H,0001683168-25-007157,2025-09-19,atm_cut,atm_cut,atm_cut,we are reducing the aggregate offering price of our shares
+H,0001213900-25-120595,2025-12-11,common,common,common,"We are offering 250,000 shares of our common stock"
+H,0001104659-26-123876,2026-11-06,atm_open,atm_open,atm_open,"up to $200,000,000 from time to time through Jefferies"
+H,0001171843-25-007603,2025-11-26,atm_open,atm_open,atm_open,"An additional $15,307,818 of our ordinary shares are being offered"
+H,0001731122-25-001025,2025-07-25,atm_open,atm_open,atm_open,"On July 25, 2025, we entered into a Sales Agreement"
+H,0001493152-25-017037,2025-10-06,atm_cut,atm_cut,atm_cut,solely to amend the Original Prospectus to reduce the amount of shares
+H,0001683168-25-001690,2025-03-19,atm_open,atm_open,atm_open,"deemed to be an ""at the market offering"" as defined in Rule 415"
+H,0001477932-25-005219,2025-07-24,common,common,common,"We are offering 7,500,000 shares of our common stock"

@@ -1,0 +1,3 @@
+# 명세 해시(SPEC.sha256)가 새로 받아도 맞도록 줄바꿈을 만든 그대로(LF) 둔다
+SPEC.md -text
+LABELS.md -text

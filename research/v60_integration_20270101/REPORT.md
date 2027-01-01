@@ -133,5 +133,5 @@ python research/test_atm_cut_20270101.py
 | `v60_DRAFT.md` | 패치노트 초안 |
 | `DOC_CLEANUP.md` | 문서 수정안의 근거와 남긴 것 |
 | `g01_score.py` → `out/score.txt` · `regression_271.csv` | 424B5 전후 채점 |
-| `h01_holdout_fetch.py` · `labels_holdout21.csv` | 처음 보는 21건 |
+| `h01_holdout_fetch.py` · `labels_holdout21.csv` | 처음 보는 21건. 다시 받으려면 PR 28 브랜치의 `delisting_form25_probe_20270101/sec_polite.py` 가 있어야 한다 |
 | `r01_check.py` → `out/check.txt` | 버리는 사본에서 적용 · 전체 시험(약 2분) |

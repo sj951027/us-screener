@@ -115,6 +115,25 @@ def report():
                     rows.append(dict(case=k, skew=lab, anchors=m, effect=name, q=Q[m], lower_gt0=ok[0].mean(), l60_ok=ok[1].mean(), tercile_ok=ok[2].mean(), halves_ok=(ok[3] & ok[4]).mean(), all=ok.all(0).mean()))
                     line.append(f"{k} {lab} {100 * rows[-1]['all']:.0f}")
             say(f"   판독 확률 {name:12s} " + " · ".join(line))
+        # 대조(결과를 본 뒤 덧붙임 · 기준에 안 씀): PR #26 의 탐색처럼 오른쪽 치우침만 가정한 q 를 쓰면
+        mu, se = (y[h:] for y in st["main"][m])
+        v, out = X["main"][h:], []
+        for name in ("개발 값 그대로", "보통주 몫을 최대로 뺌", "절반"):
+            ew, el = EFF[name]
+            d = v[:, 0, :m] + ew
+            ok = (mu + ew > r * se) & (v[:, 1, :m].mean(1) + el <= 0) & (v[:, 2, :m].mean(1) + ew > 0) & (d[:, :m // 2].mean(1) > 0) & (d[:, m // 2:].mean(1) > 0)
+            out.append(f"{name} {100 * ok.mean():.0f}%")
+        say(f"   (대조) q = {r:.2f} 만 쓰면: " + " · ".join(out) + f" · 오경보 {100 * np.mean(mu > r * se):.1f}%, 치우침이 반대면 {100 * np.mean(-mu > r * se):.1f}%")
+    say("\n== 모의 오차 점검(덧붙임): q 를 고르는 절반과 재는 절반을 맞바꾸면 — 개발 값 그대로, main 그대로 · 뒤집음".replace("\\n", "\n"))
+    for m in NSET:
+        mu, se = st["main"][m]
+        q, out = max(np.quantile(mu[h:] / se[h:], .975), np.quantile(-mu[h:] / se[h:], .975)), []
+        for sgn in (1, -1):
+            v = sgn * X["main"][:h]
+            d = v[:, 0, :m] + 1.02
+            ok = (sgn * mu[:h] + 1.02 > q * se[:h]) & (v[:, 1, :m].mean(1) - .5 <= 0) & (v[:, 2, :m].mean(1) + 1.02 > 0) & (d[:, :m // 2].mean(1) > 0) & (d[:, m // 2:].mean(1) > 0)
+            out.append(f"{100 * ok.mean():.0f}%")
+        say(f"   앵커 {m}개 q = {q:.2f} · " + " · ".join(out))
     with open(OUT / "s02_power.csv", "w", encoding="utf-8", newline="") as g:
         w = csv.DictWriter(g, list(rows[0]), lineterminator="\n")
         w.writeheader()

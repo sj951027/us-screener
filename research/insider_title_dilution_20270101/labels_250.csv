@@ -1,0 +1,251 @@
+id,set,accn,what,use,a,b,certainty,quote
+T001,T,0001193125-26-071122,debt,unknown,debt,debt,high,Senior Non-Preferred Fixed Rate Notes due 2029
+T002,T,0001140361-26-013778,debt,unknown,debt,debt,high,senior unsecured obligations of Jefferies Financial Group Inc.
+T003,T,0001193125-26-389922,debt,refi,debt,debt,high,to repay at maturity $250.0 million aggregate principal amount
+T004,T,0001140361-26-026878,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due June 30, 2032"
+T005,T,0001104659-26-091968,debt,unknown,debt,debt,high,aggregate principal amount of 5.000% Senior Notes due 2028
+T006,T,0001104659-26-133840,common,unknown,common,common,high,"We are offering 24,000,000 shares of our common stock"
+T007,T,0001193125-26-341376,debt,refi,debt,debt,high,fund the purchase price for Existing Notes validly tendered and accepted
+T008,T,0001193125-26-056124,debt,refi,debt,debt,high,temporarily repay a portion of the outstanding borrowings
+T009,T,0001140361-26-001227,debt,unknown,debt,debt,high,senior unsecured obligations of Jefferies Financial Group Inc.
+T010,T,0001193125-26-465530,atm_open,general,atm_open,atm_open,high,aggregate offering price of up to $50.0 million from time to time
+T011,T,0001104659-26-015377,debt,refi,debt,debt,high,refinance our 2026 senior notes
+T012,T,0001140361-26-001915,debt,unknown,debt,debt,high,"Senior Autocallable Barrier Notes due January 28, 2030"
+T013,T,0001213900-26-085404,atm_open,unknown,atm_open,atm_open,high,simultaneously terminated the sale agreements relating to our prior at-the-market offering program
+T014,T,0001104659-26-107077,debt,general,debt,debt,high,"€900,000,000 4.625% Notes due 2034"
+T015,T,0001628280-26-002799,debt,general,debt,debt,high,"% Fixed-Rate Reset Subordinated Notes Due January , 2041"
+T016,T,0001140361-26-026952,common,unknown,common,common,high,"We are offering 15,000,000 of shares of our common stock"
+T017,T,0001193125-26-067212,common,unknown,common,common,high,"We are offering $200,000,000 of shares of our common stock"
+T018,T,0001628280-26-065249,common,unknown,common,common,high,"We are offering 4,117,648 shares of our common stock"
+T019,T,0001628280-26-037709,atm_open,general,atm_open,atm_open,high,"This Sales Agreement replaces our prior sales agreement, dated December 12, 2025"
+T020,T,0001140361-26-001780,debt,unknown,debt,debt,high,"Senior Leveraged Barrier Notes due January 28, 2031"
+T021,T,0001213900-26-129341,atm_cut,unknown,atm_cut,atm_cut,high,to reduce the maximum aggregate offering price of our common stock
+T022,T,0001193125-26-308027,common_warrant,general,common_warrant,common_warrant,high,"10,003,889 shares of our common stock and ... 1,111,111 pre-funded warrants"
+T023,T,0001918704-26-015714,debt,unknown,debt,debt,high,unsecured senior notes issued by Canadian Imperial Bank of Commerce
+T024,T,0001140361-26-039276,atm_open,general,atm_open,atm_open,high,"Upon entry into the Sales Agreement, we terminated our prior at-the-market offering program"
+T025,T,0001493152-26-006229,common,unknown,common,common,high,offering shares of our Class A common stock ... in a registered direct offering
+T026,T,0001193125-26-478684,debt,general,debt,debt,high,aggregate principal amount of its 4.250% notes due 2033
+T027,T,0001213900-26-055390,common,refi,common,common,high,"We are offering 1,300,000 shares of our Class B common stock"
+T028,T,0001193125-26-248884,atm_open,general,atm_open,atm_open,high,"shares of our common stock having an aggregate offering price of up to $50,000,000"
+T029,T,0001437749-26-030455,atm_open,general,atm_open,atm_open,high,"up to $85,000,000 from time to time through Mizuho acting as our agent"
+T030,T,0001140361-26-012767,debt,unknown,debt,debt,high,The securities are senior unsecured obligations of Jefferies Financial Group Inc.
+T031,T,0001193125-26-426674,common,unknown,common,common,high,"We are offering shares of our common stock, par value $0.00001 per share"
+T032,T,0001493152-26-024869,common,invest,common,common,high,"offering 16,778,524 shares of our common stock in this offering"
+T033,T,0001213900-26-071586,common_warrant,unknown,common_warrant,common_warrant,high,in lieu of Class A Ordinary Shares to certain investors ... pre-funded warrants
+T034,T,0001193125-26-450184,atm_open,invest,atm_open,atm_open,high,"up to $189,925,765 million from time to time through or to TD Cowen"
+T035,T,0001193125-26-099478,debt,refi,debt,debt,high,to repay outstanding commercial paper and potentially other indebtedness
+T036,T,0001140361-26-012200,debt,general,debt,debt,high,"Senior Fixed Rate 20 Year Callable Notes due March 31, 2046"
+T037,T,0001193125-26-384292,debt,unknown,debt,debt,high,Fixed Rate Resetting Perpetual Subordinated Notes
+T038,T,0001552781-26-000403,debt,refi,debt,debt,high,to repay approximately $700 million of outstanding revolving borrowings
+T039,T,0000826675-26-000092,preferred,unknown,preferred,preferred,high,Series D Fixed-Rate Cumulative Redeemable Preferred Stock
+T040,T,0001918704-26-029725,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due September 30, 2032"
+T041,T,0001104659-26-051529,preferred,unknown,preferred,preferred,high,shares of our 6.375% Series A Cumulative Redeemable Preferred Stock
+T042,T,0001140361-26-002477,debt,unknown,debt,debt,high,Principal at Risk Securities Linked to the Lowest Performing
+T043,T,0001193125-26-135861,debt,refi,debt,debt,high,to repay amounts under our $1.5 billion revolving credit facility
+T044,T,0001104659-26-015860,debt,unknown,debt,debt,high,3.250% Senior Notes due 2031
+T045,T,0001104659-26-119633,atm_open,unknown,atm_open,atm_open,medium,"reference to ""sales agent"" or ""sales agents"""
+T046,T,0001104659-26-015902,debt,invest,debt,debt,high,to finance the purchase price for the Proposed CAM Acquisition
+T047,T,0001437749-26-029009,common,unknown,common,common,high,"1,000,000 shares of our Class A common stock ... in a registered direct offering"
+T048,T,0001193125-26-001431,debt,general,debt,debt,high,We expect to issue one or more series of the above-listed senior notes
+T049,T,0001193125-26-453702,debt,general,debt,debt,medium,"general company purposes, including for growth capital investments and acquisitions, if any"
+T050,T,0001193125-26-442826,convertible,unknown,convertible,convertible,medium,8.00% Series A Perpetual Strike Preferred Stock
+T051,T,0001193125-26-251775,common,general,common,common,high,"We are offering $225,000,000 of shares of our Class A common stock"
+T052,T,0001140361-26-027781,debt,unknown,debt,debt,high,senior unsecured obligations of Jefferies Financial Group Inc.
+T053,T,0001193125-26-174989,other,unknown,other,other,high,"one or more series or classes of common stock, preferred stock, warrants, debt securities"
+T054,T,0000074208-26-000023,atm_open,refi,atm_open,atm_open,high,"14,016,954 shares remain to be sold under the terms of the sales agreement"
+T055,T,0001193125-26-442820,preferred,unknown,preferred,preferred,high,10.00% Series A Perpetual Stride Preferred Stock
+T056,T,0001193125-26-032756,atm_open,general,atm_open,atm_open,high,"Up to $20,000,000,000 of Common Stock"
+T057,T,0001171843-26-003488,atm_open,unknown,atm_open,atm_open,high,we are increasing the aggregate amount of common stock that we are offering
+T058,T,0001193125-26-414772,common_warrant,invest,common_warrant,common_warrant,high,"in lieu of offering shares of our common stock to certain investors, pre-funded warrants"
+T059,T,0001193125-26-015418,debt,refi,debt,debt,medium,repayment of the $500.0 million aggregate principal amount
+T060,T,0001300514-26-000051,debt,refi,debt,debt,high,redeem in full the outstanding $1.0 billion 3.500% Senior Notes
+T061,T,0001140361-26-031943,debt,refi,debt,debt,high,"together with cash on hand, to purchase the Tender Offer Notes"
+T062,T,0001193125-26-034444,debt,unknown,debt,debt,high,"The Debentures will be Absolutely, Irrevocably and Unconditionally Guaranteed by NextEra Energy"
+T063,T,0001193125-26-261771,common,general,common,common,high,"We are offering $500,000,000 of shares of our common stock"
+T064,T,0001193125-26-072036,atm_open,general,atm_open,atm_open,high,"The sales agreement replaces our prior sales agreement, dated August 7, 2024"
+T065,T,0001193125-26-179283,preferred,general,preferred,preferred,high,"Fixed-Rate Reset Non-Cumulative Perpetual Preferred Stock, Series D"
+T066,T,0001062993-26-005309,atm_open,invest,atm_open,atm_open,high,"Common Shares having an aggregate offering price of up to $500,000,000"
+T067,T,0001104659-26-012418,debt,refi,debt,debt,high,repay in full amounts outstanding under the 364-Day Term Loan Facility
+T068,T,0001193125-26-301374,debt,unknown,debt,debt,high,Senior Callable Floating Rate Notes due July
+T069,T,0001140361-26-013014,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due April 30, 2032"
+T070,T,0001918704-26-029078,debt,unknown,debt,debt,high,unsecured senior notes issued by Canadian Imperial Bank of Commerce
+T071,T,0001193125-26-355696,common,invest,common,common,high,"We are offering shares of our common stock, par value $0.0001 per share"
+T072,T,0001628280-26-071249,common_warrant,invest,common_warrant,common_warrant,high,"in lieu of common stock to certain investors, pre-funded warrants to purchase 5,893,964 shares"
+T073,T,0001104659-26-124205,atm_open,invest,atm_open,atm_open,medium,"amends, restates, supersedes and replaces in its entirety our prospectus supplement"
+T074,T,0001193125-26-048688,atm_open,general,atm_open,atm_open,high,aggregate offering price of up to $150 million from time to time
+T075,T,0001193125-26-447373,atm_open,unknown,atm_open,atm_open,high,"may offer and sell up to $200,000,000 of shares of our common stock"
+T076,T,0001428205-26-000010,atm_open,unknown,atm_open,atm_open,high,"increased by 15,000,000 the number of shares of common stock"
+T077,T,0001104659-26-063040,debt,general,debt,debt,high,This is an offering by Aflac Incorporated of ¥ principal amount
+T078,T,0001140361-26-022632,atm_open,invest,atm_open,atm_open,high,offer and sell shares of our Common Stock having an aggregate offering price
+T079,T,0001104659-26-006464,debt,general,debt,debt,high,Fixed-to-Floating Rate Subordinated Notes due 2036
+T080,T,0001104659-26-072332,debt,general,debt,debt,high,net proceeds from the sale of the notes for general corporate purposes
+T081,T,0001193125-26-348038,debt,general,debt,debt,high,Fixed-to-Fixed Reset Rate Junior Subordinated Notes due 2057
+T082,T,0001193125-26-269510,atm_open,unknown,atm_open,atm_open,high,"sales deemed to be an ""at the market offering"""
+T083,T,0001628280-26-040641,debt,unknown,debt,debt,high,is offering $ aggregate principal amount of % Senior Notes due 20
+T084,T,0001193125-26-145763,atm_open,unknown,atm_open,atm_open,high,offer and sell from time to time our common units
+T085,T,0001140361-26-012019,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due April 2, 2032"
+T086,T,0001104659-26-118484,atm_open,unknown,atm_open,atm_open,high,"deemed to be ""at the market"" offerings"
+T087,T,0001140361-26-004502,debt,refi,debt,debt,high,retirement of the outstanding 4.00% Notes due March 2026
+T088,T,0001104659-26-115879,common_warrant,unknown,common_warrant,common_warrant,high,"pre-funded warrants to purchase up to 312,503 shares of our common stock"
+T089,T,0001104659-26-091209,common,general,common,common,high,for working capital and to support investments in capital expenditures
+T090,T,0001193125-26-016537,common,invest,common,common,high,"We are offering $75,000,000 of shares of our common stock"
+T091,T,0001140361-26-045309,debt,invest,debt,debt,high,finance a portion of the cash consideration and related fees
+T092,T,0000826675-26-000084,atm_open,unknown,atm_open,atm_open,high,"99,326,438 authorized shares of common stock available for issuance under the Distribution Agreement"
+T093,T,0001628280-26-068216,debt,unknown,debt,debt,high,"€750,000,000 3.750% Notes due 2030"
+T094,T,0001193125-26-452741,atm_open,general,atm_open,atm_open,high,offer and sell shares of our common stock from time to time through Ladenburg
+T095,T,0001140361-26-027303,debt,unknown,debt,debt,high,senior unsecured obligations of Jefferies Financial Group Inc.
+T096,T,0001628280-26-010008,atm_open,unknown,atm_open,atm_open,medium,"Huntington Securities, Inc. to be added as an additional Sales Agent"
+T097,T,0001104659-26-058727,atm_open,general,atm_open,atm_open,high,"having an aggregate offering price of up to $125,000,000 from time to time"
+T098,T,0001193125-26-092710,debt,refi,debt,debt,high,repay a portion of our or our subsidiaries' outstanding commercial paper borrowings
+T099,T,0001493152-26-023067,common,invest,common,common,high,are offering shares of our common stock by this prospectus supplement
+T100,T,0001104659-26-017294,common,unknown,common,common,high,"offering 1,740,000 shares of our common stock"
+Z00,L,0001213900-26-132836,common_warrant,unknown,common_warrant,common_warrant,high,each Unit consisting of one Class A Share
+Z02,L,0001213900-26-132610,common_warrant,unknown,common_warrant,common_warrant,high,"Pre-Funded Warrants to Purchase up to 103,000,200 Ordinary Shares"
+Z07,L,0001437749-26-040622,common,unknown,common,common,high,"We are offering 4,497,828 shares of our common stock"
+Z08,L,0001178913-26-005911,atm_cut,none,atm_cut,atm_cut,high,reduce the amount of ADSs registered under the Prospectus to $0.00
+Z09,L,0001493152-26-057601,common,unknown,common,common,medium,directly to Lumina Equity Partners Limited ... Standby Equity Purchase Agreement
+Z10,L,0001493152-26-058350,atm_open,unknown,atm_open,atm_open,high,At-The-Market Issuance Sales Agreement
+Z11,L,0001213900-26-132634,atm_open,unknown,atm_open,atm_open,high,"up to US$80 million, from time to time through Aegis"
+Z12,L,0001213900-26-132000,common_warrant,unknown,common_warrant,common_warrant,high,"offering 2,165,332 shares of common stock ... also offering pre-funded warrants"
+Z16,L,0001493152-26-058006,common,general,common,common,high,"We are offering 500,000 shares of our common stock"
+Z18,L,0001493152-26-058162,mixed,unknown,mixed,mixed,high,"Secondary Offering of 213,272 Class A units by Selling Unitholders"
+Z20,L,0001477932-26-007773,common_warrant,unknown,common_warrant,common_warrant,high,"pre-funded warrants to purchase up to 33,049,854 shares of common stock"
+Z28,L,0001437749-26-040623,common,unknown,common,common,high,"We are offering 276,401 shares of our common stock"
+Z29,L,0001193125-26-503476,atm_open,refi,atm_open,atm_open,high,"up to an additional 50,000,000 Ordinary Shares"
+Z34,L,0001213900-26-133125,common_warrant,unknown,common_warrant,common_warrant,high,"warrants to purchase up to 50,000,000 Class A Ordinary Shares"
+Z35,L,0001213900-26-131671,common_warrant,unknown,common_warrant,common_warrant,high,"each consisting of one Class A Ordinary Share, or, in lieu thereof"
+Z40,L,0001214659-26-015873,atm_open,unknown,atm_open,atm_open,high,"offer and sell up to an aggregate of $20,000,000 of our Common Stock"
+Z42,L,0001493152-26-058360,common,unknown,common,common,high,No warrants are being issued in connection with this offering
+Z43,L,0001493152-26-058591,common,unknown,common,common,high,We are offering the shares of common stock directly to investors
+Z44,L,0001213900-26-131184,common_warrant,unknown,common_warrant,common_warrant,high,"and accompanying ordinary warrants, each to purchase up to one Class A"
+Z45,L,0001193125-26-503753,common_warrant,unknown,common_warrant,common_warrant,high,sold in a fixed combination with the Series A warrants and Series C warrants
+Z46,L,0001213900-26-132970,mixed,none,resale,mixed,medium,We are not selling any Class A Common Stock under this prospectus
+Z50,L,0001493152-26-058183,preferred,unknown,preferred,preferred,high,"Shares of 8.00% Cumulative Preferred Stock, Series A"
+Z51,L,0001213900-26-131624,atm_cut,unknown,atm_cut,atm_cut,high,suspend the ATM Program and to suspend the continuous offering
+Z54,L,0001213900-26-131151,common_warrant,unknown,common_warrant,common_warrant,medium,"each consisting of one Ordinary Share, or, in lieu thereof, a Pre-Funded Warrant"
+Z55,L,0001193125-26-505312,common_warrant,unknown,common_warrant,common_warrant,high,"pre-funded warrants to purchase 14,513,114 shares of our common stock, directly to investors"
+Z57,L,0001493152-26-058356,atm_cut,unknown,atm_cut,atm_cut,high,to reduce the maximum aggregate gross sales price of our Common Stock
+Z58,L,0001213900-26-132267,common_warrant,unknown,common_warrant,common_warrant,high,in each case together with an accompanying ordinary share purchase warrant
+Z59,L,0001493152-26-057894,atm_open,unknown,atm_open,atm_open,high,"an aggregate offering price of up to $1,900,000 from time to time"
+Z01,R,0001193125-26-345662,debt,general,debt,debt,high,5.108% Fixed-to-Floating Rate Senior Notes due 2032
+Z03,R,0001193125-26-338292,atm_open,invest,atm_open,atm_open,high,"aggregate offering price of up to an additional $212,978,049 from time to time"
+Z04,R,0001193125-26-359416,common,invest,common,common,high,"We are offering 14,090,000 shares of our common stock"
+Z05,R,0001193125-26-384399,debt,general,debt,debt,high,"Fixed Rate Reset Limited Recourse Capital Notes, Series 7"
+Z06,R,0001104659-26-091202,common,unknown,common,common,high,"offering 3,125,000 shares of its common stock"
+Z13,R,0001104659-26-090503,common,unknown,common,common,high,offering $250.0 million of shares of its common stock
+Z14,R,0001628280-26-061394,common,invest,common,common,high,"We are offering 4,910,000 shares of our common stock."
+Z15,R,0001193125-26-384276,debt,unknown,debt,debt,high,Senior Callable Fixed-to-Fixed Reset Rate Notes
+Z17,R,0001193125-26-335199,atm_open,refi,atm_open,atm_open,high,"aggregate offering price of $288,499,793 remain available for offer and sale"
+Z19,R,0001193125-26-352628,debt,unknown,debt,debt,high,The notes will be our unsecured senior obligations
+Z21,R,0001104659-26-093060,debt,general,debt,debt,high,The notes will be unsecured obligations and rank equally
+Z22,R,0000950103-26-013664,debt,unknown,debt,debt,high,LIRNs are unsecured senior debt securities issued by Royal Bank of Canada
+Z23,R,0001193125-26-341345,debt,general,debt,debt,high,net proceeds from the sale of the notes for general corporate purposes
+Z24,R,0001193125-26-348029,debt,unknown,debt,debt,high,The notes will be our unsecured senior obligations
+Z25,R,0001628280-26-060644,debt,unknown,debt,debt,high,6.061% Fixed Rate/Floating Rate Senior Unsecured Notes due 2035
+Z26,R,0001213900-26-095041,atm_open,general,atm_open,atm_open,high,"aggregate offering price of up to $500,000,000 from time to time through TD Cowen"
+Z27,R,0001193125-26-356978,debt,unknown,debt,debt,high,5.005% Senior Non Preferred Fixed-to-Fixed Rate Notes due 2030
+Z30,R,0001193125-26-333987,preferred,general,preferred,preferred,high,"Fixed Rate Reset Non-Cumulative Perpetual Preferred Stock, Series L"
+Z31,R,0001104659-26-097139,debt,general,debt,debt,high,"$325,105,000 Floating Rate Senior Notes due 2076"
+Z32,R,0001552781-26-000413,debt,refi,debt,debt,high,repay approximately $700 million of outstanding revolving borrowings
+Z33,R,0001104659-26-107724,debt,invest,debt,debt,high,primarily being issued to finance the previously announced acquisition
+Z36,R,0001193125-26-354769,debt,unknown,debt,debt,high,Senior Non Preferred Fixed-to-Fixed Rate Notes due 2030
+Z37,R,0001193125-26-342683,atm_open,invest,atm_open,atm_open,high,"offering price of up to $400,000,000 from time to time through or to Guggenheim"
+Z38,R,0001104659-26-101364,debt,unknown,debt,debt,high,4.977% Senior Non-Preferred Fixed Rate Notes due 2029
+Z39,R,0001193125-26-344989,atm_open,general,atm_open,atm_open,high,"aggregate offering price of up to $400,000,000 from time to time through Leerink Partners"
+Z41,R,0001193125-26-385830,debt,refi,debt,debt,high,to repay the borrowings under the 364-Day Credit Agreement
+Z47,R,0001104659-26-094564,debt,general,debt,debt,high,Floating Rate Senior Notes due 2076
+Z48,R,0001193125-26-389382,debt,unknown,debt,debt,high,"1,200,000,000 of its 5.250% Senior Notes due 2032"
+Z49,R,0001104659-26-108238,debt,invest,debt,debt,high,primarily being issued to finance the previously announced acquisition
+Z52,R,0001104659-26-100551,debt,unknown,debt,debt,high,senior non-preferred fixed rate notes due 2029
+Z53,R,0001193125-26-384343,debt,unknown,debt,debt,high,Payment of principal and interest unconditionally guaranteed by Teva Pharmaceutical Industries Limited
+Z56,R,0001193125-26-339386,debt,unknown,debt,debt,high,5.243% Fixed Rate/Floating Rate Senior Unsecured Notes due 2032
+X001,X,0000929638-26-000776,warrant_ex,general,warrant_ex,warrant_ex,medium,"shares of our common stock (the ""Warrant Shares"") issuable upon exercise of the Warrants"
+X002,X,0001193125-26-202050,common_warrant,unknown,common_warrant,common_warrant,high,"3,700,000 Common Shares Pre-Funded Warrants to Purchase up to 18,300,000 Common Shares"
+X003,X,0001213900-26-048867,atm_open,unknown,atm_open,atm_open,high,"at-the-market issuance sales agreement ... with Univest Securities, LLC"
+X004,X,0001193125-26-126646,common,unknown,common,common,high,"is offering 6,976,744 shares of its Class A common stock"
+X005,X,0001193125-25-331242,atm_open,invest,atm_open,atm_open,high,offer and sell shares of our common stock from time to time through Jefferies
+X006,X,0001193125-26-065457,debt,general,debt,debt,high,"for general corporate purposes and to repay short-term debt, including commercial paper"
+X007,X,0001493152-26-005552,atm_open,unknown,atm_open,atm_open,high,increase the maximum amount of shares we are eligible to sell
+X008,X,0001213900-26-115379,convertible,unknown,convertible,convertible,high,Senior 9% Original Issue Discount Convertible Promissory Note
+X009,X,0001213900-26-060158,common,general,common,common,high,"we are offering 2,298,000 class B ordinary shares"
+X010,X,0001193125-26-302052,debt,unknown,debt,debt,high,"$2,250,000,000 Class A(2026-1) Card series Notes"
+X011,X,0001493152-26-002909,common,general,common,common,high,"is offering 1,332,000 shares (""Shares"") of the Company's Common Stock"
+X012,X,0001214659-26-007998,common_warrant,unknown,common_warrant,common_warrant,high,"200,143 Pre-Funded Warrants to purchase 200,143 American Depositary Shares"
+X013,X,0001193125-26-029498,common,invest,common,common,high,We are selling an aggregate of shares of our common stock
+X014,X,0001213900-26-064589,common_warrant,unknown,common_warrant,common_warrant,high,the investor will receive one Ordinary Warrant for no additional consideration
+X015,X,0001829126-26-008268,atm_open,general,atm_open,atm_open,high,"up to $5,058,329 from time to time through D. Boral"
+X016,X,0001104659-26-080740,atm_open,general,atm_open,atm_open,high,"to recommence our ""at the market"" offering"
+X017,X,0001601830-26-000134,common,invest,common,common,high,"We are offering 61,540,000 shares of our Class A Common Stock"
+X018,X,0001104659-26-115378,debt,unknown,debt,debt,high,The notes are asset backed securities
+X019,X,0001213900-26-127402,common_warrant,unknown,common_warrant,common_warrant,high,"we are offering pre-funded warrants to purchase up to 7,130,125 shares"
+X020,X,0001493152-26-009465,common_warrant,unknown,common_warrant,common_warrant,high,"each share of Common Stock, together with one Common Warrant, is $4.00"
+X021,X,0001193125-26-389365,debt,unknown,debt,debt,high,"offering U.S.$1,000,000,000 of its 6.250% Notes due 2037"
+X022,X,0001193125-26-016073,atm_open,unknown,atm_open,atm_open,high,"aggregate offering price of up to $300,000,000 from time to time"
+X023,X,0001936224-26-000013,common,none,common,common,medium,We will not receive any cash proceeds from the Palantir Issuance
+X024,X,0001493152-26-028582,common,unknown,common,common,medium,they are not being offered pursuant to this prospectus supplement
+X025,X,0001104659-26-108507,debt,unknown,debt,debt,high,The notes are asset-backed securities
+X026,X,0001213900-26-010313,atm_open,unknown,atm_open,atm_open,high,increase the aggregate amount we intend to sell pursuant to the Sales Agreement
+X027,X,0001104659-26-001112,debt,unknown,debt,debt,high,aggregate principal amount of our % Senior Notes due 2031
+X028,X,0001213900-26-012624,common,unknown,common,common,high,"self-underwritten offering of up to 250,000,000 Class A ordinary shares"
+X029,X,0001437749-26-034005,common,unknown,common,common,medium,"1,599,400 shares of our common stock"
+X030,X,0001493152-26-032159,atm_open,unknown,atm_open,atm_open,high,increase the amount of shares we are offering pursuant to the Sales Agreement
+D001,D,0001918704-26-031158,debt,unknown,debt,debt,high,"Barrier Notes due October 11, 2028"
+D002,D,0001683168-26-002022,common,unknown,common,common,high,"our common stock, par value $0.01 per share (the ""Common Stock"")"
+D003,D,0001193125-26-446344,debt,refi,debt,debt,high,to repay the following indebtedness
+D004,D,0001193125-26-076829,debt,general,debt,debt,high,"$750,000,000 4.350% Senior Notes due 2031"
+D005,D,0001140361-26-038195,debt,general,debt,debt,high,"Senior Fixed Rate 20-Year Callable Notes due October 20, 2046"
+D006,D,0001140361-26-026885,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due June 30, 2032"
+D007,D,0001821268-26-000205,atm_open,unknown,atm_open,atm_open,high,"Third Amendment to Controlled Equity Offering Sales Agreement, dated November 20, 2026"
+D008,D,0001104659-26-022999,common,refi,common,common,high,redeem the 6.750% Senior Secured Notes due 2031
+D009,D,0001213900-26-101669,debt,general,debt,debt,high,The subordinated notes will not be convertible or exchangeable.
+D010,D,0001193125-26-221572,convertible,refi,convertible,convertible,high,% Convertible Senior Notes due 2031
+D011,D,0001104659-26-003824,preferred,unknown,preferred,preferred,high,8.750% Series F Fixed-Rate Reset Cumulative Redeemable Preferred Stock
+D012,D,0001104659-26-068630,debt,refi,debt,debt,high,"redeem or otherwise repay our Floating Rate Senior Notes due June 10, 2026"
+D013,D,0001628280-26-050175,atm_open,general,atm_open,atm_open,high,"up to $7,500,000,000 of our common stock may be offered and sold"
+D014,D,0001193125-26-414774,convertible,invest,convertible,convertible,high,% convertible senior notes due 2032
+D015,D,0001104659-26-018370,common,general,common,common,high,"We are offering 13,725,491 shares of our Class A common stock"
+D016,D,0001193125-26-058187,debt,refi,debt,debt,high,to pay down outstanding debt under our Senior Unsecured Revolving Credit Facility
+D017,D,0001104659-26-094253,convertible,unknown,convertible,other,medium,a purchase contract issued by us
+D018,D,0001140361-26-001059,debt,general,debt,debt,high,The Notes will be our senior unsecured obligations
+D019,D,0001104659-26-094081,debt,general,debt,debt,high,"$1,000,000,000 of 4.850% Senior Notes due 2031"
+D020,D,0001193125-26-009001,common_warrant,invest,common_warrant,common_warrant,high,"pre-funded warrants to purchase 1,375,000 shares of common stock"
+D021,D,0001104659-26-026082,debt,general,debt,debt,high,The notes are senior unsecured obligations
+D022,D,0001104659-26-095880,debt,refi,debt,debt,high,repurchase in whole or in part the March 2027 Notes
+D023,D,0001628280-26-071523,convertible,unknown,convertible,convertible,medium,7.625% Perpetual Subordinated Contingent Convertible Securities
+D024,D,0001104659-26-073246,debt,general,debt,debt,high,Fixed-to-Floating Rate Subordinated Notes due 2036
+D025,D,0000947871-26-000356,debt,unknown,debt,debt,high,aggregate principal amount of our 6.500% senior notes due 2036
+D026,D,0001104659-26-003741,atm_open,general,atm_open,atm_open,high,"aggregate offering price of up to $50,000,000 from time to time through Maxim"
+D027,D,0000950103-26-009044,debt,general,debt,debt,high,Senior Callable Fixed-to-Fixed Reset Rate Notes due 2032
+D028,D,0001104659-26-094100,common,invest,common,common,high,"We are offering 5,100,000 shares of our common stock"
+D029,D,0001140361-26-011599,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due March 31, 2031"
+D030,D,0001493152-26-001871,atm_open,unknown,atm_open,atm_open,medium,update the amount of shares we are eligible to sell under General Instruction I.B.6
+D031,D,0001140361-26-012215,debt,unknown,debt,debt,high,"Senior Autocallable Barrier Notes due March 31, 2031"
+D032,D,0001193125-26-398042,debt,general,debt,debt,high,"offer our senior medium-term notes, Series C, and subordinated medium-term notes"
+D033,D,0001213900-26-128114,common,general,common,common,high,"We are offering 7,117,438 shares of our common stock"
+D034,D,0001213900-26-129365,common_warrant,general,common_warrant,common_warrant,high,"in lieu of offering shares of our common stock to certain investors, pre-funded warrants"
+D035,D,0001140361-26-026892,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due December 29, 2032"
+D036,D,0001193125-26-236812,common_warrant,invest,common_warrant,common_warrant,high,in lieu of shares of our common stock for certain investors) pre-funded warrants
+D037,D,0001140361-26-022138,common,unknown,common,common,high,"We are offering 12,500,000 shares of our common stock"
+D038,D,0001193125-26-432928,debt,general,debt,debt,high,The notes are unsecured and rank equally with all of our other unsecured
+D039,D,0001213900-26-049372,common,general,common,common,high,"We are offering 9,660,000 shares of our common stock"
+D040,D,0001193125-26-338128,atm_open,unknown,atm_open,atm_open,medium,"Huntington Securities, Inc. was added as a sales agent"
+D041,D,0001193125-26-341387,debt,refi,debt,debt,high,"redeem, repay or otherwise extinguish MPLX's outstanding $1,250 million"
+D042,D,0001193125-26-032697,convertible,unknown,other,convertible,medium,a prepaid stock purchase contract and (ii) a senior amortizing note
+D043,D,0001193125-26-034505,debt,unknown,debt,debt,high,The notes will be unsecured senior obligations of ours
+D044,D,0001193125-26-448704,debt,unknown,debt,debt,high,The notes will be our unsecured and unsubordinated obligations
+D045,D,0001140361-26-043559,common,unknown,common,common,high,"We are offering 17,000,000 shares of our common stock"
+D046,D,0001140361-26-012191,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon Barrier Notes due March 31, 2031"
+D047,D,0001628280-26-018770,atm_open,unknown,atm_open,atm_open,high,"having an aggregate offering price of up to $1,000,000,000"
+D048,D,0001140361-26-013018,debt,unknown,debt,debt,high,senior unsecured obligations of Jefferies Financial Group Inc.
+D049,D,0001104659-26-068286,debt,general,debt,debt,high,"$400,000,000 aggregate principal amount of our 5.300% Senior Notes due 2037"
+D050,D,0001193125-26-286734,debt,general,debt,debt,high,Senior Callable Fixed-to-Floating Rate Notes
+D051,D,0001104659-26-120986,debt,refi,debt,debt,high,to repay all of the 5.750% notes due 2027
+D052,D,0001193125-26-118806,atm_open,general,atm_open,atm_open,high,"aggregate offering price of up to $21,000,000,000 from time to time"
+D053,D,0001193125-26-437754,debt,general,debt,debt,high,"$600,000,000 5.650% Senior Notes Due 2031"
+D054,D,0001213900-26-075610,common,none,common,common,medium,as part of the consideration for our acquisition of Tech-X
+D055,D,0001193125-26-453632,common,unknown,common,common,medium,"we expect to receive proceeds, subject to certain adjustments, upon physical settlement"
+D056,D,0001193125-26-202555,atm_open,unknown,atm_open,atm_open,high,"Upon entry into the sales agreement, we terminated our prior at-the-market program"
+D057,D,0000947871-26-000311,debt,unknown,debt,debt,high,The Notes will rank equally in right of payment
+D058,D,0001193125-26-338410,atm_open,unknown,atm_open,atm_open,high,"aggregate offering price of up to $200,000,000 from time to time through Jefferies"
+D059,D,0001140361-26-013373,debt,unknown,debt,debt,high,"Senior Autocallable Contingent Coupon (With Memory) Barrier Notes due April 5, 2029"
+D060,D,0001193125-26-209403,preferred,general,preferred,preferred,high,"8.875% Fixed Rate Reset Non-Cumulative Perpetual Preferred Stock, Series B"

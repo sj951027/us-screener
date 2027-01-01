@@ -112,10 +112,10 @@ def lower_upper(D, W):
     return np.quantile(m, [ALPHA / 2, 1 - ALPHA / 2], axis=1)
 
 
-def calibrated(D, W):
+def calibrated(D, W, one=ALPHA / 2):
     """평균 − q × 부트스트랩 표준편차. q 는 앞 절반의 벌에서 한쪽 오경보가 명목(1.25%)이 되게 고른 값 → (하한, q). 평가는 뒤 절반으로 한다"""
     se, mu, h = (D.astype(np.float32) @ W.T).std(1, ddof=1), D.mean(1), len(D) // 2
-    q = float(np.quantile(mu[:h] / se[:h], 1 - ALPHA / 2))
+    q = float(np.quantile(mu[:h] / se[:h], 1 - one))
     return mu - q * se, q
 
 
@@ -188,6 +188,8 @@ def main():
                     lo, q1 = calibrated(Dm[k][:, :m], weights(rng, m, 6 if k == "W60" else 12))
                     LU[k, m, "cal"] = lo
                     cov.append(dict(case=tag, target=k, anchors=m, method="calibrated", cover=float("nan"), false_pos=np.mean(lo[len(lo) // 2:] > 0)))
+                    if k == "W60":
+                        LU[k, m, "cal95"] = calibrated(Dm[k][:, :m], weights(rng, m, 6), .025)[0]
                     calq = f" · 보정 블록(표준편차의 {q1:.2f}배) 오경보 {100 * cov[-1]['false_pos']:.1f}"
                     cov[-1], cov[-2] = cov[-2], cov[-1]
                     say(f"      {k:4s} 앵커 {m:3d}: " + " · ".join(line) + f" · 묶음t({q}) {100 * cov[-1]['cover']:.1f}/{100 * cov[-1]['false_pos']:.1f}" + calq)
@@ -204,8 +206,13 @@ def main():
                         if meth == "보정 블록":
                             a, b, okc, kd = (x[len(x) // 2:] for x in (a, b, okc, kd))
                         powr.append(dict(case=tag, effect=name, anchors=m, method=meth, a=a.mean(), b=b.mean(), c=okc.mean(), all=(a & b & okc & kd).mean(), ab=(a & b).mean()))
+                    okc = Lg <= Lu
+                    h2 = len(okc) // 2                    # 탐색(결과를 본 뒤 덧붙임, 판정에 안 씀): 주 타깃을 W60 하나로 줄이고 95% 보정 구간
+                    a = LU["W60", m, "cal95"][h2:] + e6 > 0
+                    d1 = ((100 * X["RT1", "W60", "d"][:, :m].mean(1) + e6 > 0) & (h[:, :m // 2].mean(1) > 0) & (h[:, m // 2:].mean(1) > 0))[h2:]
+                    powr.append(dict(case=tag, effect=name, anchors=m, method="W60 단독(보정 95%)", a=a.mean(), b=float("nan"), c=okc[h2:].mean(), all=(a & okc[h2:] & d1).mean(), ab=float("nan")))
                 say(f"      {name:14s} " + " | ".join(f"{p['anchors']}개 a {100 * p['a']:.0f} b {100 * p['b']:.0f} c {100 * p['c']:.0f} 모두 {100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "설계 블록 6·12"))
-                say(f"      {'':12s} 모두(블록 12·24) " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "블록 12·24") + " · 모두(묶음 t) " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "묶음 t") + " · 모두(보정 블록) " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "보정 블록"))
+                say(f"      {'':12s} 모두(블록 12·24) " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "블록 12·24") + " · 모두(묶음 t) " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "묶음 t") + " · 모두(보정 블록) " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "보정 블록") + " · (탐색) W60 단독·보정 95% " + " ".join(f"{p['anchors']}:{100 * p['all']:.1f}" for p in powr if p["case"] == tag and p["effect"] == name and p["method"] == "W60 단독(보정 95%)"))
             say("   검정력 80% 에 필요한 효과(설계 블록, 배수 · 개발 값 = 1): " + " · ".join(f"{m}개 {need(LU, X, m)}" for m in (24, 48, 72, 96, 144)) + " | 보정 블록: " + " · ".join(f"{m}개 {need(LU, X, m, 'cal', 'cal')}" for m in (24, 48, 72, 96, 144)))
     for f, rows in ((f"c02_cover{suf}.csv", cov), (f"c02_power{suf}.csv", powr)):
         with open(OUT / f, "w", encoding="utf-8", newline="") as g:

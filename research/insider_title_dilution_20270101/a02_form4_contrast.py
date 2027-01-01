@@ -122,7 +122,7 @@ def main():
     for s, F, x in sig:
         f8 = F.strftime("%Y%m%d")
         e = int(np.searchsorted(D, f8, "right"))           # 공시일보다 뒤인 첫 거래일 = 진입일
-        if e >= len(D) or D[e - 1] < START or F.isoformat() > "2026-09-30":
+        if e < 1 or e >= len(D) or D[e - 1] < START or F.isoformat() > "2026-09-30":
             continue
         t, j = e - 1, d.sj.get(X.ysym(s), d.sj.get(s))
         drop["대상"] += 1
@@ -138,6 +138,7 @@ def main():
             drop["보유 비중 없음"] += 1
         else:
             ev.append(dict(sym=s, filed=f8, entry=D[e], e=e, j=j, t=t, m=D[e][:6], who=x["who"], f=x["f"], usd=x["usd"], ten=x["ten"]))
+    assert min(z["entry"] for z in ev) > START and min(z["t"] for z in ev) >= d.k0      # 첫 실행에서 자료 시작 전 공시(e = 0)가 D[-1] 로 말려 들어간 오류를 막는다
     say("신호 거르기", dict(drop), "→ 사건", len(ev))
     for t in sorted({z["t"] for z in ev}):
         v, a = d.VOL[t], d.AMT[t]

@@ -1,0 +1,31 @@
+accn,issuer_cik,issuer,exchange,class_title,class_kinds,rules,holders,merger_mentioned,company_gone,note
+0000876661-24-000916,1821393,"Aaron's Company, Inc.",NEW YORK STOCK EXCHANGE LLC,Common Stock,common,(a)(3),-1,False,yes,(a)(3) 보통주. 합병이라는 말은 본문에 없음
+0000876661-26-000609,1844224,FREYR Battery,NEW YORK STOCK EXCHANGE LLC,"Warrants, each whole warrant exercisable to purchase one Common Stock at an exercise price of $11.50",warrant,(a)(3),-1,False,no,워런트만 빠짐
+0000876661-26-000964,864270,AMERICAN HONDA FINANCE CORP,NEW YORK STOCK EXCHANGE LLC,"0.750% Medium-Term Notes, Series A due November 2026",debt,(a)(2),-1,False,no,만기 어음만 빠짐
+0000876661-26-000967,1819928,"DoubleVerify Holdings, Inc.",NEW YORK STOCK EXCHANGE LLC,Common Stock,common,(a)(3),-1,False,yes,(a)(3) 보통주. 합병이라는 말은 본문에 없음
+0000876661-26-001003,719413,HECLA MINING CO/DE/,NEW YORK STOCK EXCHANGE LLC,Series B Cumulative Convertible Preferred Stock,preferred,(a)(1),-1,False,no,우선주만 빠짐
+0000876661-26-001032,1898795,"LiveWire Group, Inc.",NEW YORK STOCK EXCHANGE LLC,Common Stock,common,(b),-1,False,yes,거래소가 상장폐지. 사유는 본문에 없음
+0001077428-26-000070,1077428,TEXAS CAPITAL BANCSHARES INC/TX,The Nasdaq Stock Market LLC,"Common Stock, par value $0.01 per share; 5.75% Non-Cumulative Perpetual Preferred Stock Series B, par",common preferred,(c),-1,False,unclear,발행사 자진 철회. 다른 거래소로 옮기는지 이 서류에는 안 적힘
+0001096906-24-002227,1514946,"AXIM BIOTECHNOLOGIES, INC.",,"Common Stock, par value $.0001 per share",common,12g-4(a)(1) 12h-3(b)(1)(i),109,False,unclear,등록만 말소. 거래소 언급이 없고 파일번호가 000- 이라 처음부터 거래소 상장이 아니었을 수 있음
+0001104659-26-109305,1828185,Barinthus Biotherapeutics plc.,,American Depositary Shares,common,12g-4(a)(1) 12h-3(b)(1)(i),1,False,yes,"주주 1명, 남는 증권 없음. 사유는 안 적힘"
+0001104659-26-113491,28917,"DILLARD'S, INC.",New York Stock Exchange,"Class A Common Stock, $0.01 par value per share",common,(c),-1,False,unclear,발행사 자진 철회. 다른 거래소로 옮기는지 이 서류에는 안 적힘
+0001104659-26-126303,910108,LXP Industrial Trust,,"Shares of beneficial interest, par value $0.0001 per share, classified as Common Stock; 6.50% Series",common preferred,12g-4(a)(1) 12h-3(b)(1)(i),1,True,yes,"2026-11-02 합병 완료, Leopard Intermediate LLC 가 승계"
+0001104659-26-140622,1968583,Hyundai Auto Receivables Trust 2023-A,,"Hyundai Auto Receivables Trust 2021-A: Class A-1, Class A-2, Class A-3, Class A-4, Class B, Class C ",debt,15d-22(b),0,False,no,자산유동화 신탁. 제출인은 2023-A 인데 증권 이름란에는 2021-A 로 적힘
+0001143362-26-000521,1114446,UBS AG,"NYSE ARCA, INC.","ETRACS Quarterly Pay 1.5x Leveraged MarketVector BDC Liquid Index ETN due June 10, 2050; ETRACS Marke",debt,(a)(1),-1,False,no,ETN 7종
+0001161697-24-000517,1854078,Relief Therapeutics Holding SA,,"Ordinary Stock, CHF 0.10 nominal value per share; American Depositary Shares (each representing one s",common,12h-6(a),10,False,no,"주주 10명은 미국 거주 명부 주주 수. 주 시장은 SIX 스위스, 미국은 장외 호가뿐이라 미국 거래소에서 빠지는 것이 아님. 헤더 파일번호 000-56458, 본문 001-41174 로 다름"
+0001193125-24-267850,1910851,R1 RCM Inc. /DE,,"Common stock, $0.01 par value per share",common,12g-4(a)(1) 12h-3(b)(1)(i),1,False,yes,"주주 1명, 남는 증권 없음. 합병이라는 말은 본문에 없음"
+0001193125-26-459368,1814722,TR Finance LLC,The Nasdaq Stock Market LLC,4.500% Notes due 2043 (TRI43A) (and the guarantees related thereto); 5.850% Notes due 2040 (TRI40) (,debt,(c),-1,False,no,공동 제출 5곳(보증인 Thomson Reuters Corp CIK 1075124 포함). 채권만 빠짐
+0001193125-26-463832,804269,"General Motors Financial Company, Inc.",The New York Stock Exchange,6.150% Senior Notes due 2035,debt,(c),-1,False,no,채권만 빠짐
+0001213900-26-092138,1445942,"DyTb, LLC",,"Common Stock, par value $0.01",common,12g-4(a)(1) 12h-3(b)(1)(i),1,True,yes,"옛 Texas Mineral Resources Corp., 2026-08-07 USA Rare Earth 에 합병되어 보통주가 없어짐. 다만 파일번호가 000- 이라 거래소 상장이 아니라 장외였을 수 있음(서류에 시장은 안 적힘)"
+0001213900-26-134378,1725882,INX Ltd,,INX Tokens,other,12h-6(a),9890,False,no,"토큰. 거래소가 아니라 ATS(INX Securities, LLC)에서만 거래. 보유자 수는 etherscan 기준"
+0001321655-24-000231,1321655,Palantir Technologies Inc.,New York Stock Exchange,"Class A common stock, par value $0.001 per share",common,(c),-1,False,unclear,발행사 자진 철회. 다른 거래소로 옮기는지 이 서류에는 안 적힘
+0001354457-26-000746,351789,ELECTRO SENSORS INC,Nasdaq Stock Market LLC,Common Stock,common,(a)(3),-1,False,yes,(a)(3) 보통주. 합병이라는 말은 본문에 없음
+0001354457-26-000776,1781162,Momentus Inc.,Nasdaq Stock Market LLC,Warrant expiring 8/12/2026,warrant,(a)(2),-1,False,no,만기 워런트만 빠짐
+0001354457-26-000790,2012318,Inflection Point Acquisition Corp. III,Nasdaq Stock Market LLC,"Class A Ordinary Shares, Rights, Units",common right unit,(a)(3),-1,False,yes,스팩. 보통주 · 권리 · 유닛이 모두 빠짐. 후속 회사가 상장되는지는 서류에 없음
+0001354457-26-000933,2046573,Pitanium Ltd,Nasdaq Stock Market LLC,Class A Ordinary Shares,common,(b),-1,False,yes,거래소가 상장폐지
+0001354457-26-001131,1862150,Cingulate Inc.,Nasdaq Stock Market LLC,warrant,warrant,(a)(2),-1,False,no,워런트만 빠짐
+0001354457-26-001200,1503802,Karyopharm Therapeutics Inc.,Nasdaq Stock Market LLC,Common Stock,common,(b),-1,False,yes,거래소가 상장폐지
+0001354457-26-001226,1653384,Runway Growth Finance Corp.,Nasdaq Stock Market LLC,7.50% Notes due 2027,debt,(a)(2),-1,False,no,채권만 빠짐
+0001493152-24-050136,1984076,"Metros Development Co., Ltd.",,"Common Shares, no par value per share",common,12g-4(a)(1) 12h-3(b)(1)(i),0,False,no,F-1 등록을 철회했고 판 증권이 없다고 적힘. 애초에 거래된 적이 없는 것으로 보임
+0001637459-26-000062,1637459,Kraft Heinz Co,The Nasdaq Stock Market LLC,"Common Stock, par value $0.01 per share",common,(c),-1,False,unclear,발행사 자진 철회. 다른 거래소로 옮기는지 이 서류에는 안 적힘
+0001888524-26-016569,1643550,Wells Fargo Commercial Mortgage Trust 2015-C29,,"Class A-1, Class A-2, Class A-3, Class A-4, Class A-SB, Class A-S, Class X-A, Class X-B, Class B, Cl",debt,15d-22(b),0,False,no,자산유동화 신탁

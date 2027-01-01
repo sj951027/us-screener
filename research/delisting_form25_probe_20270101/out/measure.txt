@@ -1,0 +1,25 @@
+== 0. 색인(분기마다 요청 1회) — 접수번호로 한 번씩 센 건수
+   2026Q3: {'15(12b·12g)': 115, '15-15D': 37, '15F': 3, '25': 32, '25-NSE': 230} · 회사 둘 이상이 함께 낸 접수 1 · 회사 316 · 파일 4.8MB
+   2026Q4: {'15(12b·12g)': 114, '15-15D': 49, '15F': 3, '25': 52, '25-NSE': 302} · 회사 둘 이상이 함께 낸 접수 16 · 회사 380 · 파일 4.4MB
+   2024Q4: {'15(12b·12g)': 112, '15-15D': 28, '15F': 6, '25': 38, '25-NSE': 216} · 회사 둘 이상이 함께 낸 접수 0 · 회사 303 · 파일 4.5MB
+
+== 1. 2026-07-13 ~ 20261231: 상장 목록에서 사라진 842종목 중 ETF 277 · 보통주 305
+   가른 결과 {'form25+15': 100, '다른 코드로 살아 있음': 88, 'form25': 54, '서류 없음': 42, 'CIK 모름': 20, 'form15': 1} · 살아 있는데도 Form 25 를 낸 것(거래소 옮김 등) 15
+   살아 있는 것을 뺀 217종목 중 Form 25 또는 15 로 잡힘 155/217 = 71% · CIK 를 아는 것만 155/197 = 79%
+   Form 25 접수일 − 목록에 마지막으로 보인 날(달력일): 중앙 1 · 5~95% -8 ~ 80 · 7일 안 109/154 = 71%
+   2026-08-20 뒤에 사라진 233종목만: {'form25+15': 75, '다른 코드로 살아 있음': 73, 'form25': 45, '서류 없음': 39, 'form15': 1} → 살아 있는 것을 빼고 121/160 = 76%
+   10-01 까지 사라져 석 달 넘게 지난 것: 잡힘 72/98 = 73% · CIK 를 아는 것만 72/78 = 92%
+   사라지기 10일 넘게 전(400일 안)에 상장요건 통지(8-K 3.01, 2.01 없음)가 있던 것: 서류 없음 26/42 = 62% · Form 25 있음 36/154 = 23%
+   Form 25 가 7일 안에 접수: Form 15 도 낸 것 95/109 = 87%
+   Form 25 가 7일 넘게 어긋남: Form 15 도 낸 것 5/45 = 11%
+   Form 25 만 보고 → 종목코드를 아는 회사 265곳 중 SEC 종목표에 없음 92/265 = 35% · 거래소 목록에 없음 128/265 = 48%
+   Form 25 뒤 120일 안에 같은 회사의 Form 15(12b·12g) → 종목코드를 아는 회사 86곳 중 SEC 종목표에 없음 74/86 = 86% · 거래소 목록에 없음 80/86 = 93%
+
+== 2. 2024Q4 에 Form 25 를 낸 회사 — 정본 시세에 있나
+   회사 225곳: {'코드 모름': 86, '시세 없음': 83, '지금도 거래소에 있음': 52, '시세 있음': 4}
+   코드를 되찾았는데 정본 시세가 없는 곳 83: {'영업회사 등': 62, '스팩': 12, '펀드': 9}(이름으로 가름) · 같은 분기 Form 15 까지 낸 곳 41 · 장외 등으로 SEC 종목표에는 남은 곳 3
+     영업회사 등: ['SWN', 'VGR', 'TELL', 'MRO', 'ENSV', 'ITI', 'EQC', 'PMD', 'EGRX', 'HAYN', 'SRCL', 'PRMW', 'HMNF', 'GVP', 'TUP', 'AUMN', 'WHLM', 'PRFT', 'DZSI', 'LUMO', 'CNSL', 'ARC', 'ENV', 'EGIO', 'TCS', 'SING', 'KA', 'AL', 'SQSP', 'SAVEQ', 'CHUY', 'EVA', 'CTLT', 'AXNX', 'VSTO', 'BTCY', 'AGR', 'GHSI', 'STER', 'PETQ', 'BFI', 'FNCH', 'AUGX', 'ATIP', 'SHCR', 'AAN', 'GBNY', 'GRDI', 'LBPH', 'NAPA', 'LLAP', 'VZIO', 'PWSC', 'INST', 'SPEC', 'AAGR', 'MCW', 'CAUD', 'TWKS', 'VOCO', 'FRZA', 'RCM']
+     스팩: ['JWSM', 'TRON', 'LCW', 'ONYX', 'FEXD', 'XFIN', 'XPAX', 'EVE', 'ADRT', 'RCFA', 'TMTC', 'ROCL']
+     펀드: ['KSM', 'TPZ', 'NTG', 'HIE', 'TTP', 'NDP', 'DCF', 'IHTA', 'VETZ']
+   같은 코드를 지금 남이 쓰는 것(코드만으로 이으면 틀림): ['AXNX', 'TRON']
+   코드 모름 86곳 예: ['FORD MOTOR CREDIT CO LLC', 'INTERNATIONAL LEASE FINANCE CORP', 'RBB FUND, INC.', 'AMERICAN HONDA FINANCE CORP', 'HENNESSY FUNDS TRUST', 'GUINNESS ATKINSON FUNDS', 'ADVISORS SERIES TRUST', 'ORANGE', 'BANCOLOMBIA SA', 'CHUBB INA HOLDINGS LLC', 'Jacob Funds Inc.', 'iSHARES TRUST']

@@ -1,0 +1,5 @@
+# 받은 색인 · 요청 장부는 커밋하지 않는다
+work/
+__pycache__/
+.pytest_cache/
+*.db

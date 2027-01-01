@@ -645,7 +645,14 @@ def main():
             print(notice)   # v51: 어떤 문구가 갔는지 로그에도 남긴다(종전엔 '전송: OK' 만 남았다)
             send(notice)
         return
-    send(msg)
+    parts = [msg]
+    try:   # v60: '[내 보유] 점검'. 저장소와 로그가 공개라 위의 print(msg) 뒤, 보내기 직전에만 붙인다 — build_message() 안으로 옮기지 말 것
+        from us_watchlist import attach
+        parts = attach(msg, DATA_DIR, latest)
+    except Exception as e:
+        print(f"::warning::보유 점검 실패(비치명): {type(e).__name__}")
+    for part in parts:
+        send(part)
 
 
 if __name__ == "__main__":

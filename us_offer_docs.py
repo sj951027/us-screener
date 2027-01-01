@@ -35,7 +35,7 @@ SNIPPET = 5000                    # classify() 가 보는 글자 수 — 발췌�
 TEXT_PRODUCER, TEXT_VER = "html_head", "1"      # 글자로 바꾸는 방법이 바뀌면 TEXT_VER 를 올린다
 PRODUCER = "rules_424b5"
 RULES_SHA = hashlib.sha256(Path(R.__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
-GUARD_VER = "2"                   # doubts() 를 고치면 올린다
+GUARD_VER = "3"                   # doubts() 를 고치면 올린다
 PRODUCER_VER = f"{RULES_SHA}-g{GUARD_VER}-t{TEXT_VER}"      # 규칙 · 의심 장치 · 글자 변환 중 하나만 바뀌어도 다시 판정한다
 WINDOW_DAYS = 10                  # 배지를 보이는 날수(us_mine_badges.KEEP_DAYS['OFFER'])와 같다 — 지난 것은 받아도 쓸 데가 없다
 BUDGET_S = 60                     # 하루 최대 28건이면 몇 초다. SEC 가 느린 날 뒤 단계를 붙잡지 않게
@@ -210,11 +210,28 @@ WITH_COMMON = re.compile(r"(?<!not )(?<!not be )\b(?:convert(?:ible|ed)?|convers
 PREFERRED = re.compile(r"\bpreferred (?:stock|shares?|units?)\b", re.I)
 
 
+# ATM 한도를 줄이거나 멈추려고 낸 서류임을 밝히는 문장(v60): '이 보충서의 목적은 … 줄이는 것' · '우리는 … 한도를 줄이고 있다'. 낱말만 보면 안 된다 —
+# 옛 계약을 끝내고 새로 여는 서류 · 끝나는 조건 · 판매 대리인이나 수수료만 바꾸는 서류에도 같은 낱말이 나온다. 근거: research/v60_integration_20270101/REPORT.md §2
+_STOP = r"(?-i:(?<![ .][A-Z])(?<!\bCo)(?<!\bInc)\. [A-Z])"      # 문장의 끝. 'H.C. Wainwright' · 'Inc. and' 는 끝이 아니다
+_THIS, _REST = r"this (?:prospectus supplement|supplement|amendment)", rf"(?:(?!{_STOP}).)"
+ATM_CUT = re.compile(rf"\b(?:(?:(?:purpose of|filing) {_THIS}|{_THIS} is being filed)\b{_REST}{{0,260}}?"
+                     r"\b(?:to (?:reduce|decrease|suspend|terminate|discontinue|cease)|to (?:reflect|disclose|announce) (?:the|a|our) (?:reduction|decrease|suspension|termination))\b"
+                     rf"|we are (?:reducing|decreasing|suspending)\b(?={_REST}{{0,60}}\b(?:aggregate|maximum|at[- ]the[- ]market|ATM|sales agreement|offering price|(?:amount|number) of (?:our )?(?:shares|common|ordinary|adss?))\b))"
+                     rf"(?!{_REST}{{0,80}}\b(?:(?:prior|previous) (?:[\w-]+ ){{0,4}}(?:agreement|offering|program|prospectus)|commissions?|compensation|as (?:a |our )?(?:sales )?agents?)\b){_REST}*", re.I)
+ATM_MORE = re.compile(r"\bto offer\b|\bnew (?:[\w-]+ ){0,4}agreement|\bincreas|\badditional shares", re.I)      # 같은 문장에서 새로 팔거나 늘리기도 하면 축소 서류가 아니다
+
+
+def atm_cut(flat):
+    return any(not ATM_MORE.search(m.group()) for m in ATM_CUT.finditer(flat))
+
+
 def doubts(kind, text):
     """규칙이 확신한다고 한 것을 '불확실'로 낮출 까닭 → 문구 | None. 규칙 파일은 얼려 두었으므로 종류는 바꾸지 않고 확신만 낮춘다. 잘못 낮추면 '(불확실)' 이 붙을 뿐이지만, 잘못 확신하면 증자가 채권으로 묻힌다."""
     flat = " ".join(text.split())                # 원문의 줄바꿈이 문구를 끊는다 — EONR 12-28 의 'not receive any of⏎the proceeds' 를 규칙이 놓쳤다
     if kind in ("common", "atm") and R.SELLER.search(flat) and R.NOPROC.search(flat) and not re.search(r"\bwe are (?:offering|selling)", flat, re.I):
         return "기존 주주 매도 문구"
+    if kind in ("common", "atm") and atm_cut(flat):
+        return "ATM 을 줄이거나 멈춘다는 서류"
     if kind == "debt" and (R.ATM.search(flat) or WITH_COMMON.search(flat)):
         return "채권인데 ATM 이나 보통주가 딸린 문구"
     if kind in ("debt", "preferred") and COMMON_TITLE.search(text):

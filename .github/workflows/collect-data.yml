@@ -328,6 +328,7 @@ jobs:
           US_DATA_DIR: ${{ github.workspace }}/us-screener-data
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          US_WATCHLIST: ${{ secrets.US_WATCHLIST }}   # v60: 내 보유 점검. 이 스텝에만 준다 · 'my:' 로 시작하는 한 줄(us_watchlist.py 머리말)
           # v26: force_notify=1 일 때만 휴장일 가드를 무시하고 전송. 예전 조건(workflow_dispatch 면 항상 강제)을 두면
           #   외부 크론 실행이 매일 강제 전송이 되어 휴장일에도 전날 순위가 나가고 '(수동 실행 · 재전송)' 표시가 붙는다.
           # v33: us_notify_test.py 는 RUN_SRC(잡 첫 스텝이 GITHUB_ENV 에 적은 출처)도 읽는다 — external-cron 이 아니면 제목에 '(수동 실행)'.

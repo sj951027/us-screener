@@ -1,11 +1,11 @@
 ﻿rank,symbol,name,sector,mus_rank,rv63,dtc,ret_1w_pct,ret_1m_pct,close,settle,n_pool,date
-1,FROG,JFrog Ltd. - Ordinary shares,Technology,13,0.0655,1.02,7.6,6.6,124.63,20261215,50,20261230
-2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,5,0.0594,1.52,15.4,56.7,44.88,20261215,50,20261230
-3,OKTA,Okta  Inc. - Class A Common Stock,Technology,1,0.048,1.67,12.4,17.5,254.05,20261215,50,20261230
-4,S,SentinelOne  Inc. Class A Common Stock,Technology,3,0.0463,1.45,15.8,52.2,39.41,20261215,50,20261230
-5,GKOS,Glaukos Corporation Common Stock,Healthcare,45,0.0503,1.74,-0.2,4.7,274.43,20261215,50,20261230
-6,RBRK,Rubrik  Inc. Class A Common Stock,Technology,7,0.0546,2.11,17.3,41.0,164.62,20261215,50,20261230
-7,GMAB,Genmab A/S - American Depositary Shares,Healthcare,43,0.0457,1.69,0.7,-8.5,52.95,20261215,50,20261230
-8,FTNT,Fortinet  Inc. - Common Stock,Technology,2,0.0448,1.8,9.2,48.7,214.82,20261215,50,20261230
-9,BB,BlackBerry Limited Common Stock,Technology,31,0.0473,2.43,10.5,51.4,14.46,20261215,50,20261230
-10,SN,SharkNinja  Inc. Ordinary Shares,Consumer Cyclical,10,0.0257,1.69,3.6,3.7,244.33,20261215,50,20261230
+1,FROG,JFrog Ltd. - Ordinary shares,Technology,10,0.0655,1.02,6.2,10.3,124.71,20261215,50,20261231
+2,NTSK,Netskope  Inc. - Class A Common Stock,Technology,8,0.0596,1.52,12.0,57.9,43.72,20261215,50,20261231
+3,OKTA,Okta  Inc. - Class A Common Stock,Technology,2,0.0481,1.67,7.7,20.7,248.97,20261215,50,20261231
+4,S,SentinelOne  Inc. Class A Common Stock,Technology,4,0.0462,1.45,14.5,51.3,39.29,20261215,50,20261231
+5,GKOS,Glaukos Corporation Common Stock,Healthcare,31,0.0503,1.74,-2.2,2.9,273.18,20261215,50,20261231
+6,GMAB,Genmab A/S - American Depositary Shares,Healthcare,35,0.0455,1.69,-0.2,-7.9,52.69,20261215,50,20261231
+7,RBRK,Rubrik  Inc. Class A Common Stock,Technology,30,0.0546,2.11,18.9,66.6,167.97,20261215,50,20261231
+8,FTNT,Fortinet  Inc. - Common Stock,Technology,1,0.0448,1.8,7.2,46.9,213.67,20261215,50,20261231
+9,BB,BlackBerry Limited Common Stock,Technology,37,0.0474,2.43,9.0,42.8,14.34,20261215,50,20261231
+10,ANET,Arista Networks  Inc. Common Stock,Technology,47,0.0443,1.97,-1.6,16.5,228.02,20261215,50,20261231

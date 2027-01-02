@@ -1,0 +1,272 @@
+diff --git a/patch_note/v61_20270102.md b/patch_note/v61_20270102.md
+new file mode 100644
+index 0000000..8dec7a9
+--- /dev/null
++++ b/patch_note/v61_20270102.md
+@@ -0,0 +1,30 @@
++# v61 (2027-01-02 작성) — 등급 이력이 몇 거래일째 멈췄는지 매 실행 찍고, 12거래일째부터 알린다 (이슈 #3 · 점수식 · 수집 무변경)
++
++> 상태: **초안 — 적용 전.** `research/rating_changes_guard_20270102/apply.diff` 에 들어 있다. 적용하는 날짜에 맞춰 파일 이름과 이 줄을 고친다.
++
++## 무엇을
++
++- `us_analyst_collector.py`: 실행마다 `[등급 이력 점검]` 한 줄 — DB 의 `MAX(ts)` 가 세션보다 몇 거래일 뒤처졌나 · 이번 응답의 끝 · 더해진 행과 그중 종전 최신보다 뒤인 것(없으면 `옛 날짜 보충뿐`) · 받은 종목 · 빈 응답 · 실패 · 중단 사유. 11거래일을 넘으면 `::warning::` 과 `⚠️ WARN 정체`.
++- `us_notify_test.py`: 기존 '멈춘 표' 점검(`STALE_RULES`)에 `등급변경` 을 같은 기준으로 넣는다. 매일 뜨지 않게 5거래일마다 이틀만(12 · 13 · 17 · 18 · 22 · 23 … 거래일째) 텔레그램 맨 위 '점검 필요'에 올린다. 쉬는 날에는 건강 줄에 `등급변경 …(~12-09)⏸16거래일째` 가 붙고, 맨 위는 '이상 없음' 대신 `✅ … 새 이상 없음(계속 멈춘 표는 아래 ⏸)` 가 된다.
++- 실패 알림(`SOFT_FAIL_ANALYST`)은 쓰지 않는다 — 옛 서버에 붙은 것은 실패가 아니라는 v56 결정 그대로다. 워크플로 파일은 바꾸지 않는다.
++- 받는 자료 · 저장하는 값 · 요청 수 · 이력 순환 규칙은 바꾸지 않는다.
++
++## 왜
++
++- 12-08 실행은 `rating_changes +310건` 이었지만 전부 11-12 이전 이벤트였다. 행수로는 멈춘 것이 안 보여 한 달 뒤(12-12)에야 사람이 찾았다.
++- v56 의 `⏭` 줄은 받을 종목이 있고 확인 종목 5개가 모두 답한 날에만 나오고, 텔레그램에는 나타나지 않는다.
++- 기준 11: 정상 구간(2023-07-03 ~ 2026-11-11, 846세션)에 지금의 수집 규칙(회당 300종목 · 30일 주기 · 3,322종목)을 돌리면 정상이어도 대개 최대 11거래일 뒤처진다(모의 18,612세션, 실제 큐 순서로는 12 가 1회). 근거와 한계는 같은 폴더의 REPORT.md.
++
++## 바뀐 파일
++
++`us_analyst_collector.py` · `us_notify_test.py` · `research/test_issue_fixes_20261226b.py`(표 목록에 등급변경) · `research/test_issue_fixes_20261231.py`('알림 표시 없음' → '실패 표시 없음') · `research/test_rating_guard_20270102.py`(신규) · `patch_note/v61_20270102.md`
++
++## 검증 방법
++
++- `research/rating_changes_guard_20270102/test_rating_guard.py` 와 저장소 전체 시험, `zero_diff.py`(정본 2027-01-02 판 사본 · 가짜 야후): 표 · 요청 수 · 실패 표시 0-diff, 로그는 점검 줄 하나만 늘어난다. 결과는 REPORT.md §5.
++
++## 남은 한계
++
++- 러너에서 돌려 보지 않았다.
++- 옛 자료를 받는 상태 자체는 고쳐지지 않는다. 알려 줄 뿐이다.
++- 텔레그램은 12거래일째부터라 처음 2주 남짓은 로그의 숫자로만 보인다. 시세가 이틀 이상 이어서 안 오면 그 회차 경고가 밀릴 수 있다.
+diff --git a/research/test_issue_fixes_20261226b.py b/research/test_issue_fixes_20261226b.py
+index 40876c5..ee6d69b 100644
+--- a/research/test_issue_fixes_20261226b.py
++++ b/research/test_issue_fixes_20261226b.py
+@@ -29,12 +29,13 @@ TABLES = {
+     "옵션": ("us_options.db", "option_daily(date TEXT)", "INSERT INTO option_daily VALUES (?)"),
+     "저녁 옵션": ("us_options.db", "option_term(date TEXT)", "INSERT INTO option_term VALUES (?)"),
+     "추정치": ("us_analyst.db", "eps_snapshot(date TEXT)", "INSERT INTO eps_snapshot VALUES (?)"),
++    "등급변경": ("us_analyst.db", "rating_changes(ts TEXT)", "INSERT INTO rating_changes VALUES (?)"),   # v61
+     "재무": ("us_fundamentals.db", "xbrl_facts(filed TEXT)", "INSERT INTO xbrl_facts VALUES (?)"),
+     "실적공표": ("us_fundamentals.db", "earnings_events(filed TEXT, is_earnings INTEGER)", "INSERT INTO earnings_events VALUES (?, 1)"),
+     "내부자": ("us_fundamentals.db", "insider_tx(quarter TEXT)", "INSERT INTO insider_tx VALUES (?)"),
+     "공시원장": ("us_events.db", "event_ledger(filing_date TEXT)", "INSERT INTO event_ledger VALUES (?)"),
+ }
+-FRESH = {k: "20261224" for k in TABLES} | {"재무": "2026-12-21", "실적공표": "2026-12-21", "내부자": "2026q3", "공시원장": "2026-12-23"}
++FRESH = {k: "20261224" for k in TABLES} | {"재무": "2026-12-21", "실적공표": "2026-12-21", "내부자": "2026q3", "공시원장": "2026-12-23", "등급변경": "2026-12-24T19:00:00"}
+ 
+ 
+ class Base(unittest.TestCase):
+diff --git a/research/test_issue_fixes_20261231.py b/research/test_issue_fixes_20261231.py
+index f255052..3842340 100644
+--- a/research/test_issue_fixes_20261231.py
++++ b/research/test_issue_fixes_20261231.py
+@@ -141,7 +141,7 @@ class Run(unittest.TestCase):
+         for part in (", ".join(SYMS), "(40일 전, 기준 14일)", "DB 의 MAX(ts) 2026-01-19T00:00:00Z("):
+             self.assertIn(part, lines[0])
+         self.assertIn("중단: 옛 자료를 주는 서버 — 이력 생략", log)
+-        self.assertNotIn("::", log)
++        self.assertNotIn("::error::", log)   # v61: 정체 경고(::warning::)는 찍힌다 — 실패 알림은 여전히 없다
+         self.assertNotIn("[등급 이력 최신 이벤트]", log)
+ 
+     def test_stale_server_on_a_holiday_run(self):
+diff --git a/research/test_rating_guard_20270102.py b/research/test_rating_guard_20270102.py
+new file mode 100644
+index 0000000..e7f1cd1
+--- /dev/null
++++ b/research/test_rating_guard_20270102.py
+@@ -0,0 +1,5 @@
++"""v61 회귀 테스트(이슈 #3) — 본문은 research/rating_changes_guard_20270102/test_rating_guard.py. tests.yml 이 research/test_*.py 만 돌므로 여기서 부른다."""
++import pathlib
++import runpy
++
++runpy.run_path(str(pathlib.Path(__file__).resolve().parent / "rating_changes_guard_20270102" / "test_rating_guard.py"), run_name="__main__")
+diff --git a/us_analyst_collector.py b/us_analyst_collector.py
+index f5712e4..a050a56 100644
+--- a/us_analyst_collector.py
++++ b/us_analyst_collector.py
+@@ -37,6 +37,8 @@ v51(2026-12-26, 이슈 #10 · #3): ① 시세가 안 왔어도 거래소 달력
+   ② 등급 이력이 어디까지 왔는지(이번에 받은 이벤트의 최신 시각)를 로그에 남긴다 — 야후 서버마다 끝나는 날이 다르다(12-26 실측: 서버 이름 usw2 는 12-09 · use1 은 11-12, 한국이 붙는 sg3 은 12-23 이벤트까지 확인).
+ v56(2026-12-31, 이슈 #3): 이력 순환 전에 확인 종목(이벤트가 잦은 FRESH_PROBE_N 개)의 최신 이벤트를 본다. 전부 STALE_DAYS 일보다 오래됐으면
+   옛 자료를 주는 서버에 붙은 것으로 보고 그 실행의 이력 순환만 건너뛴다(한 줄 안내 · 실패 알림 아님 · history_done 미기록). 추정치 스냅샷은 그대로 받는다.
++v61(이슈 #3): 실행마다 `[등급 이력 점검]` 한 줄 — DB 의 MAX(ts) 가 세션보다 RATING_LAG_MAX 거래일을 넘게 뒤처지면 `::warning::` 으로 찍는다(행수가 늘었는지는 보지 않는다 — 옛 날짜만 보충돼도 는다).
++  텔레그램은 us_notify_test.STALE_RULES 의 '등급변경' 이 같은 기준으로 알린다. 받는 자료와 저장하는 값은 그대로다.
+ 
+ 사용:
+     python us_analyst_collector.py                 # 스냅샷(휴장일이면 생략) + 이력 순환
+@@ -92,6 +94,10 @@ PROBE_N = 3               # v27: 차단 확인에 쓰는 종목 수(등급 이
+ #   같은 구간 1,231일을 하루씩 돌려 보면 '멈춤'으로 잘못 보는 날 0일, 1,044일은 첫 종목에서 끝난다. 서버의 끝이 14일 안쪽으로 늦는 것은 가리지 않는다.
+ FRESH_PROBE_N = 5
+ STALE_DAYS = 14
++# v61(이슈 #3): DB 의 MAX(ts) 가 세션보다 이 거래일 수를 넘게 뒤처지면 정체. 근거(정본 2027-01-02 판, 정상 구간 2023-07-03 ~ 2026-11-11 의 846세션):
++#   이 수집 규칙(회당 300종목 · 30일 주기)을 그대로 돌리면 정상이어도 받을 종목이 없는 날이 이어져 대개 최대 11거래일까지 뒤처진다(지금 대상 3,322종목 모의). 시작일 · 종목 수에 따라 드물게 12 가 나온다 — 그때의 경고 한 줄은 받아들인다.
++#   us_notify_test.STALE_RULES 의 '등급변경' 기준과 같은 값이어야 한다(research/rating_changes_guard_20270102 의 시험이 본다).
++RATING_LAG_MAX = 11
+ LOG_FIRST_CHARS = 160     # v27: yfinance 로그 요약에 남기는 첫 줄 길이
+ 
+ DDL = [
+@@ -276,9 +282,10 @@ def probe_ok(fetch, symbols, exc=None):
+     return False
+ 
+ 
+-def stale_history(fetch, symbols, exc=None, now=None):
++def stale_history(fetch, symbols, exc=None, now=None, seen=None):
+     """v56: 지금 붙은 야후 서버가 옛 등급 이력을 주나. symbols 를 앞에서부터 받아 STALE_DAYS 일 안의 이벤트가 하나라도 있으면 거기서 끝낸다(정상일은 대개 요청 1회).
+-    → 전부 오래됐으면 그중 가장 늦은 이벤트 시각, 아니면 ''. 종목이 모자라거나 하나라도 빈 응답 · 예외면 판단하지 않는다('' — 종전대로 순환)."""
++    → 전부 오래됐으면 그중 가장 늦은 이벤트 시각, 아니면 ''. 종목이 모자라거나 하나라도 빈 응답 · 예외면 판단하지 않는다('' — 종전대로 순환).
++    v61: seen(dict)을 주면 본 것 중 가장 늦은 이벤트 시각을 seen['last'] 에 남긴다(점검 줄용 — 판정은 그대로)."""
+     if len(symbols) < FRESH_PROBE_N:
+         return ""
+     now = now or dt.datetime.utcnow()
+@@ -291,12 +298,39 @@ def stale_history(fetch, symbols, exc=None, now=None):
+             _count_exc(exc, e)
+             return ""
+         last = max([last] + [r[0] for r in rows])
++        if seen is not None:
++            seen["last"] = last
+         if not rows or last >= cutoff:
+             return ""
+         time.sleep(PAUSE_SEC)
+     return last
+ 
+ 
++def rating_mark(con, now=None):
++    """v61: rating_changes 의 (행 수, 가장 늦은 이벤트 시각 — 없으면 ''). 지금보다 뒤의 시각은 세지 않는다(미래 날짜 한 행이 정체를 가리지 않게)."""
++    limit = (now or dt.datetime.utcnow()).strftime("%Y-%m-%dT%H:%M:%S")
++    return (con.execute("SELECT COUNT(*) FROM rating_changes").fetchone()[0],
++            con.execute("SELECT MAX(ts) FROM rating_changes WHERE ts<=?", (limit,)).fetchone()[0] or "")
++
++
++def rating_check(con, before, session, h, tail="", now=None):
++    """v61(이슈 #3): 수집 뒤 등급 이력이 어디까지 왔나 → (정체인가, 점검 줄). before = 수집 전 rating_mark · h = collect_history 결과 · tail = 이번 응답에서 본 가장 늦은 이벤트.
++    정체 = DB 의 MAX(ts) 가 세션보다 RATING_LAG_MAX 거래일을 넘게 뒤처짐. 늘었는지가 아니라 얼마나 오래됐는지를 본다 —
++    행수는 옛 날짜만 보충돼도 늘고(12-08 +310건), MAX 는 늘어도 여전히 옛 날짜일 수 있다(12-22 실행 11-12 → 12-09). 읽기만 한다."""
++    from us_calendar import is_scheduled_session, missed_between
++    n, last = rating_mark(con, now)
++    got = f"받은 종목 {h['ok']}(그중 빈 응답 {h['empty']}) · 실패 {h['fail']}" + (f" · 중단: {h['stop']}" if h["stop"] else "")
++    if not last:
++        return False, f"[등급 이력 점검] 등급 이력이 아직 없음(첫 실행이거나 받지 못함) · {got}"
++    last8 = last[:10].replace("-", "")
++    lag = len(missed_between(last8, session)) + is_scheduled_session(session) if last8 < session else 0
++    new, new_syms = con.execute("SELECT COUNT(*), COUNT(DISTINCT symbol) FROM rating_changes WHERE ts>? AND ts<=?", (before[1], last)).fetchone()
++    added = n - before[0]
++    stalled = lag > RATING_LAG_MAX
++    return stalled, (f"[등급 이력 점검] {'⚠️ WARN 정체' if stalled else '정상'} — DB 최신 이벤트 {last}Z({lag}거래일 뒤처짐, 기준 {RATING_LAG_MAX}) · 이번 응답의 끝 {tail + 'Z' if tail else '확인 안 함'} · "
++                     f"더해진 행 {added:,}(종전 최신 뒤 {new:,}건/{new_syms}종목{' — 옛 날짜 보충뿐' if added and not new else ''}) · {got}")
++
++
+ def reset_yahoo_session():
+     """v43: yfinance 의 세션·쿠키·크럼을 버리고 새 세션으로 바꾼다 → 다음 요청이 쿠키와 크럼을 처음부터 다시 받는다. → 성공 여부.
+     디스크의 쿠키 캐시도 지운다(같은 러너의 앞 수집기들이 쓰던 쿠키가 거기 남아 있어, 안 지우면 새 세션이 그 쿠키를 다시 읽는다).
+@@ -595,6 +629,11 @@ def run(force=False):
+     DATA_DIR.mkdir(parents=True, exist_ok=True)
+     con = sqlite3.connect(DB)
+     apply_ddl(con)
++    seen = {}   # v61
++    try:
++        before = rating_mark(con)
++    except sqlite3.DatabaseError:
++        before = None   # 점검 때문에 추정치(소급 불가)를 못 받는 일이 없게 — 끝의 점검 줄이 '점검 실패' 로 남는다
+     t0, today8, started = time.time(), session_date(), utc_stamp()
+     t_run = t0   # v43: run_log.seconds 는 크럼 대기까지 포함한 전체 시간, 시간 예산(t0)은 대기가 끝난 뒤부터 잰다
+     ok_h = fail_h = 0
+@@ -663,7 +702,7 @@ def run(force=False):
+             h["stop"], h["blocked"] = "시작 확인 종목 빈 응답", True
+         else:
+             fresh_syms = probe_symbols(con, universe, FRESH_PROBE_N) if queue else []
+-            stale = stale_history(fetch_ud, fresh_syms, exc_all)
++            stale = stale_history(fetch_ud, fresh_syms, exc_all, seen=seen)
+             if stale:   # v56(이슈 #3): 최신 이벤트를 못 받으니 미룬다 — 실패가 아니므로 알림 없이 안내 한 줄. 받지 않은 종목은 다음 실행의 큐에 그대로 남는다
+                 h["stop"] = "옛 자료를 주는 서버 — 이력 생략"
+                 ago = lambda ts: (dt.datetime.utcnow() - dt.datetime.fromisoformat(ts)).days   # noqa: E731
+@@ -688,11 +727,16 @@ def run(force=False):
+     con.commit()
+     n_r, n_s = con.execute("SELECT COUNT(*), COUNT(DISTINCT symbol) FROM rating_changes").fetchone()
+     n_done = con.execute("SELECT COUNT(*) FROM history_done").fetchone()[0]
++    try:   # v61: 점검 실패가 수집을 깨지 않게 — 자료는 위에서 이미 저장했다
++        stalled, check_line = rating_check(con, before, today8, h, max(seen.get("last", ""), h["last_ts"]))
++    except Exception as e:
++        stalled, check_line = True, f"[등급 이력 점검] 점검 실패(비치명): {type(e).__name__}: {e}"
+     con.close()
+     print(f"💾 rating_changes: 이번 {ok_h}종목(실패 {fail_h} · 빈 응답 {h['empty']} · 새 이력 {h['n_new']}건) · "
+           f"누적 {n_r:,}건/{n_s:,}종목 · 이력 받은 종목 {n_done:,} ({secs:.0f}s)" + (f" · 중단: {h['stop']}" if h["stop"] else ""))
+     if h["last_ts"]:   # v51(이슈 #3): 야후는 접속한 서버마다 등급 이력이 끝나는 날이 다르다 — 실행마다 어디까지 받았는지 남긴다(종목이 적은 날은 서버의 끝이 아닐 수 있다)
+         print(f"  [등급 이력 최신 이벤트] 이번에 받은 {ok_h}종목 중 가장 늦은 것 {h['last_ts']}Z")
++    print(("::warning::" if stalled else "  ") + check_line)
+     # ③ v58: 업종 채우기 — 시총 순환 단계의 업종 요청은 크럼이 없어 전부 거부된다. 크럼이 살아 있는 이 자리에서 us_ohlcv.db 의 sector_cache 를 채운다.
+     #   점수 계산(us_page_data)은 이미 끝났으므로 오늘 점수는 그대로고, 다음 실행부터 us_mus_v1_ind 후보에 들어간다. 등급 이력 저장이 끝난 뒤에 부른다(여기서 끊겨도 앞의 자료는 남는다).
+     if not (snap_blocked or h["blocked"]) and OHLCV_DB.with_name("us_seed.db").exists() and probe_ok(fetch_ud, probes[:1], exc_all):
+diff --git a/us_notify_test.py b/us_notify_test.py
+index 60e773e..ae37f47 100644
+--- a/us_notify_test.py
++++ b/us_notify_test.py
+@@ -29,7 +29,8 @@ SHORT_STALE_DAYS = 30   # v19: 격주 공매도는 15일 주기 + 게시 지연
+ # v49(이슈 #22): 표별 '최신 날짜가 N 넘게 그대로면 알림'. N = 수집 주기 + 자료가 원래 늦는 폭 — 한 주기를 통째로 놓친 뒤에야 넘는다.
+ #   단위 session = 시세 거래일 수(그 표의 최신 날짜 뒤로 지난 거래일), day = 달력일(시세 최신일 − 그 표의 최신 날짜).
+ #   기준을 과거에 대입한 값(정본 12-26 판): 매일 받는 표 7종에서 넘은 날은 옵션·추정치의 12-01 · 12-09 · 12-10 뿐이고, 셋 다 스냅샷을 연달아 잃은 날이다(patch_note/v49).
+-#   넣지 않은 것: 등급 변경 이력(러너가 받는 원천이 2주쯤 늦다 — 이슈 #3, 넣으면 매일 뜬다) · 이벤트 표(주기가 없다) · 격주 공매도(아래 SHORT_STALE_DAYS 가 따로 본다)
++#   넣지 않은 것: 이벤트 표(주기가 없다) · 격주 공매도(아래 SHORT_STALE_DAYS 가 따로 본다)
++#   v61: 등급 변경 이력은 '넣으면 매일 뜬다'는 까닭으로 뺐던 것을 넣는다 — 대신 STALE_REPEAT 로 거래일 5일마다 이틀만 올린다(이슈 #3)
+ STALE_RULES = [
+     # (이름, DB, 최신 날짜 SQL, 단위, 주기, 지연)
+     ("상장목록", "us_seed.db", "SELECT MAX(date) FROM listing_daily", "session", 1, 0),                          # 매 실행 1회, 그 세션 라벨
+@@ -40,6 +41,8 @@ STALE_RULES = [
+     ("옵션", "us_options.db", "SELECT MAX(date) FROM option_daily", "session", 1, 0),
+     ("저녁 옵션", "us_options.db", "SELECT MAX(date) FROM option_term", "session", 1, 0),                         # v41 저녁 수집분에만 있는 표
+     ("추정치", "us_analyst.db", "SELECT MAX(date) FROM eps_snapshot", "session", 1, 0),
++    # v61: 기준은 us_analyst_collector.RATING_LAG_MAX 와 같은 값(근거도 거기). 지금보다 뒤의 시각은 세지 않는다
++    ("등급변경", "us_analyst.db", "SELECT MAX(ts) FROM rating_changes WHERE ts <= strftime('%Y-%m-%dT%H:%M:%S', 'now')", "session", 11, 0),
+     # SEC 벌크: 주간 가드 6일 + 실행이 화~토뿐이라 최대 7일마다 받는다. 받은 파일의 마지막 공시일은 긴 주말이면 4일 전(금 → 화)이다
+     ("재무", "us_fundamentals.db", "SELECT MAX(filed) FROM xbrl_facts", "day", 7, 4),
+     ("실적공표", "us_fundamentals.db", "SELECT MAX(filed) FROM earnings_events", "day", 7, 4),
+@@ -48,6 +51,10 @@ STALE_RULES = [
+     # v55: EDGAR 만 쉬는 날(콜럼버스데이 등)이 있어 지연 1 을 둔다 — 과거 865거래일에 대입하면 넘은 날 0(SPEC_daily_event_ledger §5-2)
+     ("공시원장", "us_events.db", "SELECT MAX(filing_date) FROM event_ledger", "session", 1, 1),
+ ]
++# v61: 기준을 넘은 날부터 이 거래일마다 처음 이틀만 경고한다(없으면 매일). 원천이 몇 주씩 멈춰 있는 표가 매일 떠서 다른 경고를 묻지 않게 — 사이 날에는 건강 줄에 HELD 표시가 붙는다.
++#   이틀인 까닭: 시세가 안 온 날이 끼면 거래일 수가 한꺼번에 2 늘어 하루만 켜면 그 회차를 건너뛴다(2026-12-01 이 그런 날이었다)
++STALE_REPEAT = {"등급변경": 5}
++HELD = "⏸"
+ import argparse
+ import datetime as dt
+ import html
+@@ -114,7 +121,8 @@ def stale_tables(td):
+                 continue
+             last = latest[name] = date8(v)
+             behind = sum(d > last for d in td) if unit == "session" else (day(td[-1]) - day(last)).days
+-            if behind > cycle + lag:
++            over = behind - cycle - lag
++            if over > 0 and (over - 1) % STALE_REPEAT.get(name, 1) < 2:
+                 warn.append(f"{name} 최신 {last} 에서 {behind}{'거래일' if unit == 'session' else '일'}째 그대로(기준 {cycle + lag})")
+         except sqlite3.OperationalError as e:
+             if "no such table" not in str(e):
+@@ -223,6 +231,14 @@ def db_health():
+         d = latest.get(name)
+         return f"(~{d[4:6]}-{d[6:]})" if d else ""
+ 
++    def held(name):
++        """v61: 기준을 넘게 멈춘 표 — 맨 위 경고를 쉬는 날에도 건강 줄에는 며칠째인지 남긴다."""
++        if name not in latest:
++            return ""
++        limit = next(cycle + lag for n, _, _, _, cycle, lag in STALE_RULES if n == name)
++        behind = sum(d > latest[name] for d in td)
++        return f"{HELD}{behind}거래일째" if behind > limit else ""
++
+     def q(db, sql, label, fmt=_fmt_n):
+         try:
+             c = sqlite3.connect(f"file:{DATA_DIR / db}?mode=ro", uri=True)
+@@ -289,7 +305,7 @@ def db_health():
+     parts.append(q("us_fundamentals.db", "SELECT SUM(is_earnings) FROM earnings_events", "실적공표") + upto("실적공표"))   # v21: v20 부터 8-K 전체 저장 — 실적공표만 센다
+     parts.append(q("us_fundamentals.db", "SELECT COUNT(*) FROM insider_tx", "내부자") + upto("내부자"))
+     if (DATA_DIR / "us_analyst.db").exists():   # v20: 애널리스트 등급변경 이력·추정치 스냅샷 최신일
+-        parts.append(q("us_analyst.db", "SELECT COUNT(*) FROM rating_changes", "등급변경"))
++        parts.append(q("us_analyst.db", "SELECT COUNT(*) FROM rating_changes", "등급변경") + upto("등급변경") + held("등급변경"))   # v61: 최신 이벤트 날짜도
+         parts.append(q("us_analyst.db", "SELECT MAX(date) FROM eps_snapshot", "추정치", str))
+     text, more = ledger_health()   # v55
+     if text:
+@@ -559,7 +575,8 @@ def build_message():
+         except Exception as e:
+             print(f"::warning::점수에서 빠진 지수 구성 종목 점검 실패(비치명): {e}")
+         lines += ["", h_line]
+-        lines.insert(0, ("⚠️ <b>점검 필요</b>: " + html.escape(" · ".join(h_warn), quote=False)) if h_warn else "✅ 수집·기록 점검 이상 없음")
++        lines.insert(0, ("⚠️ <b>점검 필요</b>: " + html.escape(" · ".join(h_warn), quote=False)) if h_warn else
++                     f"✅ 수집·기록 점검 — 새 이상 없음(계속 멈춘 표는 아래 {HELD})" if HELD in h_line else "✅ 수집·기록 점검 이상 없음")
+     except Exception:
+         pass
+     mines = mine_lines(score.index)   # v59

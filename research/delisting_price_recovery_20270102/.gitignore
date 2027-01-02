@@ -1,0 +1,6 @@
+# Sharadar 에서 받은 원자료 · 종목별 대조 표 · 요청 장부는 커밋하지 않는다(재배포 금지)
+work/
+__pycache__/
+.pytest_cache/
+*.db
+*.zip
